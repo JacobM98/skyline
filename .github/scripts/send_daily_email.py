@@ -43,6 +43,8 @@ def main() -> int:
 
     link = f"{SITE}?utm_source=email"
     subject = f"Skyline No. {number} – can you build today’s city?"
+    if force:  # manual test runs – keeps them distinct from the real daily email
+        subject = f"[Test {now:%H:%M}] " + subject
     body = (
         "Good morning,\n\n"
         "Today’s city is ready to build.\n\n"
