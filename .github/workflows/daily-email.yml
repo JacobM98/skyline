@@ -1,0 +1,53 @@
+name: Daily Skyline email
+
+on:
+  schedule:
+    # GitHub schedules in UTC. 7:31 UTC is 7:31am UK in winter (GMT); 6:31 UTC is
+    # 7:31am in summer (BST). The script only sends once per UK day, from 7:30am,
+    # so the extra runs do nothing unless an earlier one was skipped or delayed.
+    - cron: "31 6 * * *"
+    - cron: "31 7 * * *"
+    - cron: "31 8 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the email without sending it"
+        type: boolean
+        default: true
+      force:
+        description: "Send even if it's before 7:30am or today's email has gone"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-email
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send today's email
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && 'true' || 'false' }}
+        run: python .github/scripts/send_daily_email.py
+
+      - name: Record that today's email went out
+        run: |
+          if [ -n "$(git status --porcelain email/)" ]; then
+            git config user.name "skyline-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add email/last-sent.txt
+            git commit -m "Daily email sent $(cat email/last-sent.txt)"
+            git push
+          fi

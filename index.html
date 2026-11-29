@@ -88,6 +88,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .dbar{height:24px;border-radius:6px;background:#d9cdc4;color:#221a20;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;min-width:28px}
 .dbar.on{background:var(--coral);color:#fff}
 .nextc{margin:0 0 4px;color:var(--soft);font-size:15px}
+.linkb{background:transparent;color:var(--coral);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:40px;font-size:15px}
+.card .linkb{margin-top:10px;color:#c8401f;background:transparent}
+.mrow{display:flex;gap:8px;flex-wrap:wrap}
+.mrow input[type=email]{flex:1 1 220px;min-height:46px;font:16px Figtree,system-ui,sans-serif;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.mrow input:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+.mrow .go{background:var(--coral);color:#fff}
+.fine{font-size:13px;color:var(--soft);margin:10px 0 4px}
+#mailDlg p{margin:0 0 10px}
 .empty{color:var(--soft);font-size:15px;margin:0 0 12px}
 .help{min-height:40px;font-size:15px;background:var(--key)}
 .tut{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(34,26,32,.55);padding:12px}
@@ -147,6 +155,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
             <button id="winStats">Stats</button>
             <button id="closeWin">See the city</button>
           </div>
+          <button class="linkb" id="winMail" hidden>Get tomorrow’s city by email</button>
         </div>
       </div>
     </div>
@@ -174,11 +183,29 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
       </ol>
       <div class="foot">
         <span>A new city every day at midnight</span>
-        <span class="fbtns"><button id="resetBtn">Clear board</button><button id="modeBtn">Practice city</button></span>
+        <span class="fbtns"><button id="mailBtn" class="mailbtn" hidden>Daily email</button><button id="resetBtn">Clear board</button><button id="modeBtn">Practice city</button></span>
       </div>
     </aside>
   </div>
 </main>
+<div class="tut" id="mailDlg" role="dialog" aria-modal="true" aria-labelledby="mailTitle" hidden>
+  <div class="tcard">
+    <h2 id="mailTitle">Get the city in your inbox</h2>
+    <div id="mailForm">
+      <p>One short email every morning at 7:30 (UK time) with a link to that day’s city. Nothing else. Unsubscribe any time.</p>
+      <form id="bdForm" method="post" target="_blank">
+        <label for="bdEmail" class="label">Your email address</label>
+        <div class="mrow"><input type="email" name="email" id="bdEmail" required autocomplete="email" placeholder="you@example.com"><input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="skyline-site"><button class="go" type="submit">Sign up</button></div>
+      </form>
+      <p class="fine">Your address is kept by Buttondown, the email service Skyline uses, and is only used for this daily email.</p>
+    </div>
+    <div id="mailDone" hidden>
+      <p><b>Nearly there.</b> A Buttondown page has opened in a new tab – finish any check it asks for, then look for a confirmation email and click the link inside.</p>
+      <p class="fine">Not seeing it? Check your spam or promotions folder.</p>
+    </div>
+    <div class="tnav"><span class="dots"></span><button id="mailClose">Close</button></div>
+  </div>
+</div>
 <div class="tut" id="statsDlg" role="dialog" aria-modal="true" aria-labelledby="statsTitle" hidden>
   <div class="tcard">
     <h2 id="statsTitle">Your skyline</h2>
@@ -186,6 +213,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
     <p class="label">Solve times</p>
     <div class="dist" id="dist"></div>
     <p class="nextc" id="nextCity"></p>
+    <button class="linkb" id="statsMail" hidden>Get each new city by email at 7:30am</button>
     <div class="tnav"><span class="dots"></span><button class="go" id="statsShare">Share today’s result</button><button id="statsClose">Close</button></div>
   </div>
 </div>
@@ -403,7 +431,7 @@ function showWin(fresh){
   const rec=mode==='daily'?load('skyline-time-'+key):null,t=rec?rec.t:elapsed,h=rec?rec.hints:hints;
   $('winTitle').textContent=mode==='daily'?'Skyline No. '+dayNo:'Practice city';
   $('winText').textContent='Built in '+fmt(t)+(h?' with '+h+' hint'+(h>1?'s':''):' with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextCityText()+'.':'');
-  $('sTime').textContent=fmt(t);$('win').classList.add('on');
+  $('sTime').textContent=fmt(t);$('win').classList.add('on');$('winMail').hidden=!BD_USER||!!load('skyline-mail-signed');
   if(fresh)setView(false);
 }
 function hint(){
@@ -468,6 +496,7 @@ const GOAT='jacobm';
 if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
 function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 window.addEventListener('keydown',e=>{
+  if(mailOpen){if(e.key==='Escape')closeMail();return}
   if(statsOpen){if(e.key==='Escape')closeStats();return}
   if(tutOpen){if(e.key==='Escape')closeTut();else if(e.key==='ArrowRight')tutGo(1);else if(e.key==='ArrowLeft')tutGo(-1);return}
   if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
@@ -533,6 +562,16 @@ function closeTut(){tutOpen=false;$('tut').hidden=true;save('skyline-tutorial-se
 function tutGo(d){const n=tutStep+d;if(n<0)return;if(n>=TUT.length){closeTut();return}tutStep=n;renderTut()}
 $('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip').onclick=closeTut;$('helpBtn').onclick=openTut;
 $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
+
+/* daily email sign-up (Buttondown) – set BD_USER to the Buttondown username to switch on */
+const BD_USER='';
+let mailOpen=false;
+if(BD_USER){$('bdForm').action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BD_USER);$('mailBtn').hidden=false;$('statsMail').hidden=false}
+function openMail(){if(!BD_USER)return;if(statsOpen)closeStats();$('win').classList.remove('on');mailOpen=true;$('mailForm').hidden=false;$('mailDone').hidden=true;$('mailDlg').hidden=false;$('bdEmail').focus()}
+function closeMail(){mailOpen=false;$('mailDlg').hidden=true}
+$('mailBtn').onclick=openMail;$('winMail').onclick=openMail;$('statsMail').onclick=openMail;$('mailClose').onclick=closeMail;
+$('mailDlg').addEventListener('click',e=>{if(e.target===$('mailDlg'))closeMail()});
+$('bdForm').addEventListener('submit',()=>{setTimeout(()=>{$('mailForm').hidden=true;$('mailDone').hidden=false;save('skyline-mail-signed',1);track('email-signup')},50)});
 /* ---------- loop ---------- */
 function frameLoop(){const now=performance.now();
   if(camAnim){const t=Math.max(0,Math.min(1,(now-camAnim.t0)/550)),k=1-(1-t)**3;theta=camAnim.from.theta+(camAnim.to.theta-camAnim.from.theta)*k;phi=camAnim.from.phi+(camAnim.to.phi-camAnim.from.phi)*k;fov=camAnim.from.fov+(camAnim.to.fov-camAnim.from.fov)*k;frameCam();if(t>=1)camAnim=null}
