@@ -95,6 +95,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .mrow input:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
 .mrow .go{background:var(--coral);color:#fff}
 .fine{font-size:13px;color:var(--soft);margin:10px 0 4px}
+.fine a{color:inherit}
+.linkb.small{font-size:13px;min-height:0;color:var(--soft)}
+.plist{margin:0 0 6px;padding-left:1.1em}.plist li{margin:0 0 8px}
 #mailDlg p{margin:0 0 10px}
 .empty{color:var(--soft);font-size:15px;margin:0 0 12px}
 .help{min-height:40px;font-size:15px;background:var(--key)}
@@ -182,12 +185,25 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
         <li>A number on the kerb says <b>how many towers you can see</b> looking in from there – taller towers hide shorter ones behind them.</li>
       </ol>
       <div class="foot">
-        <span>A new city every day at midnight</span>
+        <span>A new city every day at midnight · <button class="linkb small" id="privBtn">Privacy</button></span>
         <span class="fbtns"><button id="mailBtn" class="mailbtn" hidden>Daily email</button><button id="resetBtn">Clear board</button><button id="modeBtn">Practice city</button></span>
       </div>
     </aside>
   </div>
 </main>
+<div class="tut" id="privDlg" role="dialog" aria-modal="true" aria-labelledby="privTitle" hidden>
+  <div class="tcard">
+    <h2 id="privTitle">Privacy</h2>
+    <p>Skyline doesn’t use cookies, adverts or log-ins.</p>
+    <ul class="plist">
+      <li><b>Your progress</b> – today’s board, your streak and your stats are saved only in your own browser. Nothing is sent anywhere.</li>
+      <li><b>Visitor counts</b> – visits, solves and shares are counted with GoatCounter, which doesn’t use cookies or follow you across other sites.</li>
+      <li><b>Daily email</b> – if you sign up, your address is kept by Buttondown and used only to send the daily city. Every email has an unsubscribe link, and you can ask for your address to be deleted at any time.</li>
+    </ul>
+    <p class="fine">Questions? Get in touch through <a href="https://github.com/JacobM98/skyline">github.com/JacobM98/skyline</a>.</p>
+    <div class="tnav"><span class="dots"></span><button id="privClose">Close</button></div>
+  </div>
+</div>
 <div class="tut" id="mailDlg" role="dialog" aria-modal="true" aria-labelledby="mailTitle" hidden>
   <div class="tcard">
     <h2 id="mailTitle">Get the city in your inbox</h2>
@@ -496,6 +512,7 @@ const GOAT='jacobm';
 if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
 function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 window.addEventListener('keydown',e=>{
+  if(privOpen){if(e.key==='Escape')closePriv();return}
   if(mailOpen){if(e.key==='Escape')closeMail();return}
   if(statsOpen){if(e.key==='Escape')closeStats();return}
   if(tutOpen){if(e.key==='Escape')closeTut();else if(e.key==='ArrowRight')tutGo(1);else if(e.key==='ArrowLeft')tutGo(-1);return}
@@ -564,13 +581,17 @@ $('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip'
 $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 
 /* daily email sign-up (Buttondown) – set BD_USER to the Buttondown username to switch on */
-const BD_USER='';
+const BD_USER='skylinepuzzle';
 let mailOpen=false;
 if(BD_USER){$('bdForm').action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BD_USER);$('mailBtn').hidden=false;$('statsMail').hidden=false}
 function openMail(){if(!BD_USER)return;if(statsOpen)closeStats();$('win').classList.remove('on');mailOpen=true;$('mailForm').hidden=false;$('mailDone').hidden=true;$('mailDlg').hidden=false;$('bdEmail').focus()}
 function closeMail(){mailOpen=false;$('mailDlg').hidden=true}
 $('mailBtn').onclick=openMail;$('winMail').onclick=openMail;$('statsMail').onclick=openMail;$('mailClose').onclick=closeMail;
 $('mailDlg').addEventListener('click',e=>{if(e.target===$('mailDlg'))closeMail()});
+let privOpen=false;
+function closePriv(){privOpen=false;$('privDlg').hidden=true}
+$('privBtn').onclick=()=>{privOpen=true;$('privDlg').hidden=false;$('privClose').focus()};$('privClose').onclick=closePriv;
+$('privDlg').addEventListener('click',e=>{if(e.target===$('privDlg'))closePriv()});
 $('bdForm').addEventListener('submit',()=>{setTimeout(()=>{$('mailForm').hidden=true;$('mailDone').hidden=false;save('skyline-mail-signed',1);track('email-signup')},50)});
 /* ---------- loop ---------- */
 function frameLoop(){const now=performance.now();
