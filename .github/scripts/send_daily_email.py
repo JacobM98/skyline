@@ -46,11 +46,13 @@ def main() -> int:
     if force:  # manual test runs – keeps them distinct from the real daily email
         subject = f"[Test {now:%H:%M}] " + subject
     body = (
+        f"[![Skyline – a new 3D city to build every day]({SITE}og.png)]({link})\n\n"
         "Good morning,\n\n"
         "Today’s city is ready to build.\n\n"
         f"**[Play Skyline No. {number} →]({link})**\n\n"
         "No luck, just logic.\n\n"
-        "Jacob"
+        "See you tomorrow,  \n"
+        "Skyline"
     )
 
     if dry_run:
