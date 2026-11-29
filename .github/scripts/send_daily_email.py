@@ -49,10 +49,7 @@ def main() -> int:
         f"[![Skyline – a new 3D city to build every day]({SITE}og.png)]({link})\n\n"
         "Good morning,\n\n"
         "Today’s city is ready to build.\n\n"
-        f'<a class="buttondown-button" href="{link}" style="display:inline-block;'
-        'background-color:#ff5a36 !important;color:#ffffff !important;text-decoration:none !important;'
-        'font-weight:700;font-size:19px;line-height:24px;padding:14px 28px;border-radius:10px;">'
-        f"Play Skyline No. {number} →</a>\n\n"
+        f"**[Play Skyline No. {number} →]({link})**\n\n"
         "No luck, just logic.\n\n"
         "See you tomorrow,  \n"
         "Skyline"
