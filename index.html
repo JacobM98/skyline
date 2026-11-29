@@ -60,6 +60,36 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .card button{background:#f1e6dc;color:#221a20}
 .card .go{background:var(--coral);color:#fff}
+.topr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.help{min-height:40px;font-size:15px;background:var(--key)}
+.tut{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(34,26,32,.55);padding:12px}
+.tut[hidden]{display:none}
+.tcard{background:var(--panel);color:var(--ink);border-radius:20px;width:min(500px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px 16px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.tcard h2{font:800 32px/1.05 'Big Shoulders Display',Impact,sans-serif;margin:14px 0 8px}
+.tbody p{margin:0 0 10px}
+.tfig{background:linear-gradient(180deg,#ffc29b,#fff1e4);border-radius:14px;padding:10px 8px 2px;color:#221a20}
+.tfig[hidden]{display:none}
+.tfig svg{display:block;width:100%;height:auto}
+.tfig .tn{font:700 15px Figtree,system-ui,sans-serif;fill:#221a20}
+.tfig .tb{font:800 19px 'Big Shoulders Display',Impact,sans-serif}
+.tfig .cap{font:600 13px Figtree,system-ui,sans-serif;fill:#5d4148}
+.seg2{display:flex;gap:6px;justify-content:center}
+.seg2 button{min-height:38px;font-size:14px;background:rgba(255,250,244,.85);color:#221a20}
+.seg2 button[aria-pressed=true]{background:#221a20;color:#fff4ea}
+.tnav{display:flex;align-items:center;gap:8px;margin-top:6px}
+.dots{display:flex;gap:6px;margin-right:auto}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--coral)}
+.tnav .go{background:var(--coral);color:#fff}
+#tutSkip{background:transparent;color:var(--soft)}
+.keys2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:16px;margin-bottom:10px}
+.keys2 h3{font-size:14px;margin:0 0 6px;color:var(--soft);font-weight:600}
+.keys2 ul{margin:0;padding-left:1.1em;font-size:15px}
+.keys2 li{margin:0 0 4px}
+.keys2 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;margin:0;font-size:15px;align-items:baseline}
+.keys2 dt{white-space:nowrap}.keys2 dd{margin:0}
+kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;white-space:nowrap}
+@media(max-width:500px){.keys2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stage{min-height:min(118vw,480px)}}
 @media(max-width:400px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -70,7 +100,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <main class="band">
   <div class="top">
     <h1>Skyline</h1>
-    <p class="sub" id="sub">Daily city</p>
+    <div class="topr"><p class="sub" id="sub">Daily city</p><button class="help" id="helpBtn">How to play</button></div>
   </div>
   <div class="wrap">
     <div class="stage" id="stage">
@@ -114,12 +144,20 @@ button:disabled{opacity:.45;cursor:not-allowed}
         <li>A number on the kerb says <b>how many towers you can see</b> looking in from there – taller towers hide shorter ones behind them.</li>
       </ol>
       <div class="foot">
-        <span>A new city every day at midnight · keys: arrows, 1–5, Shift + 1–5 for a note, N for notes mode</span>
+        <span>A new city every day at midnight</span>
         <span class="fbtns"><button id="resetBtn">Clear board</button><button id="modeBtn">Practice city</button></span>
       </div>
     </aside>
   </div>
 </main>
+<div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tutTitle" hidden>
+  <div class="tcard">
+    <div class="tfig" id="tutFig"></div>
+    <h2 id="tutTitle">How to play</h2>
+    <div class="tbody" id="tutBody"></div>
+    <div class="tnav"><div class="dots" id="tutDots"></div><button id="tutSkip">Skip</button><button id="tutBack">Back</button><button class="go" id="tutNext">Next</button></div>
+  </div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -359,6 +397,7 @@ $('copyBtn').onclick=async()=>{const rec=mode==='daily'?load('skyline-time-'+key
   try{await navigator.clipboard.writeText(txt);$('copyBtn').textContent='Copied'}catch(e){$('winText').textContent=txt;$('copyBtn').textContent='Copy the line above'}
   setTimeout(()=>{$('copyBtn').textContent='Copy result'},2200)};
 window.addEventListener('keydown',e=>{
+  if(tutOpen){if(e.key==='Escape')closeTut();else if(e.key==='ArrowRight')tutGo(1);else if(e.key==='ArrowLeft')tutGo(-1);return}
   if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
   if(e.altKey)return;const k=e.key;
   const mv={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[k];
@@ -383,6 +422,45 @@ renderer.domElement.addEventListener('pointerup',e=>{
 renderer.domElement.addEventListener('pointercancel',()=>{drag=null});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&runStart){elapsed=total();runStart=0;sync()}});
 
+
+/* ---------- how to play ---------- */
+function rowSvg(h,o={}){
+  const W=340,H=o.H||150,base=H-16,u=o.u||20,w=36,g=10,x0=(W-(5*w+4*g))/2;
+  const vis=new Set();if(o.side){const ord=o.side==='left'?[0,1,2,3,4]:[4,3,2,1,0];let m=0;for(const i of ord)if(h[i]>m){m=h[i];vis.add(i)}}
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label||'A row of towers'}"><rect x="${x0-14}" y="${base}" width="${5*w+4*g+28}" height="6" rx="3" fill="#b9a99c"/>`;
+  h.forEach((v,i)=>{const x=x0+i*(w+g),ht=v*u,y=base-ht,dim=o.side&&!vis.has(i);
+    s+=`<g opacity="${dim?0.25:1}"><rect x="${x}" y="${y}" width="${w}" height="${ht}" rx="3" fill="${FAC[v]}" stroke="rgba(0,0,0,.2)"/>`;
+    for(let k=0;k<v;k++)s+=`<rect x="${x+7}" y="${base-(k+1)*u+5}" width="${w-14}" height="${u-11}" rx="1.5" fill="#ffd98a"/>`;
+    s+=`<text x="${x+w/2}" y="${y-6}" text-anchor="middle" class="tn">${v}</text></g>`});
+  const badge=(cx,n,on)=>`<circle cx="${cx}" cy="${base-24}" r="15" fill="${on?'#ff5a36':'#fffaf4'}" stroke="#221a20" stroke-width="2.5"/><text x="${cx}" y="${base-17.5}" text-anchor="middle" class="tb" fill="${on?'#fff':'#221a20'}">${n}</text>`;
+  if(o.left)s+=badge(x0-36,o.left,o.side==='left');if(o.right)s+=badge(W-x0+36,o.right,o.side==='right');
+  if(o.cap)s+=`<text x="${W/2}" y="16" text-anchor="middle" class="cap">${o.cap}</text>`;
+  return s+'</svg>'}
+const VIEW=[2,3,1,5,4];
+const TUT=[
+  {t:'Build the city',b:'<p>Every plot gets a tower of <b>1 to 5 storeys</b>.</p><p>Each row and each column has <b>exactly one</b> of each height – no repeats, no gaps.</p>',f:()=>rowSvg([3,1,5,2,4],{label:'A row with one tower of each height, 1 to 5'})},
+  {t:'Count what you can see',b:'<p>The numbers on the kerb say how many towers you can see looking along that row or column from there. <b>Taller towers hide shorter ones behind them.</b></p><p>Here, from the left you see the 2, the 3 and the 5, so the clue is <b>3</b>. From the right you see only the 4 and the 5, so it’s <b>2</b>. Try both buttons.</p>',f:'view'},
+  {t:'Two quick wins',b:'<p>A <b>1</b> means the 5-storey tower is right next to it, hiding everything else.</p><p>A <b>5</b> means you can see every tower, so the row climbs 1, 2, 3, 4, 5 going away from it.</p><p>Tip: place your 5s first, then your 4s – they settle the most clues.</p>',f:()=>rowSvg([5,2,4,1,3],{left:1,side:'left',H:148,u:18,cap:'A 1: the 5 is right next to it'})+rowSvg([1,2,3,4,5],{left:5,side:'left',H:148,u:18,cap:'A 5: every tower in a climbing line'})},
+  {t:'Controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a plot to select it</li><li>Tap a height to build there</li><li>Switch on <b>Notes</b> to pencil in options</li><li>Drag to walk round the block</li></ul></div>
+    <div><h3>Keyboard</h3><dl><dt><kbd>Arrow keys</kbd></dt><dd>Move between plots</dd><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Build a tower</dd><dt><kbd>Shift</kbd> + <kbd>1</kbd>–<kbd>5</kbd></dt><dd>Pencil in a note</dd><dt><kbd>N</kbd></dt><dd>Notes mode on/off</dd><dt><kbd>Backspace</kbd></dt><dd>Clear a plot</dd><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd><dt><kbd>T</kbd></dt><dd>Switch city / top view</dd></dl></div></div>
+    <p>Red towers are repeats in a row or column; a red kerb number can’t be right yet. Stuck? <b>Hint</b> fills in a plot you could work out – it shows on your result. A new city arrives every midnight.</p>`,f:null}
+];
+let tutStep=0,tutOpen=false;
+function viewFig(side){return `<div class="seg2"><button data-side="left" aria-pressed="${side==='left'}">From the left</button><button data-side="right" aria-pressed="${side==='right'}">From the right</button></div>`+rowSvg(VIEW,{left:3,right:2,side,label:'Towers 2, 3, 1, 5, 4 – three visible from the left, two from the right'})}
+function renderTut(){
+  const st=TUT[tutStep],f=$('tutFig');
+  $('tutTitle').textContent=st.t;$('tutBody').innerHTML=st.b;
+  f.hidden=!st.f;f.innerHTML=st.f==='view'?viewFig('left'):typeof st.f==='function'?st.f():'';
+  $('tutDots').innerHTML=TUT.map((_,i)=>`<i class="${i===tutStep?'on':''}"></i>`).join('');
+  $('tutBack').hidden=tutStep===0;$('tutSkip').hidden=tutStep===TUT.length-1;
+  $('tutNext').textContent=tutStep===TUT.length-1?'Start building':'Next';
+}
+$('tutFig').addEventListener('click',e=>{const b=e.target.closest('button[data-side]');if(b)$('tutFig').innerHTML=viewFig(b.dataset.side)});
+function openTut(){tutStep=0;tutOpen=true;$('tut').hidden=false;renderTut();$('tutNext').focus()}
+function closeTut(){tutOpen=false;$('tut').hidden=true;save('skyline-tutorial-seen',1);$('helpBtn').focus({preventScroll:true})}
+function tutGo(d){const n=tutStep+d;if(n<0)return;if(n>=TUT.length){closeTut();return}tutStep=n;renderTut()}
+$('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip').onclick=closeTut;$('helpBtn').onclick=openTut;
+$('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 /* ---------- loop ---------- */
 function frameLoop(){const now=performance.now();
   if(camAnim){const t=Math.max(0,Math.min(1,(now-camAnim.t0)/550)),k=1-(1-t)**3;theta=camAnim.from.theta+(camAnim.to.theta-camAnim.from.theta)*k;phi=camAnim.from.phi+(camAnim.to.phi-camAnim.from.phi)*k;fov=camAnim.from.fov+(camAnim.to.fov-camAnim.from.fov)*k;frameCam();if(t>=1)camAnim=null}
@@ -393,6 +471,7 @@ function frameLoop(){const now=performance.now();
 const fontsReady=Promise.race([document.fonts?document.fonts.load('800 80px "Big Shoulders Display"'):Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
 fontsReady.then(()=>{
   makeMats();resize();startPuzzle('daily');requestAnimationFrame(frameLoop);
+  if(!load('skyline-tutorial-seen'))openTut();
 });
 }
 </script>
