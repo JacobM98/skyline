@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skyline daily puzzle</title>
+<meta name="description" content="A new 3D city to build every day. Place towers of 1 to 5 storeys so every row and column has one of each height and the kerb clues add up. About 5 minutes.">
+<meta name="theme-color" content="#ff9d76">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skyline">
+<meta property="og:url" content="https://jacobm98.github.io/skyline/">
+<meta property="og:title" content="Skyline – a daily 3D city puzzle">
+<meta property="og:description" content="Build a new city every day. One tower of each height in every row and column, and the kerb clues must add up. About 5 minutes.">
+<meta property="og:image" content="https://jacobm98.github.io/skyline/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small 3D city block of towers at sunset, with the word Skyline">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skyline – a daily 3D city puzzle">
+<meta name="twitter:description" content="Build a new city every day. About 5 minutes.">
+<meta name="twitter:image" content="https://jacobm98.github.io/skyline/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
@@ -54,13 +71,24 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .fbtns{display:flex;gap:8px;flex-wrap:wrap}
 .win{position:absolute;inset:0;display:none;place-items:center;z-index:3;background:rgba(255,236,220,.55);backdrop-filter:blur(2px)}
 .win.on{display:grid}
-.card{background:#fffaf4;color:#221a20;border-radius:18px;padding:24px 28px;text-align:center;max-width:340px;margin:16px;box-shadow:0 24px 60px rgba(80,30,30,.25)}
+.card{background:#fffaf4;color:#221a20;border-radius:18px;padding:24px 24px;text-align:center;max-width:420px;margin:16px;box-shadow:0 24px 60px rgba(80,30,30,.25)}
 .card h2{margin:0 0 6px;font:800 36px/1 'Big Shoulders Display',Impact,sans-serif}
 .card p{margin:0 0 16px;color:#5d4f56}
 .card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .card button{background:#f1e6dc;color:#221a20}
 .card .go{background:var(--coral);color:#fff}
-.topr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topr{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.topr .sub{margin-right:4px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 16px}
+.sgrid div{background:var(--key);border-radius:12px;padding:10px 12px}
+.sgrid b{display:block;font:700 28px/1.05 'Big Shoulders Display',Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sgrid span{font-size:13px;color:var(--soft)}
+.dist{display:grid;gap:6px;margin-bottom:12px}
+.drow{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.dbar{height:24px;border-radius:6px;background:#d9cdc4;color:#221a20;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;min-width:28px}
+.dbar.on{background:var(--coral);color:#fff}
+.nextc{margin:0 0 4px;color:var(--soft);font-size:15px}
+.empty{color:var(--soft);font-size:15px;margin:0 0 12px}
 .help{min-height:40px;font-size:15px;background:var(--key)}
 .tut{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(34,26,32,.55);padding:12px}
 .tut[hidden]{display:none}
@@ -100,7 +128,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 <main class="band">
   <div class="top">
     <h1>Skyline</h1>
-    <div class="topr"><p class="sub" id="sub">Daily city</p><button class="help" id="helpBtn">How to play</button></div>
+    <div class="topr"><p class="sub" id="sub">Daily city</p><button class="help" id="statsBtn">Stats</button><button class="help" id="helpBtn">How to play</button></div>
   </div>
   <div class="wrap">
     <div class="stage" id="stage">
@@ -115,7 +143,8 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
           <h2 id="winTitle">Skyline complete</h2>
           <p id="winText"></p>
           <div class="btns">
-            <button class="go" id="copyBtn">Copy result</button>
+            <button class="go" id="copyBtn">Share result</button>
+            <button id="winStats">Stats</button>
             <button id="closeWin">See the city</button>
           </div>
         </div>
@@ -150,6 +179,16 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
     </aside>
   </div>
 </main>
+<div class="tut" id="statsDlg" role="dialog" aria-modal="true" aria-labelledby="statsTitle" hidden>
+  <div class="tcard">
+    <h2 id="statsTitle">Your skyline</h2>
+    <div class="sgrid" id="sgrid"></div>
+    <p class="label">Solve times</p>
+    <div class="dist" id="dist"></div>
+    <p class="nextc" id="nextCity"></p>
+    <div class="tnav"><span class="dots"></span><button class="go" id="statsShare">Share today’s result</button><button id="statsClose">Close</button></div>
+  </div>
+</div>
 <div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tutTitle" hidden>
   <div class="tcard">
     <div class="tfig" id="tutFig"></div>
@@ -357,13 +396,13 @@ function checkWin(){
   if(grid.some(v=>!v))return;const cl=clashes();if(cl.some(Boolean))return;
   if(clueSprites.some(sp=>clueState(sp.userData.s)!=='ok'))return;
   elapsed=total();runStart=0;solved=true;
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints})}
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints});const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints};save('skyline-results',r)}track('solved-'+mode);
   sync();showWin(true);
 }
 function showWin(fresh){
   const rec=mode==='daily'?load('skyline-time-'+key):null,t=rec?rec.t:elapsed,h=rec?rec.hints:hints;
   $('winTitle').textContent=mode==='daily'?'Skyline No. '+dayNo:'Practice city';
-  $('winText').textContent='Built in '+fmt(t)+(h?' with '+h+' hint'+(h>1?'s':''):' with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. A new city arrives at midnight.':'');
+  $('winText').textContent='Built in '+fmt(t)+(h?' with '+h+' hint'+(h>1?'s':''):' with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextCityText()+'.':'');
   $('sTime').textContent=fmt(t);$('win').classList.add('on');
   if(fresh)setView(false);
 }
@@ -392,11 +431,44 @@ $('notesBtn').onclick=()=>setNotes(!notesMode);
 $('cityView').onclick=()=>setView(false);$('topView').onclick=()=>setView(true);
 $('closeWin').onclick=()=>$('win').classList.remove('on');
 $('modeBtn').onclick=()=>startPuzzle(mode==='daily'?'practice':'daily');
-$('copyBtn').onclick=async()=>{const rec=mode==='daily'?load('skyline-time-'+key):null,t=rec?rec.t:elapsed,h=rec?rec.hints:hints;
-  const txt=(mode==='daily'?'Skyline No. '+dayNo:'Skyline practice')+' – built in '+fmt(t)+(h?' ('+h+' hint'+(h>1?'s':'')+')':', no hints')+(mode==='daily'?' · streak '+streak():'');
-  try{await navigator.clipboard.writeText(txt);$('copyBtn').textContent='Copied'}catch(e){$('winText').textContent=txt;$('copyBtn').textContent='Copy the line above'}
-  setTimeout(()=>{$('copyBtn').textContent='Copy result'},2200)};
+const SITE='https://jacobm98.github.io/skyline/';
+function resultText(){
+  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I built a Skyline practice city in '+fmt(elapsed)+'. Can you beat it?\n'+SITE;return 'Skyline – a new 3D city puzzle every day. About 5 minutes.\n'+SITE}
+  const rec=load('skyline-time-'+key)||{t:elapsed,hints},h=rec.hints||0,st=streak();
+  return 'Skyline No. '+dayNo+' 🏙️\nBuilt in '+fmt(rec.t)+(h?' with '+h+' hint'+(h>1?'s':''):', no hints')+(st>1?' · '+st+'-day streak':'')+'\n'+SITE}
+async function shareResult(btn,label){
+  const txt=resultText();track('shared');
+  try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}
+  catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied – paste it anywhere':'Couldn’t copy'}
+  setTimeout(()=>{btn.textContent=label},2400)}
+$('copyBtn').onclick=()=>shareResult($('copyBtn'),'Share result');
+$('statsShare').onclick=()=>shareResult($('statsShare'),$('statsShare').dataset.label||'Share');
+function nextCityText(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const mins=Math.max(1,Math.round((m-n)/60000));const h=Math.floor(mins/60),mm=mins%60;return 'Next city in '+(h?h+' h ':'')+mm+' min'}
+/* stats */
+let statsOpen=false;
+function results(){const r=load('skyline-results')||{};for(const d of solvedDays())if(!r[d]){const x=load('skyline-time-'+d);if(x)r[d]={t:Math.round(x.t),h:x.hints||0}}return r}
+function bestStreak(){const ds=[...new Set(solvedDays())].sort();let best=0,run=0,prev=null;for(const d of ds){const t=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));run=prev!=null&&t-prev===864e5?run+1:1;best=Math.max(best,run);prev=t}return best}
+function renderStats(){
+  const days=solvedDays(),r=results(),times=days.map(d=>r[d]&&r[d].t).filter(t=>t>0);
+  const best=times.length?Math.min(...times):0,avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0,clean=days.filter(d=>r[d]&&!r[d].h).length;
+  const tiles=[[days.length,'Cities built'],[streak(),'Current streak'],[bestStreak(),'Best streak'],[best?fmt(best):'–','Best time'],[avg?fmt(avg):'–','Average time'],[clean,'With no hints']];
+  $('sgrid').innerHTML=tiles.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const B=[['Under 3 min',0,180e3],['3–5 min',180e3,300e3],['5–10 min',300e3,600e3],['10–20 min',600e3,1200e3],['20 min +',1200e3,Infinity]];
+  const counts=B.map(([,a,b])=>times.filter(t=>t>=a&&t<b).length),max=Math.max(1,...counts),todayT=r[key]&&r[key].t;
+  $('dist').innerHTML=times.length?B.map(([l,a,b],i)=>`<div class="drow"><span>${l}</span><div class="dbar${todayT&&todayT>=a&&todayT<b?' on':''}" style="width:${Math.max(8,counts[i]/max*100)}%">${counts[i]}</div></div>`).join(''):'<p class="empty">Build today’s city to start your stats.</p>';
+  $('nextCity').textContent=nextCityText()+'.';
+  const done=days.includes(key);$('statsShare').dataset.label=done?'Share today’s result':'Share Skyline';$('statsShare').textContent=$('statsShare').dataset.label}
+function openStats(){statsOpen=true;renderStats();$('statsDlg').hidden=false;$('statsClose').focus()}
+function closeStats(){statsOpen=false;$('statsDlg').hidden=true}
+$('statsBtn').onclick=openStats;$('winStats').onclick=openStats;$('statsClose').onclick=closeStats;
+$('statsDlg').addEventListener('click',e=>{if(e.target===$('statsDlg'))closeStats()});
+/* visitor counting (GoatCounter) – set GOAT to the site code to switch on */
+const GOAT='';
+if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
+function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 window.addEventListener('keydown',e=>{
+  if(statsOpen){if(e.key==='Escape')closeStats();return}
   if(tutOpen){if(e.key==='Escape')closeTut();else if(e.key==='ArrowRight')tutGo(1);else if(e.key==='ArrowLeft')tutGo(-1);return}
   if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
   if(e.altKey)return;const k=e.key;
