@@ -464,7 +464,7 @@ function closeStats(){statsOpen=false;$('statsDlg').hidden=true}
 $('statsBtn').onclick=openStats;$('winStats').onclick=openStats;$('statsClose').onclick=closeStats;
 $('statsDlg').addEventListener('click',e=>{if(e.target===$('statsDlg'))closeStats()});
 /* visitor counting (GoatCounter) – set GOAT to the site code to switch on */
-const GOAT='';
+const GOAT='jacobm';
 if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
 function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 window.addEventListener('keydown',e=>{
