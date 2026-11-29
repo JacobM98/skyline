@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skyline daily puzzle</title>
-<meta name="description" content="A new 3D city to build every day. Place towers of 1 to 5 storeys so every row and column has one of each height and the kerb clues add up. About 5 minutes.">
+<meta name="description" content="Can you build today’s Skyline? No luck, just logic. A new city every day.">
 <meta name="theme-color" content="#ff9d76">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skyline">
 <meta property="og:url" content="https://jacobm98.github.io/skyline/">
-<meta property="og:title" content="Skyline – a daily 3D city puzzle">
-<meta property="og:description" content="Build a new city every day. One tower of each height in every row and column, and the kerb clues must add up. About 5 minutes.">
+<meta property="og:title" content="Can you build today’s Skyline?">
+<meta property="og:description" content="No luck, just logic. A new city every day.">
 <meta property="og:image" content="https://jacobm98.github.io/skyline/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A small 3D city block of towers at sunset, with the word Skyline">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Skyline – a daily 3D city puzzle">
-<meta name="twitter:description" content="Build a new city every day. About 5 minutes.">
+<meta name="twitter:title" content="Can you build today’s Skyline?">
+<meta name="twitter:description" content="No luck, just logic. A new city every day.">
 <meta name="twitter:image" content="https://jacobm98.github.io/skyline/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -433,7 +433,7 @@ $('closeWin').onclick=()=>$('win').classList.remove('on');
 $('modeBtn').onclick=()=>startPuzzle(mode==='daily'?'practice':'daily');
 const SITE='https://jacobm98.github.io/skyline/';
 function resultText(){
-  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I built a Skyline practice city in '+fmt(elapsed)+'. Can you beat it?\n'+SITE;return 'Skyline – a new 3D city puzzle every day. About 5 minutes.\n'+SITE}
+  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I built a Skyline practice city in '+fmt(elapsed)+'. Can you beat it?\n'+SITE;return 'Can you build today’s Skyline? No luck, just logic.\n'+SITE}
   const rec=load('skyline-time-'+key)||{t:elapsed,hints},h=rec.hints||0,st=streak();
   return 'Skyline No. '+dayNo+' 🏙️\nBuilt in '+fmt(rec.t)+(h?' with '+h+' hint'+(h>1?'s':''):', no hints')+(st>1?' · '+st+'-day streak':'')+'\n'+SITE}
 async function shareResult(btn,label){
