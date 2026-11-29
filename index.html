@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline daily puzzle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm daily ritual – crisp, warm, a little bit of city glamour.
+   IDEA: a model city block on a planner's table at sunset; you zone each plot.
+   PICTURE: the live 3D block – towers rise as you place them, clues stand on the kerb.
+   COLOUR and TYPE: sunset coral sky, brick-to-plum towers, lit windows; Big Shoulders (city signage) with Figtree.
+   LAYOUT: modest title, city stage first, scorecard and building pad beside it on wide screens, below on narrow. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);--panel:light-dark(#faf6f2,#1a1c22);--line:light-dark(#ebe2da,#2b2e36);--key:light-dark(#f1e9e1,#262931);--coral:#ff5a36;--plum:#43303f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+h1{font:800 clamp(40px,5.4vw,52px)/1 'Big Shoulders Display',Impact,sans-serif;margin:0;letter-spacing:.01em}
+.sub{margin:0;color:var(--soft);font-weight:500}
+.wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;margin-top:16px}
+.stage{position:relative;min-height:clamp(360px,64vh,640px);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#ff9d76 0%,#ffc29b 38%,#ffe3cc 72%,#fff1e4 100%);touch-action:none;cursor:grab}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sun{position:absolute;width:26%;aspect-ratio:1;border-radius:50%;left:8%;top:9%;background:radial-gradient(circle,#fff6d8 0 38%,rgba(255,236,190,.55) 39%,transparent 70%);pointer-events:none}
+.views{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:2}
+.views button{background:rgba(255,250,244,.85);color:#221a20;min-height:40px;font-size:15px}
+.views button[aria-pressed=true]{background:#221a20;color:#fff4ea}
+.tip{position:absolute;left:16px;bottom:12px;right:16px;margin:0;font-size:13px;color:#5d4148;pointer-events:none}
+.panel{display:flex;flex-direction:column;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat b{display:block;font:700 clamp(28px,3.2vw,34px)/1.05 'Big Shoulders Display',Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span,.label{font-size:13px;color:var(--soft)}
+.label{margin:0 0 6px}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border:0;border-radius:10px;background:var(--key);color:var(--ink);cursor:pointer;padding:0 12px}
+button:hover{filter:brightness(.97)}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pad button{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:8px 0 6px;font:800 22px/1 'Big Shoulders Display',Impact,sans-serif}
+.pad i{display:block;width:16px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(180deg,var(--c) 0 5px,#ffd98a 5px 7px,var(--c) 7px 9px)}
+.pad.notes button{outline:2px dashed var(--coral);outline-offset:-4px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#notesBtn[aria-pressed=true]{background:var(--coral);color:#fff}
+.status{min-height:3.1em;margin:0;font-size:15px}
+.status strong{color:var(--coral)}
+.rules{margin:0;padding-left:1.1em;color:var(--soft);font-size:15px}
+.rules li{margin:2px 0}
+.rules b{color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft)}
+.foot button{font-size:14px;min-height:40px}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap}
+.win{position:absolute;inset:0;display:none;place-items:center;z-index:3;background:rgba(255,236,220,.55);backdrop-filter:blur(2px)}
+.win.on{display:grid}
+.card{background:#fffaf4;color:#221a20;border-radius:18px;padding:24px 28px;text-align:center;max-width:340px;margin:16px;box-shadow:0 24px 60px rgba(80,30,30,.25)}
+.card h2{margin:0 0 6px;font:800 36px/1 'Big Shoulders Display',Impact,sans-serif}
+.card p{margin:0 0 16px;color:#5d4f56}
+.card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.card button{background:#f1e6dc;color:#221a20}
+.card .go{background:var(--coral);color:#fff}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage{min-height:min(118vw,480px)}}
+@media(max-width:400px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band">
+  <div class="top">
+    <h1>Skyline</h1>
+    <p class="sub" id="sub">Daily city</p>
+  </div>
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <div class="sun"></div>
+      <div class="views">
+        <button id="cityView" aria-pressed="true">City</button>
+        <button id="topView" aria-pressed="false">Top</button>
+      </div>
+      <p class="tip">Tap a plot, then pick a height · drag to walk round the block</p>
+      <div class="win" id="win" role="dialog" aria-live="polite">
+        <div class="card">
+          <h2 id="winTitle">Skyline complete</h2>
+          <p id="winText"></p>
+          <div class="btns">
+            <button class="go" id="copyBtn">Copy result</button>
+            <button id="closeWin">See the city</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="panel">
+      <div class="stats">
+        <div class="stat"><b id="sTime">0:00</b><span>Time</span></div>
+        <div class="stat"><b id="sStreak">0</b><span>Day streak</span></div>
+        <div class="stat"><b id="sHints">0</b><span>Hints</span></div>
+      </div>
+      <div>
+        <p class="label" id="padLabel">Build a tower (storeys)</p>
+        <div class="pad" id="pad"></div>
+      </div>
+      <div class="row">
+        <button id="clearBtn">Clear</button>
+        <button id="notesBtn" aria-pressed="false">Notes</button>
+        <button id="undoBtn">Undo</button>
+        <button id="hintBtn">Hint</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <ol class="rules">
+        <li>Build a tower of <b>1 to 5 storeys</b> on every plot.</li>
+        <li>Each row and column has <b>one of each height</b>.</li>
+        <li>A number on the kerb says <b>how many towers you can see</b> looking in from there – taller towers hide shorter ones behind them.</li>
+      </ol>
+      <div class="foot">
+        <span>A new city every day at midnight · keys: arrows, 1–5, Shift + 1–5 for a note, N for notes mode</span>
+        <span class="fbtns"><button id="resetBtn">Clear board</button><button id="modeBtn">Practice city</button></span>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const N=5;
+function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^=h>>>16)>>>0}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,rnd){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function visible(seq){let m=0,v=0;for(const h of seq)if(h>m){m=h;v++}return v}
+const PERMS=(()=>{const out=[];const rec=(p,used)=>{if(p.length===N){out.push(p.slice());return}for(let v=1;v<=N;v++)if(!(used>>v&1)){p.push(v);rec(p,used|1<<v);p.pop()}};rec([],0);return out})();
+// line i: 0..N-1 rows (left/right), N..2N-1 columns (top/bottom). cells listed in order from the "start" clue side.
+function lineCells(i){const a=[];for(let k=0;k<N;k++)a.push(i<N?i*N+k:k*N+(i-N));return a}
+// clue slots: 0..N-1 top of col c, N..2N-1 bottom, 2N..3N-1 left of row r, 3N..4N-1 right
+function computeClues(sol){const cl=[];for(let c=0;c<N;c++)cl.push(visible(lineCells(N+c).map(i=>sol[i])));for(let c=0;c<N;c++)cl.push(visible(lineCells(N+c).map(i=>sol[i]).reverse()));for(let r=0;r<N;r++)cl.push(visible(lineCells(r).map(i=>sol[i])));for(let r=0;r<N;r++)cl.push(visible(lineCells(r).map(i=>sol[i]).reverse()));return cl}
+function lineClues(cl,i){return i<N?[cl[2*N+i],cl[3*N+i]]:[cl[i-N],cl[N+i-N]]}
+// constraint propagation by whole-line enumeration; returns {cands,rounds,ok}
+function propagate(cl,givens){
+  const full=(1<<(N+1))-2;const cand=new Array(N*N).fill(full);
+  for(const k in givens)cand[k]=1<<givens[k];
+  let rounds=0,changed=true;
+  while(changed){changed=false;rounds++;
+    for(let i=0;i<2*N;i++){const cells=lineCells(i),[s,e]=lineClues(cl,i);const acc=new Array(N).fill(0);let any=false;
+      for(const p of PERMS){let ok=true;for(let k=0;k<N;k++)if(!(cand[cells[k]]>>p[k]&1)){ok=false;break}if(!ok)continue;
+        if(s&&visible(p)!==s)continue;if(e&&visible(p.slice().reverse())!==e)continue;any=true;for(let k=0;k<N;k++)acc[k]|=1<<p[k]}
+      if(!any)return{ok:false,cand,rounds};
+      for(let k=0;k<N;k++)if(acc[k]!==cand[cells[k]]){cand[cells[k]]=acc[k];changed=true}}
+    if(rounds>60)break}
+  const solved=cand.every(m=>(m&(m-1))===0);return{ok:true,solved,cand,rounds}}
+// exact solution counter (up to limit)
+function countSolutions(cl,givens,limit=2){
+  const rowC=[];for(let r=0;r<N;r++){const[s,e]=lineClues(cl,r);rowC.push(PERMS.filter(p=>(!s||visible(p)===s)&&(!e||visible(p.slice().reverse())===e)&&p.every((v,c)=>givens[r*N+c]==null||givens[r*N+c]===v)))}
+  const grid=[];let count=0;const colUsed=new Array(N).fill(0);
+  const rec=r=>{if(count>=limit)return;if(r===N){for(let c=0;c<N;c++){const b=cl[N+c];if(b&&visible(grid.map(row=>row[c]).reverse())!==b)return}count++;return}
+    for(const p of rowC[r]){let ok=true;for(let c=0;c<N;c++)if(colUsed[c]>>p[c]&1){ok=false;break}if(!ok)continue;
+      grid.push(p);let prune=false;for(let c=0;c<N&&!prune;c++){const t=cl[c];if(!t)continue;let m=0,v=0;for(const row of grid)if(row[c]>m){m=row[c];v++}if(v>t||(m===N&&v!==t))prune=true}
+      if(!prune){for(let c=0;c<N;c++)colUsed[c]|=1<<p[c];rec(r+1);for(let c=0;c<N;c++)colUsed[c]&=~(1<<p[c])}grid.pop();if(count>=limit)return}};
+  rec(0);return count}
+function generate(seedStr,floor=11){
+  const rnd=mulberry(hashStr(seedStr));
+  const rows=shuffle([...Array(N).keys()],rnd),cols=shuffle([...Array(N).keys()],rnd),sym=shuffle([1,2,3,4,5].slice(0,N),rnd);
+  const sol=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)sol.push(sym[(rows[r]+cols[c])%N]);
+  // extra mixing: random transposition and swapping of rows within the square keeps it Latin
+  const cl=computeClues(sol);const givens={};
+  while(!propagate(cl,givens).solved){const free=[...Array(N*N).keys()].filter(k=>givens[k]==null);const k=free[Math.floor(rnd()*free.length)];givens[k]=sol[k]}
+  const order=shuffle([...Array(4*N).keys()],rnd);let n=4*N;
+  for(const s of order){if(n<=floor)break;const keep=cl[s];cl[s]=0;const pr=propagate(cl,givens);if(pr.ok&&pr.solved){n--}else cl[s]=keep}
+  // try dropping givens too
+  for(const k of shuffle(Object.keys(givens),rnd)){const v=givens[k];delete givens[k];if(!propagate(cl,givens).solved)givens[k]=v}
+  return{sol,clues:cl,givens,rounds:propagate(cl,givens).rounds}}
+
+const $=id=>document.getElementById(id);
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FAC=[null,'#f1e6d6','#e3c39b','#cf8e62','#94584a','#4a3445'];
+const ROOF=[null,'#fbf4ea','#f2d9b8','#e3a982','#ad6e5e','#5f4659'];
+const FONT="'Big Shoulders Display',Impact,sans-serif";
+const today=new Date();
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const key=ymd(today);
+const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,10,29))/864e5)+1;
+let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
+const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(e){return null}};
+const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};
+const status=h=>{$('status').innerHTML=h};
+const where=i=>'row '+(Math.floor(i/N)+1)+', column '+(i%N+1);
+
+/* ---------- three.js scene ---------- */
+const stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.insertBefore(renderer.domElement,stage.querySelector('.views'));
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(34,1,0.1,100);
+scene.add(new THREE.HemisphereLight(0xfff0e2,0x7a5560,0.85));
+const sunL=new THREE.DirectionalLight(0xffd6b0,0.95);sunL.position.set(-7,8,5);sunL.castShadow=true;
+sunL.shadow.mapSize.set(1024,1024);Object.assign(sunL.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});sunL.shadow.bias=-0.0008;scene.add(sunL);
+const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t};
+const base=new THREE.Mesh(new THREE.BoxGeometry(7.4,0.4,7.4),new THREE.MeshStandardMaterial({color:new THREE.Color(0x3a2c38).convertSRGBToLinear(),roughness:0.9}));base.position.y=-0.2;base.receiveShadow=true;scene.add(base);
+const kerb=new THREE.Mesh(new THREE.BoxGeometry(5.3,0.06,5.3),new THREE.MeshStandardMaterial({color:new THREE.Color(0x5a4652).convertSRGBToLinear(),roughness:0.9}));kerb.position.y=0.01;kerb.receiveShadow=true;scene.add(kerb);
+
+/* plots: each has its own small canvas for selection tint and notes */
+const plots=[],plotCtx=[];
+for(let i=0;i<N*N;i++){
+  const c=document.createElement('canvas');c.width=c.height=128;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(0.94,0.94),new THREE.MeshStandardMaterial({map:t,roughness:0.85}));
+  m.rotation.x=-Math.PI/2;m.position.set(i%N-2,0.05,Math.floor(i/N)-2);m.receiveShadow=true;m.userData.i=i;
+  scene.add(m);plots.push(m);plotCtx.push({ctx:c.getContext('2d'),tex:t});
+}
+/* tower materials by height and state (0 normal, 1 clash, 2 given) */
+const hash=(a,b,c)=>((a*73856093)^(b*19349663)^(c*83492791))>>>0;
+const towerMats=[],towerGeo=[];
+const STOREY=0.6;
+function makeMats(){for(let v=1;v<=N;v++){
+  towerGeo[v]=new THREE.BoxGeometry(0.78,v*STOREY,0.78);
+  towerMats[v]=[0,1,2].map(st=>{
+    const fac=st===1?'#ef4a2b':FAC[v];
+    const side=canvasTex(96,80*v,(g,w,h)=>{g.fillStyle=fac;g.fillRect(0,0,w,h);
+      for(let s=0;s<v;s++){g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,s*80+74,w,6);
+        for(let k=0;k<3;k++){const lit=hash(v,s,k)%4!==0;g.fillStyle=st===1?(lit?'#ffe3c9':'#7a1f12'):(lit?'#ffd98a':'#3a2f3d');g.fillRect(12+k*28,s*80+18,18,40)}}});
+    const roof=canvasTex(128,128,(g,w,h)=>{g.fillStyle=st===2?'#221a20':(st===1?'#ff6a4a':ROOF[v]);g.fillRect(0,0,w,h);g.strokeStyle='rgba(0,0,0,.22)';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
+      g.fillStyle=st===2||st===1||v>=4?'#fff4ea':'#2a2026';g.font='800 92px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(String(v),w/2,h/2+6);
+      if(st===2){g.fillStyle='#ff5a36';g.fillRect(40,104,48,8)}});
+    const sm=new THREE.MeshStandardMaterial({map:side,roughness:0.7}),rm=new THREE.MeshStandardMaterial({map:roof,roughness:0.6});
+    return [sm,sm,rm,sm,sm,sm];
+  });
+}}
+const towers=new Array(N*N).fill(null);
+function setTower(i,v,state){
+  const cur=towers[i];
+  if(cur&&cur.userData.v===v){cur.children[0].material=towerMats[v][state];return}
+  if(cur){scene.remove(cur);towers[i]=null}
+  if(!v)return;
+  const g=new THREE.Group(),m=new THREE.Mesh(towerGeo[v],towerMats[v][state]);
+  m.position.y=v*STOREY/2;m.castShadow=m.receiveShadow=true;m.userData.i=i;g.add(m);
+  g.position.set(i%N-2,0.05,Math.floor(i/N)-2);g.userData={v,born:reduced?0:performance.now()};
+  if(!reduced)g.scale.y=0.05;scene.add(g);towers[i]=g;
+}
+/* selection frame */
+const frame=new THREE.Group();const fm=new THREE.MeshBasicMaterial({color:0xff5a36});
+for(const [x,z,w,d] of [[0,-0.45,0.96,0.06],[0,0.45,0.96,0.06],[-0.45,0,0.06,0.96],[0.45,0,0.06,0.96]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,0.04,d),fm);b.position.set(x,0,z);frame.add(b)}
+scene.add(frame);
+/* clue badges */
+const clueTex={};
+function badge(n,st){const k=n+st;if(clueTex[k])return clueTex[k];
+  return clueTex[k]=canvasTex(128,128,(g)=>{g.beginPath();g.arc(64,64,54,0,Math.PI*2);g.fillStyle=st==='bad'?'#ff5a36':st==='ok'?'#d9cdc4':'#fffaf4';g.fill();g.lineWidth=7;g.strokeStyle=st==='bad'?'#fff4ea':'#221a20';if(st!=='ok')g.stroke();
+    g.fillStyle=st==='bad'?'#fff':st==='ok'?'#7a6c73':'#221a20';g.font='800 80px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(String(n),64,70)})}
+let clueSprites=[];
+function slotPos(s){const k=s%N;if(s<N)return[k-2,-3.05];if(s<2*N)return[k-2,3.05];if(s<3*N)return[-3.05,k-2];return[3.05,k-2]}
+function slotCells(s){const k=s%N,a=[];for(let j=0;j<N;j++){if(s<N)a.push(j*N+k);else if(s<2*N)a.push((N-1-j)*N+k);else if(s<3*N)a.push(k*N+j);else a.push(k*N+N-1-j)}return a}
+function buildClues(){for(const sp of clueSprites)scene.remove(sp);clueSprites=[];
+  P.clues.forEach((n,s)=>{if(!n)return;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:badge(n,'open'),depthTest:false}));const[x,z]=slotPos(s);sp.position.set(x,0.42,z);sp.scale.set(0.62,0.62,1);sp.renderOrder=5;sp.userData.s=s;scene.add(sp);clueSprites.push(sp)})}
+
+/* camera */
+let theta=0.55,phi=0.98,radius=14,fov=34,camAnim=null;
+const target=new THREE.Vector3(0,0.7,0);
+function placeCam(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target)}
+function frameCam(){camera.fov=fov;const tn=Math.tan(THREE.MathUtils.degToRad(fov/2));radius=Math.max(4.9/tn,5.4/(tn*Math.max(camera.aspect,0.5)));camera.updateProjectionMatrix();placeCam()}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;frameCam()}
+const ro=new ResizeObserver(resize);ro.observe(stage);
+function setView(top){$('cityView').setAttribute('aria-pressed',!top);$('topView').setAttribute('aria-pressed',top);
+  const to={theta:top?0:0.55,phi:top?0.02:0.98,fov:top?14:34};let dt=theta-to.theta;dt=Math.atan2(Math.sin(dt),Math.cos(dt));
+  camAnim={t0:performance.now(),from:{theta:to.theta+dt,phi,fov},to}}
+
+/* ---------- game state ---------- */
+let mode='daily',P=null,grid=[],notes=[],sel=12,notesMode=false,undoStack=[],elapsed=0,runStart=0,hints=0,solved=false;
+const total=()=>elapsed+(runStart?performance.now()-runStart:0);
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function solvedDays(){return load('skyline-solved')||[]}
+function streak(){const set=new Set(solvedDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function startPuzzle(m){
+  mode=m;P=generate(m==='daily'?'skyline-'+key:'practice-'+Math.random().toString(36).slice(2),10);
+  grid=new Array(N*N).fill(0);notes=new Array(N*N).fill(0);for(const k in P.givens)grid[+k]=P.givens[k];
+  undoStack=[];elapsed=0;runStart=0;hints=0;solved=false;sel=12;$('win').classList.remove('on');
+  for(let i=0;i<N*N;i++)setTower(i,0);
+  if(m==='daily'){const s=load('skyline-day-'+key);if(s&&Array.isArray(s.grid)&&s.grid.length===N*N){grid=s.grid;notes=s.notes||notes;elapsed=s.elapsed||0;hints=s.hints||0;solved=!!s.solved}}
+  $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice city · doesn’t count towards your streak';
+  $('modeBtn').textContent=m==='daily'?'Practice city':'Back to today’s city';
+  buildClues();
+  sync(true);
+  status(solved?'You’ve already built today’s skyline. A new city arrives at midnight.':(grid.some((v,i)=>v&&P.givens[i]==null)?'Welcome back – your city is as you left it.':'Pick a plot to start. The clock starts with your first tower.'));
+  if(solved)showWin(false);
+}
+const isGiven=i=>P.givens[i]!=null;
+function clashes(){const c=new Array(N*N).fill(false);for(let i=0;i<N*N;i++){if(!grid[i])continue;const r=Math.floor(i/N),col=i%N;for(let k=0;k<N;k++){const a=r*N+k,b=k*N+col;if(a!==i&&grid[a]===grid[i])c[i]=true;if(b!==i&&grid[b]===grid[i])c[i]=true}}return c}
+function clueState(s){const cells=slotCells(s);let m=0,v=0;for(const i of cells){const h=grid[i];if(!h)return'open';if(h>m){m=h;v++}if(h===N)return v===P.clues[s]?'ok':'bad'}return v===P.clues[s]?'ok':'bad'}
+function drawPlot(i){const{ctx:g,tex}=plotCtx[i];const r=Math.floor(i/N),c=i%N,sr=Math.floor(sel/N),sc=sel%N;
+  g.fillStyle=i===sel?'#ffcdb8':(r===sr||c===sc)?'#ddd0c4':'#cfc2b6';g.fillRect(0,0,128,128);
+  g.strokeStyle='rgba(60,40,50,.18)';g.lineWidth=6;g.strokeRect(3,3,122,122);
+  if(!grid[i]&&notes[i]){g.fillStyle='#4a3445';g.font='700 34px '+FONT;g.textAlign='center';g.textBaseline='middle';
+    for(let v=1;v<=N;v++)if(notes[i]>>v&1){const x=[0,26,64,102,45,83][v],y=v<=3?40:88;g.fillText(String(v),x,y)}}
+  tex.needsUpdate=true}
+function sync(fresh){
+  const cl=clashes();
+  for(let i=0;i<N*N;i++){setTower(i,grid[i],isGiven(i)?2:cl[i]?1:0);if(fresh&&towers[i])towers[i].scale.y=1,towers[i].userData.born=0;drawPlot(i)}
+  for(const sp of clueSprites){const s=sp.userData.s;sp.material.map=badge(P.clues[s],clueState(s))}
+  const h=grid[sel]?grid[sel]*STOREY:0;frame.position.set(sel%N-2,0.08+h,Math.floor(sel/N)-2);frame.visible=!solved;
+  $('sHints').textContent=hints;$('sStreak').textContent=streak();
+  $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]);$('hintBtn').disabled=solved;$('clearBtn').disabled=solved;
+  if(mode==='daily')save('skyline-day-'+key,{grid,notes,elapsed:total(),hints,solved});
+  return cl;
+}
+function snapshot(){undoStack.push({grid:grid.slice(),notes:notes.slice()});if(undoStack.length>200)undoStack.shift()}
+function startClock(){if(!runStart&&!solved)runStart=performance.now()}
+function place(v,asNote){
+  if(solved)return;const i=sel;
+  if(isGiven(i)){status('That tower came with the plot – it can’t be changed.');return}
+  if((notesMode||asNote)&&v){if(grid[i]){status('Clear the tower first to add notes here.');return}snapshot();notes[i]^=1<<v;startClock();sync();return}
+  snapshot();startClock();
+  if(!v||grid[i]===v){grid[i]=0;sync();status('Cleared '+where(i)+'.');return}
+  grid[i]=v;notes[i]=0;const r=Math.floor(i/N),c=i%N;for(let k=0;k<N;k++){notes[r*N+k]&=~(1<<v);notes[k*N+c]&=~(1<<v)}
+  const cl=sync();
+  if(cl[i])status('Two <strong>'+v+'s</strong> in the same row or column – they’re shown in red.');
+  else{const bad=clueSprites.filter(sp=>clueState(sp.userData.s)==='bad').length;status(bad?'<strong>'+bad+' kerb clue'+(bad>1?'s':'')+'</strong> can’t be right yet – look for red numbers.':'Built a '+v+'-storey tower at '+where(i)+'.')}
+  checkWin();
+}
+function checkWin(){
+  if(grid.some(v=>!v))return;const cl=clashes();if(cl.some(Boolean))return;
+  if(clueSprites.some(sp=>clueState(sp.userData.s)!=='ok'))return;
+  elapsed=total();runStart=0;solved=true;
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints})}
+  sync();showWin(true);
+}
+function showWin(fresh){
+  const rec=mode==='daily'?load('skyline-time-'+key):null,t=rec?rec.t:elapsed,h=rec?rec.hints:hints;
+  $('winTitle').textContent=mode==='daily'?'Skyline No. '+dayNo:'Practice city';
+  $('winText').textContent='Built in '+fmt(t)+(h?' with '+h+' hint'+(h>1?'s':''):' with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. A new city arrives at midnight.':'');
+  $('sTime').textContent=fmt(t);$('win').classList.add('on');
+  if(fresh)setView(false);
+}
+function hint(){
+  if(solved)return;
+  let i=grid.findIndex((v,k)=>v&&!isGiven(k)&&v!==P.sol[k]);
+  let msg;
+  if(i>=0)msg='The tower at '+where(i)+' should be a <strong>'+P.sol[i]+'</strong>, not a '+grid[i]+'.';
+  else{const g={};grid.forEach((v,k)=>{if(v)g[k]=v});const pr=propagate(P.clues,g);
+    const forced=[];grid.forEach((v,k)=>{if(!v){const m=pr.cand[k];if(m&&!(m&(m-1)))forced.push(k)}});
+    const pool=forced.length?forced:grid.map((v,k)=>v?-1:k).filter(k=>k>=0);i=pool[Math.floor(Math.random()*pool.length)];
+    msg='Look at '+where(i)+': it has to be a <strong>'+P.sol[i]+'</strong>.'}
+  if(i==null||i<0)return;
+  snapshot();startClock();hints++;sel=i;grid[i]=P.sol[i];notes[i]=0;sync();status(msg);checkWin();
+}
+function undo(){if(!undoStack.length||solved)return;const s=undoStack.pop();grid=s.grid;notes=s.notes;sync();status('Undone.')}
+
+/* ---------- controls ---------- */
+$('pad').innerHTML=[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-label="${v} storey${v>1?'s':''}"><i style="--c:${FAC[v]};height:${6+v*8}px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"></i>${v}</button>`).join('');
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)place(+b.dataset.v)});
+$('clearBtn').onclick=()=>place(0);
+$('resetBtn').onclick=()=>{if(solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]))return;snapshot();grid=grid.map((v,k)=>isGiven(k)?v:0);notes=notes.map(()=>0);sync();status('Board cleared – press <strong>Undo</strong> if you want it back.')};
+$('undoBtn').onclick=undo;$('hintBtn').onclick=hint;
+const setNotes=on=>{notesMode=on;$('notesBtn').setAttribute('aria-pressed',on);$('pad').classList.toggle('notes',on);$('padLabel').textContent=on?'Pencil in possible heights':'Build a tower (storeys)'};
+$('notesBtn').onclick=()=>setNotes(!notesMode);
+$('cityView').onclick=()=>setView(false);$('topView').onclick=()=>setView(true);
+$('closeWin').onclick=()=>$('win').classList.remove('on');
+$('modeBtn').onclick=()=>startPuzzle(mode==='daily'?'practice':'daily');
+$('copyBtn').onclick=async()=>{const rec=mode==='daily'?load('skyline-time-'+key):null,t=rec?rec.t:elapsed,h=rec?rec.hints:hints;
+  const txt=(mode==='daily'?'Skyline No. '+dayNo:'Skyline practice')+' – built in '+fmt(t)+(h?' ('+h+' hint'+(h>1?'s':'')+')':', no hints')+(mode==='daily'?' · streak '+streak():'');
+  try{await navigator.clipboard.writeText(txt);$('copyBtn').textContent='Copied'}catch(e){$('winText').textContent=txt;$('copyBtn').textContent='Copy the line above'}
+  setTimeout(()=>{$('copyBtn').textContent='Copy result'},2200)};
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
+  if(e.altKey)return;const k=e.key;
+  const mv={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[k];
+  if(mv!=null){e.preventDefault();const r=Math.floor(sel/N),c=sel%N;if((k==='ArrowLeft'&&c===0)||(k==='ArrowRight'&&c===N-1)||(k==='ArrowUp'&&r===0)||(k==='ArrowDown'&&r===N-1))return;sel+=mv;sync();return}
+  if(e.shiftKey){const m=/^(?:Digit|Numpad)([1-5])$/.exec(e.code||'');if(m){e.preventDefault();place(+m[1],true);return}}
+  if(/^[1-5]$/.test(k)){place(+k);return}
+  if(k==='Backspace'||k==='Delete'||k==='0'){e.preventDefault();place(0);return}
+  if(k==='n'||k==='N'){setNotes(!notesMode);return}
+  if(k==='t'||k==='T'){setView($('topView').getAttribute('aria-pressed')!=='true')}
+});
+/* drag to orbit, tap to select */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let drag=null;
+renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;
+  camAnim=null;if(fov<34){fov=Math.min(34,fov+2);frameCam()}theta-=dx*0.008;phi=Math.min(1.35,Math.max(0.04,phi-dy*0.008));drag.x=e.clientX;drag.y=e.clientY;placeCam();
+  const top=phi<0.2;$('cityView').setAttribute('aria-pressed',!top);$('topView').setAttribute('aria-pressed',top)});
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(drag&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6){const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
+    const objs=plots.concat(towers.filter(Boolean).map(g=>g.children[0]));const hit=ray.intersectObjects(objs,false)[0];
+    if(hit&&hit.object.userData.i!=null){sel=hit.object.userData.i;sync()}}
+  drag=null});
+renderer.domElement.addEventListener('pointercancel',()=>{drag=null});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&runStart){elapsed=total();runStart=0;sync()}});
+
+/* ---------- loop ---------- */
+function frameLoop(){const now=performance.now();
+  if(camAnim){const t=Math.max(0,Math.min(1,(now-camAnim.t0)/550)),k=1-(1-t)**3;theta=camAnim.from.theta+(camAnim.to.theta-camAnim.from.theta)*k;phi=camAnim.from.phi+(camAnim.to.phi-camAnim.from.phi)*k;fov=camAnim.from.fov+(camAnim.to.fov-camAnim.from.fov)*k;frameCam();if(t>=1)camAnim=null}
+  for(const g of towers)if(g&&g.userData.born){const t=Math.max(0,Math.min(1,(now-g.userData.born)/260));g.scale.y=0.05+0.95*(1-(1-t)**3);if(t>=1)g.userData.born=0}
+  if(!solved)$('sTime').textContent=fmt(total());
+  renderer.render(scene,camera);requestAnimationFrame(frameLoop);
+}
+const fontsReady=Promise.race([document.fonts?document.fonts.load('800 80px "Big Shoulders Display"'):Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
+fontsReady.then(()=>{
+  makeMats();resize();startPuzzle('daily');requestAnimationFrame(frameLoop);
+});
+}
+</script>
+</body>
+</html>
