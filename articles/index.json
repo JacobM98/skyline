@@ -16,5 +16,14 @@
   "cat_slug": "history",
   "author": "Giles Gasper and Brian Tanner",
   "read_mins": 5
+ },
+ {
+  "date": "2026-12-02",
+  "slug": "philosophy-in-conflict-zones",
+  "title": "Philosophical toolkit in tow, scholar travels to conflict zones",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Carlos Fraenkel",
+  "read_mins": 6
  }
 ]
