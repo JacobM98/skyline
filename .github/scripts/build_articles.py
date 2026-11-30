@@ -122,8 +122,9 @@ def render(meta, body, questions, src_items, credit):
     e = lambda k: html.escape(meta[k])
     read = f'{max(1, math.ceil(words / 230))} min read'
     if meta.get("source"):
-        meta_html = (f'    <div class="byline">By <a href="{e("author_url")}" rel="noopener">{e("author")}</a>, '
-                     f'{e("author_role")}</div>\n'
+        byline = (meta["byline_html"] if meta.get("byline_html") else
+                  f'<a href="{e("author_url")}" rel="noopener">{e("author")}</a>, {e("author_role")}')
+        meta_html = (f'    <div class="byline">By {byline}</div>\n'
                      f'    <div class="meta">First published in <a href="{e("original_url")}" rel="noopener">{e("source")}</a>'
                      f' · {d_orig.day} {d_orig:%B %Y} · {read}</div>')
         attribution = (f'  <p class="attribution">This article is republished from <a href="{e("source_url")}" rel="noopener">{e("source")}</a> '
@@ -141,16 +142,20 @@ def render(meta, body, questions, src_items, credit):
         src = meta["photo_src"]
         sep = "&" if "?" in src else "?"
         w1, w2 = f"{src}{sep}w=754", f"{src}{sep}w=1508&q=30"
-        w, h = 754, round(754 * int(meta["photo_h"]) / int(meta["photo_w"]))
+        dims = (meta.get("photo_w"), meta.get("photo_h"))
+        w, h = (754, round(754 * int(dims[1]) / int(dims[0]))) if all(dims) else (None, None)
+        size_attr = f' width="{w}" height="{h}"' if w else ""
         esc = lambda k: html.escape(smart(meta[k])) if meta.get(k) else ""
         credit = esc("photo_credit")
+        if meta.get("photo_credit_url"):
+            credit = f'<a href="{html.escape(meta["photo_credit_url"])}" rel="noopener">{credit}</a>'
         if meta.get("photo_licence"):
             credit += f', <a href="{html.escape(meta["photo_licence_url"])}" rel="noopener license">{esc("photo_licence")}</a>'
         lead = f"""  <figure class="photo">
-    <img src="{html.escape(w1)}" srcset="{html.escape(w1)} 754w, {html.escape(w2)} 1508w" sizes="(min-width: 860px) 756px, 100vw" width="{w}" height="{h}" alt="{esc('photo_alt')}" fetchpriority="high">
+    <img src="{html.escape(w1)}" srcset="{html.escape(w1)} 754w, {html.escape(w2)} 1508w" sizes="(min-width: 860px) 756px, 100vw"{size_attr} alt="{esc('photo_alt')}" fetchpriority="high">
     <figcaption>{esc('photo_caption')} <span class="credit">{credit}</span></figcaption>
   </figure>"""
-        og = {"og_image": f"{src}{sep}w=1200", "og_w": 1200, "og_h": round(1200 * int(meta["photo_h"]) / int(meta["photo_w"])),
+        og = {"og_image": f"{src}{sep}w=1200", "og_w": 1200 if w else "", "og_h": round(1200 * h / w) if w else "",
               "og_alt": esc("photo_alt"), "twitter_card": "summary_large_image"}
     elif meta.get("photo"):
         # web copies made from assets/source/photos by assets/tools/make_article_photo.py

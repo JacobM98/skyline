@@ -7,5 +7,14 @@
   "cat_slug": "nature",
   "author": "Alex Taylor",
   "read_mins": 3
+ },
+ {
+  "date": "2026-12-01",
+  "slug": "halleys-comet-1066",
+  "title": "‘Terror of kings’: why the 1066 appearance of Halley’s comet terrified the medieval world",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Giles Gasper and Brian Tanner",
+  "read_mins": 5
  }
 ]
