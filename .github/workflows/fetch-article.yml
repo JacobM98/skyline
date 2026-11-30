@@ -1,0 +1,35 @@
+name: Fetch queued articles
+
+# Add queue/<date>-<slug>.json ({"url": "..."}) and push: this fetches the
+# publisher's official republish code into content/fetched/.
+on:
+  push:
+    paths:
+      - "queue/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-article
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch republish code
+        run: python .github/scripts/fetch_article.py
+      - name: Save it
+        run: |
+          if [ -n "$(git status --porcelain content/fetched/)" ]; then
+            git config user.name "skyline-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/fetched/
+            git commit -m "Fetch republish code for queued articles"
+            git push
+          fi
