@@ -11,6 +11,7 @@ original_url: https://theconversation.com/francis-bacon-human-presence-a-compell
 original_date: 2025-01-09
 author: Rina Arya
 byline_html: <a href="https://theconversation.com/profiles/rina-arya-795938">Rina Arya</a>, Professor of Critical and Cultural Theory and Head of the School of the Arts, <em><a href="https://theconversation.com/institutions/university-of-hull-1191">University of Hull</a></em>
+corrections: Two cuts made at Jacob's request: The Conversation's newsletter plug ("Looking for something good? … Sign up here") and the closing line saying the exhibition was showing at the National Portrait Gallery until 19 January 2025 (it has closed). Nothing else changed.
 counter: https://counter.theconversation.com/content/246806/count.gif?distributor=republish-lightbox-basic
 ---
 
@@ -21,12 +22,6 @@ counter: https://counter.theconversation.com/content/246806/count.gif?distributo
 <p>These works set the tone for the show and reinforce one of Bacon’s key ideas – that paintings cannot preserve life. “We [humans] are meat,” he once said, <a href="https://www.christies.com/en/stories/why-francis-bacon-was-obsessed-with-animals-175caa26297847a09f2960466614f8b0">“we are potential carcasses”</a>. </p>
 
 <p>Bacon’s portraits do not fix identity, but expose the workings of death. This is personified in the disintegrating faces of his portraits, which are only oriented by the presence of an ear or mouth. Come too close and everything dissolves into a powdery splat.</p>
-
-<hr/>
-
-<p><em>Looking for something good? Cut through the noise with a carefully curated selection of the latest releases, live events and exhibitions, straight to your inbox every fortnight, on Fridays. <a href="https://theconversation.com/uk/newsletters/something-good-156">Sign up here</a>.</em></p>
-
-<hr/>
 
 <p>Bacon’s is an art of intimacy, predominantly depicting people that were dear to him – his friends and lovers. But his painting was also an act of violence. We see the actions of brutality in the whips of paint that deform his sitters’ appearances and the residue of thick white gobbets. </p>
 
@@ -66,9 +61,8 @@ counter: https://counter.theconversation.com/content/246806/count.gif?distributo
 
 <p>There’s the inclusion of <a href="https://www.nga.gov/collection/art-object-page.79.html">Self-Portrait with Beret</a> by Rembrandt (1659), for example, which showcases the non-representational brush marks that inspired Bacon’s technique. There’s the <a href="https://www.npg.org.uk/collections/search/portrait/mw00611/William-Blake">life cast of William Blake by James S. Deville</a>, which has a gravitas that reinforces the ravaged faces that surround us from all sides. And then there are the teeth bared at us from Bacon’s portraits themselves. </p>
 
-<p>I walked away from the show with the afterimage of the white teeth in <a href="https://www.francis-bacon.com/artworks/paintings/study-human-head">Study of the Human Head</a> (1953) lingering – a reminder that when the flesh falls away, bones are all we’re left with.</p>
+<p>I walked away from the show with the afterimage of the white teeth in <a href="https://www.francis-bacon.com/artworks/paintings/study-human-head">Study of the Human Head</a> (1953) lingering – a reminder that when the flesh falls away, bones are all we’re left with.<!-- Below is The Conversation's page counter tag. Please DO NOT REMOVE. --><!-- End of code. If you don't see any code above, please get new code from the Advanced tab after you click the republish button. The page counter does not collect any personal data. More info: https://theconversation.com/republishing-guidelines --></p>
 
-<p><em><a href="https://www.npg.org.uk/whatson/exhibitions/2024/francis-bacon-portraits">Francis Bacon: Human Presence</a> is showing at the National Portrait Gallery until January 19 2025.</em><!-- Below is The Conversation's page counter tag. Please DO NOT REMOVE. --><!-- End of code. If you don't see any code above, please get new code from the Advanced tab after you click the republish button. The page counter does not collect any personal data. More info: https://theconversation.com/republishing-guidelines --></p>
 
 ## Recall questions
 
