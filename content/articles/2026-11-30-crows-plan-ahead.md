@@ -1,7 +1,7 @@
 ---
 title: New Caledonian crows smart enough to plan three steps ahead to solve tricky problem
 slug: crows-plan-ahead
-date: 2026-12-07
+date: 2026-11-30
 category: Nature
 summary: In 2002 a crow called Betty bent a piece of wire into a hook. Seventeen years later, researchers proved her species can plan three moves ahead.
 body_format: html

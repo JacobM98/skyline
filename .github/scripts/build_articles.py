@@ -189,10 +189,17 @@ def render(meta, body, questions, src_items, credit):
 
 
 if __name__ == "__main__":
+    manifest = []
     for path in sorted((ROOT / "content/articles").glob("*.md")):
         meta, *parts = parse(path)
         page, words = render(meta, *parts)
+        manifest.append({"date": meta["date"], "slug": meta["slug"], "title": meta["title"],
+                         "category": meta["category"], "cat_slug": meta["category"].lower(),
+                         "author": meta.get("author", ""), "read_mins": max(1, math.ceil(words / 230))})
         dest = ROOT / "articles" / meta["slug"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page)
         print(f"{dest.relative_to(ROOT)}  ({words} words, {len(parts[1])} questions)")
+    # read by the puzzle page to show "Today's read"
+    (ROOT / "articles" / "index.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    print(f"articles/index.json  ({len(manifest)} articles)")

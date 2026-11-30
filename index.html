@@ -133,6 +133,17 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 @media(max-width:600px){.stage{min-height:min(118vw,480px)}}
 @media(max-width:400px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.read{display:flex;align-items:center;gap:14px;margin:16px 0 4px;padding:10px 18px 10px 10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;text-decoration:none;color:inherit;transition:border-color .15s}
+.read[hidden]{display:none}
+.read:hover{border-color:var(--coral)}
+.read img{width:64px;height:64px;flex:none}
+.read .rt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.read .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.read .t{font-weight:700;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.read .m{font-size:13px;color:var(--soft)}
+.read .go{margin-left:auto;font-weight:700;color:light-dark(#d93d1b,#ff7a5c);white-space:nowrap;padding-left:6px}
+@media (max-width:560px){.read .go{display:none}.read img{width:56px;height:56px}}
+.card a.linkb{display:inline-block;line-height:40px}
 </style>
 </head>
 <body>
@@ -141,6 +152,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
     <h1>Skyline</h1>
     <div class="topr"><p class="sub" id="sub">Daily city</p><button class="help" id="statsBtn">Stats</button><button class="help" id="helpBtn">How to play</button></div>
   </div>
+  <a class="read" id="read" hidden href="#"><img id="readIcon" alt="" width="64" height="64"><span class="rt"><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span></span><span class="go">Read →</span></a>
   <div class="wrap">
     <div class="stage" id="stage">
       <div class="sun"></div>
@@ -158,6 +170,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
             <button id="winStats">Stats</button>
             <button id="closeWin">See the city</button>
           </div>
+          <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
           <button class="linkb" id="winMail" hidden>Get tomorrow’s city by email</button>
         </div>
       </div>
@@ -605,6 +618,16 @@ fontsReady.then(()=>{
   makeMats();resize();startPuzzle('daily');requestAnimationFrame(frameLoop);
   if(!load('skyline-tutorial-seen'))openTut();
 });
+/* today's article: articles/index.json is written by .github/scripts/build_articles.py */
+fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
+  const a=list.find(x=>x.date===ymd(today));if(!a)return;
+  const url='articles/'+a.slug+'/';
+  $('readCat').textContent=a.category;$('readTitle').textContent=a.title;
+  $('readMeta').textContent=(a.author?a.author+' · ':'')+a.read_mins+' min read';
+  $('readIcon').src='assets/icons/categories/'+a.cat_slug+'-256.webp';
+  const r=$('read');r.href=url;r.hidden=false;r.addEventListener('click',()=>track('read-'+a.slug));
+  const w=$('winRead');w.href=url;w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug));
+}).catch(()=>{});
 }
 </script>
 </body>
