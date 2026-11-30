@@ -2,22 +2,21 @@ name: Daily Skyline email
 
 on:
   schedule:
-    # GitHub schedules in UTC. 7:31 UTC is 7:31am UK in winter (GMT); 6:31 UTC is
-    # 7:31am in summer (BST). The script only sends once per UK day, from 7:30am,
-    # so the extra runs do nothing unless an earlier one was skipped or delayed.
-    - cron: "31 6 * * *"
-    - cron: "31 7 * * *"
-    - cron: "31 8 * * *"
+    # GitHub's scheduled runs are best effort, so this runs four times a day and
+    # each run keeps the next 7 days of 7:30am emails queued in Buttondown.
+    # Buttondown does the actual sending, so a late or skipped run doesn't matter.
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: "Print the email without sending it"
-        type: boolean
-        default: true
-      force:
-        description: "Send even if it's before 7:30am or today's email has gone"
-        type: boolean
-        default: false
+      mode:
+        description: "What to do"
+        type: choice
+        default: schedule
+        options:
+          - schedule
+          - send-today
+          - test
+          - dry-run
 
 permissions:
   contents: write
@@ -26,7 +25,7 @@ concurrency:
   group: daily-email
 
 jobs:
-  send:
+  queue:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,19 +34,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Send today's email
+      - name: Queue the daily emails
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && 'true' || 'false' }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'schedule' }}
         run: python .github/scripts/send_daily_email.py
 
-      - name: Record that today's email went out
+      - name: Record how far ahead emails are queued
         run: |
           if [ -n "$(git status --porcelain email/)" ]; then
             git config user.name "skyline-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add email/last-sent.txt
-            git commit -m "Daily email sent $(cat email/last-sent.txt)"
+            git add email/
+            git commit -m "Daily emails queued through $(cat email/scheduled-through.txt)"
             git push
           fi
