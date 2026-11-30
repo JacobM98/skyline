@@ -25,5 +25,41 @@
   "cat_slug": "philosophy",
   "author": "Carlos Fraenkel",
   "read_mins": 6
+ },
+ {
+  "date": "2026-12-03",
+  "slug": "venice-sinking",
+  "title": "Venice is sinking – we analysed every plan to save it, and none would preserve the city as we know it",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Robert James Nicholls and Marjolijn Haasnoot and Piero Lionello",
+  "read_mins": 4
+ },
+ {
+  "date": "2026-12-04",
+  "slug": "ada-lovelace-200",
+  "title": "Mathematical winters: Ada Lovelace, 200 years on",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Ursula Martin",
+  "read_mins": 4
+ },
+ {
+  "date": "2026-12-05",
+  "slug": "winter-sunsets",
+  "title": "Why are sunsets so pretty in winter? There’s a simple explanation",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Chloe Wilkins",
+  "read_mins": 4
+ },
+ {
+  "date": "2026-12-06",
+  "slug": "francis-bacon-human-presence",
+  "title": "Francis Bacon: Human Presence – a compelling look at how the artist redefined portraiture",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Rina Arya",
+  "read_mins": 4
  }
 ]
