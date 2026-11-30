@@ -14,6 +14,7 @@ byline_html: <a href="https://theconversation.com/profiles/carlos-fraenkel-17344
 corrections: One typo fixed under The Conversation's editorial-style allowance – "Socractic" → "Socratic". Nothing else changed.
 counter: https://counter.theconversation.com/content/42805/count.gif?distributor=republish-lightbox-basic
 photo_src: https://images.theconversation.com/files/202202/original/file-20180116-53292-185n64h.jpg?ixlib=rb-4.1.1&q=45&auto=format&fit=clip
+photo_alt: A black-and-white Roman floor mosaic of a bearded philosopher in a robe, gesturing with an open hand
 photo_caption: How can we incorporate philosophy in our daily lives?
 photo_credit: Fr Lawrence Lew, O.P. , CC BY-NC-ND
 photo_credit_url: https://www.flickr.com/photos/paullew/5784920249/in/photolist-21PHCFS-6CQ2L7-6y5h3e-qXhBCm-9Pcefi-douqBJ-hihrkG-CzJHfk-fpSTdz-7R6zmi-8VTmVC-fpSUsM-9ujeng-rrAXY-9vdNmB-6x8Wvv-okkiNU-8LnqMT-eMtX6D-XNVoLe-eMtXbR-HGcrGH-7iaTGY-fpehct-fpegWa-DMdvzE-21WmHE7-KB8z9d-eMT8J9
