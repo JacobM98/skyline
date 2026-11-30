@@ -6,6 +6,13 @@ category: Nature
 article_no: SKY-ART-1
 summary: Smaller than a ballpoint pen, it has one of the fastest strikes in the animal kingdom – and a punch that makes water boil without heat.
 notion: https://app.notion.com/p/4284e4f8549581679400eb91edb4cf4e
+photo: mantis-shrimp
+photo_alt: A peacock mantis shrimp looking out from the reef, with turquoise eyes on stalks and a body of red, orange and green
+photo_caption: A peacock mantis shrimp in the Andaman Sea, off Thailand.
+photo_credit: Silke Baron
+photo_source: https://commons.wikimedia.org/wiki/File:OdontodactylusScyllarus.jpg
+photo_licence: CC BY 2.0
+photo_licence_url: https://creativecommons.org/licenses/by/2.0/
 ---
 
 On a tropical reef, tucked into a burrow in the coral, sits an animal smaller than a ballpoint pen. It's painted in reds, greens and blues, it watches the world through eyes on swivelling stalks – and it has one of the fastest strikes in the animal kingdom.

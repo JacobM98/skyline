@@ -48,6 +48,12 @@ def inline(text):
     return re.sub(r"\x00(\d+)\x00", put, text)
 
 
+def photo_size(path):
+    from PIL import Image
+    with Image.open(path) as im:
+        return im.size
+
+
 def blocks(md):
     return [b.strip() for b in re.split(r"\n\s*\n", md.strip()) if b.strip()]
 
@@ -105,9 +111,28 @@ def render(meta, body, questions, src_items, credit):
         sources += f'\n  <p class="credit">{inline(credit.strip("*"))}</p>'
 
     cat = meta["category"]
-    light, dark = CAT_COLOURS[cat]
     url = f'{SITE["url"]}articles/{meta["slug"]}/'
-    values = {
+    if meta.get("photo"):
+        # web copies made from assets/source/photos by assets/tools/make_article_photo.py
+        base = f'assets/photos/articles/{meta["photo"]}'
+        w, h = photo_size(ROOT / f"{base}-680.jpg")
+        esc = lambda k: html.escape(smart(meta[k]))
+        lead = f"""  <figure class="photo">
+    <picture>
+      <source type="image/webp" srcset="../../{base}-680.webp 680w, ../../{base}-1360.webp 1360w" sizes="(min-width: 860px) 756px, 100vw">
+      <img src="../../{base}-680.jpg" srcset="../../{base}-680.jpg 680w, ../../{base}-1360.jpg 1360w" sizes="(min-width: 860px) 756px, 100vw" width="{w}" height="{h}" alt="{esc('photo_alt')}" fetchpriority="high">
+    </picture>
+    <figcaption>{esc('photo_caption')} <span class="credit">Photo: <a href="{html.escape(meta['photo_source'])}" rel="noopener">{esc('photo_credit')}</a>, <a href="{html.escape(meta['photo_licence_url'])}" rel="noopener license">{esc('photo_licence')}</a></span></figcaption>
+  </figure>"""
+        bw, bh = photo_size(ROOT / f"{base}-1360.jpg")
+        og = {"og_image": f'{SITE["url"]}{base}-1360.jpg', "og_w": bw, "og_h": bh,
+              "og_alt": esc("photo_alt"), "twitter_card": "summary_large_image"}
+    else:
+        lead = '  <hr class="rule">'
+        og = {"og_image": f'{SITE["url"]}assets/icons/categories/{cat.lower()}-512.png', "og_w": 512,
+              "og_h": 512, "og_alt": f"{cat} icon", "twitter_card": "summary"}
+    light, dark = CAT_COLOURS[cat]
+    values = {**og, "lead": lead,
         "title": inline(meta["title"]), "summary": html.escape(smart(meta["summary"])),
         "site_name": html.escape(SITE["name"]), "site_url": SITE["url"], "url": url,
         "root": "../../", "date": meta["date"], "date_long": f"{d:%A} {d.day} {d:%B %Y}",

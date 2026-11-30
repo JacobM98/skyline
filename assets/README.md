@@ -8,8 +8,10 @@ Images used by the website, kept in one place so it's always clear what's live, 
 |---|---|---|
 | `icons/categories/` | The seven article category icons, ready for the web | Yes |
 | `icons/categories/drawn/` | The earlier hand-drawn SVG set, kept as a backup | No |
+| `photos/articles/` | Article photos, ready for the web | Yes |
 | `source/categories/` | Gemini's original renders, untouched | No – masters only |
-| `tools/` | The script that turns the masters into web icons | No |
+| `source/photos/` | Article photos as downloaded, untouched | No – masters only |
+| `tools/` | Scripts that turn the masters into web files | No |
 
 The favicon, home-screen icon and share image (`favicon.svg`, `apple-touch-icon.png`, `og.png`) stay in the site root, where browsers and link previews expect them.
 
@@ -18,7 +20,7 @@ The favicon, home-screen icon and share image (`favicon.svg`, `apple-touch-icon.
 - Lower case, words joined with hyphens, no spaces.
 - Name by what the file is for, not who made it: `nature-512.webp`, not `Gemini_Generated_Image_….jpeg`.
 - Web files end with their pixel size: `<category>-<size>.<format>`.
-- Masters end with their origin: `<category>-gemini.jpg`.
+- Masters end with their origin: `<category>-gemini.jpg`, `<article-slug>-commons.jpg`.
 
 ## Category icons
 
@@ -55,3 +57,21 @@ Use 256 for anything shown up to 128px wide, and 512 above that:
    `python3 assets/tools/process_category_icons.py assets/source/categories assets/icons/categories`
 3. Check the result on a light and a dark background before committing.
 4. Update the tables above.
+
+## Article photos
+
+Each article can have one photo under its title. Photos must be free to reuse – Wikimedia Commons is the first place to look – and every one is credited on the page.
+
+| Article | Web files | Master | Credit | Licence |
+|---|---|---|---|---|
+| The mantis shrimp's impossible punch (7 Dec 2026) | `mantis-shrimp-680` / `-1360` | `mantis-shrimp-commons.jpg` | Silke Baron, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:OdontodactylusScyllarus.jpg) | CC BY 2.0 |
+
+To add one:
+
+1. Download the original and save it in `source/photos/` as `<article-slug>-<origin>.jpg`.
+2. From the repo root, run:
+   `python3 assets/tools/make_article_photo.py assets/source/photos/<file> <article-slug>`
+3. Add the `photo_…` lines to the top of the article's file in `content/articles/` (see the mantis shrimp article): name, alt text, caption, credit, source link, licence and licence link.
+4. Add a row to the table above.
+
+Avoid AI-generated pictures of real things, and don't use photos of real people without checking the licence and the person's rights.
