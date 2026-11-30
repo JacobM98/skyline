@@ -1,0 +1,132 @@
+"""Build article pages from content/articles/*.md into articles/<slug>/index.html.
+
+usage (from the repo root): python3 .github/scripts/build_articles.py
+
+Source format: front matter between --- lines, the article in Markdown,
+then "## Recall questions" (bold question, four "- " options, the right one
+ending in ✅) and "## Sources". Same shape as the Notion article pages.
+"""
+import html, json, math, re
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE = json.loads((ROOT / "site.json").read_text())
+TEMPLATE = (ROOT / "templates/article.html").read_text()
+
+# category label colour: (light mode, dark mode), matched to each icon
+CAT_COLOURS = {
+    "Nature": ("#4e7f3c", "#8cc276"), "History": ("#a86a3a", "#e0a878"),
+    "Philosophy": ("#6e5596", "#b7a0dc"), "Places": ("#3f73b0", "#8fb7e6"),
+    "People": ("#c9532f", "#ff9a78"), "Science": ("#94740c", "#e3c05a"),
+    "Culture": ("#b95a78", "#f0a6bd"),
+}
+
+
+def smart(text):
+    """Straight quotes to curly, after HTML escaping."""
+    text = re.sub(r'(^|[\s(\[—–-])"', r"\1“", text)
+    text = text.replace('"', "”")
+    text = re.sub(r"(^|[\s(\[—–-])'", r"\1‘", text)
+    text = text.replace("'", "’")
+    # keep numbers with their units on one line (5,000 K, 1,500 N)
+    return re.sub(r"(\d) (N|K|kelvin|m|km|kg)\b", "\\1\u00a0\\2", text)
+
+
+def inline(text):
+    links = []
+    def keep(m):
+        links.append((m.group(1), m.group(2)))
+        return f"\x00{len(links) - 1}\x00"
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", keep, text)
+    text = smart(html.escape(text, quote=False))
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
+    def put(m):
+        label, url = links[int(m.group(1))]
+        return f'<a href="{html.escape(url)}" rel="noopener">{smart(html.escape(label, quote=False))}</a>'
+    return re.sub(r"\x00(\d+)\x00", put, text)
+
+
+def blocks(md):
+    return [b.strip() for b in re.split(r"\n\s*\n", md.strip()) if b.strip()]
+
+
+def parse(path):
+    raw = path.read_text()
+    _, fm, rest = raw.split("---\n", 2)
+    meta = dict(line.split(": ", 1) for line in fm.strip().splitlines())
+    body, _, rest = rest.partition("## Recall questions")
+    qpart, _, spart = rest.partition("## Sources")
+
+    questions = []
+    for b in blocks(qpart):
+        if b.startswith("**"):
+            questions.append({"q": re.sub(r"^\*\*\d+\.\s*|\*\*$", "", b), "opts": []})
+        else:
+            for line in b.splitlines():
+                opt = line.lstrip("- ").strip()
+                right = opt.endswith("✅")
+                questions[-1]["opts"].append(opt.rstrip("✅ ").strip())
+                if right:
+                    questions[-1]["answer"] = len(questions[-1]["opts"]) - 1
+    for q in questions:
+        assert len(q["opts"]) == 4 and "answer" in q, f"bad question in {path}: {q['q']}"
+
+    src_items, credit = [], ""
+    for b in blocks(spart):
+        if b.startswith("- "):
+            src_items += [l[2:] for l in b.splitlines()]
+        else:
+            credit = b
+    return meta, body, questions, src_items, credit
+
+
+def render(meta, body, questions, src_items, credit):
+    d = date.fromisoformat(meta["date"])
+    words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"^#+ .*$", "", body, flags=re.M)))
+    body_html = []
+    for b in blocks(body):
+        if b.startswith("## "):
+            body_html.append(f"<h2>{inline(b[3:])}</h2>")
+        else:
+            body_html.append(f"<p>{inline(' '.join(b.splitlines()))}</p>")
+
+    q_html = []
+    for i, q in enumerate(questions):
+        opts = "\n".join(
+            f'      <button class="opt" type="button"><span class="l">{"ABCD"[j]}</span><span>{inline(o)}</span></button>'
+            for j, o in enumerate(q["opts"]))
+        q_html.append(f'  <div class="q">\n    <p>{i + 1}. {inline(q["q"])}</p>\n'
+                      f'    <div class="opts">\n{opts}\n    </div>\n    <div class="verdict" aria-live="polite"></div>\n  </div>')
+
+    sources = "  <ul>\n" + "\n".join(f"    <li>{inline(s)}</li>" for s in src_items) + "\n  </ul>"
+    if credit:
+        sources += f'\n  <p class="credit">{inline(credit.strip("*"))}</p>'
+
+    cat = meta["category"]
+    light, dark = CAT_COLOURS[cat]
+    url = f'{SITE["url"]}articles/{meta["slug"]}/'
+    values = {
+        "title": inline(meta["title"]), "summary": html.escape(smart(meta["summary"])),
+        "site_name": html.escape(SITE["name"]), "site_url": SITE["url"], "url": url,
+        "root": "../../", "date": meta["date"], "date_long": f"{d:%A} {d.day} {d:%B %Y}",
+        "category": cat, "cat_slug": cat.lower(), "cat_colour": f"light-dark({light},{dark})",
+        "read_mins": max(1, math.ceil(words / 230)), "body": "\n".join(body_html),
+        "questions": "\n".join(q_html), "sources": sources,
+        "goat_json": json.dumps(SITE.get("goatcounter", "")),
+        "key_json": json.dumps(f'recall:{meta["slug"]}'),
+        "answers_json": json.dumps([q["answer"] for q in questions]),
+    }
+    out = re.sub(r"\{\{(\w+)\}\}", lambda m: str(values[m.group(1)]), TEMPLATE)
+    return out, words
+
+
+if __name__ == "__main__":
+    for path in sorted((ROOT / "content/articles").glob("*.md")):
+        meta, *parts = parse(path)
+        page, words = render(meta, *parts)
+        dest = ROOT / "articles" / meta["slug"] / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(page)
+        print(f"{dest.relative_to(ROOT)}  ({words} words, {len(parts[1])} questions)")
