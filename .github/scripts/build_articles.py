@@ -93,7 +93,8 @@ def render(meta, body, questions, src_items, credit):
     words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"^#+ .*$", "", body, flags=re.M)))
     body_html = []
     if meta.get("body_format") == "html":
-        # republished work: used exactly as supplied, never edited
+        # republished work: used as published – only typo and house-style fixes
+        # allowed (recorded in the front matter's corrections: line)
         body_html.append(body.strip())
         words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"<figcaption.*?</figcaption>|<[^>]+>", " ", body, flags=re.S)))
     else:

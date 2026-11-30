@@ -13,6 +13,7 @@ author: Alex Taylor
 author_url: https://theconversation.com/profiles/alex-taylor-106410
 author_role: Senior Lecturer, University of Auckland, Waipapa Taumata Rau
 author_role_url: https://theconversation.com/institutions/university-of-auckland-waipapa-taumata-rau-1305
+corrections: Two typos fixed under The Conversation's editorial-style allowance – "New Caledonia crows" to "New Caledonian crows", "what is means" to "what it means". Nothing else changed.
 counter: https://counter.theconversation.com/content/110431/count.gif?distributor=republish-lightbox-basic
 photo_src: https://images.theconversation.com/files/256951/original/file-20190203-21291-13810un.jpg?ixlib=rb-4.1.1&rect=247%2C184%2C3988%2C2629&q=45&auto=format&fit=clip
 photo_w: 3741
@@ -28,7 +29,7 @@ photo_licence_url: https://creativecommons.org/licenses/by-nd/4.0/
 
 <p>Betty’s behaviour captivated scientists because it seemed so creative: there was no obvious solution to the problem yet Betty had found a way. How could this crow be thinking, given it was separated from humans by 620 million years of independent evolution?</p>
 
-<p>Our latest <a href="https://www.cell.com/current-biology/fulltext/S0960-9822(19)30010-7">research</a>, published today, helps us answer this question. It provides conclusive evidence that, like a chess player thinking several moves ahead, New Caledonia crows can plan out a sequence of three behaviours while using tools in order to solve a problem.</p>
+<p>Our latest <a href="https://www.cell.com/current-biology/fulltext/S0960-9822(19)30010-7">research</a>, published today, helps us answer this question. It provides conclusive evidence that, like a chess player thinking several moves ahead, New Caledonian crows can plan out a sequence of three behaviours while using tools in order to solve a problem.</p>
 
 <figure class="video">
 <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/k0Wxww9rub4" title="New Caledonian crows planning a three-stage task" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
@@ -64,7 +65,7 @@ photo_licence_url: https://creativecommons.org/licenses/by-nd/4.0/
 
 <p>New Caledonian crows have so far sparked such interest because they are a highly useful model species to understand the evolution of tool use. Our results mean we can now use these birds to understand something even more fundamental: the evolution of planning itself.</p>
 
-<p>Planning is one of the most powerful cognitive abilities humans have. When combined with our tool use it has allowed us to reach the heights of civilisation we currently enjoy. This combination is therefore at the heart of what is means to be human.</p>
+<p>Planning is one of the most powerful cognitive abilities humans have. When combined with our tool use it has allowed us to reach the heights of civilisation we currently enjoy. This combination is therefore at the heart of what it means to be human.</p>
 
 <p>Now we know another species, a tool-using crow, living on an island in the Pacific, can also combine these abilities. Understanding their story, of how they came to be able to possess these skills, will teach us much about our own story, about why we evolved to think the way we do today.</p>
 
