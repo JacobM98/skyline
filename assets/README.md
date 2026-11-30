@@ -60,11 +60,12 @@ Use 256 for anything shown up to 128px wide, and 512 above that:
 
 ## Article photos
 
-Each article can have one photo under its title. Photos must be free to reuse – Wikimedia Commons is the first place to look – and every one is credited on the page.
+Each article can have one photo under its title.
+
+Republished articles (for example from The Conversation) use the original publisher's own photo, loaded from their servers exactly as their republish code does, so nothing is stored here – the credit and licence go in the article's `photo_…` lines. Photos must be free to reuse – Wikimedia Commons is the first place to look – and every one is credited on the page.
 
 | Article | Web files | Master | Credit | Licence |
 |---|---|---|---|---|
-| The mantis shrimp's impossible punch (7 Dec 2026) | `mantis-shrimp-680` / `-1360` | `mantis-shrimp-commons.jpg` | Silke Baron, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:OdontodactylusScyllarus.jpg) | CC BY 2.0 |
 
 To add one:
 

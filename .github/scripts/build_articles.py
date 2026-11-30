@@ -92,11 +92,16 @@ def render(meta, body, questions, src_items, credit):
     d = date.fromisoformat(meta["date"])
     words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"^#+ .*$", "", body, flags=re.M)))
     body_html = []
-    for b in blocks(body):
-        if b.startswith("## "):
-            body_html.append(f"<h2>{inline(b[3:])}</h2>")
-        else:
-            body_html.append(f"<p>{inline(' '.join(b.splitlines()))}</p>")
+    if meta.get("body_format") == "html":
+        # republished work: used exactly as supplied, never edited
+        body_html.append(body.strip())
+        words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"<figcaption.*?</figcaption>|<[^>]+>", " ", body, flags=re.S)))
+    else:
+        for b in blocks(body):
+            if b.startswith("## "):
+                body_html.append(f"<h2>{inline(b[3:])}</h2>")
+            else:
+                body_html.append(f"<p>{inline(' '.join(b.splitlines()))}</p>")
 
     q_html = []
     for i, q in enumerate(questions):
@@ -109,10 +114,44 @@ def render(meta, body, questions, src_items, credit):
     sources = "  <ul>\n" + "\n".join(f"    <li>{inline(s)}</li>" for s in src_items) + "\n  </ul>"
     if credit:
         sources += f'\n  <p class="credit">{inline(credit.strip("*"))}</p>'
+    sources_section = ('<section class="sources" aria-labelledby="src-h">\n  <h2 id="src-h">Sources</h2>\n'
+                       + sources + '\n</section>') if src_items else ""
+
+    d_orig = date.fromisoformat(meta["original_date"]) if meta.get("original_date") else None
+    e = lambda k: html.escape(meta[k])
+    read = f'{max(1, math.ceil(words / 230))} min read'
+    if meta.get("source"):
+        meta_html = (f'    <div class="byline">By <a href="{e("author_url")}" rel="noopener">{e("author")}</a>, '
+                     f'{e("author_role")}</div>\n'
+                     f'    <div class="meta">First published in <a href="{e("original_url")}" rel="noopener">{e("source")}</a>'
+                     f' · {d_orig.day} {d_orig:%B %Y} · {read}</div>')
+        attribution = (f'  <p class="attribution">This article is republished from <a href="{e("source_url")}" rel="noopener">{e("source")}</a> '
+                       f'under a Creative Commons license. Read the <a href="{e("original_url")}" rel="noopener">original article</a>.'
+                       + (f'<img src="{e("counter")}" alt="{e("source")}" width="1" height="1" referrerpolicy="no-referrer-when-downgrade">' if meta.get("counter") else "")
+                       + '</p>')
+    else:
+        meta_html = f'    <div class="meta">{read}</div>'
+        attribution = ""
 
     cat = meta["category"]
     url = f'{SITE["url"]}articles/{meta["slug"]}/'
-    if meta.get("photo"):
+    if meta.get("photo_src"):
+        # hotlinked from the original publisher, as their republish code does
+        src = meta["photo_src"]
+        sep = "&" if "?" in src else "?"
+        w1, w2 = f"{src}{sep}w=754", f"{src}{sep}w=1508&q=30"
+        w, h = 754, round(754 * int(meta["photo_h"]) / int(meta["photo_w"]))
+        esc = lambda k: html.escape(smart(meta[k])) if meta.get(k) else ""
+        credit = esc("photo_credit")
+        if meta.get("photo_licence"):
+            credit += f', <a href="{html.escape(meta["photo_licence_url"])}" rel="noopener license">{esc("photo_licence")}</a>'
+        lead = f"""  <figure class="photo">
+    <img src="{html.escape(w1)}" srcset="{html.escape(w1)} 754w, {html.escape(w2)} 1508w" sizes="(min-width: 860px) 756px, 100vw" width="{w}" height="{h}" alt="{esc('photo_alt')}" fetchpriority="high">
+    <figcaption>{esc('photo_caption')} <span class="credit">{credit}</span></figcaption>
+  </figure>"""
+        og = {"og_image": f"{src}{sep}w=1200", "og_w": 1200, "og_h": round(1200 * int(meta["photo_h"]) / int(meta["photo_w"])),
+              "og_alt": esc("photo_alt"), "twitter_card": "summary_large_image"}
+    elif meta.get("photo"):
         # web copies made from assets/source/photos by assets/tools/make_article_photo.py
         base = f'assets/photos/articles/{meta["photo"]}'
         w, h = photo_size(ROOT / f"{base}-680.jpg")
@@ -132,13 +171,14 @@ def render(meta, body, questions, src_items, credit):
         og = {"og_image": f'{SITE["url"]}assets/icons/categories/{cat.lower()}-512.png', "og_w": 512,
               "og_h": 512, "og_alt": f"{cat} icon", "twitter_card": "summary"}
     light, dark = CAT_COLOURS[cat]
-    values = {**og, "lead": lead,
+    values = {**og, "lead": lead, "meta": meta_html, "attribution": attribution,
+        "sources_section": sources_section, "title_class": ' class="long"' if len(meta["title"]) > 60 else "",
         "title": inline(meta["title"]), "summary": html.escape(smart(meta["summary"])),
         "site_name": html.escape(SITE["name"]), "site_url": SITE["url"], "url": url,
         "root": "../../", "date": meta["date"], "date_long": f"{d:%A} {d.day} {d:%B %Y}",
         "category": cat, "cat_slug": cat.lower(), "cat_colour": f"light-dark({light},{dark})",
         "read_mins": max(1, math.ceil(words / 230)), "body": "\n".join(body_html),
-        "questions": "\n".join(q_html), "sources": sources,
+        "questions": "\n".join(q_html),
         "goat_json": json.dumps(SITE.get("goatcounter", "")),
         "key_json": json.dumps(f'recall:{meta["slug"]}'),
         "answers_json": json.dumps([q["answer"] for q in questions]),
