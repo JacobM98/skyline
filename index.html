@@ -140,11 +140,12 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .today{--ic:180px;--pl:14px;--cg:26px;display:grid;grid-template-columns:minmax(0,1fr);margin:18px 0 6px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:28px}
 .today[hidden],.hub.away,.day[hidden],.top[hidden]{display:none}
-/* bouncing dots: a field that runs behind the (frosted) Today panel and out below it */
-.hub{position:relative;padding-bottom:clamp(170px,22vw,260px)}
+/* bouncing dots: a field across the whole screen, behind the homepage (the Today panel is frosted glass) */
+.hub{position:relative}
+#hubTop{position:relative;z-index:1}
 .hub .today{position:relative;z-index:1;background:color-mix(in srgb,var(--panel) 76%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-.dots{position:absolute;top:-24px;bottom:0;left:calc(-1 * max(5vw,16px));right:calc(-1 * max(5vw,16px));z-index:0;pointer-events:none}
-.dots canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 82%,transparent);mask-composite:intersect}
+.dots{position:fixed;inset:0;z-index:0;pointer-events:none}
+.dots canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* each step is a row; a path runs down through the icons to the finish point */
 .day{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"img ." "img k" "img t" "img m" "img go" "img .";grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr);column-gap:var(--cg);padding:18px 28px 18px var(--pl);min-height:196px;border-radius:20px;text-decoration:none;color:inherit;transition:background-color .15s}
 .day:hover{background:light-dark(#f3ebe3,#22252c)}
@@ -733,13 +734,13 @@ const ctx=cv.getContext('2d'),hub=document.getElementById('hub'),still=matchMedi
 let W=0,H=0,ds=[],onScreen=true,last=0;
 const ink=()=>darkQ.matches?'243,238,232':'34,26,32';
 function seed(){
-  const n=Math.round(W*H/3200),out=[];let tries=0;
+  const n=Math.round(W*H/4200),out=[];let tries=0;
   while(out.length<n&&tries++<6000){
-    const r=2+Math.random()*4.5,x=W*.06+r+Math.random()*(W*.88-2*r),y=H*.04+r+Math.random()*(H*.84-2*r);
+    const r=2+Math.random()*4.5,x=r+Math.random()*(W-2*r),y=r+Math.random()*(H-2*r);
     if(out.every(d=>Math.hypot(d.x-x,d.y-y)>d.r+r+2)){const a=Math.random()*6.283,v=.25+Math.random()*.35;out.push({x,y,r,vx:Math.cos(a)*v,vy:Math.sin(a)*v,m:r*r,hot:Math.random()<.08})}}
   ds=out}
 function move(){
-  const L=W*.06,R=W*.94,T=H*.04,B=H*.88;
+  const L=0,R=W,T=0,B=H;
   for(const d of ds){d.x+=d.vx;d.y+=d.vy;
     if(d.x<L+d.r){d.x=L+d.r;d.vx=Math.abs(d.vx)}if(d.x>R-d.r){d.x=R-d.r;d.vx=-Math.abs(d.vx)}
     if(d.y<T+d.r){d.y=T+d.r;d.vy=Math.abs(d.vy)}if(d.y>B-d.r){d.y=B-d.r;d.vy=-Math.abs(d.vy)}}
