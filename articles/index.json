@@ -6,7 +6,8 @@
   "category": "Nature",
   "cat_slug": "nature",
   "author": "Alex Taylor",
-  "read_mins": 3
+  "read_mins": 3,
+  "questions": 3
  },
  {
   "date": "2026-12-01",
@@ -15,7 +16,8 @@
   "category": "History",
   "cat_slug": "history",
   "author": "Giles Gasper and Brian Tanner",
-  "read_mins": 5
+  "read_mins": 5,
+  "questions": 3
  },
  {
   "date": "2026-12-02",
@@ -24,7 +26,8 @@
   "category": "Philosophy",
   "cat_slug": "philosophy",
   "author": "Carlos Fraenkel",
-  "read_mins": 6
+  "read_mins": 6,
+  "questions": 3
  },
  {
   "date": "2026-12-03",
@@ -33,7 +36,8 @@
   "category": "Places",
   "cat_slug": "places",
   "author": "Robert James Nicholls and Marjolijn Haasnoot and Piero Lionello",
-  "read_mins": 4
+  "read_mins": 4,
+  "questions": 3
  },
  {
   "date": "2026-12-04",
@@ -42,7 +46,8 @@
   "category": "People",
   "cat_slug": "people",
   "author": "Ursula Martin",
-  "read_mins": 4
+  "read_mins": 4,
+  "questions": 3
  },
  {
   "date": "2026-12-05",
@@ -51,7 +56,8 @@
   "category": "Science",
   "cat_slug": "science",
   "author": "Chloe Wilkins",
-  "read_mins": 4
+  "read_mins": 4,
+  "questions": 3
  },
  {
   "date": "2026-12-06",
@@ -60,6 +66,7 @@
   "category": "Culture",
   "cat_slug": "culture",
   "author": "Rina Arya",
-  "read_mins": 4
+  "read_mins": 4,
+  "questions": 3
  }
 ]
