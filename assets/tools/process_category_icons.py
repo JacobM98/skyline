@@ -3,8 +3,10 @@ transparent web icons with a soft shadow, all on the same scale and baseline.
 
 usage (from the repo root):
   python3 assets/tools/process_category_icons.py assets/source/categories assets/icons/categories
+  python3 assets/tools/process_category_icons.py assets/source/games assets/icons/games skyline
 needs: pip install "rembg[cpu]" scipy pillow numpy
-SRC_DIR holds <category>-gemini.jpg; OUT_DIR gets <category>-{512,256}.{png,webp}
+SRC_DIR holds <name>-gemini.jpg; OUT_DIR gets <name>-{512,256}.{png,webp}
+Names after OUT_DIR pick which icons to process (default: the seven categories).
 """
 import sys, os
 import numpy as np
@@ -20,6 +22,7 @@ BASELINE = 0.86        # where the bottom of the block sits
 SIZES = [512, 256]
 
 src, out = sys.argv[1], sys.argv[2]
+CATS = sys.argv[3:] or CATS
 os.makedirs(out, exist_ok=True)
 session = new_session("isnet-general-use")
 

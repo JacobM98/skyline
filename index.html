@@ -134,21 +134,22 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 @media(max-width:600px){.stage{min-height:min(118vw,480px)}}
 @media(max-width:400px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.today{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0 6px}
+.today{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 6px}
 .today[hidden]{display:none}
-.day{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"img k go" "img t go" "img m go";column-gap:18px;row-gap:2px;align-items:center;align-content:center;padding:16px 22px 16px 16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;text-decoration:none;color:inherit;transition:border-color .15s,background-color .15s}
+.day{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:20px 24px 22px;background:var(--panel);border:1px solid var(--line);border-radius:24px;text-decoration:none;color:inherit;transition:border-color .15s,background-color .15s}
 .day:hover{border-color:var(--coral)}
-.day img{grid-area:img;width:88px;height:88px;border-radius:18px;align-self:center}
-.day .k{grid-area:k;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding-right:84px}
-.day .t{grid-area:t;font-weight:700;font-size:19px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.day .m{grid-area:m;font-size:14px;color:var(--soft)}
-.day .go{grid-area:go;font-weight:700;color:light-dark(#d93d1b,#ff7a5c);white-space:nowrap;padding-left:8px;align-self:end}
-.day .tick{position:absolute;top:14px;right:14px;display:none;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px}
+.day img{width:200px;height:200px;margin:-10px 0 4px -18px;flex:none}
+.day .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.day .t{font-weight:700;font-size:22px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.day .m{font-size:15px;color:var(--soft);margin-top:6px}
+.day .go{font-weight:700;font-size:17px;color:light-dark(#d93d1b,#ff7a5c);white-space:nowrap;margin-top:auto;padding-top:18px}
+.day .tick{position:absolute;top:16px;right:16px;display:none;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px}
 .day .tick svg{width:20px;height:20px;flex:none}
 .day.done{border-color:light-dark(#ffc2ad,#5a3a32)}
 .day.done .tick{display:inline-flex;animation:tickIn .35s ease-out}
 @keyframes tickIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-@media (max-width:560px){.today{gap:10px;margin-top:14px}.day{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"img k" "img t" "img m" "img go";column-gap:14px;padding:14px 14px 12px 12px;border-radius:18px}.day img{width:72px;height:72px;border-radius:16px;align-self:start}.day .k{font-size:11px;letter-spacing:.08em;padding-right:30px}.day .t{font-size:17px;-webkit-line-clamp:3}.day .m{font-size:13px}.day .go{padding:6px 0 0;align-self:start}.day .tick{top:10px;right:10px;padding:3px;font-size:0;gap:0}.day .tick svg{width:22px;height:22px}}
+@media (max-width:700px){.today{gap:12px}.day{padding:14px 16px 16px;border-radius:20px}.day img{width:140px;height:140px;margin:-6px 0 2px -12px}.day .t{font-size:18px;-webkit-line-clamp:4}.day .m{font-size:14px}.day .go{font-size:16px;padding-top:14px}}
+@media (max-width:420px){.today{gap:10px;margin-top:14px}.day{padding:12px 13px 14px;border-radius:18px}.day img{width:112px;height:112px;margin:-6px 0 0 -10px}.day .k{font-size:10.5px;letter-spacing:.07em}.day .t{font-size:16px;-webkit-line-clamp:8}.day .m{font-size:13px}.day .tick{top:10px;right:10px;padding:3px;font-size:0;gap:0}.day .tick svg{width:22px;height:22px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .card a.linkb{display:inline-block;line-height:40px}
 </style>
@@ -160,8 +161,8 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
     <div class="topr"><p class="sub" id="sub">Daily city</p><button class="help" id="statsBtn">Stats</button><button class="help" id="helpBtn">How to play</button></div>
   </div>
   <div class="today" id="today" hidden>
-    <a class="day" id="read" href="#"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img id="readIcon" alt="" width="88" height="88"><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span><span class="go" id="readGo">Read →</span><span class="sr" id="readSr"></span></a>
-    <a class="day" id="play" href="#stage"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img src="favicon.svg" alt="" width="88" height="88"><span class="k">Today’s puzzle · Skyline</span><span class="t">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
+    <a class="day" id="read" href="#"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img id="readIcon" alt="" width="200" height="200"><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span><span class="go" id="readGo">Read →</span><span class="sr" id="readSr"></span></a>
+    <a class="day" id="play" href="#stage"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img src="assets/icons/games/skyline-512.webp" alt="" width="200" height="200"><span class="k">Today’s puzzle · Skyline</span><span class="t">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
   </div>
   <div class="wrap" id="game" hidden>
     <div class="stage" id="stage">
@@ -661,7 +662,7 @@ fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(l
   const url='articles/'+a.slug+'/';
   $('readCat').textContent=a.category;$('readTitle').textContent=a.title;
   $('readMeta').textContent=(a.author?a.author+' · ':'')+a.read_mins+' min read';
-  $('readIcon').src='assets/icons/categories/'+a.cat_slug+'-256.webp';
+  $('readIcon').src='assets/icons/categories/'+a.cat_slug+'-512.webp';
   const r=$('read');r.href=url;r.addEventListener('click',()=>track('read-'+a.slug));
   $('today').hidden=false;updateToday();
   const w=$('winRead');w.href=url;w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug));

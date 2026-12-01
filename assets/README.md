@@ -8,8 +8,10 @@ Images used by the website, kept in one place so it's always clear what's live, 
 |---|---|---|
 | `icons/categories/` | The seven article category icons, ready for the web | Yes |
 | `icons/categories/drawn/` | The earlier hand-drawn SVG set, kept as a backup | No |
+| `icons/games/` | Puzzle icons (Skyline) for the homepage's "Today's puzzle" card, ready for the web | Yes |
 | `photos/articles/` | Article photos, ready for the web | Yes |
 | `source/categories/` | Gemini's original renders, untouched | No – masters only |
+| `source/games/` | Gemini's original puzzle icon renders, untouched | No – masters only |
 | `source/photos/` | Article photos as downloaded, untouched | No – masters only |
 | `tools/` | Scripts that turn the masters into web files | No |
 
@@ -44,6 +46,15 @@ Use 256 for anything shown up to 128px wide, and 512 above that:
   <img src="assets/icons/categories/nature-256.png" alt="" width="128" height="128">
 </picture>
 ```
+
+## Puzzle icons
+
+| Game | Web files | Master |
+|---|---|---|
+| Skyline | `skyline-512` / `skyline-256` | `skyline-gemini.jpg` |
+
+Made to match the category set: same clay style, scale and baseline. Made in Gemini on 1 December 2026 from the share image (`og.png`) and the History icon as references. To redo one, save the master in `source/games/` and run:
+`python3 assets/tools/process_category_icons.py assets/source/games assets/icons/games skyline`
 
 ## Where they came from
 
