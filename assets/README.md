@@ -13,6 +13,7 @@ Images used by the website, kept in one place so it's always clear what's live, 
 | `source/categories/` | Gemini's original renders, untouched | No – masters only |
 | `source/games/` | Gemini's original puzzle icon renders, untouched | No – masters only |
 | `source/photos/` | Article photos as downloaded, untouched | No – masters only |
+| `brand/` | The Strivium wordmark (SVG) | Yes – inlined in the homepage header |
 | `tools/` | Scripts that turn the masters into web files | No |
 
 The favicon, home-screen icon and share image (`favicon.svg`, `apple-touch-icon.png`, `og.png`) stay in the site root, where browsers and link previews expect them.
@@ -46,6 +47,12 @@ Use 256 for anything shown up to 128px wide, and 512 above that:
   <img src="assets/icons/categories/nature-256.png" alt="" width="128" height="128">
 </picture>
 ```
+
+## Wordmark
+
+`brand/strivium-wordmark.svg` – "Strivium" in Big Shoulders Display ExtraBold, turned into outlines, with each letter one step higher than the last (the word climbs) and coral (`#ff5a36`) dots on the two i's. The letters use `currentColor`, so they follow the text colour in light and dark mode. Chosen on 1 December 2026 from three climbing options.
+
+The homepage has a copy inlined in its header (with "Strivium" as hidden text for screen readers and search engines). To rebuild it, or change the step size, edit and run `tools/build_wordmark.py` with the font file, then paste the new SVG into `index.html`.
 
 ## Puzzle icons
 
