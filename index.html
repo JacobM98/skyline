@@ -138,22 +138,36 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 @media(max-width:600px){.stage{min-height:min(118vw,480px)}}
 @media(max-width:400px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.today{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:18px 0 6px}
+.today{--ic:180px;--pl:14px;--cg:26px;display:grid;grid-template-columns:minmax(0,1fr);margin:18px 0 6px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:28px}
 .today[hidden],.today.away,.day[hidden],.top[hidden]{display:none}
-.day{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"img ." "img k" "img t" "img m" "img go" "img .";grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr);column-gap:26px;padding:22px 28px 22px 14px;min-height:200px;background:var(--panel);border:1px solid var(--line);border-radius:24px;text-decoration:none;color:inherit;transition:border-color .15s,background-color .15s}
-.day:hover{border-color:var(--coral)}
-.day img{grid-area:img;width:180px;height:180px;align-self:center;margin:-12px 0}
+/* each step is a row; a path runs down through the icons to the finish point */
+.day{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"img ." "img k" "img t" "img m" "img go" "img .";grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr);column-gap:var(--cg);padding:18px 28px 18px var(--pl);min-height:196px;border-radius:20px;text-decoration:none;color:inherit;transition:background-color .15s}
+.day:hover{background:light-dark(#f3ebe3,#22252c)}
+.day img{grid-area:img;width:var(--ic);height:var(--ic);align-self:center;margin:-12px 0;position:relative;z-index:1}
+.day::before,.day::after,.dayend::before{content:"";position:absolute;left:calc(var(--pl) + var(--ic) / 2 - 2px);width:4px;background:var(--line);transition:background-color .5s}
+.day::before{top:0;height:calc(50% - var(--ic) * .34)}
+.day::after{top:calc(50% + var(--ic) * .3);bottom:0}
+#read::before,.today.solo #play::before{display:none}
+#read.done::after,.today.r-done #play::before,#play.done::after,.today.p-done .dayend::before{background:var(--coral)}
 .day .k{grid-area:k;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:6px;padding-right:84px}
 .day .t{grid-area:t;font-weight:700;font-size:24px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .day .m{grid-area:m;font-size:15px;color:var(--soft);margin-top:6px}
 .day .go{grid-area:go;align-self:start;font-weight:700;font-size:17px;color:light-dark(#d93d1b,#ff7a5c);white-space:nowrap;padding-top:14px}
 .day .tick{position:absolute;top:16px;right:16px;display:none;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px}
 .day .tick svg{width:20px;height:20px;flex:none}
-.day.done{border-color:light-dark(#ffc2ad,#5a3a32)}
 .day.done .tick{display:inline-flex;animation:tickIn .35s ease-out}
 @keyframes tickIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-@media (max-width:700px){.day{column-gap:18px;padding:18px 20px 18px 10px;min-height:160px}.day img{width:136px;height:136px;margin:-8px 0}.day .t{font-size:20px;-webkit-line-clamp:4}}
-@media (max-width:480px){.today{gap:12px;margin-top:14px}.day{column-gap:12px;padding:14px 14px 14px 6px;min-height:0;border-radius:20px}.day img{width:104px;height:104px;margin:-6px 0;align-self:start}.day .k{font-size:11px;letter-spacing:.08em;padding-right:30px}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.day .tick{top:10px;right:10px;padding:3px;font-size:0;gap:0}.day .tick svg{width:22px;height:22px}}
+/* the finish point */
+.dayend{position:relative;display:grid;grid-template-columns:var(--ic) minmax(0,1fr);column-gap:var(--cg);align-items:center;padding:4px 28px 10px var(--pl);min-height:56px}
+.dayend::before{top:0;height:50%}
+.node{justify-self:center;position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--panel);border:4px solid var(--line);display:grid;place-items:center;transition:background-color .4s,border-color .4s}
+.node svg{width:16px;height:16px;opacity:0;transition:opacity .3s}
+.endt{font-size:15px;font-weight:600;color:var(--soft)}
+.today.all .node{background:var(--coral);border-color:var(--coral);animation:tickIn .4s ease-out}
+.today.all .node svg{opacity:1}
+.today.all .endt{color:var(--ink)}
+@media (max-width:700px){.today{--ic:136px;--pl:10px;--cg:18px}.day{padding-right:20px;min-height:160px}.day img{margin:-8px 0}.day .t{font-size:20px;-webkit-line-clamp:4}}
+@media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day img{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * .1)}.day::after{top:calc(8px + var(--ic) * .8)}.day .k{font-size:11px;letter-spacing:.08em;padding-right:30px}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.day .tick{top:10px;right:10px;padding:3px;font-size:0;gap:0}.day .tick svg{width:22px;height:22px}.endt{font-size:14px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .card a.linkb{display:inline-block;line-height:40px}
 </style>
@@ -167,6 +181,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   <div class="today" id="today" hidden>
     <a class="day" id="read" href="#"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img id="readIcon" alt="" width="180" height="180"><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span><span class="go" id="readGo">Read →</span><span class="sr" id="readSr"></span></a>
     <a class="day" id="play" href="#stage"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img src="assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k">Today’s puzzle · Skyline</span><span class="t">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
+    <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endt" id="endT"></span></div>
   </div>
   <div id="game" hidden>
   <a class="back" id="backBtn" href="./">← Strivium</a>
@@ -643,7 +658,7 @@ fontsReady.then(()=>{
 });
 /* today's article: articles/index.json is written by .github/scripts/build_articles.py */
 var todayArt=null;
-function noArticle(){$('read').hidden=true;$('today').hidden=false;updateToday()}
+function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;updateToday()}
 function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions||3)}
 function puzzleDone(){return solvedDays().includes(key)}
 function updateToday(){
@@ -653,6 +668,9 @@ function updateToday(){
   const s=load('skyline-day-'+key),started=!pd&&s&&Array.isArray(s.grid)&&P&&s.grid.some((v,i)=>v&&P.givens[i]==null);
   $('playMeta').textContent=pd?'Built – a new city arrives at midnight':started?'In progress – pick up where you left off':'No luck, just logic';
   $('playGo').textContent=pd?'See your city →':started?'Carry on →':'Play →';
+  const t=$('today'),total=todayArt?2:1,n=(todayArt&&rd?1:0)+(pd?1:0),all=n===total;
+  t.classList.toggle('r-done',!!todayArt&&rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',all);
+  $('endT').textContent=all?'You’re done for today. See you tomorrow.':n?'1 of '+total+' done – one to go':'0 of '+total+' done';
 }
 /* the game stays hidden until the player picks it (or arrives from the article, the email, or there's no article today) */
 var tutAsked=false;
