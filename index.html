@@ -104,7 +104,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .fine a{color:inherit}
 .linkb.small{font-size:13px;min-height:0;color:var(--soft)}
 .plist{margin:0 0 6px;padding-left:1.1em}.plist li{margin:0 0 8px}
-#mailDlg p{margin:0 0 10px}
 .empty{color:var(--soft);font-size:15px;margin:0 0 12px}
 .help{min-height:40px;font-size:15px;background:var(--key)}
 .tut{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(34,26,32,.55);padding:12px}
@@ -178,6 +177,15 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 @media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day img{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * var(--it,.2) + 3px)}.day::after{top:calc(8px + var(--ic) * var(--ib,.85) - 3px)}.day .k{font-size:11px;letter-spacing:.08em;padding-right:30px}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.day .tick{top:10px;right:10px;padding:3px;font-size:0;gap:0}.day .tick svg{width:22px;height:22px}.endt{font-size:14px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .card a.linkb{display:inline-block;line-height:40px}
+/* daily email sign-up, under today's steps (frosted like the Today panel) */
+.signup{position:relative;z-index:1;margin:14px 0 6px;padding:22px 28px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--panel) 76%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.signup[hidden]{display:none}
+.signup h2{font:800 28px/1.05 'Big Shoulders Display',Impact,sans-serif;margin:0 0 6px}
+.signup p{margin:0 0 14px;color:var(--soft);max-width:36em}
+.signup form{max-width:540px}
+.signup .fine{margin:10px 0 0}
+.signup .linkb.small{min-height:0;padding:0;vertical-align:baseline}
+@media (max-width:480px){.signup{padding:18px 16px;border-radius:22px}.signup h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -192,6 +200,21 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
     <a class="day" id="play" href="#stage" style="--it:.215;--ib:.857"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img src="assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k">Today’s puzzle · Skyline</span><span class="t">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
     <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endt" id="endT"></span></div>
   </div>
+  <section class="signup" id="signup" aria-labelledby="signupTitle" hidden>
+    <div id="mailForm">
+      <h2 id="signupTitle">Get it in your inbox</h2>
+      <p>One article and one puzzle, every morning at 7:30.</p>
+      <form id="bdForm" method="post" target="_blank">
+        <label for="bdEmail" class="sr">Your email address</label>
+        <div class="mrow"><input type="email" name="email" id="bdEmail" required autocomplete="email" placeholder="you@example.com"><input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="skyline-site"><button class="go" type="submit">Sign up</button></div>
+      </form>
+      <p class="fine">Your address is kept by Buttondown, our email service, and only used for this email · <button class="linkb small" id="privBtnHub">Privacy</button></p>
+    </div>
+    <div id="mailDone" hidden>
+      <h2>Nearly there</h2>
+      <p>A Buttondown page has opened in a new tab – finish any check it asks for, then look for a confirmation email and click the link inside. Not seeing it? Check your spam or promotions folder.</p>
+    </div>
+  </section>
   <div class="dots" aria-hidden="true"><canvas id="dots"></canvas></div>
   </div>
   <div id="game" hidden>
@@ -218,7 +241,6 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
             <button id="closeWin">See the city</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
-          <button class="linkb" id="winMail" hidden>Get tomorrow’s city by email</button>
         </div>
       </div>
     </div>
@@ -246,7 +268,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
       </ol>
       <div class="foot">
         <span>A new city every day at midnight · <button class="linkb small" id="privBtn">Privacy</button></span>
-        <span class="fbtns"><button id="mailBtn" class="mailbtn" hidden>Daily email</button><button id="resetBtn">Clear board</button><button id="modeBtn">Practice city</button></span>
+        <span class="fbtns"><button id="resetBtn">Clear board</button><button id="modeBtn">Practice city</button></span>
       </div>
     </aside>
   </div>
@@ -255,32 +277,14 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 <div class="tut" id="privDlg" role="dialog" aria-modal="true" aria-labelledby="privTitle" hidden>
   <div class="tcard">
     <h2 id="privTitle">Privacy</h2>
-    <p>Skyline doesn’t use cookies, adverts or log-ins.</p>
+    <p>Strivium doesn’t use cookies, adverts or log-ins.</p>
     <ul class="plist">
       <li><b>Your progress</b> – today’s board, your streak and your stats are saved only in your own browser. Nothing is sent anywhere.</li>
       <li><b>Visitor counts</b> – visits, solves and shares are counted with GoatCounter, which doesn’t use cookies or follow you across other sites.</li>
-      <li><b>Daily email</b> – if you sign up, your address is kept by Buttondown and used only to send the daily city. Every email has an unsubscribe link, and you can ask for your address to be deleted at any time.</li>
+      <li><b>Daily email</b> – if you sign up, your address is kept by Buttondown and used only to send the daily email. Every email has an unsubscribe link, and you can ask for your address to be deleted at any time.</li>
     </ul>
     <p class="fine">Questions? Get in touch through <a href="https://github.com/JacobM98/skyline">github.com/JacobM98/skyline</a>.</p>
     <div class="tnav"><span class="dots"></span><button id="privClose">Close</button></div>
-  </div>
-</div>
-<div class="tut" id="mailDlg" role="dialog" aria-modal="true" aria-labelledby="mailTitle" hidden>
-  <div class="tcard">
-    <h2 id="mailTitle">Get the city in your inbox</h2>
-    <div id="mailForm">
-      <p>One short email every morning at 7:30 (UK time) with a link to that day’s city. Nothing else. Unsubscribe any time.</p>
-      <form id="bdForm" method="post" target="_blank">
-        <label for="bdEmail" class="label">Your email address</label>
-        <div class="mrow"><input type="email" name="email" id="bdEmail" required autocomplete="email" placeholder="you@example.com"><input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="skyline-site"><button class="go" type="submit">Sign up</button></div>
-      </form>
-      <p class="fine">Your address is kept by Buttondown, the email service Skyline uses, and is only used for this daily email.</p>
-    </div>
-    <div id="mailDone" hidden>
-      <p><b>Nearly there.</b> A Buttondown page has opened in a new tab – finish any check it asks for, then look for a confirmation email and click the link inside.</p>
-      <p class="fine">Not seeing it? Check your spam or promotions folder.</p>
-    </div>
-    <div class="tnav"><span class="dots"></span><button id="mailClose">Close</button></div>
   </div>
 </div>
 <div class="tut" id="statsDlg" role="dialog" aria-modal="true" aria-labelledby="statsTitle" hidden>
@@ -290,7 +294,6 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
     <p class="label">Solve times</p>
     <div class="dist" id="dist"></div>
     <p class="nextc" id="nextCity"></p>
-    <button class="linkb" id="statsMail" hidden>Get each new city by email at 7:30am</button>
     <div class="tnav"><span class="dots"></span><button class="go" id="statsShare">Share today’s result</button><button id="statsClose">Close</button></div>
   </div>
 </div>
@@ -508,7 +511,7 @@ function showWin(fresh){
   const rec=mode==='daily'?load('skyline-time-'+key):null,t=rec?rec.t:elapsed,h=rec?rec.hints:hints;
   $('winTitle').textContent=mode==='daily'?'Skyline No. '+dayNo:'Practice city';
   $('winText').textContent='Built in '+fmt(t)+(h?' with '+h+' hint'+(h>1?'s':''):' with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextCityText()+'.':'');
-  $('sTime').textContent=fmt(t);$('win').classList.add('on');$('winMail').hidden=!BD_USER||!!load('skyline-mail-signed');
+  $('sTime').textContent=fmt(t);$('win').classList.add('on');
   if(fresh)setView(false);
 }
 function hint(){
@@ -574,7 +577,6 @@ if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goat
 function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 window.addEventListener('keydown',e=>{
   if(privOpen){if(e.key==='Escape')closePriv();return}
-  if(mailOpen){if(e.key==='Escape')closeMail();return}
   if(statsOpen){if(e.key==='Escape')closeStats();return}
   if(tutOpen){if(e.key==='Escape')closeTut();else if(e.key==='ArrowRight')tutGo(1);else if(e.key==='ArrowLeft')tutGo(-1);return}
   if($('game').hidden)return;
@@ -644,15 +646,14 @@ $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 
 /* daily email sign-up (Buttondown) – set BD_USER to the Buttondown username to switch on */
 const BD_USER='skylinepuzzle';
-let mailOpen=false;
-if(BD_USER){$('bdForm').action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BD_USER);$('mailBtn').hidden=false;$('statsMail').hidden=false}
-function openMail(){if(!BD_USER)return;if(statsOpen)closeStats();$('win').classList.remove('on');mailOpen=true;$('mailForm').hidden=false;$('mailDone').hidden=true;$('mailDlg').hidden=false;$('bdEmail').focus()}
-function closeMail(){mailOpen=false;$('mailDlg').hidden=true}
-$('mailBtn').onclick=openMail;$('winMail').onclick=openMail;$('statsMail').onclick=openMail;$('mailClose').onclick=closeMail;
-$('mailDlg').addEventListener('click',e=>{if(e.target===$('mailDlg'))closeMail()});
+/* the sign-up sits on the homepage, under today's steps; it isn't shown again once someone has signed up on this device */
+const mailSigned=!!load('skyline-mail-signed');
+if(BD_USER)$('bdForm').action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BD_USER);
+function showSignup(){if(BD_USER&&!mailSigned)$('signup').hidden=false}
 let privOpen=false;
 function closePriv(){privOpen=false;$('privDlg').hidden=true}
-$('privBtn').onclick=()=>{privOpen=true;$('privDlg').hidden=false;$('privClose').focus()};$('privClose').onclick=closePriv;
+function openPriv(){privOpen=true;$('privDlg').hidden=false;$('privClose').focus()}
+$('privBtn').onclick=openPriv;$('privBtnHub').onclick=openPriv;$('privClose').onclick=closePriv;
 $('privDlg').addEventListener('click',e=>{if(e.target===$('privDlg'))closePriv()});
 $('bdForm').addEventListener('submit',()=>{setTimeout(()=>{$('mailForm').hidden=true;$('mailDone').hidden=false;save('skyline-mail-signed',1);track('email-signup')},50)});
 /* ---------- loop ---------- */
@@ -671,7 +672,7 @@ fontsReady.then(()=>{
 var todayArt=null;
 /* where each icon's artwork starts and ends on the path's line – measured from the 512px PNGs */
 const ICON_EDGES={nature:[.197,.857],history:[.154,.855],philosophy:[.172,.855],places:[.115,.857],people:[.338,.857],science:[.117,.857],culture:[.324,.857]};
-function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;updateToday()}
+function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;showSignup();updateToday()}
 function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions||3)}
 function puzzleDone(){return solvedDays().includes(key)}
 function updateToday(){
@@ -720,7 +721,7 @@ fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(l
   $('readIcon').src='assets/icons/categories/'+a.cat_slug+'-512.webp';
   const ed=ICON_EDGES[a.cat_slug];if(ed){$('read').style.setProperty('--it',ed[0]);$('read').style.setProperty('--ib',ed[1])}
   const r=$('read');r.href=url;r.addEventListener('click',()=>track('read-'+a.slug));
-  $('today').hidden=false;updateToday();
+  $('today').hidden=false;showSignup();updateToday();
   const w=$('winRead');w.href=url;w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug));
 }).catch(noArticle);
 }
