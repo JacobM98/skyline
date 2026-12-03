@@ -197,7 +197,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   <div class="hub" id="hub">
   <div class="today" id="today" hidden>
     <a class="day" id="read" href="#"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img id="readIcon" alt="" width="180" height="180"><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span><span class="go" id="readGo">Read →</span><span class="sr" id="readSr"></span></a>
-    <a class="day" id="play" href="#stage" style="--it:.215;--ib:.857"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img src="assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k">Today’s puzzle · Skyline</span><span class="t">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
+    <a class="day" id="play" href="#stage" style="--it:.215;--ib:.857"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img id="playIcon" src="assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k" id="playKicker">Today’s puzzle · Skyline</span><span class="t" id="playTitle">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
     <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endt" id="endT"></span></div>
   </div>
   <section class="signup" id="signup" aria-labelledby="signupTitle" hidden>
@@ -363,6 +363,10 @@ const today=new Date();
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const key=ymd(today);
 const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,10,29))/864e5)+1;
+/* the daily puzzle alternates: odd-numbered days Skyline, even-numbered days Lamplight (No. 6 = 4 Dec 2026 is Lamplight).
+   Keep in step with ROTATION in .github/scripts/send_daily_email.py and build_articles.py. */
+const ROTATION=['skyline','lamplight'];
+const todays=ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];
 let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
 const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(e){return null}};
 const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -453,7 +457,9 @@ let mode='daily',P=null,grid=[],notes=[],sel=12,notesMode=false,undoStack=[],ela
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function solvedDays(){return load('skyline-solved')||[]}
-function streak(){const set=new Set(solvedDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+/* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
+function puzzleDays(){return [...new Set(solvedDays().concat(load('lamplight-solved')||[]))]}
+function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
 function startPuzzle(m){
   mode=m;P=generate(m==='daily'?'skyline-'+key:'practice-'+Math.random().toString(36).slice(2),10);
   grid=new Array(N*N).fill(0);notes=new Array(N*N).fill(0);for(const k in P.givens)grid[+k]=P.givens[k];
@@ -556,7 +562,7 @@ function nextCityText(){const n=new Date();const m=new Date(n.getFullYear(),n.ge
 /* stats */
 let statsOpen=false;
 function results(){const r=load('skyline-results')||{};for(const d of solvedDays())if(!r[d]){const x=load('skyline-time-'+d);if(x)r[d]={t:Math.round(x.t),h:x.hints||0}}return r}
-function bestStreak(){const ds=[...new Set(solvedDays())].sort();let best=0,run=0,prev=null;for(const d of ds){const t=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));run=prev!=null&&t-prev===864e5?run+1:1;best=Math.max(best,run);prev=t}return best}
+function bestStreak(){const ds=[...new Set(puzzleDays())].sort();let best=0,run=0,prev=null;for(const d of ds){const t=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));run=prev!=null&&t-prev===864e5?run+1:1;best=Math.max(best,run);prev=t}return best}
 function renderStats(){
   const days=solvedDays(),r=results(),times=days.map(d=>r[d]&&r[d].t).filter(t=>t>0);
   const best=times.length?Math.min(...times):0,avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0,clean=days.filter(d=>r[d]&&!r[d].h).length;
@@ -674,14 +680,17 @@ var todayArt=null;
 const ICON_EDGES={nature:[.197,.857],history:[.154,.855],philosophy:[.172,.855],places:[.115,.857],people:[.338,.857],science:[.117,.857],culture:[.324,.857]};
 function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;showSignup();updateToday()}
 function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions||3)}
-function puzzleDone(){return solvedDays().includes(key)}
+function puzzleDone(){return todays==='lamplight'?(load('lamplight-solved')||[]).includes(key):solvedDays().includes(key)}
 function updateToday(){
   const rd=readDone(),pd=puzzleDone();
   if(todayArt)$('read').classList.toggle('done',rd);$('readGo').textContent=rd?'Read again →':'Read →';$('readSr').textContent=rd?' – completed':'';
   $('play').classList.toggle('done',pd);$('playSr').textContent=pd?' – completed':'';
-  const s=load('skyline-day-'+key),started=!pd&&s&&Array.isArray(s.grid)&&P&&s.grid.some((v,i)=>v&&P.givens[i]==null);
-  $('playMeta').textContent=pd?'Built – a new city arrives at midnight':started?'In progress – pick up where you left off':'No luck, just logic';
-  $('playGo').textContent=pd?'See your city →':started?'Carry on →':'Play →';
+  let started;
+  if(todays==='lamplight'){const s=load('lamplight-day-'+key);started=!pd&&s&&Array.isArray(s.st)&&s.st.some(Boolean)}
+  else{const s=load('skyline-day-'+key);started=!pd&&s&&Array.isArray(s.grid)&&P&&s.grid.some((v,i)=>v&&P.givens[i]==null)}
+  const lamp=todays==='lamplight';
+  $('playMeta').textContent=pd?(lamp?'Lit – a new street arrives at midnight':'Built – a new city arrives at midnight'):started?'In progress – pick up where you left off':'No luck, just logic';
+  $('playGo').textContent=pd?(lamp?'See your street →':'See your city →'):started?'Carry on →':'Play →';
   const t=$('today'),total=todayArt?2:1,n=(todayArt&&rd?1:0)+(pd?1:0),all=n===total;
   t.classList.toggle('r-done',!!todayArt&&rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',all);
   $('endT').textContent=all?'You’re done for today. See you tomorrow.':n?'1 of '+total+' done – one to go':'0 of '+total+' done';
@@ -705,11 +714,14 @@ function showHub(){
   $('game').hidden=true;$('hubTop').hidden=false;$('hub').classList.remove('away');
   document.title=HUB_TITLE;updateToday();scrollTo(0,0);
 }
-$('play').addEventListener('click',e=>{e.preventDefault();track('play-card');showGame(true)});
+if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.333);pl.style.setProperty('--ib',.821);
+  $('playIcon').src='assets/icons/games/lamplight-512.webp';$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
+$('play').addEventListener('click',e=>{track('play-card');if(todays==='lamplight')return;e.preventDefault();showGame(true)});
 $('backBtn').addEventListener('click',e=>{e.preventDefault();if(pushedPlay)history.back();else{history.replaceState(null,'',location.pathname+location.search);showHub()}});
 addEventListener('popstate',()=>{location.hash==='#play'?showGame(false):showHub()});
 const cameFor=new URLSearchParams(location.search).get('utm_source');
-if(cameFor==='article'||cameFor==='email'||location.hash==='#play')showGame(false);
+if((cameFor==='article'||cameFor==='email')&&todays==='lamplight'&&location.hash!=='#play')location.replace('lamplight/'+location.search);
+else if(cameFor==='article'||cameFor==='email'||location.hash==='#play')showGame(false);
 addEventListener('pageshow',updateToday);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateToday()});
 fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{

@@ -1,5 +1,7 @@
 # Skyline
 
+*Part of Strivium. The daily puzzle alternates between **Skyline** (odd-numbered days) and **Lamplight** (even-numbered days, at [/lamplight/](https://jacobm98.github.io/skyline/lamplight/)) – a Light Up puzzle: place lamps so every street is lit.*
+
 A daily 3D skyscraper logic puzzle. Play it at **https://jacobm98.github.io/skyline/**
 
 Build a tower of 1 to 5 storeys on every plot of a 5×5 city block:

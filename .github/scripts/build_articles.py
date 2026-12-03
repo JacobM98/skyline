@@ -14,6 +14,17 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = json.loads((ROOT / "site.json").read_text())
 TEMPLATE = (ROOT / "templates/article.html").read_text()
 
+# the daily puzzle alternates by Strivium number: odd Skyline, even Lamplight – keep in step with index.html
+LAUNCH = date(2026, 11, 29)  # Strivium No. 1
+ROTATION = ["skyline", "lamplight"]
+ROTATION_FROM = date(2026, 12, 4)  # Lamplight joined on No. 6; every day before it was Skyline
+PUZZLES = {
+    "skyline": {"puzzle_lede": "Today’s city is ready to build. No luck, just logic.",
+                "puzzle_href": "../../?utm_source=article", "puzzle_go": "Play Skyline →"},
+    "lamplight": {"puzzle_lede": "Today’s street is waiting to be lit. No luck, just logic.",
+                  "puzzle_href": "../../lamplight/?utm_source=article", "puzzle_go": "Play Lamplight →"},
+}
+
 # category label colour: (light mode, dark mode), matched to each icon
 CAT_COLOURS = {
     "Nature": ("#4e7f3c", "#8cc276"), "History": ("#a86a3a", "#e0a878"),
@@ -181,7 +192,8 @@ def render(meta, body, questions, src_items, credit):
         "sources_section": sources_section, "title_class": ' class="long"' if len(meta["title"]) > 60 else "",
         "title": inline(meta["title"]), "summary": html.escape(smart(meta["summary"])),
         "site_name": html.escape(SITE["name"]), "site_url": SITE["url"], "url": url,
-        "root": "../../", "date": meta["date"], "date_long": f"{d:%A} {d.day} {d:%B %Y}",
+        "root": "../../", "date": meta["date"],
+        **PUZZLES["skyline" if d < ROTATION_FROM else ROTATION[(d - LAUNCH).days % len(ROTATION)]], "date_long": f"{d:%A} {d.day} {d:%B %Y}",
         "category": cat, "cat_slug": cat.lower(), "cat_colour": f"light-dark({light},{dark})",
         "read_mins": max(1, math.ceil(words / 230)), "body": "\n".join(body_html),
         "questions": "\n".join(q_html),

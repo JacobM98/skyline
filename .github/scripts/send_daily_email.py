@@ -37,7 +37,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 SITE = "https://jacobm98.github.io/skyline/"
-LAUNCH = date(2026, 11, 29)  # Skyline No. 1
+LAUNCH = date(2026, 11, 29)  # Strivium No. 1
+# the daily puzzle alternates by number: odd Skyline, even Lamplight – keep in step with ROTATION in index.html
+ROTATION = ["skyline", "lamplight"]
 SEND_AT = time(7, 30)
 UK = ZoneInfo("Europe/London")
 DAYS_AHEAD = 7
@@ -77,7 +79,8 @@ def authors(names: str) -> str:
 IC = 88  # icon size in the email
 # where each icon's artwork starts and ends (share of its height) – as on the homepage
 EDGES = {"nature": (.197, .857), "history": (.154, .855), "philosophy": (.172, .855), "places": (.115, .857),
-         "people": (.338, .857), "science": (.117, .857), "culture": (.324, .857), "skyline": (.215, .857)}
+         "people": (.338, .857), "science": (.117, .857), "culture": (.324, .857), "skyline": (.215, .857),
+         "lamplight": (.333, .821)}
 
 
 def step(icon, slug, first, kicker, title, meta, go, link) -> str:
@@ -105,17 +108,27 @@ def step(icon, slug, first, kicker, title, meta, go, link) -> str:
     )
 
 
+def puzzle_for(day: date) -> str:
+    return ROTATION[(number_for(day) - 1) % len(ROTATION)]
+
+
 def body_for(day: date) -> str:
     a = article_for(day)
-    play = f"{SITE}?utm_source=email"
+    puzzle = puzzle_for(day)
     rows = []
     if a:
         read = f"{SITE}articles/{a['slug']}/?utm_source=email"
         meta = (authors(a["author"]) + " · " if a.get("author") else "") + f"{a['read_mins']} min read"
         rows.append(step(f"{SITE}assets/icons/categories/{a['cat_slug']}-256.png", a["cat_slug"], True,
                          f"Today’s read · {a['category']}", a["title"], meta, "Read →", read))
-    rows.append(step(f"{SITE}assets/icons/games/skyline-256.png", "skyline", not a,
-                     "Today’s puzzle · Skyline", "Build today’s city", "No luck, just logic", "Play →", play))
+    if puzzle == "lamplight":
+        rows.append(step(f"{SITE}assets/icons/games/lamplight-256.png", "lamplight", not a,
+                         "Today’s puzzle · Lamplight", "Light today’s street", "No luck, just logic", "Play →",
+                         f"{SITE}lamplight/?utm_source=email"))
+    else:
+        rows.append(step(f"{SITE}assets/icons/games/skyline-256.png", "skyline", not a,
+                         "Today’s puzzle · Skyline", "Build today’s city", "No luck, just logic", "Play →",
+                         f"{SITE}?utm_source=email"))
     finish = "About ten minutes, then you’re done for today." if a else "About five minutes, then you’re done for today."
     rows.append(  # the finish point, as on the homepage
         f'<tr><td width="{IC}" align="center" valign="top" style="width:{IC}px;padding:0;">'
