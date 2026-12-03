@@ -129,6 +129,9 @@ def body_for(day: date) -> str:
     )
     return (
         "<!-- buttondown-editor-mode: fancy -->\n"
+        f'<div style="margin:6px 0 18px;line-height:0;font-size:0;"><a href="{SITE}?utm_source=email" style="text-decoration:none;">'
+        f'<img src="{SITE}assets/email/strivium-wordmark.png" width="113" height="40" alt="Strivium" '
+        f'style="display:block;width:113px;height:40px;border:0;margin:0;"></a></div>'
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
         f'style="width:100%;border-collapse:collapse;margin:8px 0 12px;">'
         + "".join(rows)
