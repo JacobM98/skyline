@@ -6,6 +6,11 @@ on:
     # each run keeps the next 7 days of 7:30am emails queued in Buttondown.
     # Buttondown does the actual sending, so a late or skipped run doesn't matter.
     - cron: "17 */6 * * *"
+  # and as soon as new articles are added, so their days' queued emails are updated
+  push:
+    branches: [main]
+    paths:
+      - "articles/index.json"
   workflow_dispatch:
     inputs:
       mode:
@@ -17,6 +22,10 @@ on:
           - send-today
           - test
           - dry-run
+      day:
+        description: "Day for a test email (YYYY-MM-DD, blank = today)"
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -38,6 +47,8 @@ jobs:
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'schedule' }}
+          DAY: ${{ inputs.day }}
+          TEST_TO: ${{ secrets.TEST_TO }}
         run: python .github/scripts/send_daily_email.py
 
       - name: Record how far ahead emails are queued
