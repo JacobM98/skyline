@@ -645,7 +645,7 @@ $('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip'
 $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 
 /* daily email sign-up (Buttondown) – set BD_USER to the Buttondown username to switch on */
-const BD_USER='skylinepuzzle';
+const BD_USER='strivium';
 /* the sign-up sits on the homepage, under today's steps; it isn't shown again once someone has signed up on this device */
 const mailSigned=!!load('skyline-mail-signed');
 if(BD_USER)$('bdForm').action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BD_USER);
