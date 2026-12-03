@@ -129,12 +129,11 @@ def body_for(day: date) -> str:
         rows.append(step(f"{SITE}assets/icons/games/skyline-256.png", "skyline", not a,
                          "Today’s puzzle · Skyline", "Build today’s city", "No luck, just logic", "Play →",
                          f"{SITE}?utm_source=email"))
-    finish = "About ten minutes, then you’re done for today." if a else "About five minutes, then you’re done for today."
     rows.append(  # the finish point, as on the homepage
         f'<tr><td width="{IC}" align="center" valign="top" style="width:{IC}px;padding:0;">'
         f'<div style="width:4px;height:6px;background-color:{LINE};margin:0 auto;font-size:0;line-height:0;"></div>'
         f'<div style="width:14px;height:14px;border:4px solid {LINE};border-radius:11px;margin:0 auto;font-size:0;line-height:0;"></div></td>'
-        f'<td valign="middle" style="padding:4px 0 0 16px;font-family:{FONT};font-size:14px;line-height:20px;font-weight:600;color:{SOFT};">{finish}</td></tr>'
+        f'<td style="padding:0;"></td></tr>'
     )
     return (
         "<!-- buttondown-editor-mode: fancy -->\n"
