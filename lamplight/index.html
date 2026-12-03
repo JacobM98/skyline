@@ -13,8 +13,8 @@
 <meta property="og:site_name" content="Strivium">
 <meta property="og:title" content="Can you light today’s street?">
 <meta property="og:description" content="No luck, just logic. A new street every night.">
-<meta property="og:url" content="https://jacobm98.github.io/skyline/lamplight/">
-<meta property="og:image" content="https://jacobm98.github.io/skyline/assets/icons/games/lamplight-512.png">
+<meta property="og:url" content="https://strivium.app/lamplight/">
+<meta property="og:image" content="https://strivium.app/assets/icons/games/lamplight-512.png">
 <meta property="og:image:alt" content="A lamp post lighting a small cobbled street at night">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -323,7 +323,7 @@ const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(
 const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};
 const status=h=>{$('status').innerHTML=h};
 const where=i=>'row '+(Math.floor(i/N)+1)+', column '+(i%N+1);
-const SITE='https://jacobm98.github.io/skyline/lamplight/';
+const SITE='https://strivium.app/lamplight/';
 const GEN=2;// generator version – bump when puzzle generation changes
 const cellHash=(i,s)=>((i*2654435761)^(s*40503))>>>0;
 

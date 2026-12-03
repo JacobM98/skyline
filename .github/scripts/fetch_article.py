@@ -10,7 +10,7 @@ import html, json, re, sys, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-UA = "Mozilla/5.0 (compatible; daily-article-republish; +https://jacobm98.github.io/skyline/)"
+UA = "Mozilla/5.0 (compatible; daily-article-republish; +https://strivium.app/)"
 
 failed = False
 def original_date(url):

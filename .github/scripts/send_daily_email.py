@@ -36,7 +36,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-SITE = "https://jacobm98.github.io/skyline/"
+SITE = "https://strivium.app/"
 LAUNCH = date(2026, 11, 29)  # Strivium No. 1
 # the daily puzzle alternates by number: odd Skyline, even Lamplight – keep in step with ROTATION in index.html
 ROTATION = ["skyline", "lamplight"]
