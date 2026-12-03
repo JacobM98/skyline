@@ -66,10 +66,7 @@ def article_for(day: date):
 
 
 def subject_for(day: date) -> str:
-    a = article_for(day)
-    if a:
-        return f"Today: {a['title']}"
-    return f"Skyline No. {number_for(day)} – can you build today’s city?"
+    return f"Strivium No. {number_for(day)}"
 
 
 def authors(names: str) -> str:
@@ -109,7 +106,6 @@ def step(icon, slug, first, kicker, title, meta, go, link) -> str:
 
 
 def body_for(day: date) -> str:
-    n = number_for(day)
     a = article_for(day)
     play = f"{SITE}?utm_source=email"
     rows = []
@@ -119,7 +115,7 @@ def body_for(day: date) -> str:
         rows.append(step(f"{SITE}assets/icons/categories/{a['cat_slug']}-256.png", a["cat_slug"], True,
                          f"Today’s read · {a['category']}", a["title"], meta, "Read →", read))
     rows.append(step(f"{SITE}assets/icons/games/skyline-256.png", "skyline", not a,
-                     "Today’s puzzle · Skyline", "Build today’s city", f"Skyline No. {n} · No luck, just logic", "Play →", play))
+                     "Today’s puzzle · Skyline", "Build today’s city", "No luck, just logic", "Play →", play))
     finish = "About ten minutes, then you’re done for today." if a else "About five minutes, then you’re done for today."
     rows.append(  # the finish point, as on the homepage
         f'<tr><td width="{IC}" align="center" valign="top" style="width:{IC}px;padding:0;">'
@@ -129,9 +125,6 @@ def body_for(day: date) -> str:
     )
     return (
         "<!-- buttondown-editor-mode: fancy -->\n"
-        f'<div style="margin:6px 0 18px;line-height:0;font-size:0;"><a href="{SITE}?utm_source=email" style="text-decoration:none;">'
-        f'<img src="{SITE}assets/email/strivium-wordmark.png" width="113" height="40" alt="Strivium" '
-        f'style="display:block;width:113px;height:40px;border:0;margin:0;"></a></div>'
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
         f'style="width:100%;border-collapse:collapse;margin:8px 0 12px;">'
         + "".join(rows)
