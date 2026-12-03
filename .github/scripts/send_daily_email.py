@@ -6,7 +6,7 @@ runs are best effort and can be late or skipped, so instead of sending at
 emails scheduled for 7:30am UK time. Buttondown then does the sending, so a
 missed GitHub run doesn't mean a missed email.
 
-Each email looks like the Today panel on the homepage: the day's article (from
+Each email follows the Today panel on the homepage: the day's article (from
 articles/index.json) and the day's puzzle. A day with no article yet gets a
 puzzle-only email; once the article is added, the next run rewrites that
 day's queued email to include it. email/queued.json records what was last
@@ -130,12 +130,9 @@ def body_for(day: date) -> str:
     return (
         "<!-- buttondown-editor-mode: fancy -->\n"
         f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
-        f'style="width:100%;border-collapse:separate;background-color:{PANEL};border:1px solid {LINE};border-radius:22px;">'
-        f'<tr><td style="padding:16px 14px 18px 10px;">'
-        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">'
+        f'style="width:100%;border-collapse:collapse;margin:8px 0 12px;">'
         + "".join(rows)
-        + "</table></td></tr></table>"
-        f'<div style="font-family:{FONT};font-size:13px;line-height:18px;color:{SOFT};margin:14px 0 4px;">See you tomorrow.</div>'
+        + "</table>"
     )
 
 
