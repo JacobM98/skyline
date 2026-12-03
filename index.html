@@ -714,7 +714,7 @@ function showHub(){
   $('game').hidden=true;$('hubTop').hidden=false;$('hub').classList.remove('away');
   document.title=HUB_TITLE;updateToday();scrollTo(0,0);
 }
-if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.333);pl.style.setProperty('--ib',.821);
+if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.203);pl.style.setProperty('--ib',.861);
   $('playIcon').src='assets/icons/games/lamplight-512.webp';$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
 $('play').addEventListener('click',e=>{track('play-card');if(todays==='lamplight')return;e.preventDefault();showGame(true)});
 $('backBtn').addEventListener('click',e=>{e.preventDefault();if(pushedPlay)history.back();else{history.replaceState(null,'',location.pathname+location.search);showHub()}});

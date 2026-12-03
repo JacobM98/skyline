@@ -8,7 +8,7 @@ Images used by the website, kept in one place so it's always clear what's live, 
 |---|---|---|
 | `icons/categories/` | The seven article category icons, ready for the web | Yes |
 | `icons/categories/drawn/` | The earlier hand-drawn SVG set, kept as a backup | No |
-| `icons/games/` | Puzzle icons (Skyline) for the homepage's "Today's puzzle" card, ready for the web | Yes |
+| `icons/games/` | Puzzle icons (Skyline, Lamplight) for the homepage's "Today's puzzle" card, ready for the web | Yes |
 | `photos/articles/` | Article photos, ready for the web | Yes |
 | `source/categories/` | Gemini's original renders, untouched | No – masters only |
 | `source/games/` | Gemini's original puzzle icon renders, untouched | No – masters only |
@@ -59,8 +59,9 @@ The homepage has a copy inlined in its header (with "Strivium" as hidden text fo
 | Game | Web files | Master |
 |---|---|---|
 | Skyline | `skyline-512` / `skyline-256` | `skyline-gemini.jpg` |
+| Lamplight | `lamplight-512` / `lamplight-256` | `lamplight-gemini.jpg` |
 
-Made to match the category set: same clay style, scale and baseline. Made in Gemini on 1 December 2026 from the share image (`og.png`) and the History icon as references. To redo one, save the master in `source/games/` and run:
+Made to match the category set: same clay style, scale and baseline. Skyline was made in Gemini on 1 December 2026 from the share image (`og.png`) and the History icon as references; Lamplight on 3 December 2026 in the same Gemini chat, from screenshots of the game plus the Skyline and History icons. To redo one, save the master in `source/games/` and run:
 `python3 assets/tools/process_category_icons.py assets/source/games assets/icons/games skyline`
 
 ## Where they came from
