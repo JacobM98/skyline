@@ -167,10 +167,11 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   html,body{overscroll-behavior:none}
   .back{margin:0 0 8px}.back .wordmark{height:38px}
   .tbtns{position:absolute;right:0;top:-2px}
-  .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:2px 10px}
+  .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:0 6px}
   .win{position:fixed;z-index:30}  /* the finish card covers the screen, so it never gets cut off by a short board */
-  .top h1{font-size:30px}
-  .topr .sub{font-size:13px}
+  .top h1{font:700 12px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}  /* Strivium is the title; the game is a small label, like the homepage's */
+  .top h1::after{content:" ·";letter-spacing:0}
+  .topr .sub{font-size:12px}
   .stats{display:none}
   .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;margin-top:8px}
   .stage{flex:1;min-height:200px}
