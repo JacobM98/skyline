@@ -167,6 +167,11 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   .pad button{min-height:54px;flex-direction:row;align-items:flex-end;justify-content:center;gap:7px;padding:9px 0 12px;font-size:24px}
   .pad i{zoom:.72}
 }
+/* feel like an app on phones: no blue flash or text selection on tap, no double-tap zoom on buttons, a small press instead */
+html{-webkit-tap-highlight-color:transparent}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .08s ease}
+button:active:not(:disabled){transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .today{--ic:180px;--pl:14px;--cg:26px;display:grid;grid-template-columns:minmax(0,1fr);margin:18px 0 6px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:28px}
 .today[hidden],.hub.away,.day[hidden],.top[hidden]{display:none}
