@@ -328,7 +328,7 @@ button:active:not(:disabled){transform:scale(.96)}
       <p class="status" id="status" aria-live="polite"></p>
       </div>
       <div class="foot">
-        <span class="fbtns"><button id="resetBtn">Clear board</button><button id="modeBtn">Practice city</button></span>
+        <span class="fbtns"><button id="resetBtn">Clear board</button><button id="modeBtn">Practice City</button></span>
       </div>
     </aside>
   </div>
@@ -531,11 +531,11 @@ function startPuzzle(m){
   undoStack=[];elapsed=0;runStart=0;hints=0;moves=0;solved=false;sel=12;$('win').classList.remove('on');
   for(let i=0;i<N*N;i++)setTower(i,0);
   if(m==='daily'){const s=load('skyline-day-'+key);if(s&&Array.isArray(s.grid)&&s.grid.length===N*N){grid=s.grid;notes=s.notes||notes;elapsed=s.elapsed||0;hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
-  $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice city · doesn’t count towards your streak';
-  $('modeBtn').textContent=m==='daily'?'Practice city':'Back to today’s city';
+  $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice City';
+  $('modeBtn').textContent=m==='daily'?'Practice City':'Today’s City';
   buildClues();
   sync(true);
-  status(solved?'':(grid.some((v,i)=>v&&P.givens[i]==null)?'Welcome back – your city is as you left it.':'Every tower counts as a move – think first, then build.'));
+  status('');  /* no opening message: it changed the tray's height, nudging the board, when switching cities */
   if(solved)showWin(false);
 }
 const isGiven=i=>P.givens[i]!=null;
@@ -580,7 +580,7 @@ function checkWin(){
 }
 function showWin(fresh){
   const rec=mode==='daily'?load('skyline-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
-  $('winTitle').textContent=mode==='daily'?'Skyline No. '+dayNo:'Practice city';
+  $('winTitle').textContent=mode==='daily'?'Skyline No. '+dayNo:'Practice City';
   $('winText').textContent=(m!=null?'Built in '+movesLine(m,minMoves()):'Built')+(h?', with '+h+' hint'+(h>1?'s':''):', with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextCityText()+'.':'');
   if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on');
   if(fresh)setView(false);
