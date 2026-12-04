@@ -248,7 +248,7 @@ button:active:not(:disabled){transform:scale(.96)}
       <p class="status" id="status" aria-live="polite"></p>
       </div>
       <div class="foot">
-        <span class="fbtns"><button id="modeBtn">Practice street</button></span>
+        <span class="fbtns"><button id="modeBtn">Practice Street</button></span>
       </div>
     </aside>
   </div>
@@ -504,12 +504,12 @@ function startPuzzle(m){
   st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;hints=0;moves=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
   if(m==='daily'){const s=load('lamplight-day-'+key);if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   cur=P.board.findIndex(isStreet);
-  $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice street · doesn’t count towards your streak';
-  $('modeBtn').textContent=m==='daily'?'Practice street':'Back to tonight’s street';
+  $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice Street';
+  $('modeBtn').textContent=m==='daily'?'Practice Street':'Tonight’s Street';
   buildWorld();settle=45;  /* a new street: draw it for its first ~¾ second, not once – some phones show the first frame of fresh textures half-finished */
   if(solved)for(const k in buildings)buildings[k].cascade=true;
   sync(true);
-  status(solved?'':(st.some(Boolean)?'Welcome back – your street is as you left it.':'Every lamp counts as a move – think first, then light.'));
+  status('');  /* no opening message: it changed the tray's height, nudging the board, when switching streets */
   if(solved)showWin(false);
 }
 function analyse(){
@@ -583,7 +583,7 @@ function checkWin(){
   setTimeout(()=>showWin(true),reduced?0:1700)}
 function showWin(){
   const rec=mode==='daily'?load('lamplight-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
-  $('winTitle').textContent=mode==='daily'?'Lamplight No. '+dayNo:'Practice street';
+  $('winTitle').textContent=mode==='daily'?'Lamplight No. '+dayNo:'Practice Street';
   $('winText').textContent=(m!=null?'Lit in '+movesLine(m,minMoves()):'Lit')+(h?', with '+h+' hint'+(h>1?'s':''):', with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextText()+'.':'');
   if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on')}
 function hint(){
