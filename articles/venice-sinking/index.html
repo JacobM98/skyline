@@ -279,6 +279,7 @@ function score(fresh){
   el.querySelector('b').textContent=n+' / '+qs.length;
   el.querySelector('span').textContent=['Worth another read.','A start – worth another read.','Nearly there.','Every answer stuck.'][n];
   el.classList.add('on');
+  try{localStorage.setItem('recall-score:'+KEY.split(':')[1],JSON.stringify({n,of:qs.length}))}catch(e){}
   if(fresh)track('recall-'+KEY.split(':')[1]+'-'+n);
 }
 qs.forEach((q,qi)=>{

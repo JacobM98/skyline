@@ -171,11 +171,16 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 .node{justify-self:center;position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--panel);border:4px solid var(--line);display:grid;place-items:center;transition:background-color .4s,border-color .4s}
 .node svg{width:16px;height:16px;opacity:0;transition:opacity .3s}
 .endt{font-size:15px;font-weight:600;color:var(--soft)}
+/* share the whole day – a quiet text button at the finish point, once something is done */
+.endw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:20px;row-gap:2px}
+.shareday{font:inherit;font-size:15px;font-weight:700;color:light-dark(#d93d1b,#ff7a5c);background:none;border:0;padding:6px 0;cursor:pointer;white-space:nowrap}
+.shareday:hover{text-decoration:underline;text-underline-offset:3px}
+.shareday[hidden]{display:none}
 .today.all .node{background:var(--coral);border-color:var(--coral);animation:tickIn .4s ease-out}
 .today.all .node svg{opacity:1}
 .today.all .endt{color:var(--ink)}
 @media (max-width:700px){.today{--ic:136px;--pl:10px;--cg:18px}.day{padding-right:20px;min-height:160px}.day img{margin:-8px 0}.day .t{font-size:20px;-webkit-line-clamp:4}}
-@media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day img{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * var(--it,.2) + 3px)}.day::after{top:calc(8px + var(--ic) * var(--ib,.85) - 3px)}.day .k{font-size:11px;letter-spacing:.08em;padding-right:30px}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.day .tick{top:10px;right:10px;padding:3px;font-size:0;gap:0}.day .tick svg{width:22px;height:22px}.endt{font-size:14px}}
+@media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day img{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * var(--it,.2) + 3px)}.day::after{top:calc(8px + var(--ic) * var(--ib,.85) - 3px)}.day .k{font-size:11px;letter-spacing:.08em;padding-right:30px}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.day .tick{top:10px;right:10px;padding:3px;font-size:0;gap:0}.day .tick svg{width:22px;height:22px}.endt{font-size:14px}.shareday{font-size:14px;padding:2px 0 0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .card a.linkb{display:inline-block;line-height:40px}
 /* daily email sign-up, under today's steps (frosted like the Today panel) */
@@ -199,7 +204,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   <div class="today" id="today" hidden>
     <a class="day" id="read" href="#"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img id="readIcon" alt="" width="180" height="180"><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span><span class="go" id="readGo">Read →</span><span class="sr" id="readSr"></span></a>
     <a class="day" id="play" href="#stage" style="--it:.215;--ib:.857"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img id="playIcon" src="assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k" id="playKicker">Today’s puzzle · Skyline</span><span class="t" id="playTitle">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
-    <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endt" id="endT"></span></div>
+    <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endw"><span class="endt" id="endT"></span><button type="button" class="shareday" id="shareDay" hidden>Share today’s Strivium</button></span></div>
   </div>
   <section class="signup" id="signup" aria-labelledby="signupTitle" hidden>
     <div id="mailForm">
@@ -562,6 +567,19 @@ async function shareResult(btn,label){
   try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}
   catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied – paste it anywhere':'Couldn’t copy'}
   setTimeout(()=>{btn.textContent=label},2400)}
+/* "Share today's Strivium": the whole day in a few spoiler-free lines – what you read, how the questions went, how you solved the puzzle */
+function dayText(){
+  const lines=['Strivium No. '+dayNo];
+  if(todayArt&&readDone()){const sc=load('recall-score:'+todayArt.slug);
+    lines.push('📖 Read today’s '+todayArt.category.toLowerCase()+' piece'+(sc&&sc.of?' · '+sc.n+'/'+sc.of+' on the questions':''))}
+  if(puzzleDone()){const lamp=todays==='lamplight',rec=load((lamp?'lamplight':'skyline')+'-time-'+key)||{},st=streak();
+    lines.push((lamp?'🌃 Lamplight · lit':'🏙️ Skyline · built')+(rec.moves!=null?' in '+movesLine(rec.moves,rec.min||rec.moves):'')+(st>1?' · '+st+'-day streak':''))}
+  return lines.join('\n')+'\n'+SITE}
+$('shareDay').onclick=async()=>{const btn=$('shareDay'),label='Share today’s Strivium',txt=dayText();track('shared-day');
+  try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}
+  catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied – paste it anywhere':'Couldn’t copy'}
+  setTimeout(()=>{btn.textContent=label},2400)};
 $('copyBtn').onclick=()=>shareResult($('copyBtn'),'Share result');
 $('statsShare').onclick=()=>shareResult($('statsShare'),$('statsShare').dataset.label||'Share');
 function nextCityText(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const mins=Math.max(1,Math.round((m-n)/60000));const h=Math.floor(mins/60),mm=mins%60;return 'Next city in '+(h?h+' h ':'')+mm+' min'}
@@ -701,6 +719,7 @@ function updateToday(){
   $('playGo').textContent=pd?(lamp?'See your street →':'See your city →'):started?'Carry on →':'Play →';
   const t=$('today'),total=todayArt?2:1,n=(todayArt&&rd?1:0)+(pd?1:0),all=n===total;
   t.classList.toggle('r-done',!!todayArt&&rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',all);
+  $('shareDay').hidden=!n;
   $('endT').textContent=all?'You’re done for today. See you tomorrow.':n?'1 of '+total+' done – one to go':'0 of '+total+' done';
 }
 /* the game stays hidden until the player picks it (or arrives from the article, the email, or there's no article today) */
