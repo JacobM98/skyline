@@ -70,9 +70,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #notesBtn[aria-pressed=true]{background:var(--coral);color:#fff}
 .status{min-height:3.1em;margin:0;font-size:15px}
 .status strong{color:var(--coral)}
-.rules{margin:0;padding-left:1.1em;color:var(--soft);font-size:15px}
-.rules li{margin:2px 0}
-.rules b{color:var(--ink)}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft)}
 .foot button{font-size:14px;min-height:40px}
 .fbtns{display:flex;gap:8px;flex-wrap:wrap}
@@ -271,11 +268,6 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
         <button id="hintBtn">Hint</button>
       </div>
       <p class="status" id="status" aria-live="polite"></p>
-      <ol class="rules">
-        <li>Build a tower of <b>1 to 5 storeys</b> on every plot.</li>
-        <li>Each row and column has <b>one of each height</b>.</li>
-        <li>A number on the kerb says <b>how many towers you can see</b> looking in from there – taller towers hide shorter ones behind them.</li>
-      </ol>
       <div class="foot">
         <span>A new city every day at midnight · <button class="linkb small" id="privBtn">Privacy</button></span>
         <span class="fbtns"><button id="resetBtn">Clear board</button><button id="modeBtn">Practice city</button></span>
@@ -485,7 +477,7 @@ function startPuzzle(m){
   $('modeBtn').textContent=m==='daily'?'Practice city':'Back to today’s city';
   buildClues();
   sync(true);
-  status(solved?'You’ve already built today’s skyline. A new city arrives at midnight.':(grid.some((v,i)=>v&&P.givens[i]==null)?'Welcome back – your city is as you left it.':'Pick a plot to start. Every tower you build or clear counts as a move – think first, then build.'));
+  status(solved?'You’ve already built today’s skyline. A new city arrives at midnight.':(grid.some((v,i)=>v&&P.givens[i]==null)?'Welcome back – your city is as you left it.':'Every tower counts as a move – think first, then build.'));
   if(solved)showWin(false);
 }
 const isGiven=i=>P.givens[i]!=null;

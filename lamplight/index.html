@@ -73,9 +73,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .status{min-height:3.1em;margin:0;font-size:15px}
 .status strong{color:var(--amber)}
 .status em{font-style:normal;color:var(--coral);font-weight:700}
-.rules{margin:0;padding-left:1.1em;color:var(--soft);font-size:15px}
-.rules li{margin:2px 0}
-.rules b{color:var(--ink)}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft)}
 .foot button{font-size:14px;min-height:40px}
 .fbtns{display:flex;gap:8px;flex-wrap:wrap}
@@ -184,11 +181,6 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
         <button id="resetBtn">Clear all</button>
       </div>
       <p class="status" id="status" aria-live="polite"></p>
-      <ol class="rules">
-        <li>Place lamps so <b>every street is lit</b>. A lamp shines along its row and column until a building blocks it.</li>
-        <li><b>No lamp may shine on another lamp.</b></li>
-        <li>A number on a roof says <b>how many lamps stand right beside it</b> – above, below, left or right, never diagonally.</li>
-      </ol>
       <div class="foot">
         <span>A new street every night at midnight · <button class="linkb small" id="privBtn">Privacy</button></span>
         <span class="fbtns"><button id="modeBtn">Practice street</button></span>
@@ -446,7 +438,7 @@ function startPuzzle(m){
   buildWorld();
   if(solved)for(const k in buildings)buildings[k].cascade=true;
   sync(true);
-  status(solved?'You’ve already lit tonight’s street. A new one arrives at midnight.':(st.some(Boolean)?'Welcome back – your street is as you left it.':'Tap a street to place a lamp. Every lamp you place or take away counts as a move – think first, then light.'));
+  status(solved?'You’ve already lit tonight’s street. A new one arrives at midnight.':(st.some(Boolean)?'Welcome back – your street is as you left it.':'Every lamp counts as a move – think first, then light.'));
   if(solved)showWin(false);
 }
 function analyse(){
