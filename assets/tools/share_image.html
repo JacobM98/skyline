@@ -1,0 +1,38 @@
+<!-- Strivium share image (og.png). Open in Chrome and screenshot at 1200x630, e.g.:
+     google-chrome --headless=new --hide-scrollbars --virtual-time-budget=4000 --window-size=1200,630 --screenshot=og.png assets/tools/share_image.html
+     The contours use the homepage drawing code with a fixed seed (3), so the image comes out the same every time. -->
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fff}
+canvas{position:absolute;inset:0}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 560px 250px at 50% 47%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.85) 45%,rgba(255,255,255,0) 100%)}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#221a20;font-family:Figtree,sans-serif}
+.wm{height:150px;width:auto;color:#221a20;margin-top:-20px}
+.t{font-size:40px;font-weight:500;margin-top:34px;letter-spacing:-.2px}
+.u{position:absolute;bottom:38px;left:0;right:0;text-align:center;font:600 22px Figtree,sans-serif;color:#ff5a36;letter-spacing:.5px}
+</style></head><body><canvas id="cv" width="2400" height="1260" style="width:1200px;height:630px"></canvas><div class="glow"></div>
+<div class="c"><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" role="img" aria-label="Strivium"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><div class="t">Ten minutes of real thinking, every day.</div></div><div class="u">strivium.app</div>
+<script>
+function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mul(3);
+const P=new Uint8Array(512);{const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.floor(R()*(i+1));[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)P[i]=p[i&255]}
+const fade=t=>t*t*t*(t*(t*6-15)+10),lerp=(a,b,t)=>a+t*(b-a);
+const grad=(h,x,y,z)=>{h&=15;const u=h<8?x:y,v=h<4?y:(h===12||h===14?x:z);return((h&1)?-u:u)+((h&2)?-v:v)};
+function noise(x,y,z){const X=Math.floor(x)&255,Y=Math.floor(y)&255,Z=Math.floor(z)&255;x-=Math.floor(x);y-=Math.floor(y);z-=Math.floor(z);
+  const u=fade(x),v=fade(y),w=fade(z),A=P[X]+Y,AA=P[A]+Z,AB=P[A+1]+Z,B=P[X+1]+Y,BA=P[B]+Z,BB=P[B+1]+Z;
+  return lerp(lerp(lerp(grad(P[AA],x,y,z),grad(P[BA],x-1,y,z),u),lerp(grad(P[AB],x,y-1,z),grad(P[BB],x-1,y-1,z),u),v),
+              lerp(lerp(grad(P[AA+1],x,y,z-1),grad(P[BA+1],x-1,y,z-1),u),lerp(grad(P[AB+1],x,y-1,z-1),grad(P[BB+1],x-1,y-1,z-1),u),v),w)}
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.setTransform(2,0,0,2,0,0);
+const W=1200,H=630,CELL=5,LEVELS=[-.42,-.28,-.14,0,.14,.28,.42],HI=3,t=3*.37;
+const cols=Math.ceil(W/CELL)+1,rows=Math.ceil(H/CELL)+1,f=new Float32Array(cols*rows);
+for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=i*CELL,y=j*CELL;f[j*cols+i]=noise(x*.0021,y*.0026,t)+.3*noise(x*.006,y*.007,t*1.5+7)}
+LEVELS.forEach((lv,L)=>{ctx.beginPath();
+ for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const a=f[j*cols+i],b=f[j*cols+i+1],c=f[(j+1)*cols+i+1],d=f[(j+1)*cols+i];
+  const k=(a>lv?8:0)|(b>lv?4:0)|(c>lv?2:0)|(d>lv?1:0);if(k===0||k===15)continue;
+  const x=i*CELL,y=j*CELL,e=(p,q)=>(lv-p)/(q-p),T=[x+CELL*e(a,b),y],Rr=[x+CELL,y+CELL*e(b,c)],B=[x+CELL*e(d,c),y+CELL],Lf=[x,y+CELL*e(a,d)];
+  const seg=(p,q)=>{ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1])};
+  switch(k){case 1:case 14:seg(Lf,B);break;case 2:case 13:seg(B,Rr);break;case 3:case 12:seg(Lf,Rr);break;case 4:case 11:seg(T,Rr);break;
+   case 5:seg(Lf,T);seg(B,Rr);break;case 6:case 9:seg(T,B);break;case 7:case 8:seg(Lf,T);break;case 10:seg(T,Rr);seg(Lf,B);break}}
+ ctx.strokeStyle=L===HI?'rgba(255,90,54,.55)':'rgba(34,26,32,.13)';ctx.lineWidth=L===HI?1.6:1.2;ctx.stroke()});
+</script></body></html>

@@ -16,7 +16,7 @@ Images used by the website, kept in one place so it's always clear what's live, 
 | `brand/` | The Strivium wordmark (SVG) | Yes – inlined in the homepage header |
 | `tools/` | Scripts that turn the masters into web files | No |
 
-The favicon, home-screen icon and share image (`favicon.svg`, `apple-touch-icon.png`, `og.png`) stay in the site root, where browsers and link previews expect them.
+The favicon, home-screen icon and share image (`favicon.svg`, `apple-touch-icon.png`, `og.png`) stay in the site root, where browsers and link previews expect them. The share image is drawn by `tools/share_image.html` (instructions at its top).
 
 ## Naming
 
@@ -61,7 +61,7 @@ The homepage has a copy inlined in its header (with "Strivium" as hidden text fo
 | Skyline | `skyline-512` / `skyline-256` | `skyline-gemini.jpg` |
 | Lamplight | `lamplight-512` / `lamplight-256` | `lamplight-gemini.jpg` |
 
-Made to match the category set: same clay style, scale and baseline. Skyline was made in Gemini on 1 December 2026 from the share image (`og.png`) and the History icon as references; Lamplight on 3 December 2026 in the same Gemini chat, from screenshots of the game plus the Skyline and History icons. To redo one, save the master in `source/games/` and run:
+Made to match the category set: same clay style, scale and baseline. Skyline was made in Gemini on 1 December 2026 from the old Skyline share image (now `source/games/skyline-share-image.png`) and the History icon as references; Lamplight on 3 December 2026 in the same Gemini chat, from screenshots of the game plus the Skyline and History icons. To redo one, save the master in `source/games/` and run:
 `python3 assets/tools/process_category_icons.py assets/source/games assets/icons/games skyline`
 
 ## Where they came from
