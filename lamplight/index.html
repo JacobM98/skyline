@@ -65,7 +65,7 @@ button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border:0;borde
 button:hover{filter:brightness(1.12)}
 button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 button:disabled{opacity:.4;cursor:not-allowed}
-.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tools button{min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px}
 .tools svg{width:26px;height:26px;flex:none}
@@ -149,7 +149,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
     padding:12px max(14px,calc((100vw - 560px)/2)) calc(12px + env(safe-area-inset-bottom));
     background:var(--panel);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
   .tray .label{display:none}
-  .tray .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tray .row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tray .row button{min-height:44px;font-size:15px}
   .tray .status{order:-1;min-height:0;font-size:14px;line-height:1.35;color:var(--soft);text-align:center}
   .tray .status:empty{display:none}
@@ -246,12 +246,11 @@ button:active:not(:disabled){transform:scale(.96)}
       <div class="row">
         <button id="undoBtn">Undo</button>
         <button id="hintBtn">Hint</button>
-        <button id="resetBtn">Clear all</button>
       </div>
       <p class="status" id="status" aria-live="polite"></p>
       </div>
       <div class="foot">
-        <span class="fbtns"><button id="modeBtn">Practice Street</button></span>
+        <span class="fbtns"><button id="resetBtn">Clear board</button><button id="modeBtn">Practice Street</button></span>
       </div>
     </aside>
   </div>
