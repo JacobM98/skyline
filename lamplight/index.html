@@ -447,7 +447,7 @@ function frameCam(){const tn=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),ha
   const needW=(half+0.25)/(tn*camera.aspect),needH=(half*Math.sin(ELEV)+0.6)/tn;radius=Math.max(needW,needH)*1.04+half*Math.cos(ELEV)*0.5;
   camera.position.set(target.x,target.y+radius*Math.sin(ELEV),target.z+radius*Math.cos(ELEV));camera.lookAt(target);camera.updateProjectionMatrix();dirty=true}
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;frameCam()}
-let dirty=true;new ResizeObserver(resize).observe(stage);
+let dirty=true,settle=0;new ResizeObserver(resize).observe(stage);
 
 /* ---------- game state ---------- */
 /* Moves: every lamp placed or taken away counts; dark marks, undo and hints don't. Fewest possible = one per lamp in the answer.
@@ -471,7 +471,7 @@ function startPuzzle(m){
   cur=P.board.findIndex(isStreet);
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice street · doesn’t count towards your streak';
   $('modeBtn').textContent=m==='daily'?'Practice street':'Back to tonight’s street';
-  buildWorld();
+  buildWorld();settle=45;  /* a new street: draw it for its first ~¾ second, not once – some phones show the first frame of fresh textures half-finished */
   if(solved)for(const k in buildings)buildings[k].cascade=true;
   sync(true);
   status(solved?'':(st.some(Boolean)?'Welcome back – your street is as you left it.':'Every lamp counts as a move – think first, then light.'));
@@ -576,6 +576,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(64,t-last);last=t
   for(const p of pool){if(Math.abs(p.light.intensity-p.target)>0.005){p.light.intensity+=(p.target-p.light.intensity)*Math.min(1,dt/120);anim=true}}
   if(cascadeAt){let pending=false;for(const k in buildings){const b=buildings[k];if(b.cascade)continue;if(t>=b.casAt){b.cascade=true;b.key='';pending=true}else pending=true}
     if(pending){for(const k in buildings){const b=buildings[k];const kk=b.lit+b.state+b.cascade;if(kk!==b.key){b.key=kk;drawFront(b)}}anim=true}else cascadeAt=0}
+  if(settle>0){settle--;anim=true}
   if(anim)dirty=true;
   if(dirty){renderer.render(scene,camera);dirty=false}
   if(t-lastTick>250){lastTick=t;$('sMoves').textContent=moves}}
