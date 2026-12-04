@@ -323,15 +323,15 @@ button:active:not(:disabled){transform:scale(.96)}
         <div class="pad" id="pad"></div>
       </div>
       <div class="row">
-        <button id="clearBtn">Clear</button>
-        <button id="notesBtn" aria-pressed="false">Notes</button>
         <button id="undoBtn">Undo</button>
         <button id="hintBtn">Hint</button>
+        <button id="resetBtn">Clear all</button>
+        <button id="notesBtn" aria-pressed="false">Notes</button>
       </div>
       <p class="status" id="status" aria-live="polite"></p>
       </div>
       <div class="foot">
-        <span class="fbtns"><button id="resetBtn">Clear board</button><button id="modeBtn">Practice City</button></span>
+        <span class="fbtns"><button id="modeBtn">Practice City</button></span>
       </div>
     </aside>
   </div>
@@ -557,7 +557,7 @@ function sync(fresh){
   for(const sp of clueSprites){const s=sp.userData.s;sp.material.map=badge(P.clues[s],clueState(s))}
   const h=grid[sel]?grid[sel]*STOREY:0;frame.position.set(sel%N-2,0.08+h,Math.floor(sel/N)-2);frame.visible=!solved;
   $('sHints').textContent=hints;$('sStreak').textContent=streak();
-  $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]);$('hintBtn').disabled=solved;$('clearBtn').disabled=solved;
+  $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]);$('hintBtn').disabled=solved;
   if(mode==='daily'){save('skyline-day-'+key,{grid,notes,elapsed:total(),hints,moves,solved});if(typeof updateToday==='function')updateToday()}
   return cl;
 }
@@ -606,7 +606,6 @@ function undo(){if(!undoStack.length||solved)return;const s=undoStack.pop();grid
 /* ---------- controls ---------- */
 $('pad').innerHTML=[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-label="${v} storey${v>1?'s':''}"><i style="--c:${FAC[v]};height:${6+v*8}px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"></i>${v}</button>`).join('');
 $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)place(+b.dataset.v)});
-$('clearBtn').onclick=()=>place(0);
 $('resetBtn').onclick=()=>{if(solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]))return;snapshot();grid=grid.map((v,k)=>isGiven(k)?v:0);notes=notes.map(()=>0);sync();status('Board cleared – press <strong>Undo</strong> if you want it back.')};
 $('undoBtn').onclick=undo;$('hintBtn').onclick=hint;
 const setNotes=on=>{notesMode=on;$('notesBtn').setAttribute('aria-pressed',on);$('pad').classList.toggle('notes',on);$('padLabel').textContent=on?'Pencil in possible heights':'Build a tower – or press 1 to 5'};
