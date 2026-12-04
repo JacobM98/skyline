@@ -186,6 +186,9 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 }
 @media(max-width:860px){
   body:has(#game:not([hidden])) .band{display:flex;flex-direction:column;height:calc(100svh - var(--trayh,236px) + 16px);padding-top:16px;padding-bottom:10px}
+  /* messages (hints, mistakes) float just above the tray for a few seconds instead of taking a line in it, so the board never moves */
+  .tray .status{position:absolute;left:14px;right:14px;bottom:calc(100% + 8px);order:0;margin:0;padding:8px 12px;border-radius:12px;
+    background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);color:var(--ink);pointer-events:none}
   #game:not([hidden]){position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 }
 /* feel like an app on phones: no blue flash or text selection on tap, no double-tap zoom on buttons, a small press instead */
@@ -292,8 +295,8 @@ button:active:not(:disabled){transform:scale(.96)}
     <div class="stage" id="stage">
       <div class="sun"></div>
       <div class="views">
-        <button id="cityView" aria-pressed="true">City</button>
-        <button id="topView" aria-pressed="false">Top</button>
+        <button id="cityView" aria-pressed="false">City</button>
+        <button id="topView" aria-pressed="true">Top</button>
       </div>
       <div class="win" id="win" role="dialog" aria-live="polite">
         <div class="card">
@@ -431,7 +434,8 @@ const todays=ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.lengt
 let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
 const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(e){return null}};
 const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};
-const status=h=>{$('status').innerHTML=h};
+let statusT=0;const phoneTray=matchMedia('(max-width:860px)');
+const status=h=>{$('status').innerHTML=h;clearTimeout(statusT);if(h&&phoneTray.matches)statusT=setTimeout(()=>{$('status').innerHTML=''},4500)};  /* on phones messages fade after a few seconds */
 const where=i=>'row '+(Math.floor(i/N)+1)+', column '+(i%N+1);
 
 /* ---------- three.js scene ---------- */
@@ -503,7 +507,7 @@ function buildClues(){for(const sp of clueSprites)scene.remove(sp);clueSprites=[
   P.clues.forEach((n,s)=>{if(!n)return;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:badge(n,'open'),depthTest:false}));const[x,z]=slotPos(s);sp.position.set(x,0.42,z);sp.scale.set(0.62,0.62,1);sp.renderOrder=5;sp.userData.s=s;scene.add(sp);clueSprites.push(sp)})}
 
 /* camera */
-let theta=0.55,phi=0.98,radius=14,fov=34,camAnim=null;
+let theta=0,phi=0.02,radius=14,fov=14,camAnim=null;
 const target=new THREE.Vector3(0,0.7,0);
 function placeCam(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target)}
 function frameCam(){camera.fov=fov;const tn=Math.tan(THREE.MathUtils.degToRad(fov/2));radius=Math.max(4.9/tn,5.4/(tn*Math.max(camera.aspect,0.5)));camera.updateProjectionMatrix();placeCam()}
@@ -564,11 +568,11 @@ function place(v,asNote){
   if(isGiven(i)){status('That tower came with the plot – it can’t be changed.');return}
   if((notesMode||asNote)&&v){if(grid[i]){status('Clear the tower first to add notes here.');return}snapshot();notes[i]^=1<<v;startClock();sync();return}
   snapshot();startClock();
-  if(!v||grid[i]===v){if(grid[i])moves++;grid[i]=0;sync();status('Cleared '+where(i)+'.');return}
+  if(!v||grid[i]===v){if(grid[i])moves++;grid[i]=0;sync();status('');return}
   moves++;grid[i]=v;notes[i]=0;const r=Math.floor(i/N),c=i%N;for(let k=0;k<N;k++){notes[r*N+k]&=~(1<<v);notes[k*N+c]&=~(1<<v)}
   const cl=sync();
   if(cl[i])status('Two <strong>'+v+'s</strong> in the same row or column – they’re shown in red.');
-  else{const bad=clueSprites.filter(sp=>clueState(sp.userData.s)==='bad').length;status(bad?'<strong>'+bad+' kerb clue'+(bad>1?'s':'')+'</strong> can’t be right yet – look for red numbers.':'Built a '+v+'-storey tower at '+where(i)+'.')}
+  else{const bad=clueSprites.filter(sp=>clueState(sp.userData.s)==='bad').length;status(bad?'<strong>'+bad+' kerb clue'+(bad>1?'s':'')+'</strong> can’t be right yet – look for red numbers.':'')}
   checkWin();
 }
 function checkWin(){
@@ -597,7 +601,7 @@ function hint(){
   if(i==null||i<0)return;
   snapshot();startClock();hints++;sel=i;grid[i]=P.sol[i];notes[i]=0;sync();status(msg);checkWin();
 }
-function undo(){if(!undoStack.length||solved)return;const s=undoStack.pop();grid=s.grid;notes=s.notes;sync();status('Undone.')}
+function undo(){if(!undoStack.length||solved)return;const s=undoStack.pop();grid=s.grid;notes=s.notes;sync();status('')}
 
 /* ---------- controls ---------- */
 $('pad').innerHTML=[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-label="${v} storey${v>1?'s':''}"><i style="--c:${FAC[v]};height:${6+v*8}px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"></i>${v}</button>`).join('');

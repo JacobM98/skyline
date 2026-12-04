@@ -181,6 +181,9 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 @media(max-width:860px){
   .band{position:relative;display:flex;flex-direction:column;height:calc(100svh - var(--trayh,236px) + 16px);padding-top:16px;padding-bottom:10px}
   .tbtns{top:14px;right:max(5vw,16px)}
+  /* messages (hints, mistakes) float just above the tray for a few seconds instead of taking a line in it, so the board never moves */
+  .tray .status{position:absolute;left:14px;right:14px;bottom:calc(100% + 8px);order:0;margin:0;padding:8px 12px;border-radius:12px;
+    background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);color:var(--ink);pointer-events:none}
   .meter{order:-1;display:flex;align-items:center;gap:10px}
   .meter .mtop{order:2;margin:0}.meter .mtop span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .meter .mtop b{font-size:17px}.meter .bar{flex:1;height:8px}
@@ -384,7 +387,8 @@ const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getD
 let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
 const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(e){return null}};
 const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};
-const status=h=>{$('status').innerHTML=h};
+let statusT=0;const phoneTray=matchMedia('(max-width:860px)');
+const status=h=>{$('status').innerHTML=h;clearTimeout(statusT);if(h&&phoneTray.matches)statusT=setTimeout(()=>{$('status').innerHTML=''},4500)};  /* on phones messages fade after a few seconds */
 const where=i=>'row '+(Math.floor(i/N)+1)+', column '+(i%N+1);
 const SITE='https://strivium.app/lamplight/';
 const GEN=2;// generator version – bump when puzzle generation changes
@@ -567,8 +571,8 @@ function act(i,how){
     if(A.bad[i])status('<em>Two lamps are shining on each other</em> – they’re shown in red. Only one can stay.');
     else{const over=geo.adj[i].find(j=>A.nums[j]&&A.nums[j].state==='bad');
       if(over!=null)status('<em>The '+P.board[over]+' at '+where(over)+' has too many lamps beside it.</em>');
-      else status(A.dark?'<strong>'+A.dark+'</strong> street'+(A.dark===1?'':'s')+' still dark.':'')}}
-  else if(v===2)status('Marked '+where(i)+' – no lamp goes there.');
+      else status('')}}
+  else if(v===2)status('');
   else status('Cleared '+where(i)+'.');
   checkWin()}
 function checkWin(){
@@ -598,7 +602,7 @@ function hint(){
       i=pool2[Math.floor(Math.random()*pool2.length)];if(i==null)return;msg='Look at '+where(i)+': it has to hold a <strong>lamp</strong>.'}
     snapshot();st[i]=1}
   startClock();hints++;cur=i;sync(false,i);status(msg);checkWin()}
-function undo(){if(!undoStack.length||solved)return;st=undoStack.pop();sync();status('Undone.')}
+function undo(){if(!undoStack.length||solved)return;st=undoStack.pop();sync();status('')}
 
 /* ---------- animation ---------- */
 let last=performance.now();
