@@ -384,8 +384,6 @@ const cobble=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#6d6f80';g.fillRect(0,0,w,
   g.strokeStyle='rgba(20,20,40,.5)';g.lineWidth=6;g.strokeRect(0,0,w,h)});
 const glowTex=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,240,200,1)');gr.addColorStop(.18,'rgba(255,200,120,.75)');gr.addColorStop(.5,'rgba(255,160,70,.18)');gr.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)});
 const markTex=canvasTex(128,128,(g)=>{g.lineCap='round';const x=()=>{g.beginPath();g.moveTo(32,32);g.lineTo(96,96);g.moveTo(96,32);g.lineTo(32,96);g.stroke()};g.strokeStyle='rgba(12,14,32,.85)';g.lineWidth=26;x();g.strokeStyle='#e4e8ff';g.lineWidth=13;x()});
-/* the cobbles are the most minified texture on a phone: give them the GPU's sharpest filtering, the same on every cell */
-cobble.anisotropy=renderer.capabilities.getMaxAnisotropy();
 const UNLIT=lin('#4a5277'),LIT=lin('#ffd49a'),EM_LIT=lin('#b8641c'),BADLIT=lin('#ff8f73');
 const world=new THREE.Group();scene.add(world);
 let cells=[],buildings={},lampObjs={},markObjs={};
@@ -413,8 +411,7 @@ function buildWorld(){
   cells=[];buildings={};lampObjs={};markObjs={};pool.forEach(p=>{p.light.intensity=0;p.owner=-1});
   for(let i=0;i<N*N;i++){const x=i%N-(N-1)/2,z=Math.floor(i/N)-(N-1)/2,v=P.board[i];
     if(isStreet(v)){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.98,0.98),new THREE.MeshStandardMaterial({map:cobble,color:UNLIT.clone(),emissive:new THREE.Color(0),roughness:0.88}));
-      m.rotation.x=-Math.PI/2;m.rotation.z=(cellHash(i,3)%2)*Math.PI;  /* turn some cells half round for variety, never a quarter: rows must run the same way on every cell, or phones filter them differently and the cobbles look patchy */
-      m.position.set(x,0.006,z);m.receiveShadow=true;world.add(m);cells[i]={mesh:m,L:0,T:0,at:0,bad:0};continue}
+      m.rotation.x=-Math.PI/2;m.rotation.z=(cellHash(i,3)%4)*Math.PI/2;m.position.set(x,0.006,z);m.receiveShadow=true;world.add(m);cells[i]={mesh:m,L:0,T:0,at:0,bad:0};continue}
     const hv=cellHash(i,P.board.length+dayNo),h=0.42+(hv%1000)/1000*0.26;
     const fc=document.createElement('canvas');fc.width=128;fc.height=Math.max(40,Math.round(128*h/0.94));const ft=new THREE.CanvasTexture(fc);ft.encoding=THREE.sRGBEncoding;ft.anisotropy=4;
     const rc=document.createElement('canvas');rc.width=rc.height=128;const rt=new THREE.CanvasTexture(rc);rt.encoding=THREE.sRGBEncoding;rt.anisotropy=4;
@@ -450,7 +447,7 @@ function frameCam(){const tn=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),ha
   const needW=(half+0.25)/(tn*camera.aspect),needH=(half*Math.sin(ELEV)+0.6)/tn;radius=Math.max(needW,needH)*1.04+half*Math.cos(ELEV)*0.5;
   camera.position.set(target.x,target.y+radius*Math.sin(ELEV),target.z+radius*Math.cos(ELEV));camera.lookAt(target);camera.updateProjectionMatrix();dirty=true}
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;frameCam()}
-let dirty=true;new ResizeObserver(resize).observe(stage);
+let dirty=true,settle=0;new ResizeObserver(resize).observe(stage);
 
 /* ---------- game state ---------- */
 /* Moves: every lamp placed or taken away counts; dark marks, undo and hints don't. Fewest possible = one per lamp in the answer.
@@ -474,7 +471,7 @@ function startPuzzle(m){
   cur=P.board.findIndex(isStreet);
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice street · doesn’t count towards your streak';
   $('modeBtn').textContent=m==='daily'?'Practice street':'Back to tonight’s street';
-  buildWorld();
+  buildWorld();settle=45;  /* a new street: draw it for its first ~¾ second, not once – some phones show the first frame of fresh textures half-finished */
   if(solved)for(const k in buildings)buildings[k].cascade=true;
   sync(true);
   status(solved?'':(st.some(Boolean)?'Welcome back – your street is as you left it.':'Every lamp counts as a move – think first, then light.'));
@@ -579,6 +576,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(64,t-last);last=t
   for(const p of pool){if(Math.abs(p.light.intensity-p.target)>0.005){p.light.intensity+=(p.target-p.light.intensity)*Math.min(1,dt/120);anim=true}}
   if(cascadeAt){let pending=false;for(const k in buildings){const b=buildings[k];if(b.cascade)continue;if(t>=b.casAt){b.cascade=true;b.key='';pending=true}else pending=true}
     if(pending){for(const k in buildings){const b=buildings[k];const kk=b.lit+b.state+b.cascade;if(kk!==b.key){b.key=kk;drawFront(b)}}anim=true}else cascadeAt=0}
+  if(settle>0){settle--;anim=true}
   if(anim)dirty=true;
   if(dirty){renderer.render(scene,camera);dirty=false}
   if(t-lastTick>250){lastTick=t;$('sMoves').textContent=moves}}
