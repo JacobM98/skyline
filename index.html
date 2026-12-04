@@ -52,7 +52,6 @@ h1{font:800 clamp(40px,5.4vw,52px)/1 'Big Shoulders Display',Impact,sans-serif;m
 .views{position:absolute;right:12px;top:12px;display:flex;gap:6px;z-index:2}
 .views button{background:rgba(255,250,244,.85);color:#221a20;min-height:40px;font-size:15px}
 .views button[aria-pressed=true]{background:#221a20;color:#fff4ea}
-.tip{position:absolute;left:16px;bottom:12px;right:16px;margin:0;font-size:13px;color:#5d4148;pointer-events:none}
 .panel{display:flex;flex-direction:column;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stat b{display:block;font:700 clamp(28px,3.2vw,34px)/1.05 'Big Shoulders Display',Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -162,7 +161,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   .tray .status{order:-1;min-height:0;font-size:14px;line-height:1.35;color:var(--soft);text-align:center}
   .tray .status:empty{display:none}
   .stage{min-height:max(300px,min(118vw,calc(100svh - 400px)))}
-  body:has(#game:not([hidden])) .sitefoot,body:has(#game:not([hidden])) main{padding-bottom:var(--trayh,220px)}
+  body:has(#game:not([hidden])) .sitefoot{padding-bottom:var(--trayh,220px)}
 }
 @media(max-width:860px){
   .pad button{min-height:54px;flex-direction:row;align-items:flex-end;justify-content:center;gap:7px;padding:9px 0 12px;font-size:24px}
@@ -270,7 +269,6 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
         <button id="cityView" aria-pressed="true">City</button>
         <button id="topView" aria-pressed="false">Top</button>
       </div>
-      <p class="tip">Tap a plot, then pick a height · drag to walk round the block</p>
       <div class="win" id="win" role="dialog" aria-live="polite">
         <div class="card">
           <h2 id="winTitle">Skyline complete</h2>
@@ -304,7 +302,6 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
       <p class="status" id="status" aria-live="polite"></p>
       </div>
       <div class="foot">
-        <span>A new city every day at midnight · <button class="linkb small" id="privBtn">Privacy</button></span>
         <span class="fbtns"><button id="resetBtn">Clear board</button><button id="modeBtn">Practice city</button></span>
       </div>
     </aside>
@@ -512,7 +509,7 @@ function startPuzzle(m){
   $('modeBtn').textContent=m==='daily'?'Practice city':'Back to today’s city';
   buildClues();
   sync(true);
-  status(solved?'You’ve already built today’s skyline. A new city arrives at midnight.':(grid.some((v,i)=>v&&P.givens[i]==null)?'Welcome back – your city is as you left it.':'Every tower counts as a move – think first, then build.'));
+  status(solved?'':(grid.some((v,i)=>v&&P.givens[i]==null)?'Welcome back – your city is as you left it.':'Every tower counts as a move – think first, then build.'));
   if(solved)showWin(false);
 }
 const isGiven=i=>P.givens[i]!=null;
@@ -717,7 +714,7 @@ function showSignup(){if(BD_USER&&!mailSigned)$('signup').hidden=false}
 let privOpen=false;
 function closePriv(){privOpen=false;$('privDlg').hidden=true}
 function openPriv(){privOpen=true;$('privDlg').hidden=false;$('privClose').focus()}
-$('privBtn').onclick=openPriv;$('privBtnHub').onclick=openPriv;$('privClose').onclick=closePriv;
+$('privBtnHub').onclick=openPriv;$('privClose').onclick=closePriv;
 $('privDlg').addEventListener('click',e=>{if(e.target===$('privDlg'))closePriv()});
 $('bdForm').addEventListener('submit',()=>{setTimeout(()=>{$('mailForm').hidden=true;$('mailDone').hidden=false;save('skyline-mail-signed',1);track('email-signup')},50)});
 /* ---------- loop ---------- */

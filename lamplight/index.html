@@ -75,6 +75,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .status em{font-style:normal;color:var(--coral);font-weight:700}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft)}
 .foot button{font-size:14px;min-height:40px}
+.stage .tip{display:none}  /* controls are in How to play; the board stays clean */
 .fbtns{display:flex;gap:8px;flex-wrap:wrap}
 .help{min-height:40px;font-size:15px;background:var(--key)}
 .linkb{background:transparent;color:var(--amber);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:40px;font-size:15px}
@@ -153,7 +154,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   .tray .status{order:-1;min-height:0;font-size:14px;line-height:1.35;color:var(--soft);text-align:center}
   .tray .status:empty{display:none}
   .stage{min-height:max(300px,min(118vw,calc(100svh - 400px)))}
-  body:has(#game:not([hidden])) .sitefoot,body:has(#game:not([hidden])) main{padding-bottom:var(--trayh,220px)}
+  body .sitefoot{padding-bottom:var(--trayh,220px)}
 }
 @media(max-width:860px){
   .meter{order:-1}
@@ -218,7 +219,6 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
       <p class="status" id="status" aria-live="polite"></p>
       </div>
       <div class="foot">
-        <span>A new street every night at midnight · <button class="linkb small" id="privBtn">Privacy</button></span>
         <span class="fbtns"><button id="modeBtn">Practice street</button></span>
       </div>
     </aside>
@@ -474,7 +474,7 @@ function startPuzzle(m){
   buildWorld();
   if(solved)for(const k in buildings)buildings[k].cascade=true;
   sync(true);
-  status(solved?'You’ve already lit tonight’s street. A new one arrives at midnight.':(st.some(Boolean)?'Welcome back – your street is as you left it.':'Every lamp counts as a move – think first, then light.'));
+  status(solved?'':(st.some(Boolean)?'Welcome back – your street is as you left it.':'Every lamp counts as a move – think first, then light.'));
   if(solved)showWin(false);
 }
 function analyse(){
@@ -655,7 +655,7 @@ $('statsDlg').addEventListener('click',e=>{if(e.target===$('statsDlg'))closeStat
 let privOpen=false;
 function openPriv(){privOpen=true;$('privDlg').hidden=false;$('privClose').focus()}
 function closePriv(){privOpen=false;$('privDlg').hidden=true}
-$('privBtn').onclick=openPriv;$('privClose').onclick=closePriv;$('privDlg').addEventListener('click',e=>{if(e.target===$('privDlg'))closePriv()});
+$('privClose').onclick=closePriv;$('privDlg').addEventListener('click',e=>{if(e.target===$('privDlg'))closePriv()});
 /* visitor counting (GoatCounter) */
 const GOAT='jacobm';
 if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
