@@ -468,9 +468,15 @@ function solvedDays(){return load('lamplight-solved')||[]}
 function puzzleDays(){return [...new Set(solvedDays().concat(load('skyline-solved')||[]))]}
 function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
 const streets=()=>P.board.reduce((a,v)=>a+(isStreet(v)?1:0),0);
+/* practice streets: the next one is generated ahead of time in a background worker, so the button is instant */
+let nextPractice=null,practiceWorker=null;
+try{const src=document.currentScript.textContent,a=src.indexOf('// Lamplight core'),b=src.indexOf('if(typeof module');
+  if(a>=0&&b>a){practiceWorker=new Worker(URL.createObjectURL(new Blob([src.slice(a,b)+'\nonmessage=e=>postMessage(generate(e.data));'],{type:'text/javascript'})));
+    practiceWorker.onmessage=e=>{nextPractice=e.data};practiceWorker.onerror=()=>{practiceWorker=null}}}catch(e){practiceWorker=null}
+function prepPractice(){nextPractice=null;if(practiceWorker)practiceWorker.postMessage('lamplight-practice-'+Math.random().toString(36).slice(2))}
 function startPuzzle(m){
   mode=m;if(m==='daily'){const c=load('lamplight-puzzle-'+key);P=c&&c.v===GEN&&Array.isArray(c.board)&&c.board.length===N*N?c:null;if(!P){P=generate('lamplight-'+key);P.v=GEN;save('lamplight-puzzle-'+key,P)}}
-  else P=generate('lamplight-practice-'+Math.random().toString(36).slice(2));geo=geometry(P.board);
+  else{P=nextPractice||generate('lamplight-practice-'+Math.random().toString(36).slice(2));prepPractice()}geo=geometry(P.board);
   st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;hints=0;moves=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
   if(m==='daily'){const s=load('lamplight-day-'+key);if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   cur=P.board.findIndex(isStreet);
@@ -701,7 +707,7 @@ $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);if(!a)return;
   const w=$('winRead');w.href='../articles/'+a.slug+'/';w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug))}).catch(()=>{});
 /* ---------- go ---------- */
-startPuzzle('daily');resize();requestAnimationFrame(loop);
+startPuzzle('daily');prepPractice();resize();requestAnimationFrame(loop);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in buildings){drawFront(buildings[k]);drawRoof(buildings[k])}dirty=true});
 if(!load('lamplight-tutorial-seen'))openTut();
 window.__lamplight={get P(){return P},act,get st(){return st},hint};
