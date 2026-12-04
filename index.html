@@ -90,7 +90,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .sgrid b{display:block;font:700 28px/1.05 'Big Shoulders Display',Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sgrid span{font-size:13px;color:var(--soft)}
 .dist{display:grid;gap:6px;margin-bottom:12px}
-.drow{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.drow{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
 .dbar{height:24px;border-radius:6px;background:#d9cdc4;color:#221a20;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;min-width:28px}
 .dbar.on{background:var(--coral);color:#fff}
 .nextc{margin:0 0 4px;color:var(--soft);font-size:15px}
@@ -246,7 +246,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
     </div>
     <aside class="panel">
       <div class="stats">
-        <div class="stat"><b id="sTime">0:00</b><span>Time</span></div>
+        <div class="stat"><b id="sMoves">0</b><span id="sMovesL">Moves</span></div>
         <div class="stat"><b id="sStreak">0</b><span>Day streak</span></div>
         <div class="stat"><b id="sHints">0</b><span>Hints</span></div>
       </div>
@@ -291,7 +291,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   <div class="tcard">
     <h2 id="statsTitle">Your skyline</h2>
     <div class="sgrid" id="sgrid"></div>
-    <p class="label">Solve times</p>
+    <p class="label">Moves beyond the fewest possible</p>
     <div class="dist" id="dist"></div>
     <p class="nextc" id="nextCity"></p>
     <div class="tnav"><span class="dots"></span><button class="go" id="statsShare">Share today’s result</button><button id="statsClose">Close</button></div>
@@ -453,7 +453,11 @@ function setView(top){$('cityView').setAttribute('aria-pressed',!top);$('topView
   camAnim={t0:performance.now(),from:{theta:to.theta+dt,phi,fov},to}}
 
 /* ---------- game state ---------- */
-let mode='daily',P=null,grid=[],notes=[],sel=12,notesMode=false,undoStack=[],elapsed=0,runStart=0,hints=0,solved=false;
+let mode='daily',P=null,grid=[],notes=[],sel=12,notesMode=false,undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,moves=0;
+/* Moves: every tower built, changed or cleared counts; notes, undo and hints don't. Fewest possible = one per empty plot.
+   Time is still kept quietly for Stats, but the panel and share text count moves – the point is thinking, not speed. */
+const minMoves=()=>P?P.givens.filter(v=>v==null).length:0;
+const movesLine=(m,min)=>m==null?'':m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function solvedDays(){return load('skyline-solved')||[]}
@@ -463,14 +467,14 @@ function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!se
 function startPuzzle(m){
   mode=m;P=generate(m==='daily'?'skyline-'+key:'practice-'+Math.random().toString(36).slice(2),10);
   grid=new Array(N*N).fill(0);notes=new Array(N*N).fill(0);for(const k in P.givens)grid[+k]=P.givens[k];
-  undoStack=[];elapsed=0;runStart=0;hints=0;solved=false;sel=12;$('win').classList.remove('on');
+  undoStack=[];elapsed=0;runStart=0;hints=0;moves=0;solved=false;sel=12;$('win').classList.remove('on');
   for(let i=0;i<N*N;i++)setTower(i,0);
-  if(m==='daily'){const s=load('skyline-day-'+key);if(s&&Array.isArray(s.grid)&&s.grid.length===N*N){grid=s.grid;notes=s.notes||notes;elapsed=s.elapsed||0;hints=s.hints||0;solved=!!s.solved}}
+  if(m==='daily'){const s=load('skyline-day-'+key);if(s&&Array.isArray(s.grid)&&s.grid.length===N*N){grid=s.grid;notes=s.notes||notes;elapsed=s.elapsed||0;hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice city · doesn’t count towards your streak';
   $('modeBtn').textContent=m==='daily'?'Practice city':'Back to today’s city';
   buildClues();
   sync(true);
-  status(solved?'You’ve already built today’s skyline. A new city arrives at midnight.':(grid.some((v,i)=>v&&P.givens[i]==null)?'Welcome back – your city is as you left it.':'Pick a plot to start. The clock starts with your first tower.'));
+  status(solved?'You’ve already built today’s skyline. A new city arrives at midnight.':(grid.some((v,i)=>v&&P.givens[i]==null)?'Welcome back – your city is as you left it.':'Pick a plot to start. Every tower you build or clear counts as a move – think first, then build.'));
   if(solved)showWin(false);
 }
 const isGiven=i=>P.givens[i]!=null;
@@ -489,7 +493,7 @@ function sync(fresh){
   const h=grid[sel]?grid[sel]*STOREY:0;frame.position.set(sel%N-2,0.08+h,Math.floor(sel/N)-2);frame.visible=!solved;
   $('sHints').textContent=hints;$('sStreak').textContent=streak();
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]);$('hintBtn').disabled=solved;$('clearBtn').disabled=solved;
-  if(mode==='daily'){save('skyline-day-'+key,{grid,notes,elapsed:total(),hints,solved});if(typeof updateToday==='function')updateToday()}
+  if(mode==='daily'){save('skyline-day-'+key,{grid,notes,elapsed:total(),hints,moves,solved});if(typeof updateToday==='function')updateToday()}
   return cl;
 }
 function snapshot(){undoStack.push({grid:grid.slice(),notes:notes.slice()});if(undoStack.length>200)undoStack.shift()}
@@ -499,8 +503,8 @@ function place(v,asNote){
   if(isGiven(i)){status('That tower came with the plot – it can’t be changed.');return}
   if((notesMode||asNote)&&v){if(grid[i]){status('Clear the tower first to add notes here.');return}snapshot();notes[i]^=1<<v;startClock();sync();return}
   snapshot();startClock();
-  if(!v||grid[i]===v){grid[i]=0;sync();status('Cleared '+where(i)+'.');return}
-  grid[i]=v;notes[i]=0;const r=Math.floor(i/N),c=i%N;for(let k=0;k<N;k++){notes[r*N+k]&=~(1<<v);notes[k*N+c]&=~(1<<v)}
+  if(!v||grid[i]===v){if(grid[i])moves++;grid[i]=0;sync();status('Cleared '+where(i)+'.');return}
+  moves++;grid[i]=v;notes[i]=0;const r=Math.floor(i/N),c=i%N;for(let k=0;k<N;k++){notes[r*N+k]&=~(1<<v);notes[k*N+c]&=~(1<<v)}
   const cl=sync();
   if(cl[i])status('Two <strong>'+v+'s</strong> in the same row or column – they’re shown in red.');
   else{const bad=clueSprites.filter(sp=>clueState(sp.userData.s)==='bad').length;status(bad?'<strong>'+bad+' kerb clue'+(bad>1?'s':'')+'</strong> can’t be right yet – look for red numbers.':'Built a '+v+'-storey tower at '+where(i)+'.')}
@@ -510,14 +514,14 @@ function checkWin(){
   if(grid.some(v=>!v))return;const cl=clashes();if(cl.some(Boolean))return;
   if(clueSprites.some(sp=>clueState(sp.userData.s)!=='ok'))return;
   elapsed=total();runStart=0;solved=true;
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints});const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints};save('skyline-results',r)}track('solved-'+mode);
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints,moves,min:minMoves()});const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves()};save('skyline-results',r)}track('solved-'+mode);
   sync();showWin(true);
 }
 function showWin(fresh){
-  const rec=mode==='daily'?load('skyline-time-'+key):null,t=rec?rec.t:elapsed,h=rec?rec.hints:hints;
+  const rec=mode==='daily'?load('skyline-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=mode==='daily'?'Skyline No. '+dayNo:'Practice city';
-  $('winText').textContent='Built in '+fmt(t)+(h?' with '+h+' hint'+(h>1?'s':''):' with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextCityText()+'.':'');
-  $('sTime').textContent=fmt(t);$('win').classList.add('on');
+  $('winText').textContent=(m!=null?'Built in '+movesLine(m,minMoves()):'Built')+(h?', with '+h+' hint'+(h>1?'s':''):', with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextCityText()+'.':'');
+  if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on');
   if(fresh)setView(false);
 }
 function hint(){
@@ -547,9 +551,10 @@ $('closeWin').onclick=()=>$('win').classList.remove('on');
 $('modeBtn').onclick=()=>startPuzzle(mode==='daily'?'practice':'daily');
 const SITE='https://strivium.app/';
 function resultText(){
-  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I built a Skyline practice city in '+fmt(elapsed)+'. Can you beat it?\n'+SITE;return 'Can you build today’s Skyline? No luck, just logic.\n'+SITE}
+  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I built a Skyline practice city in '+movesLine(moves,minMoves())+'. Can you do it in fewer?\n'+SITE;return 'Can you build today’s Skyline? No luck, just logic.\n'+SITE}
   const rec=load('skyline-time-'+key)||{t:elapsed,hints},h=rec.hints||0,st=streak();
-  return 'Skyline No. '+dayNo+' 🏙️\nBuilt in '+fmt(rec.t)+(h?' with '+h+' hint'+(h>1?'s':''):', no hints')+(st>1?' · '+st+'-day streak':'')+'\n'+SITE}
+  const m=rec.moves,mn=rec.min||minMoves();
+  return 'Skyline No. '+dayNo+' 🏙️\n'+(m!=null?'Built in '+m+' move'+(m===1?'':'s')+(m<=mn?' – the fewest possible':' (fewest possible: '+mn+')'):'Built')+(h?', '+h+' hint'+(h>1?'s':''):', no hints')+(st>1?' · '+st+'-day streak':'')+'\n'+SITE}
 async function shareResult(btn,label){
   const txt=resultText();track('shared');
   try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -561,16 +566,18 @@ $('statsShare').onclick=()=>shareResult($('statsShare'),$('statsShare').dataset.
 function nextCityText(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const mins=Math.max(1,Math.round((m-n)/60000));const h=Math.floor(mins/60),mm=mins%60;return 'Next city in '+(h?h+' h ':'')+mm+' min'}
 /* stats */
 let statsOpen=false;
-function results(){const r=load('skyline-results')||{};for(const d of solvedDays())if(!r[d]){const x=load('skyline-time-'+d);if(x)r[d]={t:Math.round(x.t),h:x.hints||0}}return r}
+function results(){const r=load('skyline-results')||{};for(const d of solvedDays())if(!r[d]){const x=load('skyline-time-'+d);if(x)r[d]={t:Math.round(x.t),h:x.hints||0,m:x.moves,p:x.min}}return r}
 function bestStreak(){const ds=[...new Set(puzzleDays())].sort();let best=0,run=0,prev=null;for(const d of ds){const t=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));run=prev!=null&&t-prev===864e5?run+1:1;best=Math.max(best,run);prev=t}return best}
 function renderStats(){
   const days=solvedDays(),r=results(),times=days.map(d=>r[d]&&r[d].t).filter(t=>t>0);
-  const best=times.length?Math.min(...times):0,avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0,clean=days.filter(d=>r[d]&&!r[d].h).length;
-  const tiles=[[days.length,'Cities built'],[streak(),'Current streak'],[bestStreak(),'Best streak'],[best?fmt(best):'–','Best time'],[avg?fmt(avg):'–','Average time'],[clean,'With no hints']];
+  const avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0,clean=days.filter(d=>r[d]&&!r[d].h).length;
+  /* extra moves = moves beyond the fewest possible; only days solved since moves were counted */
+  const extra=days.map(d=>r[d]&&r[d].m!=null&&r[d].p!=null?Math.max(0,r[d].m-r[d].p):null).filter(x=>x!=null),perfect=extra.filter(x=>x===0).length;
+  const tiles=[[days.length,'Cities built'],[streak(),'Current streak'],[bestStreak(),'Best streak'],[perfect,'In the fewest moves'],[clean,'With no hints'],[avg?fmt(avg):'–','Average time']];
   $('sgrid').innerHTML=tiles.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
-  const B=[['Under 3 min',0,180e3],['3–5 min',180e3,300e3],['5–10 min',300e3,600e3],['10–20 min',600e3,1200e3],['20 min +',1200e3,Infinity]];
-  const counts=B.map(([,a,b])=>times.filter(t=>t>=a&&t<b).length),max=Math.max(1,...counts),todayT=r[key]&&r[key].t;
-  $('dist').innerHTML=times.length?B.map(([l,a,b],i)=>`<div class="drow"><span>${l}</span><div class="dbar${todayT&&todayT>=a&&todayT<b?' on':''}" style="width:${Math.max(8,counts[i]/max*100)}%">${counts[i]}</div></div>`).join(''):'<p class="empty">Build today’s city to start your stats.</p>';
+  const B=[['Fewest possible',0,1],['1–3 extra',1,4],['4–8 extra',4,9],['9–15 extra',9,16],['16+ extra',16,Infinity]];
+  const counts=B.map(([,a,b])=>extra.filter(x=>x>=a&&x<b).length),max=Math.max(1,...counts),tx=r[key]&&r[key].m!=null&&r[key].p!=null?Math.max(0,r[key].m-r[key].p):null;
+  $('dist').innerHTML=extra.length?B.map(([l,a,b],i)=>`<div class="drow"><span>${l}</span><div class="dbar${tx!=null&&tx>=a&&tx<b?' on':''}" style="width:${Math.max(8,counts[i]/max*100)}%">${counts[i]}</div></div>`).join(''):'<p class="empty">Build a city to start counting your moves.</p>';
   $('nextCity').textContent=nextCityText()+'.';
   const done=days.includes(key);$('statsShare').dataset.label=done?'Share today’s result':'Share Skyline';$('statsShare').textContent=$('statsShare').dataset.label}
 function openStats(){statsOpen=true;renderStats();$('statsDlg').hidden=false;$('statsClose').focus()}
@@ -666,7 +673,7 @@ $('bdForm').addEventListener('submit',()=>{setTimeout(()=>{$('mailForm').hidden=
 function frameLoop(){const now=performance.now();
   if(camAnim){const t=Math.max(0,Math.min(1,(now-camAnim.t0)/550)),k=1-(1-t)**3;theta=camAnim.from.theta+(camAnim.to.theta-camAnim.from.theta)*k;phi=camAnim.from.phi+(camAnim.to.phi-camAnim.from.phi)*k;fov=camAnim.from.fov+(camAnim.to.fov-camAnim.from.fov)*k;frameCam();if(t>=1)camAnim=null}
   for(const g of towers)if(g&&g.userData.born){const t=Math.max(0,Math.min(1,(now-g.userData.born)/260));g.scale.y=0.05+0.95*(1-(1-t)**3);if(t>=1)g.userData.born=0}
-  if(!solved)$('sTime').textContent=fmt(total());
+  $('sMoves').textContent=moves;
   if(!$('game').hidden)renderer.render(scene,camera);requestAnimationFrame(frameLoop);
 }
 const fontsReady=Promise.race([document.fonts?document.fonts.load('800 80px "Big Shoulders Display"'):Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});

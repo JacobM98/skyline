@@ -111,7 +111,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .sgrid b{display:block;font:700 28px/1.05 'Big Shoulders Display',Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sgrid span{font-size:13px;color:var(--soft)}
 .dist{display:grid;gap:6px;margin-bottom:12px}
-.drow{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.drow{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
 .dbar{height:24px;border-radius:6px;background:#2a3150;color:var(--ink);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;min-width:28px}
 .dbar.on{background:var(--amber);color:#1d1306}
 .nextc{margin:0 0 4px;color:var(--soft);font-size:15px}
@@ -158,7 +158,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
     </div>
     <aside class="panel">
       <div class="stats">
-        <div class="stat"><b id="sTime">0:00</b><span>Time</span></div>
+        <div class="stat"><b id="sMoves">0</b><span>Moves</span></div>
         <div class="stat"><b id="sStreak">0</b><span>Day streak</span></div>
         <div class="stat"><b id="sHints">0</b><span>Hints</span></div>
       </div>
@@ -208,7 +208,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   <div class="tcard">
     <h2 id="statsTitle">Your lamplight</h2>
     <div class="sgrid" id="sgrid"></div>
-    <p class="label">Solve times</p>
+    <p class="label">Moves beyond the fewest possible</p>
     <div class="dist" id="dist"></div>
     <p class="nextc" id="nextCity"></p>
     <div class="tnav"><span class="dots"></span><button class="go" id="statsShare">Share tonight’s result</button><button id="statsClose">Close</button></div>
@@ -416,6 +416,11 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)retur
 let dirty=true;new ResizeObserver(resize).observe(stage);
 
 /* ---------- game state ---------- */
+/* Moves: every lamp placed or taken away counts; dark marks, undo and hints don't. Fewest possible = one per lamp in the answer.
+   Time is still kept quietly for Stats, but the panel and share text count moves – the point is thinking, not speed. */
+const minMoves=()=>P?P.sol.reduce((a,b)=>a+b,0):0;
+const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
+let moves=0;
 let mode='daily',P=null,geo=null,st=[],undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,cur=0,tool='lamp',kbd=false,cascadeAt=0;
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -427,15 +432,15 @@ const streets=()=>P.board.reduce((a,v)=>a+(isStreet(v)?1:0),0);
 function startPuzzle(m){
   mode=m;if(m==='daily'){const c=load('lamplight-puzzle-'+key);P=c&&c.v===GEN&&Array.isArray(c.board)&&c.board.length===N*N?c:null;if(!P){P=generate('lamplight-'+key);P.v=GEN;save('lamplight-puzzle-'+key,P)}}
   else P=generate('lamplight-practice-'+Math.random().toString(36).slice(2));geo=geometry(P.board);
-  st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;hints=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
-  if(m==='daily'){const s=load('lamplight-day-'+key);if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;hints=s.hints||0;solved=!!s.solved}}
+  st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;hints=0;moves=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
+  if(m==='daily'){const s=load('lamplight-day-'+key);if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   cur=P.board.findIndex(isStreet);
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice street · doesn’t count towards your streak';
   $('modeBtn').textContent=m==='daily'?'Practice street':'Back to tonight’s street';
   buildWorld();
   if(solved)for(const k in buildings)buildings[k].cascade=true;
   sync(true);
-  status(solved?'You’ve already lit tonight’s street. A new one arrives at midnight.':(st.some(Boolean)?'Welcome back – your street is as you left it.':'Tap a street to place a lamp. The clock starts with your first move.'));
+  status(solved?'You’ve already lit tonight’s street. A new one arrives at midnight.':(st.some(Boolean)?'Welcome back – your street is as you left it.':'Tap a street to place a lamp. Every lamp you place or take away counts as a move – think first, then light.'));
   if(solved)showWin(false);
 }
 function analyse(){
@@ -471,9 +476,9 @@ function sync(fresh,origin){
   /* cursor + panel */
   cursor.visible=kbd&&!solved;cursor.position.set(cur%N-(N-1)/2,0,Math.floor(cur/N)-(N-1)/2);
   const tot=streets(),lt=tot-A.dark;$('litCount').textContent=lt+' / '+tot;$('litBar').style.width=(lt/tot*100)+'%';
-  $('sHints').textContent=hints;$('sStreak').textContent=streak();
+  $('sHints').textContent=hints;$('sMoves').textContent=moves;$('sStreak').textContent=streak();
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!st.some(Boolean);$('hintBtn').disabled=solved;
-  if(mode==='daily')save('lamplight-day-'+key,{v:GEN,st,elapsed:total(),hints,solved});
+  if(mode==='daily')save('lamplight-day-'+key,{v:GEN,st,elapsed:total(),hints,moves,solved});
   dirty=true}
 function assignLights(){const lamps=Object.keys(lampObjs).map(Number);
   for(const p of pool)if(p.owner>=0&&!lampObjs[p.owner]){p.owner=-1}
@@ -488,7 +493,7 @@ function act(i,how){
   if(!isStreet(P.board[i])){const n=P.board[i];status(n>=0?'That building’s number says <strong>'+n+'</strong> lamp'+(n===1?'':'s')+' stand right beside it. Lamps go on the streets.':'That’s a building – lamps go on the streets.');return}
   const was=st[i];let v;
   if(how==='lamp')v=was===1?0:1;else if(how==='mark')v=was===2?0:2;else if(how==='clear')v=0;else v=(was+1)%3;
-  if(v===was)return;snapshot();startClock();st[i]=v;sync(false,i);
+  if(v===was)return;snapshot();startClock();if((was===1)!==(v===1))moves++;st[i]=v;sync(false,i);
   if(v===1){
     if(A.bad[i])status('<em>Two lamps are shining on each other</em> – they’re shown in red. Only one can stay.');
     else{const over=geo.adj[i].find(j=>A.nums[j]&&A.nums[j].state==='bad');
@@ -501,17 +506,17 @@ function checkWin(){
   if(A.dark||A.bad.some(Boolean))return;
   for(const k in A.nums)if(!A.nums[k].done){if(!A.dark)status('Every street is lit – but the <strong>'+P.board[k]+'</strong> at '+where(+k)+' needs '+(A.nums[k].c<P.board[k]?'more':'fewer')+' lamps beside it.');return}
   elapsed=total();runStart=0;solved=true;
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints});const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints};save('lamplight-results',r)}
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves()});const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves()};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
   /* every window in the district lights up, one after another */
   const ks=Object.keys(buildings);const now=performance.now();ks.forEach((k,j)=>{buildings[k].casAt=reduced?0:now+250+((cellHash(+k,9)%1000)/1000)*1100});cascadeAt=now;
   sync();status('Every street is lit. Well done, lamplighter.');
   setTimeout(()=>showWin(true),reduced?0:1700)}
 function showWin(){
-  const rec=mode==='daily'?load('lamplight-time-'+key):null,t=rec?rec.t:elapsed,h=rec?rec.hints:hints;
+  const rec=mode==='daily'?load('lamplight-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=mode==='daily'?'Lamplight No. '+dayNo:'Practice street';
-  $('winText').textContent='Lit in '+fmt(t)+(h?' with '+h+' hint'+(h>1?'s':''):' with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextText()+'.':'');
-  $('sTime').textContent=fmt(t);$('win').classList.add('on')}
+  $('winText').textContent=(m!=null?'Lit in '+movesLine(m,minMoves()):'Lit')+(h?', with '+h+' hint'+(h>1?'s':''):', with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextText()+'.':'');
+  if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on')}
 function hint(){
   if(solved)return;let i,msg;
   i=st.findIndex((v,k)=>v===1&&!P.sol[k]);
@@ -539,7 +544,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(64,t-last);last=t
     if(pending){for(const k in buildings){const b=buildings[k];const kk=b.lit+b.state+b.cascade;if(kk!==b.key){b.key=kk;drawFront(b)}}anim=true}else cascadeAt=0}
   if(anim)dirty=true;
   if(dirty){renderer.render(scene,camera);dirty=false}
-  if(runStart&&!solved&&t-lastTick>250){lastTick=t;$('sTime').textContent=fmt(total())}}
+  if(t-lastTick>250){lastTick=t;$('sMoves').textContent=moves}}
 let lastTick=0;
 
 /* ---------- controls ---------- */
@@ -581,9 +586,10 @@ window.addEventListener('keydown',e=>{
 });
 function nextText(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const mins=Math.max(1,Math.round((m-n)/60000));const h=Math.floor(mins/60),mm=mins%60;return 'Next street in '+(h?h+' h ':'')+mm+' min'}
 function resultText(){
-  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I lit a Lamplight practice street in '+fmt(elapsed)+'. Can you beat it?\n'+SITE;return 'Can you light tonight’s street? No luck, just logic.\n'+SITE}
+  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I lit a Lamplight practice street in '+movesLine(moves,minMoves())+'. Can you do it in fewer?\n'+SITE;return 'Can you light tonight’s street? No luck, just logic.\n'+SITE}
   const rec=load('lamplight-time-'+key)||{t:elapsed,hints},h=rec.hints||0,s=streak();
-  return 'Lamplight No. '+dayNo+' 🌃\nLit in '+fmt(rec.t)+(h?' with '+h+' hint'+(h>1?'s':''):', no hints')+(s>1?' · '+s+'-day streak':'')+'\n'+SITE}
+  const m=rec.moves,mn=rec.min||minMoves();
+  return 'Lamplight No. '+dayNo+' 🌃\n'+(m!=null?'Lit in '+movesLine(m,mn):'Lit')+(h?', '+h+' hint'+(h>1?'s':''):', no hints')+(s>1?' · '+s+'-day streak':'')+'\n'+SITE}
 async function shareResult(btn,label){
   const txt=resultText();track('lamplight-shared');
   try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -594,16 +600,18 @@ $('copyBtn').onclick=()=>shareResult($('copyBtn'),'Share result');
 $('statsShare').onclick=()=>shareResult($('statsShare'),$('statsShare').dataset.label||'Share');
 /* stats */
 let statsOpen=false;
-function results(){const r=load('lamplight-results')||{};for(const d of solvedDays())if(!r[d]){const x=load('lamplight-time-'+d);if(x)r[d]={t:Math.round(x.t),h:x.hints||0}}return r}
+function results(){const r=load('lamplight-results')||{};for(const d of solvedDays())if(!r[d]){const x=load('lamplight-time-'+d);if(x)r[d]={t:Math.round(x.t),h:x.hints||0,m:x.moves,p:x.min}}return r}
 function bestStreak(){const ds=[...new Set(puzzleDays())].sort();let best=0,run=0,prev=null;for(const d of ds){const t=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));run=prev!=null&&t-prev===864e5?run+1:1;best=Math.max(best,run);prev=t}return best}
 function renderStats(){
   const days=solvedDays(),r=results(),times=days.map(d=>r[d]&&r[d].t).filter(t=>t>0);
-  const best=times.length?Math.min(...times):0,avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0,clean=days.filter(d=>r[d]&&!r[d].h).length;
-  const tiles=[[days.length,'Streets lit'],[streak(),'Current streak'],[bestStreak(),'Best streak'],[best?fmt(best):'–','Best time'],[avg?fmt(avg):'–','Average time'],[clean,'With no hints']];
+  const avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0,clean=days.filter(d=>r[d]&&!r[d].h).length;
+  /* extra moves = moves beyond the fewest possible; only days solved since moves were counted */
+  const extra=days.map(d=>r[d]&&r[d].m!=null&&r[d].p!=null?Math.max(0,r[d].m-r[d].p):null).filter(x=>x!=null),perfect=extra.filter(x=>x===0).length;
+  const tiles=[[days.length,'Streets lit'],[streak(),'Current streak'],[bestStreak(),'Best streak'],[perfect,'In the fewest moves'],[clean,'With no hints'],[avg?fmt(avg):'–','Average time']];
   $('sgrid').innerHTML=tiles.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
-  const B=[['Under 3 min',0,180e3],['3–5 min',180e3,300e3],['5–10 min',300e3,600e3],['10–20 min',600e3,1200e3],['20 min +',1200e3,Infinity]];
-  const counts=B.map(([,a,b])=>times.filter(t=>t>=a&&t<b).length),max=Math.max(1,...counts),todayT=r[key]&&r[key].t;
-  $('dist').innerHTML=times.length?B.map(([l,a,b],i)=>`<div class="drow"><span>${l}</span><div class="dbar${todayT&&todayT>=a&&todayT<b?' on':''}" style="width:${Math.max(8,counts[i]/max*100)}%">${counts[i]}</div></div>`).join(''):'<p class="empty">Light tonight’s street to start your stats.</p>';
+  const B=[['Fewest possible',0,1],['1–3 extra',1,4],['4–8 extra',4,9],['9–15 extra',9,16],['16+ extra',16,Infinity]];
+  const counts=B.map(([,a,b])=>extra.filter(x=>x>=a&&x<b).length),max=Math.max(1,...counts),tx=r[key]&&r[key].m!=null&&r[key].p!=null?Math.max(0,r[key].m-r[key].p):null;
+  $('dist').innerHTML=extra.length?B.map(([l,a,b],i)=>`<div class="drow"><span>${l}</span><div class="dbar${tx!=null&&tx>=a&&tx<b?' on':''}" style="width:${Math.max(8,counts[i]/max*100)}%">${counts[i]}</div></div>`).join(''):'<p class="empty">Light a street to start counting your moves.</p>';
   $('nextCity').textContent=nextText()+'.';
   const done=days.includes(key);$('statsShare').dataset.label=done?'Share tonight’s result':'Share Lamplight';$('statsShare').textContent=$('statsShare').dataset.label}
 function openStats(){statsOpen=true;renderStats();$('statsDlg').hidden=false;$('statsClose').focus()}

@@ -89,6 +89,12 @@ section.box .lede{margin:0 0 20px;color:var(--soft);font-size:15px}
 .q:last-of-type{margin-bottom:6px}
 .q p{font-weight:700;font-size:17px;margin:0 0 10px;line-height:1.35}
 .opts{display:grid;gap:8px}
+/* the choices stay hidden until asked for, so readers recall an answer before they recognise one */
+.q.ask .opts{display:none}
+.reveal{display:block;width:100%;text-align:left;font:inherit;font-size:16px;font-weight:700;line-height:1.35;color:var(--coral);background:transparent;border:1.5px dashed var(--line);border-radius:12px;padding:11px 14px;cursor:pointer}
+.reveal:hover{border-color:var(--coral)}
+.reveal:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.reveal small{display:block;font-weight:400;font-size:14px;color:var(--soft,inherit);opacity:.85;margin-top:2px}
 .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:hover:not([disabled]){border-color:var(--coral)}
 .opt:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
@@ -224,7 +230,7 @@ footer{text-align:center;font-size:13px;color:var(--soft);padding:0 22px 40px}
 
 <section class="box" id="recall" aria-labelledby="recall-h">
   <h2 id="recall-h">What stuck?</h2>
-  <p class="lede">Three quick questions. No looking back up.</p>
+  <p class="lede">Three quick questions. No looking back up – answer each one in your head first, then show the choices.</p>
   <div class="q">
     <p>1. What question did Plato’s ring of invisibility raise with the students in East Jerusalem?</p>
     <div class="opts">
@@ -293,7 +299,13 @@ function score(fresh){
 }
 qs.forEach((q,qi)=>{
   q.querySelectorAll('.opt').forEach((o,i)=>o.addEventListener('click',()=>{if(!(qi in saved))mark(qi,i,true)}));
-  if(qi in saved)mark(qi,saved[qi],false);
+  if(qi in saved){mark(qi,saved[qi],false);return}
+  /* hide the choices until the reader has had a go in their head */
+  q.classList.add('ask');
+  const b=document.createElement('button');b.type='button';b.className='reveal';
+  b.innerHTML='Show the choices<small>Got an answer in mind? Then take a look.</small>';
+  b.addEventListener('click',()=>{q.classList.remove('ask');b.remove();const f=q.querySelector('.opt');if(f)f.focus({preventScroll:true})});
+  q.querySelector('.opts').before(b);
 });
 </script>
 </body>
