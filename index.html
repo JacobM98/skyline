@@ -222,13 +222,10 @@ button:active:not(:disabled){transform:scale(.96)}
 .day::after{top:calc(50% - var(--ic) / 2 + var(--ic) * var(--ib,.85) - 4px);bottom:0}
 #read::before,.today.solo #play::before{display:none}
 #read.done::after,.today.r-done #play::before,#play.done::after,.today.p-done .dayend::before{background:var(--coral)}
-.day .k{grid-area:k;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:6px;padding-right:84px}
+.day .k{grid-area:k;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
 .day .t{grid-area:t;font-weight:700;font-size:24px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .day .m{grid-area:m;font-size:15px;color:var(--soft);margin-top:6px}
 .day .go{grid-area:go;align-self:start;font-weight:700;font-size:17px;color:light-dark(#d93d1b,#ff7a5c);white-space:nowrap;padding-top:14px}
-.day .tick{position:absolute;top:16px;right:16px;display:none;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px}
-.day .tick svg{width:20px;height:20px;flex:none}
-.day.done .tick{display:inline-flex;animation:tickIn .35s ease-out}
 @keyframes tickIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 /* the finish point */
 .dayend{position:relative;display:grid;grid-template-columns:var(--ic) minmax(0,1fr);column-gap:var(--cg);align-items:center;padding:4px 28px 10px var(--pl);min-height:56px}
@@ -245,7 +242,7 @@ button:active:not(:disabled){transform:scale(.96)}
 .today.all .node svg{opacity:1}
 .today.all .endt{color:var(--ink)}
 @media (max-width:700px){.today{--ic:136px;--pl:10px;--cg:18px}.day{padding-right:20px;min-height:160px}.day img{margin:-8px 0}.day .t{font-size:20px;-webkit-line-clamp:4}}
-@media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day img{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * var(--it,.2) + 3px)}.day::after{top:calc(8px + var(--ic) * var(--ib,.85) - 3px)}.day .k{font-size:11px;letter-spacing:.08em;padding-right:30px}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.day .tick{top:10px;right:10px;padding:3px;font-size:0;gap:0}.day .tick svg{width:22px;height:22px}.endt{font-size:14px}.shareday{font-size:14px;padding:2px 0 0}}
+@media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day img{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * var(--it,.2) + 3px)}.day::after{top:calc(8px + var(--ic) * var(--ib,.85) - 3px)}.day .k{font-size:11px;letter-spacing:.08em}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.endt{font-size:14px}.shareday{font-size:14px;padding:2px 0 0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .card a.linkb{display:inline-block;line-height:40px}
 /* daily email sign-up, under today's steps (frosted like the Today panel) */
@@ -271,8 +268,8 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
   <div class="hub" id="hub">
   <div class="today" id="today" hidden>
-    <a class="day" id="read" href="#"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img id="readIcon" alt="" width="180" height="180"><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span><span class="go" id="readGo">Read →</span><span class="sr" id="readSr"></span></a>
-    <a class="day" id="play" href="#stage" style="--it:.215;--ib:.857"><span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#ff5a36"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><img id="playIcon" src="assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k" id="playKicker">Today’s puzzle · Skyline</span><span class="t" id="playTitle">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
+    <a class="day" id="read" href="#"><img id="readIcon" alt="" width="180" height="180"><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span><span class="go" id="readGo">Read →</span><span class="sr" id="readSr"></span></a>
+    <a class="day" id="play" href="#stage" style="--it:.215;--ib:.857"><img id="playIcon" src="assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k" id="playKicker">Today’s puzzle · Skyline</span><span class="t" id="playTitle">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
     <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endw"><span class="endt" id="endT"></span><button type="button" class="shareday" id="shareDay" hidden>Share today’s Strivium</button></span></div>
   </div>
   <section class="signup" id="signup" aria-labelledby="signupTitle" hidden>
