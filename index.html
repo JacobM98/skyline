@@ -590,8 +590,8 @@ function drawPlot(i){const{ctx:g,tex}=plotCtx[i];const r=Math.floor(i/N),c=i%N,s
   if(!grid[i]&&notes[i]){g.font='700 34px '+FONT;g.textAlign='center';g.textBaseline='middle';
     for(let v=1;v<=N;v++){const x=[0,26,64,102,45,83][v],y=v<=3?40:88;
       if(notes[i]>>v&1){g.fillStyle='#4a3445';g.fillText(String(v),x,y)}
-      else if(notes[i]>>(v+X)&1){g.fillStyle='rgba(74,52,69,.5)';g.fillText(String(v),x,y);  /* ruled out: faded, with a line through */
-        g.strokeStyle='#c2412b';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(x-13,y+13);g.lineTo(x+13,y-13);g.stroke()}}}
+      else if(notes[i]>>(v+X)&1){g.fillStyle='rgba(74,52,69,.5)';g.fillText(String(v),x,y);  /* ruled out: faded, with a line through in the same colour */
+        g.strokeStyle=g.fillStyle;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(x-13,y+13);g.lineTo(x+13,y-13);g.stroke()}}}
   tex.needsUpdate=true}
 function sync(fresh){
   const cl=clashes();
