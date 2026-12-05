@@ -586,8 +586,11 @@ function clueState(s){const cells=slotCells(s);let m=0,v=0;for(const i of cells)
 function drawPlot(i){const{ctx:g,tex}=plotCtx[i];const r=Math.floor(i/N),c=i%N,sr=Math.floor(sel/N),sc=sel%N;
   g.fillStyle=i===sel?'#ffcdb8':(r===sr||c===sc)?'#ddd0c4':'#cfc2b6';g.fillRect(0,0,128,128);
   g.strokeStyle='rgba(60,40,50,.18)';g.lineWidth=6;g.strokeRect(3,3,122,122);
-  if(!grid[i]&&notes[i]){g.fillStyle='#4a3445';g.font='700 34px '+FONT;g.textAlign='center';g.textBaseline='middle';
-    for(let v=1;v<=N;v++)if(notes[i]>>v&1){const x=[0,26,64,102,45,83][v],y=v<=3?40:88;g.fillText(String(v),x,y)}}
+  if(!grid[i]&&notes[i]){g.font='700 34px '+FONT;g.textAlign='center';g.textBaseline='middle';
+    for(let v=1;v<=N;v++){const x=[0,26,64,102,45,83][v],y=v<=3?40:88;
+      if(notes[i]>>v&1){g.fillStyle='#4a3445';g.fillText(String(v),x,y)}
+      else if(notes[i]>>(v+X)&1){g.fillStyle='rgba(74,52,69,.5)';g.fillText(String(v),x,y);  /* ruled out: faded, with a line through */
+        g.strokeStyle='#c2412b';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(x-13,y+13);g.lineTo(x+13,y-13);g.stroke()}}}
   tex.needsUpdate=true}
 function sync(fresh){
   const cl=clashes();
@@ -602,13 +605,16 @@ function sync(fresh){
 }
 function snapshot(){undoStack.push({grid:grid.slice(),notes:notes.slice()});if(undoStack.length>200)undoStack.shift()}
 function startClock(){if(!runStart&&!solved)runStart=performance.now()}
-function place(v,asNote){
+/* notes: bit v = "could be v"; bit v+X = "can't be v" (crossed out, from holding a height in Notes) */
+const X=8;
+function place(v,asNote,cross){
   if(solved)return;const i=sel;
   if(isGiven(i)){status('That tower came with the plot – it can’t be changed.');return}
-  if((notesMode||asNote)&&v){if(grid[i]){status('Clear the tower first to add notes here.');return}snapshot();notes[i]^=1<<v;startClock();sync();return}
+  if((notesMode||asNote)&&v){if(grid[i]){status('Clear the tower first to add notes here.');return}snapshot();
+    if(cross){notes[i]^=1<<(v+X);notes[i]&=~(1<<v)}else{notes[i]^=1<<v;notes[i]&=~(1<<(v+X))}startClock();sync();return}
   snapshot();startClock();
   if(!v||grid[i]===v){if(grid[i])moves++;grid[i]=0;sync();status('');return}
-  moves++;grid[i]=v;notes[i]=0;const r=Math.floor(i/N),c=i%N;for(let k=0;k<N;k++){notes[r*N+k]&=~(1<<v);notes[k*N+c]&=~(1<<v)}
+  moves++;grid[i]=v;notes[i]=0;const r=Math.floor(i/N),c=i%N;const off=~(1<<v|1<<(v+X));for(let k=0;k<N;k++){notes[r*N+k]&=off;notes[k*N+c]&=off}
   const cl=sync();
   if(cl[i])status('Two <strong>'+v+'s</strong> in the same row or column – they’re shown in red.');
   else{const bad=clueSprites.filter(sp=>clueState(sp.userData.s)==='bad').length;status(bad?'<strong>'+bad+' kerb clue'+(bad>1?'s':'')+'</strong> can’t be right yet – look for red numbers.':'')}
@@ -644,10 +650,16 @@ function undo(){if(!undoStack.length||solved)return;const s=undoStack.pop();grid
 
 /* ---------- controls ---------- */
 $('pad').innerHTML=[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-label="${v} storey${v>1?'s':''}"><i style="--c:${FAC[v]};height:${6+v*8}px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"></i>${v}</button>`).join('');
-$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)place(+b.dataset.v)});
+/* in Notes, holding a height crosses it out ("can't be this"); a tap pencils it in as before */
+let hold=null;const endHold=()=>{if(hold){clearTimeout(hold.t);if(!hold.done)hold=null}};
+$('pad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!notesMode)return;endHold();
+  hold={b,done:false,t:setTimeout(()=>{hold.done=true;place(+b.dataset.v,true,true);if(navigator.vibrate)navigator.vibrate(12)},450)}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>$('pad').addEventListener(t,endHold));
+$('pad').addEventListener('contextmenu',e=>e.preventDefault());
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(hold&&hold.done){hold=null;return}if(b)place(+b.dataset.v)});
 $('resetBtn').onclick=()=>{if(solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]))return;snapshot();grid=grid.map((v,k)=>isGiven(k)?v:0);notes=notes.map(()=>0);sync();status('Board cleared – press <strong>Undo</strong> if you want it back.')};
 $('undoBtn').onclick=undo;$('hintBtn').onclick=hint;
-const setNotes=on=>{notesMode=on;$('notesBtn').setAttribute('aria-pressed',on);$('pad').classList.toggle('notes',on);$('padLabel').textContent=on?'Pencil in possible heights':'Build a tower – or press 1 to 5'};
+const setNotes=on=>{notesMode=on;$('notesBtn').setAttribute('aria-pressed',on);$('pad').classList.toggle('notes',on);$('padLabel').textContent=on?'Tap to pencil in a height, hold to cross it out':'Build a tower – or press 1 to 5'};
 $('notesBtn').onclick=()=>setNotes(!notesMode);
 $('cityView').onclick=()=>setView(false);$('topView').onclick=()=>setView(true);
 $('closeWin').onclick=()=>$('win').classList.remove('on');
@@ -754,7 +766,7 @@ const TUT=[
   {t:'Build the city',b:'<p>Every plot gets a tower of <b>1 to 5 storeys</b>.</p><p>Each row and each column has <b>exactly one</b> of each height – no repeats, no gaps.</p>',f:()=>rowSvg([3,1,5,2,4],{label:'A row with one tower of each height, 1 to 5'})},
   {t:'Count what you can see',b:'<p>The numbers on the kerb say how many towers you can see looking along that row or column from there. <b>Taller towers hide shorter ones behind them.</b></p><p>Here, from the left you see the 2, the 3 and the 5, so the clue is <b>3</b>. From the right you see only the 4 and the 5, so it’s <b>2</b>. Try both buttons.</p>',f:'view'},
   {t:'Two quick wins',b:'<p>A <b>1</b> means the 5-storey tower is right next to it, hiding everything else.</p><p>A <b>5</b> means you can see every tower, so the row climbs 1, 2, 3, 4, 5 going away from it.</p><p>Tip: place your 5s first, then your 4s – they settle the most clues.</p>',f:()=>rowSvg([5,2,4,1,3],{left:1,side:'left',H:148,u:18,cap:'A 1: the 5 is right next to it'})+rowSvg([1,2,3,4,5],{left:5,side:'left',H:148,u:18,cap:'A 5: every tower in a climbing line'})},
-  {t:'Controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a plot to select it</li><li>Tap a height to build there</li><li>Switch on <b>Notes</b> to pencil in options</li><li>Drag to walk round the block</li></ul></div>
+  {t:'Controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a plot to select it</li><li>Tap a height to build there</li><li>Switch on <b>Notes</b> to pencil in options; hold a height to cross it out</li><li>Drag to walk round the block</li></ul></div>
     <div><h3>Keyboard</h3><dl><dt><kbd>Arrow keys</kbd></dt><dd>Move between plots</dd><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Build a tower</dd><dt><kbd>Shift</kbd> + <kbd>1</kbd>–<kbd>5</kbd></dt><dd>Pencil in a note</dd><dt><kbd>N</kbd></dt><dd>Notes mode on/off</dd><dt><kbd>Backspace</kbd></dt><dd>Clear a plot</dd><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd><dt><kbd>T</kbd></dt><dd>Switch city / top view</dd></dl></div></div>
     <p>Red towers are repeats in a row or column; a red kerb number can’t be right yet. Stuck? <b>Hint</b> fills in a plot you could work out – it shows on your result. A new city arrives every midnight.</p>`,f:null}
 ];
