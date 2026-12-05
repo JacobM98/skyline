@@ -564,7 +564,7 @@ function startPuzzle(m){
   if(solved)showWin(false);
 }
 const isGiven=i=>P.givens[i]!=null;
-const LV=['Normal','Hard','Harder'],GIFTS=[8,4,0];
+const LV=['Normal','Hard','Harder'],GIFTS=[6,3,0];
 function giftsFor(lv){const g=Object.assign({},P.base);for(const k of P.order.slice(0,GIFTS[lv]))g[k]=P.sol[k];return g}
 const started=()=>moves>0||hints>0||grid.some((v,k)=>v&&!isGiven(k))||notes.some(Boolean);
 /* you can make the puzzle easier at any point, but not harder once you've started */
