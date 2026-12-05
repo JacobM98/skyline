@@ -70,7 +70,7 @@ textarea:focus{outline:none;border-color:var(--coral-ink)}
 </main>
 <script>
 // Requests go to ENDPOINT (a form service that emails them to Strivium); they're queued and read on Sundays.
-const ENDPOINT='https://formsubmit.co/ajax/REPLACE_WITH_FORM_ID';
+const ENDPOINT='https://formsubmit.co/ajax/hello@strivium.app';
 const f=document.getElementById('req'),t=document.getElementById('topic'),c=document.getElementById('count'),err=document.getElementById('err');
 t.addEventListener('input',()=>{c.textContent=(200-t.value.length)+' left'});
 f.addEventListener('submit',async e=>{
