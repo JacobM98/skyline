@@ -65,6 +65,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .pad button{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:8px 0 6px;font:800 22px/1 'Big Shoulders Display',Impact,sans-serif}
 .pad i{display:block;width:16px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(180deg,var(--c) 0 5px,#ffd98a 5px 7px,var(--c) 7px 9px)}
 .pad.notes button{outline:2px dashed var(--coral);outline-offset:-4px}
+.pad button{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}  /* holding a height must not scroll, select or open a menu */
 .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 #notesBtn[aria-pressed=true]{background:var(--coral);color:#fff}
 .status{min-height:3.1em;margin:0;font-size:15px}
@@ -651,11 +652,15 @@ function undo(){if(!undoStack.length||solved)return;const s=undoStack.pop();grid
 /* ---------- controls ---------- */
 $('pad').innerHTML=[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-label="${v} storey${v>1?'s':''}"><i style="--c:${FAC[v]};height:${6+v*8}px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"></i>${v}</button>`).join('');
 /* in Notes, holding a height crosses it out ("can't be this"); a tap pencils it in as before */
-let hold=null;const endHold=()=>{if(hold){clearTimeout(hold.t);if(!hold.done)hold=null}};
-$('pad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!notesMode)return;endHold();
-  hold={b,done:false,t:setTimeout(()=>{hold.done=true;place(+b.dataset.v,true,true);if(navigator.vibrate)navigator.vibrate(12)},450)}});
-['pointerup','pointercancel','pointerleave'].forEach(t=>$('pad').addEventListener(t,endHold));
-$('pad').addEventListener('contextmenu',e=>e.preventDefault());
+/* Android Chrome turns a held touch into a long-press: it fires pointercancel and contextmenu at about the same moment as
+   our timer, so a cancel doesn't stop the hold, and a contextmenu completes it. Only lifting the finger early, or sliding off, cancels. */
+let hold=null;const HOLD_MS=400;
+const crossNow=()=>{if(!hold||hold.done)return;clearTimeout(hold.t);hold.done=true;place(+hold.b.dataset.v,true,true);if(navigator.vibrate)navigator.vibrate(12)};
+const endHold=()=>{if(hold&&!hold.done){clearTimeout(hold.t);hold=null}};
+$('pad').addEventListener('pointerdown',e=>{if(hold)clearTimeout(hold.t);hold=null;const b=e.target.closest('button');if(!b||!notesMode)return;
+  hold={b,done:false,t:setTimeout(crossNow,HOLD_MS)}});
+['pointerup','pointerleave'].forEach(t=>$('pad').addEventListener(t,endHold));
+$('pad').addEventListener('contextmenu',e=>{e.preventDefault();crossNow()});
 $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(hold&&hold.done){hold=null;return}if(b)place(+b.dataset.v)});
 $('resetBtn').onclick=()=>{if(solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]))return;snapshot();grid=grid.map((v,k)=>isGiven(k)?v:0);notes=notes.map(()=>0);sync();status('Board cleared – press <strong>Undo</strong> if you want it back.')};
 $('undoBtn').onclick=undo;$('hintBtn').onclick=hint;
