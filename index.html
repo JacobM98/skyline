@@ -612,7 +612,7 @@ function place(v,asNote,cross){
   if(solved)return;const i=sel;
   if(isGiven(i)){status('That tower came with the plot – it can’t be changed.');return}
   if((notesMode||asNote)&&v){if(grid[i]){status('Clear the tower first to add notes here.');return}snapshot();
-    if(cross){notes[i]^=1<<(v+X);notes[i]&=~(1<<v)}else{notes[i]^=1<<v;notes[i]&=~(1<<(v+X))}startClock();sync();return}
+    if(cross){notes[i]^=1<<(v+X);notes[i]&=~(1<<v)}else if(notes[i]>>(v+X)&1)notes[i]&=~(1<<(v+X));else notes[i]^=1<<v;  /* a tap on a crossed-out height clears it */startClock();sync();return}
   snapshot();startClock();
   if(!v||grid[i]===v){if(grid[i])moves++;grid[i]=0;sync();status('');return}
   moves++;grid[i]=v;notes[i]=0;const r=Math.floor(i/N),c=i%N;const off=~(1<<v|1<<(v+X));for(let k=0;k<N;k++){notes[r*N+k]&=off;notes[k*N+c]&=off}
