@@ -129,6 +129,13 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
 @media(max-width:600px){.stage{min-height:min(100vw,470px)}.tools button{min-height:56px}.topr .sub{flex-basis:100%}.top{gap:10px}}
 .tray{display:flex;flex-direction:column;gap:16px}
 .tbtns{display:flex;gap:8px}
+/* difficulty: a three-stop slider in a small sheet; easier stops reveal some of the day's answers */
+.lvl input{display:block;width:100%;margin:18px 0 6px;accent-color:var(--amber);height:28px}
+.lvlticks{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:var(--soft)}
+.lvlticks span.on{color:var(--ink)}
+.lvl .tnav{justify-content:flex-end}.lvl .tnav .dots{display:none}
+.lvlnote{margin:14px 0 6px;min-height:2.6em}
+.lvlnote small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
 /* PHONES AND SMALL TABLETS (up to 860px): the tools sit in a tray pinned to the bottom of the screen, like a keyboard,
    so the board and everything you tap fit on one screen. Stats shrink to one line above the board; Stats and How to play become icons. */
 .help svg{display:none;width:20px;height:20px}
@@ -205,7 +212,7 @@ button:active:not(:disabled){transform:scale(.96)}
   <a class="back" id="backBtn" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Back to Strivium</span></a>
   <div class="top">
     <h1>Lamplight</h1>
-    <div class="topr"><p class="sub" id="sub">Tonight’s street</p><span class="tbtns"><button class="help" id="statsBtn" aria-label="Stats"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V10M10 16V4M16 16v-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><span class="hl">Stats</span></button><button class="help" id="helpBtn" aria-label="How to play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.4 7.3a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="10" cy="15.4" r="1.3" fill="currentColor"/></svg><span class="hl">How to play</span></button></span></div>
+    <div class="topr"><p class="sub" id="sub">Tonight’s street</p><span class="tbtns"><button class="help" id="statsBtn" aria-label="Stats"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V10M10 16V4M16 16v-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><span class="hl">Stats</span></button><button class="help" id="lvlBtn" aria-label="Difficulty"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="7" cy="6" r="2.6" fill="var(--key)" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="14" r="2.6" fill="var(--key)" stroke="currentColor" stroke-width="2.2"/></svg><span class="hl" id="lvlBtnL">Normal</span></button><button class="help" id="helpBtn" aria-label="How to play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.4 7.3a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="10" cy="15.4" r="1.3" fill="currentColor"/></svg><span class="hl">How to play</span></button></span></div>
   </div>
   <div class="wrap">
     <div class="stage" id="stage">
@@ -268,6 +275,15 @@ button:active:not(:disabled){transform:scale(.96)}
     </ul>
     <p class="fine">Questions? Email <a href="mailto:hello@strivium.app">hello@strivium.app</a>.</p>
     <div class="tnav"><span class="dots"></span><button id="privClose">Close</button></div>
+  </div>
+</div>
+<div class="tut" id="lvlDlg" role="dialog" aria-modal="true" aria-labelledby="lvlTitle" hidden>
+  <div class="tcard lvl">
+    <h2 id="lvlTitle">Difficulty</h2>
+    <input type="range" id="lvlRange" min="0" max="2" step="1" value="2" aria-label="Difficulty">
+    <div class="lvlticks" aria-hidden="true"><span>Normal</span><span>Hard</span><span>Harder</span></div>
+    <p class="lvlnote" id="lvlNote" aria-live="polite"></p>
+    <div class="tnav"><span class="dots"></span><button class="go" id="lvlClose">Done</button></div>
   </div>
 </div>
 <div class="tut" id="statsDlg" role="dialog" aria-modal="true" aria-labelledby="statsTitle" hidden>
@@ -375,7 +391,12 @@ function generate(seedStr,opt={}){
     if(score>bestScore){bestScore=score;best=cand}
     if(s.look>=lo&&attempt>=tries-1)break}
   return best}
-if(typeof module!=='undefined')module.exports={N,generate,firstPass,solve,propagate,geometry,lightsAll,hashStr,mulberry,isStreet};
+// Levels. Normal is the generator as it always was. Hard and Harder are separate streets that need more "what if" steps:
+// Normal ~5–9, Hard 11+, Harder 16+. A street that falls short is re-rolled from a derived seed (up to 6 times).
+const LEVEL_OPTS=[null,{lo:11,hi:15,tries:24,min:11},{lo:16,hi:24,tries:40,min:16}];
+function genLevel(seed,lv){const o=LEVEL_OPTS[lv];if(!o)return generate(seed);let best=null;
+  for(let r=0;r<6;r++){const P=generate(seed+(r?'#'+r:''),o);if(P&&(!best||P.look>best.look))best=P;if(best&&best.look>=o.min)break}return best}
+if(typeof module!=='undefined')module.exports={N,generate,genLevel,firstPass,solve,propagate,geometry,lightsAll,hashStr,mulberry,isStreet};
 
 const $=id=>document.getElementById(id);
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -488,7 +509,7 @@ let dirty=true;new ResizeObserver(resize).observe(stage);
 const minMoves=()=>P?P.sol.reduce((a,b)=>a+b,0):0;
 const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
 let moves=0;
-let mode='daily',P=null,geo=null,st=[],undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,cur=0,tool='lamp',kbd=false,cascadeAt=0;
+let level=0,waiting=-1,mode='daily',P=null,geo=null,st=[],undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,cur=0,tool='lamp',kbd=false,cascadeAt=0;
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function solvedDays(){return load('lamplight-solved')||[]}
@@ -496,26 +517,58 @@ function solvedDays(){return load('lamplight-solved')||[]}
 function puzzleDays(){return [...new Set(solvedDays().concat(load('skyline-solved')||[]))]}
 function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
 const streets=()=>P.board.reduce((a,v)=>a+(isStreet(v)?1:0),0);
-/* practice streets: the next one is generated ahead of time in a background worker, so the button is instant */
+/* streets are generated ahead of time in a background worker: the next practice street, and tonight's Hard and Harder
+   streets (which take a few seconds), so switching is instant. Each level has its own street and its own saved progress. */
+const LV=['Normal','Hard','Harder'];
+const sfx=lv=>lv?'-'+lv:'',pKey=lv=>'lamplight-puzzle-'+key+sfx(lv),dKey=lv=>'lamplight-day-'+key+sfx(lv);
+const cachedDaily=lv=>{const c=load(pKey(lv));return c&&c.v===GEN&&Array.isArray(c.board)&&c.board.length===N*N?c:null};
 let nextPractice=null,practiceWorker=null;
 try{const src=document.currentScript.textContent,a=src.indexOf('// Lamplight core'),b=src.indexOf('if(typeof module');
-  if(a>=0&&b>a){practiceWorker=new Worker(URL.createObjectURL(new Blob([src.slice(a,b)+'\nonmessage=e=>postMessage(generate(e.data));'],{type:'text/javascript'})));
-    practiceWorker.onmessage=e=>{nextPractice=e.data};practiceWorker.onerror=()=>{practiceWorker=null}}}catch(e){practiceWorker=null}
-function prepPractice(){nextPractice=null;if(practiceWorker)practiceWorker.postMessage('lamplight-practice-'+Math.random().toString(36).slice(2))}
+  if(a>=0&&b>a){practiceWorker=new Worker(URL.createObjectURL(new Blob([src.slice(a,b)+'\nonmessage=e=>postMessage({tag:e.data.tag,lv:e.data.lv,P:genLevel(e.data.seed,e.data.lv)});'],{type:'text/javascript'})));
+    practiceWorker.onmessage=e=>{const{tag,lv,P:q}=e.data;
+      if(tag==='practice'){if(lv===level){q.lv=lv;nextPractice=q;if(waiting===lv&&mode==='practice')startPuzzle('practice')}return}
+      q.v=GEN;save(pKey(lv),q);if(waiting===lv&&mode==='daily'){waiting=-1;startPuzzle('daily')}if(lvlOpen)renderLevel()};
+    practiceWorker.onerror=()=>{practiceWorker=null}}}catch(e){practiceWorker=null}
+function prepPractice(){nextPractice=null;if(practiceWorker)practiceWorker.postMessage({tag:'practice',lv:level,seed:'lamplight-practice-'+Math.random().toString(36).slice(2)})}
+const asked={};
+function prepDaily(lv){if(lv&&!asked[lv]&&!cachedDaily(lv)&&practiceWorker){asked[lv]=1;practiceWorker.postMessage({tag:'daily',lv,seed:'lamplight-'+key+'-'+LV[lv].toLowerCase()})}}
+const todaySolved=()=>solvedDays().includes(key);
 function startPuzzle(m){
-  mode=m;if(m==='daily'){const c=load('lamplight-puzzle-'+key);P=c&&c.v===GEN&&Array.isArray(c.board)&&c.board.length===N*N?c:null;if(!P){P=generate('lamplight-'+key);P.v=GEN;save('lamplight-puzzle-'+key,P)}}
-  else{P=nextPractice||generate('lamplight-practice-'+Math.random().toString(36).slice(2));prepPractice()}geo=geometry(P.board);
+  mode=m;waiting=-1;
+  if(m==='daily'){
+    const want=load('lamplight-lv-'+key)??load('lamplight-level')??0;level=want;
+    P=cachedDaily(want);
+    if(!P&&want&&practiceWorker){prepDaily(want);waiting=want;P=cachedDaily(0)}  /* show Normal's street, locked, until it's ready */
+    if(!P&&want&&!practiceWorker){P=genLevel('lamplight-'+key+'-'+LV[want].toLowerCase(),want);P.v=GEN;save(pKey(want),P)}
+    if(!P){P=generate('lamplight-'+key);P.v=GEN;save(pKey(0),P)}
+    P.lv=waiting>=0?0:want}
+  else if(!(nextPractice&&nextPractice.lv===level)&&level&&practiceWorker){waiting=level;P=generate('lamplight-practice-'+Math.random().toString(36).slice(2));P.lv=0;prepPractice()}  /* a Normal street stands in, locked, until it's ready */
+  else{P=(nextPractice&&nextPractice.lv===level?nextPractice:null)||genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),level);P.lv=level;prepPractice()}geo=geometry(P.board);
   st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;hints=0;moves=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
-  if(m==='daily'){const s=load('lamplight-day-'+key);if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
+  if(m==='daily'){const s=load(dKey(P.lv));if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   cur=P.board.findIndex(isStreet);
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice Street';
   $('modeBtn').textContent=m==='daily'?'Practice Street':'Tonight’s Street';
   buildWorld();
   if(solved)for(const k in buildings)buildings[k].cascade=true;
   sync(true);
-  status('');  /* no opening message: it changed the tray's height, nudging the board, when switching streets */
+  status(waiting>=0?'Laying out '+(mode==='daily'?'tonight’s ':'a ')+LV[waiting]+' street…':'');  /* otherwise no opening message: it changed the tray's height, nudging the board */
   if(solved)showWin(false);
 }
+/* levels: free to switch until tonight's street is lit; each level keeps its own progress */
+function setLevel(lv){
+  if(lv===level||(mode==='daily'&&todaySolved()))return;
+  level=lv;save('lamplight-level',lv);if(mode==='daily'){save('lamplight-lv-'+key,lv);startPuzzle('daily');prepPractice()}else{nextPractice=null;startPuzzle('practice')}}
+let lvlOpen=false;
+function renderLevel(){const r=$('lvlRange'),lock=mode==='daily'&&todaySolved();r.value=level;r.disabled=lock;r.setAttribute('aria-valuetext',LV[level]);
+  [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
+  const what=mode==='daily'?'Tonight’s street':'A practice street';
+  $('lvlNote').innerHTML=[what+' as it comes.','A street that needs more careful thinking.','A street that needs the most careful thinking.'][level]+
+    (lock?'<small>Tonight’s street is lit.</small>':waiting>=0?'<small>Laying it out – a moment…</small>':'');
+  $('lvlBtnL').textContent=LV[level]}
+function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
+function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}
+$('lvlRange').addEventListener('input',e=>{setLevel(+e.target.value);renderLevel()});
 function analyse(){
   const lit=new Array(N*N).fill(0),bad=new Array(N*N).fill(false),from=new Array(N*N).fill(-1),dist=new Array(N*N).fill(99);
   const md=(a,b)=>Math.abs(a%N-b%N)+Math.abs(Math.floor(a/N)-Math.floor(b/N));
@@ -551,7 +604,8 @@ function sync(fresh,origin){
   const tot=streets(),lt=tot-A.dark;$('litCount').textContent=lt+' / '+tot;$('litBar').style.width=(lt/tot*100)+'%';
   $('sHints').textContent=hints;$('sMoves').textContent=moves;$('sStreak').textContent=streak();
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!st.some(Boolean);$('hintBtn').disabled=solved;
-  if(mode==='daily')save('lamplight-day-'+key,{v:GEN,st,elapsed:total(),hints,moves,solved});
+  $('lvlBtnL').textContent=LV[level];
+  if(mode==='daily'&&waiting<0)save(dKey(P.lv),{v:GEN,st,elapsed:total(),hints,moves,solved,lv:P.lv});
   dirty=true}
 function assignLights(){const lamps=Object.keys(lampObjs).map(Number);
   for(const p of pool)if(p.owner>=0&&!lampObjs[p.owner]){p.owner=-1}
@@ -562,7 +616,7 @@ function paintCell(i){const c=cells[i];const L=c.L,bad=c.T&&A&&A.from[i]>=0&&A.b
 function snapshot(){undoStack.push(st.slice());if(undoStack.length>300)undoStack.shift()}
 function startClock(){if(!runStart&&!solved)runStart=performance.now()}
 function act(i,how){
-  if(solved||i<0)return;
+  if(solved||i<0)return;if(waiting>=0){status('Laying out '+(mode==='daily'?'tonight’s ':'a ')+LV[waiting]+' street…');return}
   if(!isStreet(P.board[i])){const n=P.board[i];status(n>=0?'That building’s number says <strong>'+n+'</strong> lamp'+(n===1?'':'s')+' stand right beside it. Lamps go on the streets.':'That’s a building – lamps go on the streets.');return}
   const was=st[i];let v;
   if(how==='lamp')v=was===1?0:1;else if(how==='mark')v=was===2?0:2;else if(how==='clear')v=0;else v=(was+1)%3;
@@ -579,7 +633,7 @@ function checkWin(){
   if(A.dark||A.bad.some(Boolean))return;
   for(const k in A.nums)if(!A.nums[k].done){if(!A.dark)status('Every street is lit – but the <strong>'+P.board[k]+'</strong> at '+where(+k)+' needs '+(A.nums[k].c<P.board[k]?'more':'fewer')+' lamps beside it.');return}
   elapsed=total();runStart=0;solved=true;
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves()});const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves()};save('lamplight-results',r)}
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv});save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
   /* every window in the district lights up, one after another */
   const ks=Object.keys(buildings);const now=performance.now();ks.forEach((k,j)=>{buildings[k].casAt=reduced?0:now+250+((cellHash(+k,9)%1000)/1000)*1100});cascadeAt=now;
@@ -587,11 +641,11 @@ function checkWin(){
   setTimeout(()=>showWin(true),reduced?0:1700)}
 function showWin(){
   const rec=mode==='daily'?load('lamplight-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
-  $('winTitle').textContent=mode==='daily'?'Lamplight No. '+dayNo:'Practice Street';
+  $('winTitle').textContent=(mode==='daily'?'Lamplight No. '+dayNo:'Practice Street')+' · '+LV[P.lv];
   $('winText').textContent=(m!=null?'Lit in '+movesLine(m,minMoves()):'Lit')+(h?', with '+h+' hint'+(h>1?'s':''):', with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextText()+'.':'');
   if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on')}
 function hint(){
-  if(solved)return;let i,msg;
+  if(solved||waiting>=0)return;let i,msg;
   i=st.findIndex((v,k)=>v===1&&!P.sol[k]);
   if(i>=0){snapshot();st[i]=0;msg='The lamp at '+where(i)+' doesn’t belong there – I’ve taken it away.'}
   else{i=st.findIndex((v,k)=>v===2&&P.sol[k]);
@@ -650,6 +704,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&runStart){
 window.addEventListener('keydown',e=>{
   if(privOpen){if(e.key==='Escape')closePriv();return}
   if(statsOpen){if(e.key==='Escape')closeStats();return}
+  if(lvlOpen){if(e.key==='Escape'||e.key==='Enter')closeLevel();return}
   if(tutOpen){if(e.key==='Escape')closeTut();else if(e.key==='ArrowRight')tutGo(1);else if(e.key==='ArrowLeft')tutGo(-1);return}
   if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
   if(e.altKey)return;const k=e.key;
@@ -664,7 +719,7 @@ function resultText(){
   if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I lit a Lamplight practice street in '+movesLine(moves,minMoves())+'. Can you do it in fewer?\n'+SITE;return 'Can you light tonight’s street? No luck, just logic.\n'+SITE}
   const rec=load('lamplight-time-'+key)||{t:elapsed,hints},h=rec.hints||0,s=streak();
   const m=rec.moves,mn=rec.min||minMoves();
-  return 'Lamplight No. '+dayNo+' 🌃\n'+(m!=null?'Lit in '+movesLine(m,mn):'Lit')+(h?', '+h+' hint'+(h>1?'s':''):', no hints')+(s>1?' · '+s+'-day streak':'')+'\n'+SITE}
+  return 'Lamplight No. '+dayNo+' 🌃'+(rec.lv!=null?' · '+LV[rec.lv]:'')+'\n'+(m!=null?'Lit in '+movesLine(m,mn):'Lit')+(h?', '+h+' hint'+(h>1?'s':''):', no hints')+(s>1?' · '+s+'-day streak':'')+'\n'+SITE}
 async function shareResult(btn,label){
   const txt=resultText();track('lamplight-shared');
   try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -691,6 +746,7 @@ function renderStats(){
   const done=days.includes(key);$('statsShare').dataset.label=done?'Share tonight’s result':'Share Lamplight';$('statsShare').textContent=$('statsShare').dataset.label}
 function openStats(){statsOpen=true;renderStats();$('statsDlg').hidden=false;$('statsClose').focus()}
 function closeStats(){statsOpen=false;$('statsDlg').hidden=true}
+$('lvlBtn').onclick=openLevel;$('lvlClose').onclick=closeLevel;$('lvlDlg').addEventListener('click',e=>{if(e.target===$('lvlDlg'))closeLevel()});
 $('statsBtn').onclick=openStats;$('winStats').onclick=openStats;$('statsClose').onclick=closeStats;
 $('statsDlg').addEventListener('click',e=>{if(e.target===$('statsDlg'))closeStats()});
 let privOpen=false;
@@ -736,7 +792,7 @@ $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);if(!a)return;
   const w=$('winRead');w.href='../articles/'+a.slug+'/';w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug))}).catch(()=>{});
 /* ---------- go ---------- */
-startPuzzle('daily');prepPractice();resize();requestAnimationFrame(loop);
+startPuzzle('daily');prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in buildings){drawFront(buildings[k]);drawRoof(buildings[k])}dirty=true});
 if(!load('lamplight-tutorial-seen'))openTut();
 window.__lamplight={get P(){return P},act,get st(){return st},hint};
