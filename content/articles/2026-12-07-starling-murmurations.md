@@ -54,21 +54,22 @@ photo_credit: Menno Schaefer / shutterstock
 
 **1. What did Craig Reynolds's 1987 "boids" simulation show?**
 
-- That flocks need a leader bird to steer them
-- That a complex flock can emerge from each bird following a few simple local rules ✅
-- That birds use long-range signals to coordinate their turns
-- That flocks only hold together in still air
+- That a flock needs one leader bird steering the others from the front
+- That a lifelike flock can emerge from a few simple rules between neighbours ✅
+- That birds must pick up long-range signals to turn together in time
+- That a flock holds together because each bird simply copies the one ahead of it
 
 **2. What did the 2008 study of starlings over Rome find?**
 
-- Each bird follows whichever bird is flying fastest
-- Each bird reacts to every other bird it can see
-- Each bird keeps a fixed distance from the flock's centre
-- Each bird matches the direction and speed of its seven or so nearest neighbours ✅
+- Each bird slows down where the flock packs in and speeds up as it spreads
+- Each bird reacts to the movements of every bird it can see around it
+- Each bird keeps a fixed distance from the centre of the whole flock
+- Each bird matches the direction and speed of its nearest seven or so ✅
 
 **3. Why can't the need for warmth alone explain the huge winter roosts?**
 
-- Starlings often fly tens of kilometres to roost, burning more energy than a warmer roost would save ✅
-- Roost sites are usually colder than the surrounding countryside
-- Starlings only form large roosts in summer
-- Tightly packed birds lose heat faster than birds roosting alone
+- They often fly tens of kilometres to roost, burning more energy than it saves ✅
+- Roost sites such as reed beds and hedges are colder than the fields around them
+- Starlings gather in their biggest roosts in summer, when the nights are mild
+- Tightly packed birds lose heat faster than birds that roost on their own
+

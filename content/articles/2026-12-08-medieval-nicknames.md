@@ -64,21 +64,22 @@ photo_credit: British Library MS Harley 4379, fol. 182v
 
 **1. Where do we know the 12th-century Winchester names from?**
 
-- A list of soldiers who fought at Hastings
-- Church registers of baptisms and burials
+- A list of the soldiers who fought for William at the Battle of Hastings
+- Church registers of the city's baptisms, marriages and burials
 - Two surveys of the city's property, known as the Winton Domesday ✅
-- Court records of trials held in the city
+- Tax lists drawn up for the king to show what each household owed
 
 **2. How did medieval bynames differ from modern surnames?**
 
-- They were usually not passed down, and added details such as someone's job, origin or looks ✅
-- They were always inherited from the father's side
-- They were chosen by the person at the age of 12
-- They were only given to nobles and clergy
+- They usually weren't inherited, and described someone's job, origin or looks ✅
+- They passed from father to eldest son, along with the family's land
+- They were chosen by each person on coming of age, like a confirmation name
+- They were mostly held by nobles and clergy, while ordinary people had one name
 
 **3. What happened to Gibbet Hill Road in Swansea, where William Cragh was hanged?**
 
-- It was named after William Cragh in the 20th century
-- It was demolished to build Swansea's castle
-- It kept its name and is still called that today
+- It was renamed Cragh Street in his memory in the 1900s
+- It disappeared when the town's docks were built in the 1800s
+- It still carries the name Gibbet Hill Road to this day
 - It was renamed North Hill Road in the late 19th century ✅
+
