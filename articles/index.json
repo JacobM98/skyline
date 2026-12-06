@@ -68,5 +68,75 @@
   "author": "Rina Arya",
   "read_mins": 4,
   "questions": 3
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "starling-murmurations",
+  "title": "Starling murmurations: the science behind one of nature’s greatest displays",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "A. Jamie Wood and Colin Beale",
+  "read_mins": 4,
+  "questions": 3
+ },
+ {
+  "date": "2026-12-08",
+  "slug": "medieval-nicknames",
+  "title": "Toadbollock, Dustiberd and Lytillskyll: historian on what names can tell us about everyday medieval life",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Catherine Clarke",
+  "read_mins": 4,
+  "questions": 3
+ },
+ {
+  "date": "2026-12-09",
+  "slug": "boredom-heidegger",
+  "title": "Put down your phone and engage in boredom – how philosophy can help with digital overload",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Mehmet Sebih Oruc",
+  "read_mins": 4,
+  "questions": 3
+ },
+ {
+  "date": "2026-12-10",
+  "slug": "valley-end-of-world",
+  "title": "The valley at the end of the world – and the magical mysteries we found there",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Rene van der Wal",
+  "read_mins": 4,
+  "questions": 3
+ },
+ {
+  "date": "2026-12-11",
+  "slug": "louis-le-prince",
+  "title": "Louis le Prince shot the first film – but did he invent movies?",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Ian Macdonald",
+  "read_mins": 4,
+  "questions": 3
+ },
+ {
+  "date": "2026-12-12",
+  "slug": "giant-apes-extinction",
+  "title": "Giant ‘kings of apes’ once roamed southern China. We solved the mystery of their extinction",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Kira Westaway and Marian Bailey and Renaud Joannes-Boyau and Simon Haberle and Yingqi Zhang",
+  "read_mins": 4,
+  "questions": 3
+ },
+ {
+  "date": "2026-12-13",
+  "slug": "bayeux-comic-strip",
+  "title": "The Bayeux tapestry is really an embroidered comic strip",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Harriet Earle",
+  "read_mins": 4,
+  "questions": 3
  }
 ]
