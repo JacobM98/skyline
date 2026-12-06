@@ -14,6 +14,7 @@ byline_html: <a href="https://theconversation.com/profiles/ian-macdonald-180186"
 corrections: One slip fixed under The Conversation's editorial-style allowance – "he was was involved" → "he was involved". Nothing else changed.
 counter: https://counter.theconversation.com/content/44863/count.gif?distributor=republish-lightbox-basic
 photo_src: https://images.theconversation.com/files/90745/original/image-20150804-12023-1laoxg9.png?ixlib=rb-4.1.1&q=45&auto=format&fit=clip
+photo_alt: A grid of black-and-white film frames, each showing the same busy street scene on Leeds Bridge
 photo_caption: Louis Le Prince’s 1888 frames of Leeds Bridge.
 ---
 
