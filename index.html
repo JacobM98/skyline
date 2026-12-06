@@ -133,6 +133,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;white-space:nowrap}
 @media(max-width:500px){.keys2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+body:has(#game:not([hidden])) .band{padding-top:18px}  /* the wordmark sits where it does on article pages */
 @media(max-width:600px){.stage{min-height:min(118vw,480px)}}
 @media(max-width:400px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tray{display:flex;flex-direction:column;gap:16px}
@@ -193,7 +194,7 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   body:has(#game:not([hidden])) .sitefoot{display:none}
 }
 @media(max-width:860px){
-  body:has(#game:not([hidden])) .band{display:flex;flex-direction:column;height:calc(100svh - var(--trayh,236px) + 16px);padding-top:16px;padding-bottom:10px}
+  body:has(#game:not([hidden])) .band{display:flex;flex-direction:column;height:calc(100svh - var(--trayh,236px) + 16px);padding-top:18px;padding-bottom:10px}
   /* messages (hints, mistakes) float just above the tray for a few seconds instead of taking a line in it, so the board never moves */
   .tray .status{position:absolute;left:14px;right:14px;bottom:calc(100% + 8px);order:0;margin:0;padding:8px 12px;border-radius:12px;
     background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);color:var(--ink);pointer-events:none}
@@ -696,7 +697,7 @@ $('shareDay').onclick=async()=>{const btn=$('shareDay'),label='Share today’s S
   setTimeout(()=>{btn.textContent=label},2400)};
 $('copyBtn').onclick=()=>shareResult($('copyBtn'),'Share result');
 $('statsShare').onclick=()=>shareResult($('statsShare'),$('statsShare').dataset.label||'Share');
-function nextCityText(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const mins=Math.max(1,Math.round((m-n)/60000));const h=Math.floor(mins/60),mm=mins%60;return 'Next city in '+(h?h+' h ':'')+mm+' min'}
+function nextCityText(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const mins=Math.max(1,Math.round((m-n)/60000));const h=Math.floor(mins/60),mm=mins%60;return 'Next puzzle in '+(h?h+' h ':'')+mm+' min'}
 /* stats */
 let statsOpen=false;
 function results(){const r=load('skyline-results')||{};for(const d of solvedDays())if(!r[d]){const x=load('skyline-time-'+d);if(x)r[d]={t:Math.round(x.t),h:x.hints||0,m:x.moves,p:x.min}}return r}

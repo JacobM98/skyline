@@ -42,7 +42,7 @@
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}
 a{color:inherit}
-.bar{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:18px 22px}
+.bar{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:18px max(5vw,16px)}  /* same spot as the wordmark on Skyline and Lamplight, so it doesn't jump between tabs */
 .brand{display:block;line-height:0;color:var(--ink);text-decoration:none}
 .brand .wordmark{display:block;height:38px;width:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -86,6 +86,7 @@ h1.long{font-size:clamp(30px,5.6vw,44px);line-height:1.04}
 section.box{margin-top:52px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 24px 22px}
 section.box h2{font-family:var(--display);font-weight:800;font-size:28px;text-transform:uppercase;margin:0 0 4px;letter-spacing:.01em}
 section.box .lede{margin:0 0 20px;color:var(--soft);font-size:15px}
+#recall h2{margin-bottom:18px}
 .q{margin:0 0 22px}
 .q:last-of-type{margin-bottom:6px}
 .q p{font-weight:700;font-size:17px;margin:0 0 10px;line-height:1.35}
@@ -205,7 +206,6 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
 
 <section class="box" id="recall" aria-labelledby="recall-h">
   <h2 id="recall-h">What stuck?</h2>
-  <p class="lede">Three quick questions. No looking back up – answer each one in your head first, then show the choices.</p>
   <div class="q">
     <p>1. What was the team doing in Rozenbergdalen?</p>
     <div class="opts">
