@@ -32,7 +32,7 @@
 :root{color-scheme:dark;--bg:#0b0e1a;--ink:#f2ebdf;--soft:#9ea3bb;--panel:#121729;--line:#232a42;--key:#1b2136;--amber:#ffb54d;--amber2:#ffd58a;--coral:#ff5a36}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.band{padding:18px max(5vw,16px) clamp(20px,3.5vw,44px);max-width:1240px;margin:0 auto}  /* 18px top: the wordmark sits where it does on article pages */
 .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
 h1{font:800 clamp(40px,5.4vw,52px)/1 'Big Shoulders Display',Impact,sans-serif;margin:0;letter-spacing:.01em}
 h1 i{font-style:normal;color:var(--amber)}
@@ -186,8 +186,8 @@ kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px 
   .sitefoot{display:none}
 }
 @media(max-width:860px){
-  .band{position:relative;display:flex;flex-direction:column;height:calc(100svh - var(--trayh,236px) + 16px);padding-top:16px;padding-bottom:10px}
-  .tbtns{top:14px;right:max(5vw,16px)}
+  .band{position:relative;display:flex;flex-direction:column;height:calc(100svh - var(--trayh,236px) + 16px);padding-top:18px;padding-bottom:10px}
+  .tbtns{top:16px;right:max(5vw,16px)}
   /* messages (hints, mistakes) float just above the tray for a few seconds instead of taking a line in it, so the board never moves */
   .tray .status{position:absolute;left:14px;right:14px;bottom:calc(100% + 8px);order:0;margin:0;padding:8px 12px;border-radius:12px;
     background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);color:var(--ink);pointer-events:none}
@@ -247,7 +247,7 @@ button:active:not(:disabled){transform:scale(.96)}
         <p class="label">A tap places</p>
         <div class="tools" role="group" aria-label="What a tap places">
           <button id="toolLamp" aria-pressed="true"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="9" r="8.5" fill="currentColor" opacity=".16"/><path d="M8.5 4.5h9l-1.4 2H9.9z" fill="currentColor"/><rect x="9.6" y="6.5" width="6.8" height="7" rx="1" fill="currentColor" opacity=".75"/><path d="M8.5 13.5h9l-1.4 2H9.9z" fill="currentColor"/><rect x="12.1" y="15.5" width="1.8" height="7.5" fill="currentColor"/><rect x="10" y="22.5" width="6" height="2" rx=".8" fill="currentColor"/></svg>Lamp</button>
-          <button id="toolMark" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 7l12 12M19 7L7 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Dark mark</button>
+          <button id="toolMark" aria-pressed="false"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 7l12 12M19 7L7 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Mark</button>
         </div>
       </div>
       <div class="row">
@@ -714,7 +714,7 @@ window.addEventListener('keydown',e=>{
   if(k==='x'||k==='X'||k==='.'){kbd=true;act(cur,'mark');return}
   if(k==='Backspace'||k==='Delete'){e.preventDefault();kbd=true;act(cur,'clear')}
 });
-function nextText(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const mins=Math.max(1,Math.round((m-n)/60000));const h=Math.floor(mins/60),mm=mins%60;return 'Next street in '+(h?h+' h ':'')+mm+' min'}
+function nextText(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const mins=Math.max(1,Math.round((m-n)/60000));const h=Math.floor(mins/60),mm=mins%60;return 'Next puzzle in '+(h?h+' h ':'')+mm+' min'}
 function resultText(){
   if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I lit a Lamplight practice street in '+movesLine(moves,minMoves())+'. Can you do it in fewer?\n'+SITE;return 'Can you light tonight’s street? No luck, just logic.\n'+SITE}
   const rec=load('lamplight-time-'+key)||{t:elapsed,hints},h=rec.hints||0,s=streak();
