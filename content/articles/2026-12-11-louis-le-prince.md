@@ -11,7 +11,7 @@ original_url: https://theconversation.com/louis-le-prince-shot-the-first-film-bu
 original_date: 2015-08-04
 author: Ian Macdonald
 byline_html: <a href="https://theconversation.com/profiles/ian-macdonald-180186">Ian Macdonald</a>, Senior Lecturer in Screen Studies, <em><a href="https://theconversation.com/institutions/university-of-leeds-1122">University of Leeds</a></em>
-corrections: One slip fixed under The Conversation's editorial-style allowance – "he was was involved" → "he was involved". Nothing else changed.
+corrections: One slip fixed – "he was was involved" → "he was involved". Time references updated so the piece reads correctly today (first published in 2015), under The Conversation's editorial-style allowance: "born almost 200 years ago" → "born 210 years ago"; "has recently resurfaced. A new film, The First Film, is touring the UK, so you may well already know the poignant tale" → "resurfaced in 2015, when a documentary, The First Film, toured the UK, telling the poignant tale"; "the recent gift" → "the gift". Media: the original's 1888 Roundhay Garden Scene video is no longer on YouTube, so another copy of the same public-domain film is embedded; a second dead video was removed. Nothing else changed.
 counter: https://counter.theconversation.com/content/44863/count.gif?distributor=republish-lightbox-basic
 photo_src: https://images.theconversation.com/files/90745/original/image-20150804-12023-1laoxg9.png?ixlib=rb-4.1.1&q=45&auto=format&fit=clip
 photo_alt: A grid of black-and-white film frames, each showing the same busy street scene on Leeds Bridge
@@ -20,19 +20,17 @@ photo_caption: Louis Le Prince’s 1888 frames of Leeds Bridge.
 
 <p>The spookiest feeling I have had, in several decades of looking at old silent films, is watching an old lady dressed in bonnet and long dress, shuffling around the driveway of a house in Roundhay, Leeds. </p>
 
-<p>The woman is Sarah Robinson Whitley, who was born almost 200 years ago, in 1816. I was suddenly struck with astonishment that I was seeing someone born before Queen Victoria, less than 30 years after the French Revolution and at a time when it was still legal for British citizens to own slaves, actually moving. Not as a result of digital enhancement, but under her own steam and <a href="http://www.bbc.co.uk/news/entertainment-arts-33198686">filmed as it happened</a>.</p>
+<p>The woman is Sarah Robinson Whitley, who was born 210 years ago, in 1816. I was suddenly struck with astonishment that I was seeing someone born before Queen Victoria, less than 30 years after the French Revolution and at a time when it was still legal for British citizens to own slaves, actually moving. Not as a result of digital enhancement, but under her own steam and <a href="http://www.bbc.co.uk/news/entertainment-arts-33198686">filmed as it happened</a>.</p>
 
-<figure class="video"><div class="frame"><iframe allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/0FqedV-iHUk" title="Video"></iframe></div></figure>
+<figure class="video"><div class="frame"><iframe allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/mWCM--iTxXo" title="Video"></iframe></div></figure>
 
-<p>This two-second sequence was shot by Sarah’s son-in-law on Sunday October 14 1888, and is the earliest known film from a single-lens camera. His story – that of Louis Aimé Augustin Le Prince, known as Gus to his Yorkshire relatives – has recently resurfaced. A new film, <a href="http://guerilla-group.com/tff/">The First Film</a>, is touring the UK, so you may well already know the poignant tale of “the man who first invented cinema”. </p>
+<p>This two-second sequence was shot by Sarah’s son-in-law on Sunday October 14 1888, and is the earliest known film from a single-lens camera. His story – that of Louis Aimé Augustin Le Prince, known as Gus to his Yorkshire relatives – resurfaced in 2015, when a documentary, <a href="http://guerilla-group.com/tff/">The First Film</a>, toured the UK, telling the poignant tale of “the man who first invented cinema”. </p>
 
 <p>Le Prince’s efforts to claim rights to his inventions by filing patents, while simultaneously trying to keep his research and development under wraps, meant he was involved in a high-risk project which he expected would create significant income. Understandably, he was reluctant to go public until he was ready. But then, in 1890, he disappeared while in France. </p>
 
 <p>The mystery of his death remains. His pioneering work was overtaken by others, including William Dickson, Thomas Edison, the Skladanowskys and the Lumieres. His family waited for some years, their distress made worse by their inability to intervene in the <a href="http://www.history.com/this-day-in-history/edison-sues-over-new-motion-picture-technology">patent wars</a> between Edison and American Mutoscope, over what they saw as Le Prince’s invention. He could not be declared dead for seven years – by which time the wars were over.</p>
 
 <p>So does this make him the archetypal lone genius who failed? Or perhaps he is the forgotten hero who really did get there first. Or is he one of several inventors who collectively worked on what became cinema?</p>
-
-<figure class="video"><div class="frame"><iframe allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/R9DtnxEmb_A" title="Video"></iframe></div></figure>
 
 <h2>The inventor</h2>
 
@@ -52,7 +50,7 @@ photo_caption: Louis Le Prince’s 1888 frames of Leeds Bridge.
 
 <p>“Who came first” may be a good game, but Le Prince doesn’t fit any of the archetypes anyway. We cannot ignore his primacy in the search for moving image production, but neither can we offer him the laurels. He patented his work, but there was no public demonstration. </p>
 
-<p>Periodically scholars and filmmakers revisit the mystery, like <a href="http://www.imdb.com/title/tt0097894/">Christopher Rawlence in 1989</a> – and there might yet be more to find out, assisted by the recent gift of some important Le Prince papers to the Leeds Literary and Philosophical Society (of which, by an elegant coincidence, Le Prince was a member in the 1870s) and <a href="http://www.leeds.ac.uk/news/article/3722/father_of_cinematographys_archive_comes_to_leeds">now held</a> by Leeds University Library.</p>
+<p>Periodically scholars and filmmakers revisit the mystery, like <a href="http://www.imdb.com/title/tt0097894/">Christopher Rawlence in 1989</a> – and there might yet be more to find out, assisted by the gift of some important Le Prince papers to the Leeds Literary and Philosophical Society (of which, by an elegant coincidence, Le Prince was a member in the 1870s) and <a href="http://www.leeds.ac.uk/news/article/3722/father_of_cinematographys_archive_comes_to_leeds">now held</a> by Leeds University Library.</p>
 
 <p>Like his mother-in-law Sarah Whitley, Le Prince comes more alive the more we know about him; a middle-class family man gambling his dwindling funds on a project that might have kept his family comfortable for years to come. He saw the potential for showbiz. Like many inventors, he didn’t quite complete the race, but his efforts were important indicators of what could be done in that era.</p>
 

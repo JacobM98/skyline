@@ -11,6 +11,7 @@ original_url: https://theconversation.com/starling-murmurations-the-science-behi
 original_date: 2019-02-06
 author: A. Jamie Wood and Colin Beale
 byline_html: <a href="https://theconversation.com/profiles/a-jamie-wood-268446">A. Jamie Wood</a>, Reader, Departments of Biology and Mathematics, <em><a href="https://theconversation.com/institutions/university-of-york-1344">University of York</a></em> and <a href="https://theconversation.com/profiles/colin-beale-683291">Colin Beale</a>, Senior Lecturer in Ecology, <em><a href="https://theconversation.com/institutions/university-of-york-1344">University of York</a></em>
+corrections: Two animated GIFs removed with their one-line captions ("Scientifically-accurate bat behaviour in Batman Returns." and "Simple rules, complex patterns") because both have been deleted from Giphy and no longer display. Nothing else changed.
 counter: https://counter.theconversation.com/content/110951/count.gif?distributor=republish-lightbox-basic
 photo_src: https://images.theconversation.com/files/257004/original/file-20190204-193213-17t9df3.jpg?ixlib=rb-4.1.1&rect=273,522,4339,2153&q=45&auto=format&fit=clip
 photo_w: 4339
@@ -27,11 +28,7 @@ photo_credit: Menno Schaefer / shutterstock
 
 <p>Some of these patterns were then used to create realistic looking animal groups in films, starting with Batman Returns in 1992 and its <a href="https://www.red3d.com/cwr/boids/">swarms of bats and “army” of penguins</a>. Crucially this model did not require any long-range guidance, or supernatural powers – only local interactions. Reynolds’s model proved a complex flock was indeed possible through individuals following basic rules, and the resulting groups certainly “looked” like those in nature.</p>
 
-<figure class="video"><div class="frame"><iframe src="https://giphy.com/embed/2XflxzwUL7jncLRBJ28" title="Animation" loading="lazy" allowfullscreen></iframe></div><figcaption><a href="https://giphy.com/gifs/giffffr-2XflxzwUL7jncLRBJ28">Scientifically-accurate bat behaviour in Batman Returns.</a></figcaption></figure>
-
 <p>From this starting point an entire field of animal movement modelling emerged. Matching these models to reality was spectacularly achieved in 2008 by a group in Italy who were able to film starling murmurations around the rail station in Rome, reconstruct their positions in 3D, and show <a href="https://www.pnas.org/content/105/4/1232">the rules</a> that were being used. What they found was that starlings sought to match the direction and speed of the nearest seven or so neighbours, rather than responding to the movements of all of the nearby birds around them.</p>
-
-<figure class="video"><div class="frame"><iframe src="https://giphy.com/embed/UbrILO4MhVc2c" title="Animation" loading="lazy" allowfullscreen></iframe></div><figcaption><a href="https://giphy.com/gifs/whoa-murmuration-UbrILO4MhVc2c">Simple rules, complex patterns</a></figcaption></figure>
 
 <p>When we watch a murmuration pulsate in waves and swirl into arrays of shapes it often appears as if there are areas where birds slow, and become thickly packed in, or where they speed up and spread wider apart. In fact this is largely thanks to an optical illusion created by the 3D flock being projected onto our 2D view of the world, and scientific <a href="https://academic.oup.com/beheco/article/21/6/1349/333856">models</a> suggest that the birds fly at a steady speed.</p>
 
