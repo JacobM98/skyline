@@ -14,6 +14,7 @@ byline_html: <a href="https://theconversation.com/profiles/catherine-clarke-6133
 corrections: Three slips fixed under The Conversation's editorial-style allowance – "Caernafon" → "Caernarfon", a stray double dash ("outlaw –-" → "outlaw –") and a missing closing bracket after "(that's another story". Nothing else changed.
 counter: https://counter.theconversation.com/content/108365/count.gif?distributor=republish-lightbox-basic
 photo_src: https://images.theconversation.com/files/255373/original/file-20190124-135160-ronhls.jpg?ixlib=rb-4.1.1&q=45&auto=format&fit=clip
+photo_alt: A medieval manuscript painting of a crowd of townspeople in colourful tunics and hoods, with horses' heads behind them
 photo_credit: British Library MS Harley 4379, fol. 182v
 ---
 

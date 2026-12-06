@@ -15,6 +15,7 @@ counter: https://counter.theconversation.com/content/110951/count.gif?distributo
 photo_src: https://images.theconversation.com/files/257004/original/file-20190204-193213-17t9df3.jpg?ixlib=rb-4.1.1&rect=273,522,4339,2153&q=45&auto=format&fit=clip
 photo_w: 4339
 photo_h: 2153
+photo_alt: A huge flock of starlings sweeping in a long curve across a pink and grey sunset sky above a line of bare trees
 photo_credit: Menno Schaefer / shutterstock
 ---
 
