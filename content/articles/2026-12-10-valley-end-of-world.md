@@ -65,21 +65,22 @@ counter: https://counter.theconversation.com/content/50277/count.gif?distributor
 
 **1. What was the team doing in Rozenbergdalen?**
 
-- Counting the polar bears that hunt along its shore
-- Re-recording the plants on plots that a Dutch expedition had mapped in the 1960s and 1970s ✅
-- Searching for the remains of Willem Barentsz's ship
-- Drilling into the permafrost to measure its temperature
+- Counting the walruses and polar bears that live and hunt along the fjord's shore
+- Re-recording plants on plots a Dutch expedition mapped in the 1960s and 70s ✅
+- Searching the shore for traces of Willem Barentsz's landing in 1596
+- Measuring how fast the permafrost under the valley floor is thawing
 
 **2. What did they find?**
 
-- The valley's plants had barely changed in 40 years
-- The pioneer plants had spread onto ground once covered by a glacier
-- Thick moss, polar willows and grasses had largely replaced the sparse pioneer plants ✅
-- Reindeer had grazed most of the vegetation away
+- The plants had barely changed, matching the old Dutch map almost exactly
+- Pioneer plants like purple saxifrage had spread onto ground left by a glacier
+- Thick moss, polar willows and grasses had largely replaced the pioneer plants ✅
+- Grazing reindeer had stripped away most of the plants recorded in the 1970s
 
 **3. Apart from warmer winters, what else might explain the change?**
 
-- Seeds carried in on visitors' boots
-- Stronger summer sunshine since the 1970s
-- Fertiliser washed ashore from fishing boats
+- Seeds carried in on the boots of tourists and scientists over the years
+- Hotter summers since the 1970s giving the plants a longer growing season
+- Fertiliser and fish waste washed ashore from passing fishing boats
 - More seabirds and geese bringing in nutrients and feeding on the plants ✅
+

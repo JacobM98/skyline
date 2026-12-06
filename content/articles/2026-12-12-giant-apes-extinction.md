@@ -112,20 +112,21 @@ photo_credit: Garcia/Joannes-Boyau (Southern Cross University)
 **1. What do we have of Gigantopithecus blacki in the fossil record?**
 
 - Only a few thousand teeth and four jawbones ✅
-- Several complete skeletons found in one cave
-- Footprints preserved in volcanic ash
-- A single skull and some leg bones
+- Two partial skeletons found in a single cave
+- A single skull, along with some arm and leg bones
+- Hundreds of teeth and one nearly complete skull
 
 **2. When did G. blacki go extinct, according to the team's dating?**
 
-- About two million years ago
+- Between 2 million and 1.8 million years ago
 - Between 295,000 and 215,000 years ago ✅
-- About 10,000 years ago, at the end of the last ice age
-- Around 600,000 years ago, when the seasons strengthened
+- Between 20,000 and 10,000 years ago
+- Between 600,000 and 300,000 years ago
 
 **3. Why did orangutans cope with the changing forest when G. blacki did not?**
 
-- Orangutans moved north into colder regions
-- G. blacki was hunted out by early humans
-- Orangutans adapted their size, behaviour and habitat, while G. blacki relied on poorer back-up foods and grew bigger ✅
-- G. blacki could not climb trees once its fruit ran out
+- Orangutans moved north into cooler hills, while G. blacki stayed in the dying forest
+- Early humans hunted G. blacki, while the smaller orangutans could hide in the trees
+- Orangutans adapted, while G. blacki fell back on bark and twigs and grew bigger ✅
+- G. blacki couldn't climb, so once the fruit on the ground ran out it had nothing left
+

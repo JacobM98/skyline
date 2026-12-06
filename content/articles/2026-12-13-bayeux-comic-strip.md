@@ -57,21 +57,22 @@ counter: https://counter.theconversation.com/content/288543/count.gif?distributo
 
 **1. Why is the Bayeux tapestry not really a tapestry?**
 
-- It is painted onto canvas rather than stitched
-- Its images are embroidered in wool on top of linen rather than woven into the cloth ✅
-- It was made by machine in the 19th century
-- It is made of many separate panels sewn together
+- Its scenes are painted onto a long linen canvas, then outlined in thread
+- Its pictures are stitched in wool on top of linen, not woven into the cloth ✅
+- It was remade by machine in the 19th century after the original was lost
+- It was woven in France, while true tapestries came from workshops in Flanders
 
 **2. Which ancient work does the author compare it with?**
 
-- The Parthenon's marble frieze in Athens
-- The cave paintings at Lascaux
-- The Book of Kells
+- The Parthenon's marble frieze in Athens, showing a great procession
+- The cave paintings at Lascaux, with their herds of running animals
+- The Book of Kells, with its richly painted pages of the four Gospels
 - Trajan's Column in Rome, with its spiral frieze of the Dacian Wars ✅
 
 **3. What links the Bayeux tapestry to the arpilleras of Chile and the Hmong story cloths?**
 
 - Women using needlework to tell and remember a history of significant events ✅
-- They were all made for royal courts
-- They all show the same battle from different sides
-- They were all made by professional male weavers
+- Each was commissioned by a ruler to celebrate a great victory in war
+- Each tells the story of a war from the side of the people who ended up losing it
+- Professional craftsmen made them to sell to travellers and collectors
+

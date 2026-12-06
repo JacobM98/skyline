@@ -60,21 +60,22 @@ photo_caption: Louis Le Prince’s 1888 frames of Leeds Bridge.
 
 **1. Who is the old lady in Le Prince's 1888 film?**
 
-- Queen Victoria, filmed on a visit to Leeds
+- Queen Victoria, filmed on a royal visit to Leeds
 - Sarah Whitley, his mother-in-law, born in 1816 ✅
-- His wife, filmed shortly before he disappeared
-- An actress he hired for his first public screening
+- His own mother, filmed at her house in Roundhay
+- A neighbour he paid to walk up and down the drive
 
 **2. What happened to Le Prince in 1890?**
 
-- He won a patent battle against Thomas Edison
-- He gave the world's first public film screening
-- He disappeared while in France, and the mystery has never been solved ✅
-- He sold his camera to the Lumière brothers
+- He lost a long patent battle against Thomas Edison in the US courts
+- He gave the first public screening of a film, in his home city of Leeds
+- He vanished while in France, and his fate is still a mystery ✅
+- He sold his camera and patents to the Lumière brothers in Paris
 
 **3. What is the author's main argument?**
 
-- Le Prince clearly invented cinema and was robbed of the credit
-- Edison deserves sole credit because he showed his work in public
-- Moving pictures were invented by accident
-- Cinema came from several people working along similar lines, so "who was first" misses the point ✅
+- Le Prince clearly invented cinema first and was robbed of the credit by Edison
+- Marey deserves the credit, since he showed moving images in public first
+- Cinema only counts as invented once films were projected, so the Lumières win
+- Several inventors were working on it at once, so "who was first" misses the point ✅
+

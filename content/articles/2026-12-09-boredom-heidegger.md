@@ -76,21 +76,22 @@ photo_credit_url: https://www.shutterstock.com/image-vector/emotion-face-express
 
 **1. How did Heidegger see modern technology, according to the article?**
 
-- As a neutral set of tools we can use however we like
-- As a way of revealing in which the world, ourselves included, shows up as a resource to be used ✅
-- As the main source of human freedom and self-expression
-- As a passing fashion that would soon be replaced
+- As a neutral set of tools that can be used well or badly, as we choose
+- As a way of revealing, in which the world shows up as a resource to be used ✅
+- As a source of freedom that gives everyone more ways to express themselves
+- As a danger mainly because machines would take over people's work
 
 **2. What does Heidegger call the social collective whose influence we follow without noticing?**
 
 - "Das Man", or "the they" ✅
-- "The forgetting of being"
-- "The feed"
-- "The space-frame"
+- "Dasein", or "being there"
+- "Gerede", or "idle talk"
+- "Gestell", or "enframing"
 
 **3. What is profound boredom for Heidegger?**
 
-- A design flaw that good entertainment should fix
-- A sign of illness that should be treated
-- A waste of time best filled with useful work
-- A privileged mood in which everyday things withdraw and beings as a whole are revealed ✅
+- A flaw in modern life that better entertainment and design should fix
+- A warning sign of low mood that is best treated before it deepens
+- A passing restlessness that fades as soon as we find something meaningful to do
+- A mood in which everyday things fall away and beings as a whole are revealed ✅
+
