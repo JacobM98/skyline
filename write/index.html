@@ -97,7 +97,7 @@ textarea{min-height:80px;margin-bottom:0}
 <label class="chk"><input type="checkbox" name="mine" required><span>It’s my own writing, about my own experience, and I own the rights to it.</span></label>
 <label class="chk"><input type="checkbox" name="ok" required><span>Strivium may publish it in full, credited to me, unedited apart from obvious typos. I keep the copyright.</span></label>
 </div>
-<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err" id="need" hidden>Add a link to your essay, or paste it in.</p>
 <button class="go" type="submit">Send my essay</button>
 <p class="err" id="err" hidden>That didn’t send. Please try again, or email <a href="mailto:hello@strivium.app">hello@strivium.app</a>.</p>
@@ -107,11 +107,11 @@ textarea{min-height:80px;margin-bottom:0}
 <h2>Thanks, it’s in the pool</h2>
 <p>A Buttondown page has opened in a new tab to sign you up to the daily email. Finish any check it asks for, then click the link in the confirmation email (if you’re already subscribed, there’s nothing more to do). We’ll be in touch if we pick your essay.</p>
 </div>
-<p class="fine">What you send comes to us by email through FormSubmit, a form service, and is used only to consider your essay. See <a href="../privacy/">Privacy</a>.</p>
+<p class="fine">What you send comes to us by email through Web3Forms, a form service, and is used only to consider your essay. See <a href="../privacy/">Privacy</a>.</p>
 </main>
 <script>
-// Submissions go to ENDPOINT (the same form service as topic requests), and the email address is signed up to the daily email through Buttondown in a new tab.
-const ENDPOINT='https://formsubmit.co/ajax/354c8f2e8762e36727287179b249cb16';
+// Submissions go to ENDPOINT (Web3Forms, which emails them to hello@strivium.app), and the email address is signed up to the daily email through Buttondown in a new tab.
+const ENDPOINT='https://api.web3forms.com/submit',KEY='WEB3FORMS_KEY';  // the access key is public by design: it only lets a form send to our own inbox
 const BD='https://buttondown.com/api/emails/embed-subscribe/strivium';
 const f=document.getElementById('sub'),bd=document.getElementById('bd'),err=document.getElementById('err');
 f.addEventListener('submit',async e=>{
@@ -126,8 +126,8 @@ f.addEventListener('submit',async e=>{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({name:v('name'),email:v('email'),title:v('title'),link:v('link')||'–',essay:v('text')||'(see link)',substack:v('substack')||'–',why:v('why')||'–',
         confirmed:'Signed up to the daily email; subscribed on Substack; own writing about own experience; OK to publish in full, credited, typo fixes only',
-        _replyto:v('email'),_honey:v('_honey'),_subject:'Strivium essay: '+v('title'),_template:'box',_captcha:'false'})});
-    if(!r.ok)throw 0;
+        access_key:KEY,subject:'Strivium essay: '+v('title'),from_name:'Strivium submissions',botcheck:v('botcheck')})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0;
     f.hidden=true;document.getElementById('done').hidden=false;
   }catch(_){err.hidden=false;b.disabled=false}
 });
