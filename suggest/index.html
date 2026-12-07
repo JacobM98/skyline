@@ -61,7 +61,7 @@ textarea:focus{outline:none;border-color:var(--coral-ink)}
 <form id="req">
 <label for="topic" class="sr">Your topics, separated by commas</label>
 <textarea id="topic" name="topic" maxlength="300" required placeholder="e.g. Kafka, Kandinsky, AI, table tennis"></textarea>
-<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="row"><button class="go" type="submit">Send</button><span class="count" id="count">300 left</span></div>
 <p class="err" id="err" hidden>That didn’t send. Please try again, or email <a href="mailto:hello@strivium.app">hello@strivium.app</a>.</p>
 </form>
@@ -69,8 +69,8 @@ textarea:focus{outline:none;border-color:var(--coral-ink)}
 <p class="fine">Just the topics are sent, with no name or email. See <a href="../privacy/">Privacy</a>.</p>
 </main>
 <script>
-// Requests go to ENDPOINT (a form service that emails them to Strivium); they're queued and read on Sundays.
-const ENDPOINT='https://formsubmit.co/ajax/354c8f2e8762e36727287179b249cb16';
+// Requests go to ENDPOINT (Web3Forms, which emails them to hello@strivium.app); they're queued and read on Sundays.
+const ENDPOINT='https://api.web3forms.com/submit',KEY='f58272e1-6e27-43a3-95c8-be5cfe107942';  // the access key is public by design: it only lets a form send to our own inbox
 const f=document.getElementById('req'),t=document.getElementById('topic'),c=document.getElementById('count'),err=document.getElementById('err');
 t.addEventListener('input',()=>{c.textContent=(300-t.value.length)+' left'});
 f.addEventListener('submit',async e=>{
@@ -79,8 +79,8 @@ f.addEventListener('submit',async e=>{
   const b=f.querySelector('button');b.disabled=true;err.hidden=true;
   try{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({topics:topic,count:topics.length,_honey:f._honey.value,_subject:'Strivium topic request',_template:'box',_captcha:'false'})});
-    if(!r.ok)throw 0;
+      body:JSON.stringify({topics:topic,count:topics.length,access_key:KEY,subject:'Strivium topic request',from_name:'Strivium topic requests',botcheck:f.botcheck.value})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0;
     f.hidden=true;document.getElementById('done').hidden=false;
   }catch(_){err.hidden=false;b.disabled=false}
 });
