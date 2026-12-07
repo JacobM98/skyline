@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: the same calm daily ritual as Skyline, after dark – quiet, warm, a little old-London.
    IDEA: a lamplighter's round. A small district at night; you set the lamps so every street is lit.
@@ -305,6 +305,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../assets/share-card.js"></script>
 <script>
 {
 // Lamplight core: Light Up (Akari) generator + logic solver. Shared by the page and the Node tests.
@@ -633,7 +634,7 @@ function checkWin(){
   if(A.dark||A.bad.some(Boolean))return;
   for(const k in A.nums)if(!A.nums[k].done){if(!A.dark)status('Every street is lit – but the <strong>'+P.board[k]+'</strong> at '+where(+k)+' needs '+(A.nums[k].c<P.board[k]?'more':'fewer')+' lamps beside it.');return}
   elapsed=total();runStart=0;solved=true;
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv});save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv};save('lamplight-results',r)}
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
   /* every window in the district lights up, one after another */
   const ks=Object.keys(buildings);const now=performance.now();ks.forEach((k,j)=>{buildings[k].casAt=reduced?0:now+250+((cellHash(+k,9)%1000)/1000)*1100});cascadeAt=now;
@@ -720,8 +721,14 @@ function resultText(){
   const rec=load('lamplight-time-'+key)||{t:elapsed,hints},h=rec.hints||0,s=streak();
   const m=rec.moves,mn=rec.min||minMoves();
   return 'Lamplight No. '+dayNo+' 🌃'+(rec.lv!=null?' · '+LV[rec.lv]:'')+'\n'+(m!=null?'Lit in '+movesLine(m,mn):'Lit')+(h?', '+h+' hint'+(h>1?'s':''):', no hints')+(s>1?' · '+s+'-day streak':'')+'\n'+SITE}
+/* today's daily result shares the Strivium picture card (assets/share-card.js); practice streets share text */
+var lampArt=null;
+const cardToday=()=>window.StriviumCard?StriviumCard.today({no:dayNo,key,art:lampArt,game:'lamplight'}):null;
+function prepareCard(){const s=cardToday();return s&&StriviumCard.prepare(s)}
 async function shareResult(btn,label){
   const txt=resultText();track('lamplight-shared');
+  const cs=mode==='daily'&&solvedDays().includes(key)?cardToday():null;
+  if(cs&&cs.solved){StriviumCard.share({state:cs,caption:'Strivium No. '+dayNo+' https://strivium.app/',text:txt,btn,label});return}
   try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}
   catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied – paste it anywhere':'Couldn’t copy'}
@@ -789,7 +796,7 @@ $('helpBtn').onclick=openTut;$('tutNext').onclick=()=>tutGo(1);$('tutBack').oncl
 $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 
 /* today's article, for the link on the finish card (articles/index.json is written by build_articles.py) */
-fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);if(!a)return;
+fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;lampArt=a;prepareCard();
   const w=$('winRead');w.href='../articles/'+a.slug+'/';w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug))}).catch(()=>{});
 /* ---------- go ---------- */
 startPuzzle('daily');prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);
