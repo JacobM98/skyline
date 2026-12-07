@@ -651,7 +651,7 @@ function perfectRun(){let n=0;const d=new Date(today);for(;n<400;n++){const k=ym
 function levelUpOffer(lv){const el=$('winUp');el.hidden=true;if(mode!=='daily'||lv==null||lv>=2)return;
   const next=lv+1,sk=load('skyline-level')??0,ll=load('lamplight-level')??0,n=perfectRun();
   if(n<7||n%7||(sk>=next&&ll>=next))return;
-  el.innerHTML='Seven puzzles in a row in the fewest possible moves. Ready for '+LV[next]+'?<br><button class="linkb" id="upBtn">Move up to '+LV[next]+'</button>';el.hidden=false;
+  el.innerHTML='Ready for '+LV[next]+'?<br><button class="linkb" id="upBtn">Move up to '+LV[next]+'</button>';el.hidden=false;
   $('upBtn').onclick=()=>{save('skyline-level',Math.max(sk,next));save('lamplight-level',Math.max(ll,next));el.textContent='Done. Your next puzzle will be '+LV[next]+'.'}}
 function hint(){
   if(solved||waiting>=0)return;let i,msg;
