@@ -308,6 +308,7 @@ button:active:not(:disabled){transform:scale(.96)}
         <div class="card">
           <h2 id="winTitle">Skyline complete</h2>
           <p id="winText"></p>
+          <p class="lvup" id="winUp" hidden></p>
           <div class="btns">
             <button class="go" id="copyBtn">Share result</button>
             <button id="winStats">Stats</button>
@@ -637,8 +638,16 @@ function showWin(fresh){
   $('winTitle').textContent=(mode==='daily'?'Skyline No. '+dayNo:'Practice City')+' · '+LV[level];
   $('winText').textContent=(m!=null?'Built in '+movesLine(m,minMoves()):'Built')+(h?', with '+h+' hint'+(h>1?'s':''):', with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextCityText()+'.':'');
   if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on');
+  levelUpOffer(rec&&rec.lv);
   if(fresh)setView(false);
 }
+/* seven daily puzzles in a row (either game) solved in the fewest possible moves with no hints: suggest the next level up, for both games */
+function perfectRun(){let n=0;const d=new Date(today);for(;n<400;n++){const k=ymd(d),r=load('skyline-time-'+k)||load('lamplight-time-'+k);if(!r||r.hints||r.moves==null||r.min==null||r.moves>r.min)break;d.setDate(d.getDate()-1)}return n}
+function levelUpOffer(lv){const el=$('winUp');el.hidden=true;if(mode!=='daily'||lv==null||lv>=2)return;
+  const next=lv+1,sk=load('skyline-level')??0,ll=load('lamplight-level')??0,n=perfectRun();
+  if(n<7||n%7||(sk>=next&&ll>=next))return;
+  el.innerHTML='Seven puzzles in a row in the fewest possible moves. Ready for '+LV[next]+'?<br><button class="linkb" id="upBtn">Move up to '+LV[next]+'</button>';el.hidden=false;
+  $('upBtn').onclick=()=>{save('skyline-level',Math.max(sk,next));save('lamplight-level',Math.max(ll,next));el.textContent='Done. Your next puzzle will be '+LV[next]+'.'}}
 function hint(){
   if(solved)return;
   let i=grid.findIndex((v,k)=>v&&!isGiven(k)&&v!==P.sol[k]);

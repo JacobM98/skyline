@@ -223,6 +223,7 @@ button:active:not(:disabled){transform:scale(.96)}
           <svg class="lamp" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="17" r="16" fill="#ffb54d" opacity=".18"/><path d="M15 10h14l-2 3H17z" fill="#3a3550"/><rect x="16.5" y="13" width="11" height="12" rx="1.5" fill="#ffd58a"/><path d="M14 25h16l-2 3H16z" fill="#3a3550"/><rect x="20.6" y="28" width="2.8" height="12" fill="#3a3550"/><rect x="17" y="39" width="10" height="3" rx="1" fill="#3a3550"/></svg>
           <h2 id="winTitle">Lamplight</h2>
           <p id="winText"></p>
+          <p class="lvup" id="winUp" hidden></p>
           <div class="btns">
             <button class="go" id="copyBtn">Share result</button>
             <button id="winStats">Stats</button>
@@ -644,7 +645,14 @@ function showWin(){
   const rec=mode==='daily'?load('lamplight-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Lamplight No. '+dayNo:'Practice Street')+' · '+LV[P.lv];
   $('winText').textContent=(m!=null?'Lit in '+movesLine(m,minMoves()):'Lit')+(h?', with '+h+' hint'+(h>1?'s':''):', with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextText()+'.':'');
-  if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on')}
+  if(m!=null)$('sMoves').textContent=m;levelUpOffer(rec&&rec.lv);$('win').classList.add('on')}
+/* seven daily puzzles in a row (either game) solved in the fewest possible moves with no hints: suggest the next level up, for both games */
+function perfectRun(){let n=0;const d=new Date(today);for(;n<400;n++){const k=ymd(d),r=load('skyline-time-'+k)||load('lamplight-time-'+k);if(!r||r.hints||r.moves==null||r.min==null||r.moves>r.min)break;d.setDate(d.getDate()-1)}return n}
+function levelUpOffer(lv){const el=$('winUp');el.hidden=true;if(mode!=='daily'||lv==null||lv>=2)return;
+  const next=lv+1,sk=load('skyline-level')??0,ll=load('lamplight-level')??0,n=perfectRun();
+  if(n<7||n%7||(sk>=next&&ll>=next))return;
+  el.innerHTML='Seven puzzles in a row in the fewest possible moves. Ready for '+LV[next]+'?<br><button class="linkb" id="upBtn">Move up to '+LV[next]+'</button>';el.hidden=false;
+  $('upBtn').onclick=()=>{save('skyline-level',Math.max(sk,next));save('lamplight-level',Math.max(ll,next));el.textContent='Done. Your next puzzle will be '+LV[next]+'.'}}
 function hint(){
   if(solved||waiting>=0)return;let i,msg;
   i=st.findIndex((v,k)=>v===1&&!P.sol[k]);
