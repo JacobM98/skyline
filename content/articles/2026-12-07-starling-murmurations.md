@@ -4,6 +4,7 @@ slug: starling-murmurations
 date: 2026-12-07
 category: Nature
 summary: Two York scientists explain how a few simple rules let thousands of starlings swirl through a winter sky without colliding – and why the birds might gather at all.
+share_question: How do starlings know not to crash into one another?
 body_format: html
 source: The Conversation
 source_url: https://theconversation.com/uk
