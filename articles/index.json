@@ -77,7 +77,8 @@
   "cat_slug": "nature",
   "author": "A. Jamie Wood and Colin Beale",
   "read_mins": 4,
-  "questions": 3
+  "questions": 3,
+  "share_q": "How do starlings know not to crash into one another?"
  },
  {
   "date": "2026-12-08",
@@ -87,7 +88,8 @@
   "cat_slug": "history",
   "author": "Catherine Clarke",
   "read_mins": 4,
-  "questions": 3
+  "questions": 3,
+  "share_q": "What can a medieval nickname tell you about the person who had it?"
  },
  {
   "date": "2026-12-09",
@@ -97,7 +99,8 @@
   "cat_slug": "philosophy",
   "author": "Mehmet Sebih Oruc",
   "read_mins": 4,
-  "questions": 3
+  "questions": 3,
+  "share_q": "Could being bored actually be good for you?"
  },
  {
   "date": "2026-12-10",
@@ -107,7 +110,8 @@
   "cat_slug": "places",
   "author": "Rene van der Wal",
   "read_mins": 5,
-  "questions": 3
+  "questions": 3,
+  "share_q": "Why is a remote Arctic valley turning green?"
  },
  {
   "date": "2026-12-11",
@@ -117,7 +121,8 @@
   "cat_slug": "people",
   "author": "Ian Macdonald",
   "read_mins": 4,
-  "questions": 3
+  "questions": 3,
+  "share_q": "Who really shot the first film – and why did he vanish?"
  },
  {
   "date": "2026-12-12",
@@ -127,7 +132,8 @@
   "cat_slug": "science",
   "author": "Kira Westaway and Marian Bailey and Renaud Joannes-Boyau and Simon Haberle and Yingqi Zhang",
   "read_mins": 4,
-  "questions": 3
+  "questions": 3,
+  "share_q": "Why did the biggest ape that ever lived die out?"
  },
  {
   "date": "2026-12-13",
@@ -137,6 +143,7 @@
   "cat_slug": "culture",
   "author": "Harriet Earle",
   "read_mins": 4,
-  "questions": 3
+  "questions": 3,
+  "share_q": "Is the Bayeux tapestry really a comic strip?"
  }
 ]

@@ -213,7 +213,9 @@ if __name__ == "__main__":
         manifest.append({"date": meta["date"], "slug": meta["slug"], "title": meta["title"],
                          "category": meta["category"], "cat_slug": meta["category"].lower(),
                          "author": meta.get("author", ""), "read_mins": max(1, math.ceil(words / 230)),
-                         "questions": len(parts[1])})
+                         "questions": len(parts[1]),
+                         # one hooky question from the article, shown on the share card (falls back to the title)
+                         **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})
         dest = ROOT / "articles" / meta["slug"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page)
