@@ -747,7 +747,7 @@ function renderStats(){
 function openStats(){statsOpen=true;renderStats();$('statsDlg').hidden=false;$('statsClose').focus()}
 function closeStats(){statsOpen=false;$('statsDlg').hidden=true}
 $('lvlBtn').onclick=openLevel;$('lvlClose').onclick=closeLevel;$('lvlDlg').addEventListener('click',e=>{if(e.target===$('lvlDlg'))closeLevel()});
-$('statsBtn').onclick=openStats;$('winStats').onclick=openStats;$('statsClose').onclick=closeStats;
+$('statsBtn').onclick=openStats;$('winStats').onclick=()=>{$('win').classList.remove('on');openStats()};$('statsClose').onclick=closeStats;
 $('statsDlg').addEventListener('click',e=>{if(e.target===$('statsDlg'))closeStats()});
 let privOpen=false;
 function openPriv(){privOpen=true;$('privDlg').hidden=false;$('privClose').focus()}
