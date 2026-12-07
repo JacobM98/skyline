@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lamplight – Strivium</title>
-<meta name="description" content="Can you light today’s street? No luck, just logic. A new street every night.">
+<meta name="description" content="Can you light today’s street? No luck, just logic. A new puzzle every day.">
 <meta name="theme-color" content="#0b0e1a">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Strivium">
 <meta property="og:title" content="Can you light today’s street?">
-<meta property="og:description" content="No luck, just logic. A new street every night.">
+<meta property="og:description" content="No luck, just logic. A new puzzle every day.">
 <meta property="og:url" content="https://strivium.app/lamplight/">
 <meta property="og:image" content="https://strivium.app/assets/icons/games/lamplight-512.png">
 <meta property="og:image:alt" content="A lamp post lighting a small cobbled street at night">
@@ -747,7 +747,7 @@ function renderStats(){
 function openStats(){statsOpen=true;renderStats();$('statsDlg').hidden=false;$('statsClose').focus()}
 function closeStats(){statsOpen=false;$('statsDlg').hidden=true}
 $('lvlBtn').onclick=openLevel;$('lvlClose').onclick=closeLevel;$('lvlDlg').addEventListener('click',e=>{if(e.target===$('lvlDlg'))closeLevel()});
-$('statsBtn').onclick=openStats;$('winStats').onclick=openStats;$('statsClose').onclick=closeStats;
+$('statsBtn').onclick=openStats;$('winStats').onclick=()=>{$('win').classList.remove('on');openStats()};$('statsClose').onclick=closeStats;
 $('statsDlg').addEventListener('click',e=>{if(e.target===$('statsDlg'))closeStats()});
 let privOpen=false;
 function openPriv(){privOpen=true;$('privDlg').hidden=false;$('privClose').focus()}
