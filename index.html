@@ -78,6 +78,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .card{background:#fffaf4;color:#221a20;border-radius:18px;padding:24px 24px;text-align:center;max-width:420px;margin:16px;box-shadow:0 24px 60px rgba(80,30,30,.25)}
 .card h2{margin:0 0 6px;font:800 36px/1 'Big Shoulders Display',Impact,sans-serif}
 .card p{margin:0 0 16px;color:#5d4f56}
+.card h2.wlbl{font:700 13px/1.3 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a7b82;margin:0 0 10px}
+#winText span{display:block}
+#winText .wbig{font:800 96px/.9 'Big Shoulders Display',Impact,sans-serif;color:#221a20;font-variant-numeric:tabular-nums}
+#winText .wunit{font-weight:700;color:#5d4f56;margin:4px 0 14px}
+#winText .wok{font-weight:700;font-size:17px;color:#c8401f}
+#winText .wmeh{font-size:17px;color:#5d4f56}
+#winText .wmeta{font-size:13px;color:#8a7b82;margin-top:14px}
 .card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .card button{background:#f1e6dc;color:#221a20}
 .card .go{background:var(--coral);color:#fff}
@@ -306,7 +313,7 @@ button:active:not(:disabled){transform:scale(.96)}
       </div>
       <div class="win" id="win" role="dialog" aria-live="polite">
         <div class="card">
-          <h2 id="winTitle">Skyline complete</h2>
+          <h2 class="wlbl" id="winTitle">Skyline complete</h2>
           <p id="winText"></p>
           <p class="lvup" id="winUp" hidden></p>
           <div class="btns">
@@ -636,7 +643,8 @@ function checkWin(){
 function showWin(fresh){
   const rec=mode==='daily'?load('skyline-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Skyline No. '+dayNo:'Practice City')+' · '+LV[level];
-  $('winText').textContent=(m!=null?'Built in '+movesLine(m,minMoves()):'Built')+(h?', with '+h+' hint'+(h>1?'s':''):', with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextCityText()+'.':'');
+  {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextCityText()]:[]).join(' · ');
+   $('winText').innerHTML=m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn?'<span class="wok">✓ The fewest possible</span>':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Built.<span class="wmeta">'+meta+'</span>'}
   if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on');
   levelUpOffer(rec&&rec.lv);
   if(fresh)setView(false);

@@ -86,6 +86,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .card{background:#151b2e;color:var(--ink);border:1px solid #2c3452;border-radius:18px;padding:24px;text-align:center;max-width:420px;margin:16px;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 60px rgba(255,181,77,.08)}
 .card h2{margin:0 0 6px;font:800 36px/1 'Big Shoulders Display',Impact,sans-serif}
 .card p{margin:0 0 16px;color:#b8bccf}
+.card h2.wlbl{font:700 13px/1.3 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+#winText span{display:block}
+#winText .wbig{font:800 96px/.9 'Big Shoulders Display',Impact,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#winText .wunit{font-weight:700;color:#b8bccf;margin:4px 0 14px}
+#winText .wok{font-weight:700;font-size:17px;color:var(--amber)}
+#winText .wmeh{font-size:17px;color:#b8bccf}
+#winText .wmeta{font-size:13px;color:var(--soft);margin-top:14px}
 .card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .go{background:var(--amber);color:#1d1306}
 .card .linkb{display:inline-block;margin-top:10px;line-height:40px}
@@ -221,7 +228,7 @@ button:active:not(:disabled){transform:scale(.96)}
       <div class="win" id="win" role="dialog" aria-live="polite">
         <div class="card">
           <svg class="lamp" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="17" r="16" fill="#ffb54d" opacity=".18"/><path d="M15 10h14l-2 3H17z" fill="#3a3550"/><rect x="16.5" y="13" width="11" height="12" rx="1.5" fill="#ffd58a"/><path d="M14 25h16l-2 3H16z" fill="#3a3550"/><rect x="20.6" y="28" width="2.8" height="12" fill="#3a3550"/><rect x="17" y="39" width="10" height="3" rx="1" fill="#3a3550"/></svg>
-          <h2 id="winTitle">Lamplight</h2>
+          <h2 class="wlbl" id="winTitle">Lamplight</h2>
           <p id="winText"></p>
           <p class="lvup" id="winUp" hidden></p>
           <div class="btns">
@@ -644,7 +651,8 @@ function checkWin(){
 function showWin(){
   const rec=mode==='daily'?load('lamplight-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Lamplight No. '+dayNo:'Practice Street')+' · '+LV[P.lv];
-  $('winText').textContent=(m!=null?'Lit in '+movesLine(m,minMoves()):'Lit')+(h?', with '+h+' hint'+(h>1?'s':''):', with no hints')+'.'+(mode==='daily'?' Streak: '+streak()+' day'+(streak()===1?'':'s')+'. '+nextText()+'.':'');
+  {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextText()]:[]).join(' · ');
+   $('winText').innerHTML=m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn?'<span class="wok">✓ The fewest possible</span>':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Lit.<span class="wmeta">'+meta+'</span>'}
   if(m!=null)$('sMoves').textContent=m;levelUpOffer(rec&&rec.lv);$('win').classList.add('on')}
 /* seven daily puzzles in a row (either game) solved in the fewest possible moves with no hints: suggest the next level up, for both games */
 function perfectRun(){let n=0;const d=new Date(today);for(;n<400;n++){const k=ymd(d),r=load('skyline-time-'+k)||load('lamplight-time-'+k);if(!r||r.hints||r.moves==null||r.min==null||r.moves>r.min)break;d.setDate(d.getDate()-1)}return n}
