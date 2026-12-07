@@ -774,7 +774,7 @@ const TUT=[
   {t:'Two quick wins',b:'<p>A <b>1</b> means the 5-storey tower is right next to it, hiding everything else.</p><p>A <b>5</b> means you can see every tower, so the row climbs 1, 2, 3, 4, 5 going away from it.</p><p>Tip: place your 5s first, then your 4s – they settle the most clues.</p>',f:()=>rowSvg([5,2,4,1,3],{left:1,side:'left',H:148,u:18,cap:'A 1: the 5 is right next to it'})+rowSvg([1,2,3,4,5],{left:5,side:'left',H:148,u:18,cap:'A 5: every tower in a climbing line'})},
   {t:'Controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a plot to select it</li><li>Tap a height to build there</li><li>Switch on <b>Notes</b> to pencil in options; hold a height to cross it out</li><li>Drag to walk round the block</li></ul></div>
     <div><h3>Keyboard</h3><dl><dt><kbd>Arrow keys</kbd></dt><dd>Move between plots</dd><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Build a tower</dd><dt><kbd>Shift</kbd> + <kbd>1</kbd>–<kbd>5</kbd></dt><dd>Pencil in a note</dd><dt><kbd>N</kbd></dt><dd>Notes mode on/off</dd><dt><kbd>Backspace</kbd></dt><dd>Clear a plot</dd><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd><dt><kbd>T</kbd></dt><dd>Switch city / top view</dd></dl></div></div>
-    <p>Red towers are repeats in a row or column; a red kerb number can’t be right yet. Stuck? <b>Hint</b> fills in a plot you could work out – it shows on your result. A new city arrives every midnight.</p>`,f:null}
+    <p>Red towers are repeats in a row or column; a red kerb number can’t be right yet. Stuck? <b>Hint</b> fills in a plot you could work out – it shows on your result. A new puzzle arrives every midnight.</p>`,f:null}
 ];
 let tutStep=0,tutOpen=false;
 function viewFig(side){return `<div class="seg2"><button data-side="left" aria-pressed="${side==='left'}">From the left</button><button data-side="right" aria-pressed="${side==='right'}">From the right</button></div>`+rowSvg(VIEW,{left:3,right:2,side,label:'Towers 2, 3, 1, 5, 4 – three visible from the left, two from the right'})}
@@ -832,7 +832,7 @@ function updateToday(){
   if(todays==='lamplight'){const l=load('lamplight-lv-'+key),s=load('lamplight-day-'+key+(l?'-'+l:''));started=!pd&&s&&Array.isArray(s.st)&&s.st.some(Boolean)}
   else{const s=load('skyline-day-'+key);started=!pd&&s&&Array.isArray(s.grid)&&P&&s.grid.some((v,i)=>v&&P.givens[i]==null)}
   const lamp=todays==='lamplight';
-  $('playMeta').textContent=pd?(lamp?'Lit – a new street arrives at midnight':'Built – a new city arrives at midnight'):started?'In progress – pick up where you left off':'No luck, just logic';
+  $('playMeta').textContent=pd?'Solved – a new puzzle arrives at midnight':started?'In progress – pick up where you left off':'No luck, just logic';
   $('playGo').textContent=pd?(lamp?'See your street →':'See your city →'):started?'Carry on →':'Play →';
   const t=$('today'),total=todayArt?2:1,n=(todayArt&&rd?1:0)+(pd?1:0),all=n===total;
   t.classList.toggle('r-done',!!todayArt&&rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',all);
