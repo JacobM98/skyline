@@ -70,7 +70,7 @@ textarea:focus{outline:none;border-color:var(--coral-ink)}
 </main>
 <script>
 // Requests go to ENDPOINT (Web3Forms, which emails them to hello@strivium.app); they're queued and read on Sundays.
-const ENDPOINT='https://api.web3forms.com/submit',KEY='WEB3FORMS_KEY';  // the access key is public by design: it only lets a form send to our own inbox
+const ENDPOINT='https://api.web3forms.com/submit',KEY='f58272e1-6e27-43a3-95c8-be5cfe107942';  // the access key is public by design: it only lets a form send to our own inbox
 const f=document.getElementById('req'),t=document.getElementById('topic'),c=document.getElementById('count'),err=document.getElementById('err');
 t.addEventListener('input',()=>{c.textContent=(300-t.value.length)+' left'});
 f.addEventListener('submit',async e=>{
