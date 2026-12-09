@@ -14,6 +14,19 @@
   function log(){const l=get(L)||{};l.articles=l.articles||{};l.puzzles=l.puzzles||[];return l}
   function minsLeft(s){return Math.max(0,s.mins-(Date.now()-s.start)/6e4)}
 
+  /* how a step is shown and where it goes – shared with /time/ */
+  const NAMES={skyline:'Skyline',lamplight:'Lamplight'};
+  function stepHref(it){
+    if(it.type==='article')return '/articles/'+it.slug+'/';
+    if(it.game==='skyline')return it.practice?'/?mode=practice':'/#play';
+    return it.practice?'/lamplight/?mode=practice':'/lamplight/'}
+  function stepKicker(it){
+    if(it.type==='article')return ({today:'Today’s read',new:'Read',again:'Read again'})[it.kind]+' · '+it.cat;
+    return (it.practice?'Puzzle':'Today’s puzzle')+' · '+NAMES[it.game]}
+  function stepTitle(it){
+    if(it.type==='article')return it.title;
+    return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):(it.practice?'Light a new street':'Light today’s street')}
+
   /* which page is this? */
   const path=location.pathname;
   const art=(path.match(/\/articles\/([^/]+)\/?$/)||[])[1]||null;
@@ -28,7 +41,20 @@
   function finishStep(secs){
     const s=session(),i=myStep(s);if(i<0)return false;
     s.items[i].done=true;s.items[i].secs=secs;put(S,s);return true}
-  function nextText(){const s=session();if(!s)return '';return 'Back to your '+s.mins+' minutes →'}
+  /* the step after this page's one, or null when the list is done or the time is up */
+  function nextFrom(s,me){if(!s||minsLeft(s)<=0)return null;
+    const i=s.items.findIndex((it,j)=>j!==me&&!it.done&&!it.skipped);return i<0?null:{i,it:s.items[i]}}
+  /* what the next step is called on a button: "Play Lamplight →", "Next read: History →" */
+  function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':'Play '+NAMES[n.it.game]+' →'}
+  function stepIcon(it){return it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
+  function stepLede(it){
+    if(it.type==='article')return it.title;
+    if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
+    return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
+  function goHref(n){return n?stepHref(n.it):'/time/'}
+  /* leaving for the next step: this one counts as finished, the next one as opened */
+  function leave(me,n,secs){const s=session();if(!s)return;
+    if(me>=0&&!s.items[me].done){s.items[me].done=true;s.items[me].secs=secs}if(n&&s.items[n.i])s.items[n.i].opened=true;put(S,s)}
 
   /* an article was finished (all three questions answered) */
   function articleDone(est){
@@ -38,27 +64,31 @@
   /* a puzzle was solved (daily or practice); secs is the game's own play time */
   function puzzleDone(g,secs){
     const l=log();if(secs>0){l.puzzles.push({game:g,secs:Math.round(secs),at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
-    const s=session();if(myStep(s)<0)return false;finishStep(Math.round(secs));showGameNext();return true}
+    const s=session(),me=myStep(s);if(me<0)return false;finishStep(Math.round(secs));showGameNext(me);return true}
 
-  /* the article's "Next" line sits at the end of the questions; it also counts as finishing (for a re-read, whose questions are already answered) */
+  /* in a session, the article's closing "Now for the puzzle" box points to the next step instead.
+     Following it counts as finishing this article (a re-read's questions are already answered). */
   function mountArticleNext(){
-    const s=session();if(myStep(s)<0)return;
-    const anchor=document.getElementById('score');if(!anchor||document.getElementById('afNext'))return;
-    const p=document.createElement('p');p.id='afNext';p.className='afnext';
-    p.style.cssText='margin:22px 0 0;font-weight:700;font-size:17px';
-    const a=document.createElement('a');a.href='/time/';a.textContent=nextText();
-    a.style.cssText='color:light-dark(#d93d1b,#ff7a5c);text-decoration:none';
-    a.addEventListener('click',()=>{finishStep(onScreen())});
-    p.appendChild(a);anchor.after(p)}
-  function showGameNext(){
+    const s=session(),me=myStep(s);if(me<0)return;
+    const box=document.querySelector('section.next');if(!box)return;
+    const n=nextFrom(s,me),h=box.querySelector('h2'),p=box.querySelector('.lede'),a=box.querySelector('a.btn');
+    /* the box becomes whatever's next: its icon, its name, its button */
+    if(h)h.textContent=n?(n.it.type==='article'?n.it.cat:NAMES[n.it.game]):'That’s your list';
+    if(p){p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&n.it.type==='article')p.style.fontWeight='700'}
+    if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';img.width=img.height=120;
+      img.style.cssText='display:block;width:120px;height:120px;margin:-6px auto 6px';box.prepend(img)}
+    if(a){a.href=goHref(n);a.textContent=n&&n.it.type==='article'?'Read →':goLabel(n);a.addEventListener('click',()=>leave(me,nextFrom(session(),me),onScreen()))}}
+  /* on a puzzle's finish card, #winNext does the same */
+  function showGameNext(me){
     const el=document.getElementById('winNext');if(!el)return;
     const s=session();if(!s){el.hidden=true;return}
-    el.href='/time/';el.textContent=nextText();el.hidden=false;
+    const n=nextFrom(s,me);el.href=goHref(n);el.textContent=goLabel(n);el.hidden=false;
+    el.onclick=()=>leave(me,nextFrom(session(),me),0);
     const r=document.getElementById('winRead');if(r)r.hidden=true}  /* one link on the finish card, not two */
 
   /* games open straight into a practice puzzle with ?mode=practice */
   const practice=new URLSearchParams(location.search).get('mode')==='practice';
 
-  window.SESSION={session,log,minsLeft,articleDone,puzzleDone,practice,showGameNext,get,put,KEY:S,LOG:L};
+  window.SESSION={session,log,minsLeft,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,practice,showGameNext,get,put,KEY:S,LOG:L};
   if(art){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountArticleNext);else mountArticleNext()}
 })();

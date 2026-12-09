@@ -354,7 +354,7 @@ button:active:not(:disabled){transform:scale(.96)}
       <p class="status" id="status" aria-live="polite"></p>
       </div>
       <div class="foot">
-        <span class="fbtns"><button id="modeBtn">Practice City</button></span>
+        <span class="fbtns"><button id="modeBtn">New City</button></span>
       </div>
     </aside>
   </div>
@@ -576,8 +576,8 @@ function startPuzzle(m){
   undoStack=[];elapsed=0;runStart=0;hints=0;moves=0;solved=false;sel=12;$('win').classList.remove('on');
   for(let i=0;i<N*N;i++)setTower(i,0);
   if(m==='daily'&&begun){const s=saved;if(Array.isArray(s.grid)&&s.grid.length===N*N){grid=s.grid;notes=s.notes||notes;elapsed=s.elapsed||0;hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
-  $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'Practice City';
-  $('modeBtn').textContent=m==='daily'?'Practice City':'Today’s City';
+  $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'A new city';
+  $('modeBtn').textContent=m==='daily'?'New City':'Today’s City';
   buildClues();
   sync(true);
   status('');  /* no opening message: it changed the tray's height, nudging the board, when switching cities */
@@ -653,7 +653,7 @@ function checkWin(){
 }
 function showWin(fresh){
   const rec=mode==='daily'?load('skyline-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
-  $('winTitle').textContent=(mode==='daily'?'Skyline No. '+dayNo:'Practice City')+' · '+LV[level];
+  $('winTitle').textContent=(mode==='daily'?'Skyline No. '+dayNo:'Skyline')+' · '+LV[level];
   {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextCityText()]:[]).join(' · ');
    $('winText').innerHTML=m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn?'<span class="wok">✓ The fewest possible</span>':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Built.<span class="wmeta">'+meta+'</span>'}
   if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on');
@@ -703,7 +703,7 @@ $('closeWin').onclick=()=>$('win').classList.remove('on');
 $('modeBtn').onclick=()=>startPuzzle(mode==='daily'?'practice':'daily');
 const SITE='https://strivium.app/';
 function resultText(){
-  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I built a Skyline practice city in '+movesLine(moves,minMoves())+'. Can you do it in fewer?\n'+SITE;return 'Can you build today’s Skyline? No luck, just logic.\n'+SITE}
+  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I built a Skyline city in '+movesLine(moves,minMoves())+'. Can you do it in fewer?\n'+SITE;return 'Can you build today’s Skyline? No luck, just logic.\n'+SITE}
   const rec=load('skyline-time-'+key)||{t:elapsed,hints},h=rec.hints||0,st=streak();
   const m=rec.moves,mn=rec.min||minMoves();
   return 'Skyline No. '+dayNo+' 🏙️'+(rec.lv!=null?' · '+LV[rec.lv]:'')+'\n'+(m!=null?'Built in '+m+' move'+(m===1?'':'s')+(m<=mn?' – the fewest possible':' (fewest possible: '+mn+')'):'Built')+(h?', '+h+' hint'+(h>1?'s':''):', no hints')+(st>1?' · '+st+'-day streak':'')+'\n'+SITE}
