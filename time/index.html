@@ -3,5 +3,5 @@
 <title>Strivium AntiFeed</title>
 <link rel="canonical" href="https://strivium.app/antifeed/">
 <meta http-equiv="refresh" content="0; url=/antifeed/">
-<script>location.replace('/antifeed/'+location.search)</script>
+<script>{const q=location.search.slice(1);location.replace('/?view=antifeed'+(q?'&'+q:''))}</script>
 <a href="/antifeed/">Strivium AntiFeed</a>

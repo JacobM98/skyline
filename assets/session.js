@@ -54,7 +54,7 @@
   const NAMES={skyline:'Skyline',lamplight:'Lamplight'};
   function stepHref(it){
     if(it.type==='article')return '/articles/'+it.slug+'/';
-    if(it.game==='skyline')return it.practice?'/?mode=practice':'/#play';
+    if(it.game==='skyline')return it.practice?'/skyline/?mode=practice':'/skyline/';
     return it.practice?'/lamplight/?mode=practice':'/lamplight/'}
   function stepKicker(it){
     if(it.type==='article')return ({today:'Today’s read',new:'Read',again:'Read again'})[it.kind]+' · '+it.cat;
@@ -66,7 +66,7 @@
   /* which page is this? */
   const path=location.pathname;
   const art=(path.match(/\/articles\/([^/]+)\/?$/)||[])[1]||null;
-  const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':(path==='/'||path==='/index.html')?'skyline':null;
+  const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':null;
   function myStep(s){if(!s)return -1;return s.items.findIndex(it=>!it.done&&(art?it.type==='article'&&it.slug===art:game?it.type==='puzzle'&&it.game===game:false))}
 
   /* active time: counted only while the page is on screen AND the reader has scrolled, tapped or typed recently,
