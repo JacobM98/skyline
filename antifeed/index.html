@@ -250,7 +250,9 @@ function build(mins,list){
 const {stepHref,stepKicker,stepTitle}=SESSION;
 function render(){
   const s=session();
-  if(!s){const last=get(SESSION.KEY);if(last&&last.ended&&Date.now()-last.ended<15*6e4){finish(last,last.why);return}  /* the end screen stays a while */
+  if(!s){const last=get(SESSION.KEY),reload=(performance.getEntriesByType('navigation')[0]||{}).type==='reload';
+    /* the end screen shows once (and on a refresh, for a while); coming back to AntiFeed later starts afresh at "How long have you got?" (Jacob, 9 Dec) */
+    if(last&&last.ended&&Date.now()-last.ended<15*6e4&&(!last.shown||reload||endHere)){finish(last,last.why);return}
     $('run').hidden=true;$('end').hidden=true;$('pick').hidden=false;return}
   const left=SESSION.minsLeft(s),next=s.items.findIndex(it=>!it.done&&!it.skipped);
   if(next<0||left<=0){finish(s,next<0?'done':'time');return}
@@ -270,6 +272,7 @@ function render(){
     if(i===next){const b=document.createElement('button');b.type='button';b.className='linkb skip';b.textContent=it.opened?'Finished it':'Skip';
       b.addEventListener('click',()=>{const t=session();if(!t)return;if(it.opened)t.items[i].done=true;else t.items[i].skipped=true;put(SESSION.KEY,t);render()});li.appendChild(b)}
     ol.appendChild(li)})}
+var endHere=false;   /* this page has shown the end screen, so it keeps it */
 function finish(s,why){
   if(!s.ended){s.ended=Date.now();s.why=why;put(SESSION.KEY,s);track('time-end-'+why+'-'+s.mins);
     /* the session goes in the reading diary: what was picked, when, how much was used, and how each step went */
@@ -278,6 +281,7 @@ function finish(s,why){
       items:s.items.map(it=>({type:it.type,...(it.slug?{slug:it.slug,cat:it.cat_slug}:{game:it.game,daily:!it.practice}),est:it.est,
         secs:it.secs||0,state:it.done?'done':it.skipped?'skipped':it.opened?'opened':'not reached'}))});
     s.items.forEach(it=>{if(it.skipped)track('af-skip-'+(it.cat_slug||it.game))})}
+  endHere=true;if(!s.shown){s.shown=1;put(SESSION.KEY,s)}
   $('pick').hidden=true;$('run').hidden=true;$('end').hidden=false;
   const arts=s.items.filter(i=>i.done&&i.type==='article').length,puz=s.items.filter(i=>i.done&&i.type==='puzzle').length;
   const bits=[];if(arts)bits.push(arts+(arts>1?' articles':' article')+' read');if(puz)bits.push(puz+(puz>1?' puzzles':' puzzle')+' solved');
