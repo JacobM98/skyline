@@ -195,7 +195,7 @@ def render(meta, body, questions, src_items, credit):
         "root": "../../", "date": meta["date"],
         **PUZZLES["skyline" if d < ROTATION_FROM else ROTATION[(d - LAUNCH).days % len(ROTATION)]], "date_long": f"{d:%A} {d.day} {d:%B %Y}",
         "category": cat, "cat_slug": cat.lower(), "cat_colour": f"light-dark({light},{dark})",
-        "read_mins": max(1, math.ceil(words / 230)), "body": "\n".join(body_html),
+        "read_mins": max(1, math.ceil(words / 230)), "words": words, "body": "\n".join(body_html),
         "questions": "\n".join(q_html),
         "goat_json": json.dumps(SITE.get("goatcounter", "")),
         "key_json": json.dumps(f'recall:{meta["slug"]}'),
@@ -213,6 +213,7 @@ if __name__ == "__main__":
         manifest.append({"date": meta["date"], "slug": meta["slug"], "title": meta["title"],
                          "category": meta["category"], "cat_slug": meta["category"].lower(),
                          "author": meta.get("author", ""), "read_mins": max(1, math.ceil(words / 230)),
+                         "words": words,  # Got time? estimates reading time from each reader's own words-per-minute
                          "questions": len(parts[1]),
                          # one hooky question from the article, shown on the share card (falls back to the title)
                          **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})

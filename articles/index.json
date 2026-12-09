@@ -7,6 +7,7 @@
   "cat_slug": "nature",
   "author": "Alex Taylor",
   "read_mins": 3,
+  "words": 674,
   "questions": 3
  },
  {
@@ -17,6 +18,7 @@
   "cat_slug": "history",
   "author": "Giles Gasper and Brian Tanner",
   "read_mins": 5,
+  "words": 998,
   "questions": 3
  },
  {
@@ -27,6 +29,7 @@
   "cat_slug": "philosophy",
   "author": "Carlos Fraenkel",
   "read_mins": 6,
+  "words": 1180,
   "questions": 3
  },
  {
@@ -37,6 +40,7 @@
   "cat_slug": "places",
   "author": "Robert James Nicholls and Marjolijn Haasnoot and Piero Lionello",
   "read_mins": 4,
+  "words": 727,
   "questions": 3
  },
  {
@@ -47,6 +51,7 @@
   "cat_slug": "people",
   "author": "Ursula Martin",
   "read_mins": 4,
+  "words": 779,
   "questions": 3
  },
  {
@@ -57,6 +62,7 @@
   "cat_slug": "science",
   "author": "Chloe Wilkins",
   "read_mins": 4,
+  "words": 692,
   "questions": 3
  },
  {
@@ -67,6 +73,7 @@
   "cat_slug": "culture",
   "author": "Rina Arya",
   "read_mins": 4,
+  "words": 824,
   "questions": 3
  },
  {
@@ -77,6 +84,7 @@
   "cat_slug": "nature",
   "author": "A. Jamie Wood and Colin Beale",
   "read_mins": 4,
+  "words": 770,
   "questions": 3,
   "share_q": "How do starlings know not to crash into one another?"
  },
@@ -88,6 +96,7 @@
   "cat_slug": "history",
   "author": "Catherine Clarke",
   "read_mins": 4,
+  "words": 826,
   "questions": 3,
   "share_q": "What can a medieval nickname tell you about the person who had it?"
  },
@@ -99,6 +108,7 @@
   "cat_slug": "philosophy",
   "author": "Mehmet Sebih Oruc",
   "read_mins": 4,
+  "words": 849,
   "questions": 3,
   "share_q": "Could being bored actually be good for you?"
  },
@@ -110,6 +120,7 @@
   "cat_slug": "places",
   "author": "Rene van der Wal",
   "read_mins": 5,
+  "words": 921,
   "questions": 3,
   "share_q": "Why is a remote Arctic valley turning green?"
  },
@@ -121,6 +132,7 @@
   "cat_slug": "people",
   "author": "Ian Macdonald",
   "read_mins": 4,
+  "words": 844,
   "questions": 3,
   "share_q": "Who really shot the first film – and why did he vanish?"
  },
@@ -132,6 +144,7 @@
   "cat_slug": "science",
   "author": "Kira Westaway and Marian Bailey and Renaud Joannes-Boyau and Simon Haberle and Yingqi Zhang",
   "read_mins": 4,
+  "words": 787,
   "questions": 3,
   "share_q": "Why did the biggest ape that ever lived die out?"
  },
@@ -143,6 +156,7 @@
   "cat_slug": "culture",
   "author": "Harriet Earle",
   "read_mins": 4,
+  "words": 812,
   "questions": 3,
   "share_q": "Is the Bayeux tapestry really a comic strip?"
  }

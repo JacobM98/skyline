@@ -522,6 +522,7 @@ const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possi
 let moves=0;
 let level=0,waiting=-1,mode='daily',P=null,geo=null,st=[],undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,cur=0,tool='lamp',kbd=false,cascadeAt=0;
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
+if(window.SESSION)SESSION.gameState=()=>P?{daily:mode==='daily',moves,secs:total()/1000,hints,level:(P&&P.lv)||0,solved}:null;  /* read by assets/session.js when a puzzle is left */
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function solvedDays(){return load('lamplight-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
@@ -545,6 +546,7 @@ const asked={};
 function prepDaily(lv){if(lv&&!asked[lv]&&!cachedDaily(lv)&&practiceWorker){asked[lv]=1;practiceWorker.postMessage({tag:'daily',lv,seed:'lamplight-'+key+'-'+LV[lv].toLowerCase()})}}
 const todaySolved=()=>solvedDays().includes(key);
 function startPuzzle(m){
+  if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   mode=m;waiting=-1;
   if(m==='daily'){
     const want=load('lamplight-lv-'+key)??load('lamplight-level')??0;level=want;
@@ -646,7 +648,7 @@ function checkWin(){
   elapsed=total();runStart=0;solved=true;
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000);  /* a step of a Got time? session: assets/session.js */
+  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',moves,hints,level:(P&&P.lv)||0});  /* a step of a Got time? session: assets/session.js */
   /* every window in the district lights up, one after another */
   const ks=Object.keys(buildings);const now=performance.now();ks.forEach((k,j)=>{buildings[k].casAt=reduced?0:now+250+((cellHash(+k,9)%1000)/1000)*1100});cascadeAt=now;
   sync();status('Every street is lit. Well done, lamplighter.');
