@@ -264,6 +264,12 @@ button:active:not(:disabled){transform:scale(.96)}
 .signup .linkb.small{min-height:0;padding:0;vertical-align:baseline}
 @media (max-width:480px){.signup{padding:18px 16px;border-radius:22px}.signup h2{font-size:24px}}
 /* site footer: About · Privacy · Contact, small and quiet */
+/* Got time? link under the Today panel (time/): one quiet line */
+.gottime{position:relative;z-index:1;margin:4px 0 0;text-align:center;font-weight:700;font-size:16px}
+.gottime[hidden]{display:none}
+.gottime a{color:var(--soft);text-decoration:none}
+.gottime a:hover{color:var(--ink)}
+.gottime a:hover{text-decoration:underline;text-underline-offset:3px}
 .sitefoot{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--soft);padding:8px 22px 40px}
 .sitefoot a{color:inherit;text-decoration:none}
 .sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -281,6 +287,7 @@ button:active:not(:disabled){transform:scale(.96)}
     <a class="day" id="play" href="#stage" style="--it:.215;--ib:.857"><img id="playIcon" src="assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k" id="playKicker">Today’s puzzle · Skyline</span><span class="t" id="playTitle">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
     <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endw"><span class="endt" id="endT"></span><button type="button" class="shareday" id="shareDay" hidden>Share today’s Strivium</button></span></div>
   </div>
+  <p class="gottime" id="gotTime" hidden><a href="time/">Got more time? Pick how long →</a></p>
   <section class="signup" id="signup" aria-labelledby="signupTitle" hidden>
     <div id="mailForm">
       <h2 id="signupTitle">Get it in your inbox</h2>
@@ -322,6 +329,7 @@ button:active:not(:disabled){transform:scale(.96)}
             <button id="closeWin">See the city</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
+          <a class="linkb" id="winNext" hidden href="/time/"></a>
         </div>
       </div>
     </div>
@@ -394,6 +402,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="assets/share-card.js"></script>
+<script src="assets/session.js"></script>
 <script>
 {
 const N=5;
@@ -638,6 +647,7 @@ function checkWin(){
   if(clueSprites.some(sp=>clueState(sp.userData.s)!=='ok'))return;
   elapsed=total();runStart=0;solved=true;
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level});setTimeout(prepareCard,0);const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level};save('skyline-results',r)}track('solved-'+mode);
+  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000);  /* a step of a Got time? session: assets/session.js */
   sync();showWin(true);
 }
 function showWin(fresh){
@@ -842,14 +852,14 @@ function frameLoop(){const now=performance.now();
 }
 const fontsReady=Promise.race([document.fonts?document.fonts.load('800 80px "Big Shoulders Display"'):Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
 fontsReady.then(()=>{
-  makeMats();resize();startPuzzle('daily');requestAnimationFrame(frameLoop);
+  makeMats();resize();startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily');requestAnimationFrame(frameLoop);
   if(!$('game').hidden)maybeTut();
 });
 /* today's article: articles/index.json is written by .github/scripts/build_articles.py */
 var todayArt=null;
 /* where each icon's artwork starts and ends on the path's line – measured from the 512px PNGs */
 const ICON_EDGES={nature:[.197,.857],history:[.154,.855],philosophy:[.172,.855],places:[.115,.857],people:[.338,.857],science:[.117,.857],culture:[.324,.857]};
-function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;showSignup();updateToday()}
+function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;$('gotTime').hidden=false;showSignup();updateToday()}
 function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions||3)}
 function puzzleDone(){return todays==='lamplight'?(load('lamplight-solved')||[]).includes(key):solvedDays().includes(key)}
 function updateToday(){
@@ -893,7 +903,7 @@ $('backBtn').addEventListener('click',e=>{e.preventDefault();if(pushedPlay)histo
 addEventListener('popstate',()=>{location.hash==='#play'?showGame(false):showHub()});
 const cameFor=new URLSearchParams(location.search).get('utm_source');
 if((cameFor==='article'||cameFor==='email')&&todays==='lamplight'&&location.hash!=='#play')location.replace('lamplight/'+location.search);
-else if(cameFor==='article'||cameFor==='email'||location.hash==='#play')showGame(false);
+else if(cameFor==='article'||cameFor==='email'||location.hash==='#play'||(window.SESSION&&SESSION.practice))showGame(false);
 addEventListener('pageshow',updateToday);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateToday()});
 fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
@@ -905,7 +915,7 @@ fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(l
   $('readIcon').src='assets/icons/categories/'+a.cat_slug+'-512.webp';
   const ed=ICON_EDGES[a.cat_slug];if(ed){$('read').style.setProperty('--it',ed[0]);$('read').style.setProperty('--ib',ed[1])}
   const r=$('read');r.href=url;r.addEventListener('click',()=>track('read-'+a.slug));
-  $('today').hidden=false;showSignup();updateToday();
+  $('today').hidden=false;$('gotTime').hidden=false;showSignup();updateToday();
   const w=$('winRead');w.href=url;w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug));
 }).catch(noArticle);
 }

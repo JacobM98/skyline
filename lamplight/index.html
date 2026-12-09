@@ -237,6 +237,7 @@ button:active:not(:disabled){transform:scale(.96)}
             <button id="closeWin">See the street</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
+          <a class="linkb" id="winNext" hidden href="/time/"></a>
         </div>
       </div>
     </div>
@@ -314,6 +315,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
+<script src="../assets/session.js"></script>
 <script>
 {
 // Lamplight core: Light Up (Akari) generator + logic solver. Shared by the page and the Node tests.
@@ -644,6 +646,7 @@ function checkWin(){
   elapsed=total();runStart=0;solved=true;
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
+  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000);  /* a step of a Got time? session: assets/session.js */
   /* every window in the district lights up, one after another */
   const ks=Object.keys(buildings);const now=performance.now();ks.forEach((k,j)=>{buildings[k].casAt=reduced?0:now+250+((cellHash(+k,9)%1000)/1000)*1100});cascadeAt=now;
   sync();status('Every street is lit. Well done, lamplighter.');
@@ -815,7 +818,7 @@ $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;lampArt=a;prepareCard();
   const w=$('winRead');w.href='../articles/'+a.slug+'/';w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug))}).catch(()=>{});
 /* ---------- go ---------- */
-startPuzzle('daily');prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);
+startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily');prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in buildings){drawFront(buildings[k]);drawRoof(buildings[k])}dirty=true});
 if(!load('lamplight-tutorial-seen'))openTut();
 window.__lamplight={get P(){return P},act,get st(){return st},hint};
