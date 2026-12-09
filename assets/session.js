@@ -167,9 +167,24 @@
   function showGameNext(me){
     const el=document.getElementById('winNext');if(!el)return;
     const s=session();if(!s){el.hidden=true;return}
-    const n=nextFrom(s,me);el.href=goHref(n);el.textContent=goLabel(n);el.hidden=false;
-    el.onclick=()=>leave(me,nextFrom(session(),me),0);
-    const r=document.getElementById('winRead');if(r)r.hidden=true}  /* one link on the finish card, not two */
+    /* the finish card shows the next step as a small card of its own: icon, what it is, its button */
+    const n=nextFrom(s,me);el.href=goHref(n);el.className='afnext';el.hidden=false;
+    if(!document.getElementById('afNextCss')){const st=document.createElement('style');st.id='afNextCss';st.textContent=
+      '.afnext{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 14px;align-items:center;text-align:left;margin:16px auto 0;max-width:380px;padding:10px 16px 10px 10px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:inherit;text-decoration:none}'+
+      '.afnext[hidden]{display:none}.afnext img{grid-row:1/4;width:64px;height:64px}'+
+      '.afnext .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}'+
+      '.afnext .t{font-weight:700;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+      '.afnext .g{font-weight:700;color:light-dark(#d93d1b,#ff7a5c)}'+
+      'body.af-on #winRead{display:none!important}';  /* one way on from the finish card, not two */
+      document.head.appendChild(st)}
+    document.body.classList.add('af-on');el.textContent='';
+    if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';el.appendChild(img)}
+    const k=document.createElement('span'),t=document.createElement('span'),g=document.createElement('span');k.className='k';t.className='t';g.className='g';
+    k.textContent=n?'Up next · '+(n.it.type==='article'?n.it.cat:NAMES[n.it.game]):'Your list is done';
+    t.textContent=n?stepTitle(n.it):'See how your '+s.mins+' minutes went';
+    g.textContent=n?(n.it.type==='article'?'Read →':'Play →'):'Finish →';
+    el.append(k,t,g);if(!n)el.style.gridTemplateColumns='1fr';
+    el.onclick=()=>leave(me,nextFrom(session(),me),0)}
 
   /* games open straight into a practice puzzle with ?mode=practice */
   const practice=new URLSearchParams(location.search).get('mode')==='practice';
