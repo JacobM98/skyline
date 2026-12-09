@@ -553,7 +553,7 @@ function setView(top){$('cityView').setAttribute('aria-pressed',!top);$('topView
 
 /* ---------- game state ---------- */
 let level=0,mode='daily',P=null,grid=[],notes=[],sel=12,notesMode=false,undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,moves=0;
-/* Moves: every tower built, changed or cleared counts; notes, undo and hints don't. Fewest possible = one per empty plot.
+/* Moves: every tower built, changed or cleared counts; each hint counts as one move too; notes and undo don't. Fewest possible = one per empty plot.
    Time is still kept quietly for Stats, but the panel and share text count moves – the point is thinking, not speed. */
 const minMoves=()=>P?N*N-Object.keys(P.givens).length:0;
 const movesLine=(m,min)=>m==null?'':m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
@@ -657,7 +657,7 @@ function showWin(fresh){
   const rec=mode==='daily'?load('skyline-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Skyline No. '+dayNo:'Skyline')+' · '+LV[level];
   {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextCityText()]:[]).join(' · ');
-   $('winText').innerHTML=m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn?'<span class="wok">✓ The fewest possible</span>':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Built.<span class="wmeta">'+meta+'</span>'}
+   $('winText').innerHTML=m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn&&!h?'<span class="wok">✓ The fewest possible</span>':m<=mn?'':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Built.<span class="wmeta">'+meta+'</span>'}
   if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on');
   levelUpOffer(rec&&rec.lv);
   if(fresh)setView(false);
@@ -679,7 +679,7 @@ function hint(){
     const pool=forced.length?forced:grid.map((v,k)=>v?-1:k).filter(k=>k>=0);i=pool[Math.floor(Math.random()*pool.length)];
     msg='Look at '+where(i)+': it has to be a <strong>'+P.sol[i]+'</strong>.'}
   if(i==null||i<0)return;
-  snapshot();startClock();hints++;sel=i;grid[i]=P.sol[i];notes[i]=0;sync();status(msg);checkWin();
+  snapshot();startClock();hints++;moves++;sel=i;grid[i]=P.sol[i];notes[i]=0;sync();status(msg);checkWin();
 }
 function undo(){if(!undoStack.length||solved)return;const s=undoStack.pop();grid=s.grid;notes=s.notes;sync();status('')}
 

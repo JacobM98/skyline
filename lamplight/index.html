@@ -434,7 +434,7 @@ renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 stage.insertBefore(renderer.domElement,$('tip'));
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(30,1,0.1,100);
+const camera=new THREE.PerspectiveCamera(30,1,3,100);
 const lin=h=>new THREE.Color(h).convertSRGBToLinear();
 scene.add(new THREE.HemisphereLight(0x8d9cff,0x1a1430,0.5));
 const moonL=new THREE.DirectionalLight(0xbac6ff,0.42);moonL.position.set(-5,10,-4);moonL.castShadow=true;
@@ -476,7 +476,7 @@ function buildWorld(){
   cells=[];buildings={};lampObjs={};markObjs={};pool.forEach(p=>{p.light.intensity=0;p.owner=-1});
   for(let i=0;i<N*N;i++){const x=i%N-(N-1)/2,z=Math.floor(i/N)-(N-1)/2,v=P.board[i];
     if(isStreet(v)){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.98,0.98),new THREE.MeshStandardMaterial({map:cobble,color:UNLIT.clone(),emissive:new THREE.Color(0),roughness:0.88}));
-      m.rotation.x=-Math.PI/2;m.rotation.z=(cellHash(i,3)%4)*Math.PI/2;m.position.set(x,0.006,z);m.receiveShadow=true;world.add(m);cells[i]={mesh:m,L:0,T:0,at:0,bad:0};continue}
+      m.rotation.x=-Math.PI/2;m.rotation.z=(cellHash(i,3)%4)*Math.PI/2;m.position.set(x,0.03,z);  /* well clear of the kerb top (0.005): at 0.006 phones' coarser depth buffers made cells and kerb fight, so cobbles looked patchy and flickered */m.receiveShadow=true;world.add(m);cells[i]={mesh:m,L:0,T:0,at:0,bad:0};continue}
     const hv=cellHash(i,P.board.length+dayNo),h=0.42+(hv%1000)/1000*0.26;
     const fc=document.createElement('canvas');fc.width=128;fc.height=Math.max(40,Math.round(128*h/0.94));const ft=new THREE.CanvasTexture(fc);ft.encoding=THREE.sRGBEncoding;ft.anisotropy=4;
     const rc=document.createElement('canvas');rc.width=rc.height=128;const rt=new THREE.CanvasTexture(rc);rt.encoding=THREE.sRGBEncoding;rt.anisotropy=4;
@@ -494,17 +494,17 @@ const lampGeo={base:new THREE.CylinderGeometry(0.07,0.085,0.05,12),post:new THRE
 const ironMat=new THREE.MeshStandardMaterial({color:lin('#1d1b28'),roughness:0.5,metalness:0.4});
 const hitMat=new THREE.MeshBasicMaterial({visible:false});
 function makeLamp(i){const g=new THREE.Group();const x=i%N-(N-1)/2,z=Math.floor(i/N)-(N-1)/2;g.position.set(x,0,z);
-  const base=new THREE.Mesh(lampGeo.base,ironMat);base.scale.set(1.4,1,1.4);base.position.y=0.03;const post=new THREE.Mesh(lampGeo.post,ironMat);post.position.y=0.33;post.castShadow=true;
+  const base=new THREE.Mesh(lampGeo.base,ironMat);base.scale.set(1.4,1,1.4);base.position.y=0.05;const post=new THREE.Mesh(lampGeo.post,ironMat);post.position.y=0.33;post.castShadow=true;
   const headMat=new THREE.MeshStandardMaterial({color:lin('#ffe2a8'),emissive:lin('#ffb04a'),emissiveIntensity:1.4,roughness:0.4});
   const head=new THREE.Mesh(lampGeo.head,headMat);head.position.y=0.72;const cap=new THREE.Mesh(lampGeo.cap,ironMat);cap.position.y=0.875;cap.rotation.y=Math.PI/4;
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffc070,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));glow.position.y=0.72;glow.scale.set(1.35,1.35,1);
-  const pool2=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMaterial({map:glowTex,color:0xff9a40,transparent:true,opacity:0.5,blending:THREE.AdditiveBlending,depthWrite:false}));pool2.rotation.x=-Math.PI/2;pool2.position.y=0.012;
+  const pool2=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMaterial({map:glowTex,color:0xff9a40,transparent:true,opacity:0.5,blending:THREE.AdditiveBlending,depthWrite:false}));pool2.rotation.x=-Math.PI/2;pool2.position.y=0.04;
   const hit=new THREE.Mesh(lampGeo.hit,hitMat);hit.position.y=0.5;hit.userData.i=i;
   g.add(base,post,head,cap,glow,pool2,hit);g.userData={i,headMat,glow,pool:pool2,hit,born:reduced?0:performance.now(),bad:false};
   return g}
 function setLampBad(o,bad){if(o.userData.bad===bad)return;o.userData.bad=bad;o.userData.headMat.emissive.copy(lin(bad?'#ff4a2a':'#ffb04a'));o.userData.headMat.color.copy(lin(bad?'#ffb3a0':'#ffe2a8'));o.userData.glow.material.color.set(bad?0xff6a48:0xffc070);o.userData.pool.material.color.set(bad?0xff4a30:0xff9a40)}
 /* keyboard cursor */
-const cursor=new THREE.Group();{const fm=new THREE.MeshBasicMaterial({color:0xffb54d});for(const[x,z,w,d]of[[0,-0.47,1,0.05],[0,0.47,1,0.05],[-0.47,0,0.05,1],[0.47,0,0.05,1]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,0.03,d),fm);b.position.set(x,0.02,z);cursor.add(b)}}
+const cursor=new THREE.Group();{const fm=new THREE.MeshBasicMaterial({color:0xffb54d});for(const[x,z,w,d]of[[0,-0.47,1,0.05],[0,0.47,1,0.05],[-0.47,0,0.05,1],[0.47,0,0.05,1]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,0.03,d),fm);b.position.set(x,0.045,z);cursor.add(b)}}
 cursor.visible=false;
 /* camera: fixed, tilted from the south */
 const ELEV=0.92,target=new THREE.Vector3(0,0.15,0.35);let radius=20;
@@ -515,7 +515,7 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)retur
 let dirty=true;new ResizeObserver(resize).observe(stage);
 
 /* ---------- game state ---------- */
-/* Moves: every lamp placed or taken away counts; dark marks, undo and hints don't. Fewest possible = one per lamp in the answer.
+/* Moves: every lamp placed or taken away counts; each hint counts as one move too; dark marks and undo don't. Fewest possible = one per lamp in the answer.
    Time is still kept quietly for Stats, but the panel and share text count moves – the point is thinking, not speed. */
 const minMoves=()=>P?P.sol.reduce((a,b)=>a+b,0):0;
 const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
@@ -606,7 +606,7 @@ function sync(fresh,origin){
     else if(!want&&has){world.remove(has);delete lampObjs[i]}
     if(lampObjs[i])setLampBad(lampObjs[i],A.bad[i]);
     const wm=st[i]===2,hm=markObjs[i];
-    if(wm&&!hm){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.42),new THREE.MeshBasicMaterial({map:markTex,transparent:true,opacity:0.95,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(i%N-(N-1)/2,0.014,Math.floor(i/N)-(N-1)/2);world.add(m);markObjs[i]=m}
+    if(wm&&!hm){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.42),new THREE.MeshBasicMaterial({map:markTex,transparent:true,opacity:0.95,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(i%N-(N-1)/2,0.045,Math.floor(i/N)-(N-1)/2);world.add(m);markObjs[i]=m}
     else if(!wm&&hm){world.remove(hm);delete markObjs[i]}}
   assignLights();
   /* buildings */
@@ -657,7 +657,7 @@ function showWin(){
   const rec=mode==='daily'?load('lamplight-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Lamplight No. '+dayNo:'Lamplight')+' · '+LV[P.lv];
   {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextText()]:[]).join(' · ');
-   $('winText').innerHTML=m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn?'<span class="wok">✓ The fewest possible</span>':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Lit.<span class="wmeta">'+meta+'</span>'}
+   $('winText').innerHTML=m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn&&!h?'<span class="wok">✓ The fewest possible</span>':m<=mn?'':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Lit.<span class="wmeta">'+meta+'</span>'}
   if(m!=null)$('sMoves').textContent=m;levelUpOffer(rec&&rec.lv);$('win').classList.add('on')}
 /* seven daily puzzles in a row (either game) solved in the fewest possible moves with no hints: suggest the next level up, for both games */
 function perfectRun(){let n=0;const d=new Date(today);for(;n<400;n++){const k=ymd(d),r=load('skyline-time-'+k)||load('lamplight-time-'+k);if(!r||r.hints||r.moves==null||r.min==null||r.moves>r.min)break;d.setDate(d.getDate()-1)}return n}
@@ -677,7 +677,7 @@ function hint(){
       if(!pool2.length)pool2=P.sol.map((v,k)=>v&&st[k]!==1?k:-1).filter(k=>k>=0);
       i=pool2[Math.floor(Math.random()*pool2.length)];if(i==null)return;msg='Look at '+where(i)+': it has to hold a <strong>lamp</strong>.'}
     snapshot();st[i]=1}
-  startClock();hints++;cur=i;sync(false,i);status(msg);checkWin()}
+  startClock();hints++;moves++;cur=i;sync(false,i);status(msg);checkWin()}
 function undo(){if(!undoStack.length||solved)return;st=undoStack.pop();sync();status('')}
 
 /* ---------- animation ---------- */
