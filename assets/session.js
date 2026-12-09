@@ -192,5 +192,9 @@
 
   window.SESSION={session,log,minsLeft,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,
     note,lines,diary,model,articleMins,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
+  /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
+     after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
+  function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(it=>it.type==='puzzle'&&it.game===game))return;showGameNext(me)}
+  if(game){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountGameNext);else mountGameNext()}
   if(art){const go=()=>{mountArticleNext();watchArticle()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
 })();
