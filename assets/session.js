@@ -44,7 +44,13 @@
   /* the step after this page's one, or null when the list is done or the time is up */
   function nextFrom(s,me){if(!s||minsLeft(s)<=0)return null;
     const i=s.items.findIndex((it,j)=>j!==me&&!it.done&&!it.skipped);return i<0?null:{i,it:s.items[i]}}
-  function goLabel(n){return n?(n.it.type==='article'?'Next article →':'Next puzzle →'):'Finish →'}
+  /* what the next step is called on a button: "Play Lamplight →", "Next read: History →" */
+  function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':'Play '+NAMES[n.it.game]+' →'}
+  function stepIcon(it){return it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
+  function stepLede(it){
+    if(it.type==='article')return it.title;
+    if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
+    return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
   function goHref(n){return n?stepHref(n.it):'/time/'}
   /* leaving for the next step: this one counts as finished, the next one as opened */
   function leave(me,n,secs){const s=session();if(!s)return;
@@ -66,9 +72,12 @@
     const s=session(),me=myStep(s);if(me<0)return;
     const box=document.querySelector('section.next');if(!box)return;
     const n=nextFrom(s,me),h=box.querySelector('h2'),p=box.querySelector('.lede'),a=box.querySelector('a.btn');
-    if(h)h.textContent=n?'Up next':'That’s your list';
-    if(p)p.textContent=n?stepTitle(n.it):'Nothing left – see how your '+s.mins+' minutes went.';
-    if(a){a.href=goHref(n);a.textContent=goLabel(n);a.addEventListener('click',()=>leave(me,nextFrom(session(),me),onScreen()))}}
+    /* the box becomes whatever's next: its icon, its name, its button */
+    if(h)h.textContent=n?(n.it.type==='article'?n.it.cat:NAMES[n.it.game]):'That’s your list';
+    if(p){p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&n.it.type==='article')p.style.fontWeight='700'}
+    if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';img.width=img.height=120;
+      img.style.cssText='display:block;width:120px;height:120px;margin:-6px auto 6px';box.prepend(img)}
+    if(a){a.href=goHref(n);a.textContent=n&&n.it.type==='article'?'Read →':goLabel(n);a.addEventListener('click',()=>leave(me,nextFrom(session(),me),onScreen()))}}
   /* on a puzzle's finish card, #winNext does the same */
   function showGameNext(me){
     const el=document.getElementById('winNext');if(!el)return;
@@ -80,6 +89,6 @@
   /* games open straight into a practice puzzle with ?mode=practice */
   const practice=new URLSearchParams(location.search).get('mode')==='practice';
 
-  window.SESSION={session,log,minsLeft,stepHref,stepKicker,stepTitle,articleDone,puzzleDone,practice,showGameNext,get,put,KEY:S,LOG:L};
+  window.SESSION={session,log,minsLeft,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,practice,showGameNext,get,put,KEY:S,LOG:L};
   if(art){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountArticleNext);else mountArticleNext()}
 })();
