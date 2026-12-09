@@ -287,6 +287,7 @@ button:active:not(:disabled){transform:scale(.96)}
     <a class="day" id="play" href="#stage" style="--it:.215;--ib:.857"><img id="playIcon" src="assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k" id="playKicker">Today’s puzzle · Skyline</span><span class="t" id="playTitle">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
     <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endw"><span class="endt" id="endT"></span><button type="button" class="shareday" id="shareDay" hidden>Share today’s Strivium</button></span></div>
   </div>
+  <!-- Got time? link: stays hidden while Jacob tests /time/; show it by setting $('gotTime').hidden=false where the Today panel appears -->
   <p class="gottime" id="gotTime" hidden><a href="time/">Got more time? Pick how long →</a></p>
   <section class="signup" id="signup" aria-labelledby="signupTitle" hidden>
     <div id="mailForm">
@@ -859,7 +860,7 @@ fontsReady.then(()=>{
 var todayArt=null;
 /* where each icon's artwork starts and ends on the path's line – measured from the 512px PNGs */
 const ICON_EDGES={nature:[.197,.857],history:[.154,.855],philosophy:[.172,.855],places:[.115,.857],people:[.338,.857],science:[.117,.857],culture:[.324,.857]};
-function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;$('gotTime').hidden=false;showSignup();updateToday()}
+function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;showSignup();updateToday()}
 function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions||3)}
 function puzzleDone(){return todays==='lamplight'?(load('lamplight-solved')||[]).includes(key):solvedDays().includes(key)}
 function updateToday(){
@@ -915,7 +916,7 @@ fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(l
   $('readIcon').src='assets/icons/categories/'+a.cat_slug+'-512.webp';
   const ed=ICON_EDGES[a.cat_slug];if(ed){$('read').style.setProperty('--it',ed[0]);$('read').style.setProperty('--ib',ed[1])}
   const r=$('read');r.href=url;r.addEventListener('click',()=>track('read-'+a.slug));
-  $('today').hidden=false;$('gotTime').hidden=false;showSignup();updateToday();
+  $('today').hidden=false;showSignup();updateToday();
   const w=$('winRead');w.href=url;w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug));
 }).catch(noArticle);
 }
