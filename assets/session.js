@@ -1,4 +1,4 @@
-/* "Got time?" sessions (strivium.app/time/): a finite list of articles and puzzles that fits the time someone has.
+/* Strivium AntiFeed sessions (strivium.app/antifeed/): a finite list of articles and puzzles that fits the time someone has.
    This small script is shared by the time page, the articles, Skyline and Lamplight. Everything stays in this browser's
    localStorage – nothing personal is sent anywhere (GoatCounter only gets anonymous, rounded counts):
      af-session  the running session: {v, mins, start, ended, items:[{type:'article'|'puzzle', slug|game, practice, est, done, secs}]}
@@ -11,9 +11,9 @@
                    rate     {slug, cat, v: 1 | -1 | 0}
                    session  {mins, hour, dow, used, why, items:[{type, slug|game, cat, est, secs, state}]}
      af-ratings  thumbs up/down per article: {slug: 1|-1}
-     af-prefs    {learn:false} when the reader has switched learning off (/time/?data)
+     af-prefs    {learn:false} when the reader has switched learning off (/antifeed/?data)
    Pages tell it something is finished with SESSION.done(...). When that page is a step of a running session, it shows a
-   "Next" link back to /time/ (at the end of an article, and on the puzzle finish card in #winNext). */
+   "Next" link back to /antifeed/ (at the end of an article, and on the puzzle finish card in #winNext). */
 (function(){
   const S='af-session',L='af-log';
   const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
@@ -32,7 +32,7 @@
   function note(kind,data){if(!learning())return null;
     const d=diary(),line=Object.assign({id:uid(),at:Date.now(),kind},data);d.lines.push(line);
     if(d.lines.length>MAXL)d.lines=d.lines.slice(-MAXL);put(D,d);return line}
-  /* anonymous, rounded counts for GoatCounter – how Got time? is doing across everyone, never who */
+  /* anonymous, rounded counts for GoatCounter – how AntiFeed is doing across everyone, never who */
   function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
   const to5=m=>Math.max(5,Math.round(m/5)*5);
   const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
@@ -49,7 +49,7 @@
   /* minutes an article should take this reader: its words at their speed, plus their usual time on the questions */
   function articleMins(a,m){m=m||model();const words=a.words||(a.read_mins||3)*WPM;return words/m.wpm+m.qMins}
 
-  /* how a step is shown and where it goes – shared with /time/ */
+  /* how a step is shown and where it goes – shared with /antifeed/ */
   const NAMES={skyline:'Skyline',lamplight:'Lamplight'};
   function stepHref(it){
     if(it.type==='article')return '/articles/'+it.slug+'/';
@@ -97,7 +97,7 @@
     if(it.type==='article')return it.title;
     if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
     return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
-  function goHref(n){return n?stepHref(n.it):'/time/'}
+  function goHref(n){return n?stepHref(n.it):'/antifeed/'}
   /* leaving for the next step: this one counts as finished, the next one as opened */
   function leave(me,n,secs){const s=session();if(!s)return;
     if(me>=0&&!s.items[me].done){s.items[me].done=true;s.items[me].secs=secs}if(n&&s.items[n.i])s.items[n.i].opened=true;put(S,s)}

@@ -213,7 +213,7 @@ if __name__ == "__main__":
         manifest.append({"date": meta["date"], "slug": meta["slug"], "title": meta["title"],
                          "category": meta["category"], "cat_slug": meta["category"].lower(),
                          "author": meta.get("author", ""), "read_mins": max(1, math.ceil(words / 230)),
-                         "words": words,  # Got time? estimates reading time from each reader's own words-per-minute
+                         "words": words,  # AntiFeed estimates reading time from each reader's own words-per-minute
                          "questions": len(parts[1]),
                          # one hooky question from the article, shown on the share card (falls back to the title)
                          **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})

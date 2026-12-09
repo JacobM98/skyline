@@ -285,7 +285,7 @@ function score(fresh){
   el.classList.add('on');document.getElementById('rate').hidden=false;
   try{localStorage.setItem('recall-score:'+KEY.split(':')[1],JSON.stringify({n,of:qs.length}))}catch(e){}
   if(fresh)track('recall-'+KEY.split(':')[1]+'-'+n);
-  if(fresh&&window.SESSION)SESSION.articleDone(4);  /* learns reading speed; ticks off a Got time? step */
+  if(fresh&&window.SESSION)SESSION.articleDone(4);  /* learns reading speed; ticks off an AntiFeed step */
 }
 qs.forEach((q,qi)=>{
   q.querySelectorAll('.opt').forEach((o,i)=>o.addEventListener('click',()=>{if(!(qi in saved))mark(qi,i,true)}));

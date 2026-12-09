@@ -237,7 +237,7 @@ button:active:not(:disabled){transform:scale(.96)}
             <button id="closeWin">See the street</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
-          <a class="linkb" id="winNext" hidden href="/time/"></a>
+          <a class="linkb" id="winNext" hidden href="/antifeed/"></a>
         </div>
       </div>
     </div>
@@ -648,7 +648,7 @@ function checkWin(){
   elapsed=total();runStart=0;solved=true;
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',moves,hints,level:(P&&P.lv)||0});  /* a step of a Got time? session: assets/session.js */
+  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',moves,hints,level:(P&&P.lv)||0});  /* a step of an AntiFeed session: assets/session.js */
   /* every window in the district lights up, one after another */
   const ks=Object.keys(buildings);const now=performance.now();ks.forEach((k,j)=>{buildings[k].casAt=reduced?0:now+250+((cellHash(+k,9)%1000)/1000)*1100});cascadeAt=now;
   sync();status('Every street is lit. Well done, lamplighter.');
