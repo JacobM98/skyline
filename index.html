@@ -284,16 +284,17 @@ button:active:not(:disabled){transform:scale(.96)}
 .sitefoot{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--soft);padding:8px 22px 40px}
 .sitefoot a{color:inherit;text-decoration:none}
 .sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-/* switching between Daily and AntiFeed: the contours, wordmark and tabs stay where they are and only the box changes
-   (Chrome, Edge and Safari; other browsers just change page as before) */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-#dots{view-transition-name:contours}
-#hubTop .wordmark{view-transition-name:wordmark}
-.modes{view-transition-name:modes}
-::view-transition-group(*){animation-duration:.22s}
-#hubTop:not([hidden])~#hub #today{view-transition-name:panel}   /* the box changes shape from one page's box into the other's */
-::view-transition-old(panel),::view-transition-new(panel){height:100%;width:100%;object-fit:none;object-position:top left}
+/* Jacob chose the reveal (9 Dec): the new page spreads out of the tab you tapped in a growing circle, over the old one.
+   Both pages draw the same contours, wordmark and tabs, so only the box (and the tab highlight) visibly changes. */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:vt-reveal .5s cubic-bezier(.4,0,.2,1)}
+@keyframes vt-reveal{from{clip-path:circle(0 at var(--vtx,50%) var(--vty,100%))}to{clip-path:circle(150vmax at var(--vtx,50%) var(--vty,100%))}}
 </style>
+<script>/* where the reveal starts: the middle of the tab for this page */
+addEventListener('pagereveal',e=>{if(!e.viewTransition)return;const a=document.querySelector('.modes a[aria-current=page]');if(!a)return;
+  const r=a.getBoundingClientRect(),s=document.documentElement.style;s.setProperty('--vtx',(r.left+r.width/2)+'px');s.setProperty('--vty',(r.top+r.height/2)+'px')})</script>
+<script type="speculationrules">{"prefetch":[{"urls":["/antifeed/"],"eagerness":"immediate"}]}</script>  <!-- fetch the other tab's page ahead, so the switch starts at once (Chrome) -->
 </head>
 <body>
 <main class="band">
