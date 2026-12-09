@@ -73,6 +73,19 @@ a.card:hover{background:light-dark(#f3ebe3,#22252c)}
 .skip{font-size:14px;padding:6px 0 0 18px}
 .row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 #run h1,#end h1{margin-bottom:8px}
+/* your data (/time/?data): what this browser has learned, with download, off switch and clear */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:22px 0 8px}
+.fact{padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.fact b{display:block;font:800 34px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.fact span{font-size:14px;color:var(--soft)}
+table.topics{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 6px}
+.topics th,.topics td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.topics th:first-child,.topics td:first-child{text-align:left}
+.topics th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+ol.diary{list-style:none;padding:0;margin:8px 0;font-size:14px;color:var(--soft)}
+ol.diary li{padding:5px 0;border-bottom:1px solid var(--line)}
+ol.diary b{color:var(--ink);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:20px 0 0}
 @media (max-width:480px){.card{grid-template-columns:60px minmax(0,1fr);column-gap:12px}.card img{width:60px;height:60px}.card .t{font-size:17px}}
 </style>
 </head>
@@ -89,7 +102,7 @@ a.card:hover{background:light-dark(#f3ebe3,#22252c)}
   <div class="ticks" aria-hidden="true"><span>5</span><span>10</span><span>15</span><span>20</span><span>30</span><span>45</span><span>60</span></div>
 </div>
 <button class="go" id="fill" type="button">Fill it</button>
-<p class="fine">Strivium learns how long things take you from what you finish here. That stays in this browser and isn’t sent anywhere.</p>
+<p class="fine">Strivium learns how long things take you, and what you enjoy, from the articles and puzzles you open. That stays in this browser and isn’t sent anywhere. <a href="?data">See your data</a></p>
 </section>
 
 <section id="run" hidden>
@@ -97,6 +110,24 @@ a.card:hover{background:light-dark(#f3ebe3,#22252c)}
 <h1 id="runLeft">About 10 min left</h1>
 <ol class="steps" id="steps"></ol>
 <div class="row"><button class="linkb" id="stop" type="button">End it here</button></div>
+</section>
+
+<section id="data" hidden>
+<p class="kick">Your data</p>
+<h1>What Strivium has learned</h1>
+<p class="lede" id="dataLede">All of this is kept in this browser only. Nothing here is sent to us.</p>
+<div class="facts" id="facts"></div>
+<h2>Topics</h2>
+<p class="fine" style="margin-top:0" id="topicsNote">Articles you finish, enjoy or leave part-way shape which topics come first.</p>
+<table class="topics" id="topics"></table>
+<h2>Recently</h2>
+<ol class="diary" id="diaryList"></ol>
+<div class="btns">
+  <button class="go" id="learnBtn" type="button">Stop learning from my reading</button>
+  <button class="linkb" id="dlBtn" type="button">Download my data</button>
+  <button class="linkb" id="clearBtn" type="button">Clear my data</button>
+</div>
+<p class="fine"><a href="/time/">Back to How long have you got?</a> · <a href="/privacy/">Privacy</a></p>
 </section>
 
 <section id="end" hidden>
@@ -127,27 +158,33 @@ function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.
 const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function readDone(a){const s=get('recall:'+a.slug);return !!s&&Object.keys(s).length>=(a.questions||3)}
-/* reading pace: actual time ÷ estimated, from recent finished reads; 1 until there's something to go on */
-function pace(){const l=log(),r=Object.values(l.articles).filter(x=>x.est>0).sort((a,b)=>b.at-a.at).slice(0,10).map(x=>x.secs/60/(x.est+1.5));return r.length?clamp(median(r),.5,2.5):1}
 /* puzzle minutes per game: recent solves here plus the daily results each game keeps (in ms) */
 function puzzleMins(g){
+  if(!SESSION.learning())return 6;
   const l=log(),own=l.puzzles.filter(p=>p.game===g).slice(-10).map(p=>p.secs/60);
   const res=Object.values(get(g+'-results')||{}).map(r=>r.t/6e4).filter(t=>t>.3).slice(-10);
   const m=median(own.concat(res));return to5(m?clamp(m,2,30):6)}
-/* categories read most often come first among unread articles */
-function affinity(list){const c={};for(const a of list)if(readDone(a))c[a.cat_slug]=(c[a.cat_slug]||0)+1;return c}
+/* topic scores from the reading diary: +1 for each article finished, +2 for a thumbs up, −3 for a thumbs down,
+   −1 for each one left before halfway. Higher scores come first among unread articles. Nothing when learning is off. */
+const ratings=()=>SESSION.learning()?get(SESSION.RATINGS)||{}:{};
+function affinity(list){const c={};if(!SESSION.learning())return c;
+  const add=(k,v)=>{if(k)c[k]=(c[k]||0)+v},r=ratings();
+  for(const a of list){if(readDone(a))add(a.cat_slug,1);if(r[a.slug])add(a.cat_slug,r[a.slug]>0?2:-3)}
+  for(const l of SESSION.lines())if(l.kind==='article'&&l.end==='left'&&l.depth<.5)add(l.cat,-1);
+  return c}
 /* estimates are rounded to the nearest 5 minutes (12 → 10, 12.5 → 15), never below 5 */
 const to5=m=>Math.max(5,Math.round(m/5)*5);
-const artMins=(a,p)=>to5((a.read_mins+1.5)*p);
+/* an article's minutes: its words at this reader's own reading speed, plus their usual time on the questions */
+const artMins=(a,m)=>to5(SESSION.articleMins(a,m));
 const puzzleSolvedToday=g=>(get(g+'-solved')||[]).includes(key);
 
 /* ---- build the list ---- */
 function build(mins,list){
-  const p=pace(),aff=affinity(list),live=list.filter(a=>a.date<=key);
+  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key),r=ratings();
   const daily=live.find(a=>a.date===key);
   const unread=live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1));
   const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
-  const again=live.filter(a=>a!==daily&&readDone(a)).sort((a,b)=>lastRead(a)-lastRead(b)||(a.date>b.date?1:-1));
+  const again=live.filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||(a.date>b.date?1:-1));
   const items=[];let used=0;const room=m=>used+m<=mins;
   const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
   const addPuz=(g,daily)=>{const m=Math.round(puzzleMins(g));items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
@@ -194,13 +231,73 @@ function render(){
       b.addEventListener('click',()=>{const t=session();if(!t)return;if(it.opened)t.items[i].done=true;else t.items[i].skipped=true;put(SESSION.KEY,t);render()});li.appendChild(b)}
     ol.appendChild(li)})}
 function finish(s,why){
-  if(!s.ended){s.ended=Date.now();s.why=why;put(SESSION.KEY,s);track('time-end-'+why+'-'+s.mins)}
+  if(!s.ended){s.ended=Date.now();s.why=why;put(SESSION.KEY,s);track('time-end-'+why+'-'+s.mins);
+    /* the session goes in the reading diary: what was picked, when, how much was used, and how each step went */
+    const d=new Date(s.start);
+    SESSION.note('session',{sess:s.start,mins:s.mins,hour:d.getHours(),dow:d.getDay(),used:Math.round(Math.min(s.mins,(s.ended-s.start)/6e4)*10)/10,why,
+      items:s.items.map(it=>({type:it.type,...(it.slug?{slug:it.slug,cat:it.cat_slug}:{game:it.game,daily:!it.practice}),est:it.est,
+        secs:it.secs||0,state:it.done?'done':it.skipped?'skipped':it.opened?'opened':'not reached'}))});
+    s.items.forEach(it=>{if(it.skipped)track('af-skip-'+(it.cat_slug||it.game))})}
   $('pick').hidden=true;$('run').hidden=true;$('end').hidden=false;
   const arts=s.items.filter(i=>i.done&&i.type==='article').length,puz=s.items.filter(i=>i.done&&i.type==='puzzle').length;
   const bits=[];if(arts)bits.push(arts+(arts>1?' articles':' article')+' read');if(puz)bits.push(puz+(puz>1?' puzzles':' puzzle')+' solved');
   $('endKick').textContent=why==='time'?'Time’s up':why==='stop'?'Stopped':'All done';
   $('endTitle').textContent='That’s your '+s.mins+' minutes.';
   $('endText').textContent=bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
+
+const partOfDay=()=>{const h=new Date().getHours();return h<5?'night':h<12?'morning':h<17?'afternoon':h<22?'evening':'night'};
+
+/* ---- your data (/time/?data) ---- */
+const showData=new URLSearchParams(location.search).has('data');
+const ago=t=>{const m=(Date.now()-t)/6e4;return m<60?Math.max(1,Math.round(m))+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const mm=s=>s<90?Math.round(s)+' sec':Math.round(s/60)+' min';
+function renderData(){
+  ['pick','run','end'].forEach(id=>$(id).hidden=true);$('data').hidden=false;
+  const on=SESSION.learning(),L=SESSION.lines(),m=SESSION.model(),list=LIST||[];
+  $('learnBtn').textContent=on?'Stop learning from my reading':'Start learning again';
+  $('dataLede').textContent=on?'All of this is kept in this browser only. Nothing here is sent to us.':
+    'Learning is off: nothing new is recorded, and Got time? uses typical times and no topic order.';
+  const timed=L.filter(l=>l.est&&(l.kind==='article'?l.end==='finished':l.end==='solved'));
+  const off=timed.map(l=>(l.kind==='article'?l.readSecs+l.qSecs:l.secs)/60-l.est),near=off.filter(x=>Math.abs(x)<=2.5).length;
+  const facts=[
+    [m.wpm,'words a minute'+(m.reads?', from '+(m.reads>1?'your last '+m.reads+' reads':'1 read'):', typical, until you’ve finished an article')],
+    [Math.round(m.qMins*10)/10+' min','on the three questions'],
+    ...['skyline','lamplight'].map(g=>{const s=L.filter(l=>l.kind==='puzzle'&&l.game===g&&l.end==='solved').slice(-10).map(l=>l.secs/60);
+      return [s.length?Math.round(median(s))+' min':'–',(g==='skyline'?'Skyline':'Lamplight')+(s.length?' (typical)':', not timed yet')]}),
+    [timed.length?Math.round(near/timed.length*100)+'%':'–',timed.length?'of '+timed.length+' timed steps came within the estimate, give or take 2 min':'estimates checked, once you’ve finished a step'],
+    [L.filter(l=>l.kind==='session').length,'Got time? sessions']];
+  $('facts').innerHTML='';for(const [b,t] of facts){const d=document.createElement('div');d.className='fact';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=b;d.querySelector('span').textContent=t;$('facts').appendChild(d)}
+  /* topics: finished, thumbs, left part-way */
+  const T={},r=ratings(),row=k=>T[k]=T[k]||{fin:0,up:0,down:0,left:0};
+  const name={};for(const a of list)name[a.cat_slug]=a.category;
+  for(const a of list){if(readDone(a))row(a.cat_slug).fin++;if(r[a.slug]>0)row(a.cat_slug).up++;if(r[a.slug]<0)row(a.cat_slug).down++}
+  for(const l of L)if(l.kind==='article'&&l.end==='left')row(l.cat).left++;
+  const aff=affinity(list),keys=Object.keys(T).sort((a,b)=>(aff[b]||0)-(aff[a]||0));
+  $('topics').innerHTML=keys.length?'<tr><th>Topic</th><th>Read</th><th>Liked</th><th>Not</th><th>Left</th></tr>':'';
+  for(const k of keys){const tr=document.createElement('tr');for(const v of [name[k]||k,T[k].fin,T[k].up,T[k].down,T[k].left]){const td=document.createElement('td');td.textContent=v;tr.appendChild(td)}$('topics').appendChild(tr)}
+  if(!keys.length)$('topicsNote').textContent='Nothing yet. Finish or rate an article and its topic shows here.';
+  /* the latest diary lines, in words */
+  const title={};for(const a of list)title[a.slug]=a.title;
+  const say=l=>l.kind==='article'?[(l.end==='finished'?'Read ':l.end==='reread'?'Read again ':'Left part-way ('+Math.round(l.depth*100)+'%) '),title[l.slug]||l.slug,' · '+mm(l.readSecs)+' reading'+(l.qSecs?', '+mm(l.qSecs)+' questions':'')+(l.est?' · estimate '+l.est+' min':'')]
+    :l.kind==='puzzle'?[(l.end==='solved'?'Solved ':'Left unsolved ')+(l.daily?'today’s ':'a new ')+(l.game==='skyline'?'city':'street'),'',' · '+mm(l.secs)+(l.est?' · estimate '+l.est+' min':'')]
+    :l.kind==='rate'?[l.v>0?'Thumbs up for ':l.v<0?'Thumbs down for ':'Took back a rating for ',title[l.slug]||l.slug,'']
+    :['Got time?: '+l.mins+' min picked, '+Math.round(l.used)+' used, '+({done:'all done',time:'time ran out',stop:'stopped'}[l.why]||l.why),'',''];
+  $('diaryList').innerHTML='';
+  const recent=L.slice(-20).reverse();
+  if(!recent.length){const li=document.createElement('li');li.textContent=on?'Nothing yet.':'Learning is off.';$('diaryList').appendChild(li)}
+  for(const l of recent){const [a,b,c]=say(l),li=document.createElement('li');li.append(a);if(b){const e=document.createElement('b');e.textContent=b;li.append(e)}li.append(c+' · '+ago(l.at));$('diaryList').appendChild(li)}}
+$('learnBtn').addEventListener('click',()=>{const on=SESSION.learning();put(SESSION.PREFS,{learn:!on});track(on?'af-learn-off':'af-learn-on');renderData()});
+$('dlBtn').addEventListener('click',()=>{
+  const out={exported:new Date().toISOString(),note:'Everything Strivium keeps about your reading, from this browser only.'};
+  for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.PREFS,SESSION.LOG,'af-last-mins'])out[k]=get(k);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));
+  a.download='strivium-my-data.json';document.body.appendChild(a);a.click();a.remove()});
+/* two taps to clear, so it can't happen by accident (no pop-up dialogs) */
+let clearArmed=0;
+$('clearBtn').addEventListener('click',()=>{const b=$('clearBtn');
+  if(Date.now()-clearArmed>4000){clearArmed=Date.now();b.textContent='Tap again to clear it all';setTimeout(()=>{if(Date.now()-clearArmed>=4000)b.textContent='Clear my data'},4100);return}
+  for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.LOG,SESSION.KEY,'af-last-mins','af-left-last'])try{localStorage.removeItem(k)}catch(e){}
+  clearArmed=0;b.textContent='Cleared';renderData()});
 
 /* ---- wiring ---- */
 const r=$('mins');
@@ -211,13 +308,13 @@ let LIST=null;
 const listReady=fetch('/articles/index.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(l=>LIST=l);
 $('fill').addEventListener('click',async()=>{
   const mins=MINS[r.value];put('af-last-mins',mins);await listReady;
-  const items=build(mins,LIST||[]);put(SESSION.KEY,{v:1,mins,start:Date.now(),items});track('time-fill-'+mins);render();scrollTo(0,0)});
+  const items=build(mins,LIST||[]);put(SESSION.KEY,{v:1,mins,start:Date.now(),items});track('time-fill-'+mins);track('time-fill-'+mins+'-'+partOfDay());render();scrollTo(0,0)});
 $('stop').addEventListener('click',()=>{const s=session();if(s)finish(s,'stop')});
 $('again').addEventListener('click',()=>{try{localStorage.removeItem(SESSION.KEY)}catch(e){}render()});
-render();
+if(showData)listReady.then(renderData);else render();
 /* the clock keeps running while the page is open, and the list catches up when you come back to it */
 setInterval(()=>{if(!$('run').hidden)render()},20000);
-addEventListener('pageshow',render);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+if(!showData){addEventListener('pageshow',render);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})}
 if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}
 </script>
 

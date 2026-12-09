@@ -1,8 +1,17 @@
 /* "Got time?" sessions (strivium.app/time/): a finite list of articles and puzzles that fits the time someone has.
    This small script is shared by the time page, the articles, Skyline and Lamplight. Everything stays in this browser's
-   localStorage – nothing is sent anywhere:
+   localStorage – nothing personal is sent anywhere (GoatCounter only gets anonymous, rounded counts):
      af-session  the running session: {v, mins, start, ended, items:[{type:'article'|'puzzle', slug|game, practice, est, done, secs}]}
-     af-log      what's been finished and how long it took, used to learn pace: {articles:{slug:{secs,est,at}}, puzzles:[{game,secs,at}]}
+     af-log      solved puzzles and how long they took: {articles:{slug:{secs,est,at}}, puzzles:[{game,secs,at}]}
+     af-diary    the reading diary (AntiFeed data plan, 9 Dec 2026): {v, device, lines:[…]}. One line per thing that happened,
+                 each with its own id and time, only ever added to – so a future account can sync devices by swapping the
+                 lines the other hasn't got. Scores (reading speed, puzzle times, topics) are worked out from it, never stored.
+                   article  {slug, cat, words, readSecs, qSecs, depth, end:'finished'|'left'|'reread', est?, sess?}
+                   puzzle   {game, daily, secs, moves, hints, level, end:'solved'|'left', est?, sess?}
+                   rate     {slug, cat, v: 1 | -1 | 0}
+                   session  {mins, hour, dow, used, why, items:[{type, slug|game, cat, est, secs, state}]}
+     af-ratings  thumbs up/down per article: {slug: 1|-1}
+     af-prefs    {learn:false} when the reader has switched learning off (/time/?data)
    Pages tell it something is finished with SESSION.done(...). When that page is a step of a running session, it shows a
    "Next" link back to /time/ (at the end of an article, and on the puzzle finish card in #winNext). */
 (function(){
@@ -13,6 +22,32 @@
   function session(){const s=get(S);if(!s||s.v!==1||s.ended||Date.now()-s.start>MAX_AGE)return null;return s}
   function log(){const l=get(L)||{};l.articles=l.articles||{};l.puzzles=l.puzzles||[];return l}
   function minsLeft(s){return Math.max(0,s.mins-(Date.now()-s.start)/6e4)}
+
+  /* ---- the reading diary ---- */
+  const D='af-diary',R='af-ratings',PR='af-prefs',MAXL=4000;  /* about a year of daily use; oldest lines go first */
+  const uid=()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}};
+  const learning=()=>(get(PR)||{}).learn!==false;
+  function diary(){const d=get(D);return d&&d.v===1&&Array.isArray(d.lines)?d:{v:1,device:uid(),lines:[]}}
+  function lines(){return learning()?diary().lines:[]}
+  function note(kind,data){if(!learning())return null;
+    const d=diary(),line=Object.assign({id:uid(),at:Date.now(),kind},data);d.lines.push(line);
+    if(d.lines.length>MAXL)d.lines=d.lines.slice(-MAXL);put(D,d);return line}
+  /* anonymous, rounded counts for GoatCounter – how Got time? is doing across everyone, never who */
+  function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+  const to5=m=>Math.max(5,Math.round(m/5)*5);
+  const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  /* what the diary says about this reader. Reading speed = words ÷ active reading minutes over recent finished reads;
+     skims too fast to be real reading (over 700 a minute) and stalls (under 60) don't count. */
+  const WPM=230,QMINS=1.5;
+  function model(){
+    const reads=lines().filter(l=>l.kind==='article'&&l.end==='finished'&&l.words>0&&l.readSecs>=20).slice(-15);
+    const wpms=reads.map(l=>l.words/(l.readSecs/60)).filter(w=>w>=60&&w<=700);
+    const qs=reads.map(l=>l.qSecs/60).filter(m=>m>=.2&&m<=10);
+    return {wpm:wpms.length?Math.round(clamp(median(wpms),100,550)):WPM,reads:wpms.length,
+            qMins:qs.length?clamp(median(qs),.5,6):QMINS}}
+  /* minutes an article should take this reader: its words at their speed, plus their usual time on the questions */
+  function articleMins(a,m){m=m||model();const words=a.words||(a.read_mins||3)*WPM;return words/m.wpm+m.qMins}
 
   /* how a step is shown and where it goes – shared with /time/ */
   const NAMES={skyline:'Skyline',lamplight:'Lamplight'};
@@ -33,10 +68,21 @@
   const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':(path==='/'||path==='/index.html')?'skyline':null;
   function myStep(s){if(!s)return -1;return s.items.findIndex(it=>!it.done&&(art?it.type==='article'&&it.slug===art:game?it.type==='puzzle'&&it.game===game:false))}
 
-  /* reading time: counted only while the page is on screen */
-  let seen=0,since=document.hidden?0:performance.now();
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(since)seen+=performance.now()-since;since=0}else since=performance.now()});
-  const onScreen=()=>Math.round((seen+(since?performance.now()-since:0))/1000);
+  /* active time: counted only while the page is on screen AND the reader has scrolled, tapped or typed recently,
+     so a phone left on the table stops counting. Articles split it into reading and the questions. */
+  const IDLE=60000;  /* a minute without a scroll, tap or key and the clock stops */
+  let lastInput=performance.now(),act=0,actRead=0,inQs=false,depth=0;
+  ['scroll','pointerdown','keydown','touchstart','wheel','mousemove'].forEach(e=>addEventListener(e,()=>{lastInput=performance.now()},{passive:true,capture:true}));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)lastInput=performance.now()});
+  setInterval(()=>{if(!document.hidden&&performance.now()-lastInput<IDLE){act++;if(!inQs)actRead++}},1000);
+  const onScreen=()=>act;
+  /* how far down the article they got (0–1), and whether they've reached the questions */
+  function watchArticle(){
+    const body=document.querySelector('.body'),recall=document.getElementById('recall');
+    const measure=()=>{if(body){const r=body.getBoundingClientRect();depth=Math.max(depth,clamp((innerHeight-r.top)/Math.max(1,r.height),0,1))}
+      if(recall&&recall.getBoundingClientRect().top<innerHeight*.6)inQs=true};
+    addEventListener('scroll',measure,{passive:true});measure();
+    const box=document.getElementById('rate');if(box)mountRating(box)}
 
   function finishStep(secs){
     const s=session(),i=myStep(s);if(i<0)return false;
@@ -56,15 +102,54 @@
   function leave(me,n,secs){const s=session();if(!s)return;
     if(me>=0&&!s.items[me].done){s.items[me].done=true;s.items[me].secs=secs}if(n&&s.items[n.i])s.items[n.i].opened=true;put(S,s)}
 
+  /* the running session's step for this page, for the diary: its estimate and the session it belongs to */
+  function stepInfo(){const s=session(),i=myStep(s);return i<0?{}:{est:s.items[i].est,sess:s.start}}
+  function trackAccuracy(est,secs){if(est&&secs>0)track('af-est-'+est+'-took-'+to5(secs/60))}
+  const artInfo=()=>({slug:art,cat:document.body.dataset.cat||'',words:+document.body.dataset.words||0});
+  let artNoted=false;
   /* an article was finished (all three questions answered) */
   function articleDone(est){
-    if(!art)return;const secs=onScreen(),l=log();
-    if(secs>=20){l.articles[art]={secs,est:est||0,at:Date.now()};put(L,l)}  /* skip accidental instant finishes */
+    if(!art)return;const secs=onScreen(),l=log(),info=stepInfo();
+    if(secs>=20&&learning()){l.articles[art]={secs,est:est||0,at:Date.now()};put(L,l)}  /* skip accidental instant finishes */
+    if(secs>=20){note('article',Object.assign(artInfo(),{readSecs:actRead,qSecs:act-actRead,depth:+depth.toFixed(2),end:'finished'},info));artNoted=true}
+    if(info.est)trackAccuracy(info.est,secs);
     finishStep(secs)}
   /* a puzzle was solved (daily or practice); secs is the game's own play time */
-  function puzzleDone(g,secs){
-    const l=log();if(secs>0){l.puzzles.push({game:g,secs:Math.round(secs),at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
+  function puzzleDone(g,secs,o){
+    o=o||{};const l=log();if(secs>0&&learning()){l.puzzles.push({game:g,secs:Math.round(secs),at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
+    const info=stepInfo();
+    if(secs>0)note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved'},info));
+    if(info.est)trackAccuracy(info.est,secs);
+    leftSig='';
     const s=session(),me=myStep(s);if(me<0)return false;finishStep(Math.round(secs));showGameNext(me);return true}
+  /* a puzzle left unsolved: the game page is closed, or a new puzzle started, with moves made. Games expose
+     SESSION.gameState = () => ({daily, moves, secs, hints, level, solved}). */
+  let leftSig='';
+  function puzzleLeft(){
+    if(!game||typeof window.SESSION.gameState!=='function')return;let st;try{st=window.SESSION.gameState()}catch(e){return}
+    if(!st||st.solved||!(st.moves>0))return;
+    /* once per state, however often the page hides – and a saved daily puzzle reopened without a move isn't left again */
+    const sig=game+(st.daily?'-d'+new Date().toDateString():'-p')+'-'+st.moves;if(sig===leftSig||sig===get('af-left-last'))return;leftSig=sig;put('af-left-last',sig);
+    note('puzzle',Object.assign({game,daily:!!st.daily,secs:Math.round(st.secs||0),moves:st.moves,hints:st.hints||0,level:st.level||0,end:'left'},stepInfo()));
+    if(!st.daily)track('af-left-puzzle-'+game)}
+  /* leaving an article without finishing it this visit: given up part-way, or a re-read */
+  function articleLeft(){
+    if(!art||artNoted||act<15)return;artNoted=true;
+    const again=!!get('recall-score:'+art);
+    note('article',Object.assign(artInfo(),{readSecs:actRead,qSecs:act-actRead,depth:+depth.toFixed(2),end:again?'reread':'left'},stepInfo()));
+    if(!again)track('af-left-'+(document.body.dataset.cat||'article'))}
+  addEventListener('pagehide',()=>{articleLeft();puzzleLeft()});
+  /* coming back to the same page (from the back/forward cache) starts a fresh visit */
+  addEventListener('pageshow',e=>{if(e.persisted){artNoted=false;act=actRead=0}});
+
+  /* thumbs up or down under an article's questions: stored per article, changeable, tapping again clears it */
+  function mountRating(box){
+    const btns=[...box.querySelectorAll('button[data-v]')];
+    const show=()=>{const v=(get(R)||{})[art]||0;btns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===v)))};
+    btns.forEach(b=>b.addEventListener('click',()=>{
+      const r=get(R)||{},v=r[art]===+b.dataset.v?0:+b.dataset.v;if(v)r[art]=v;else delete r[art];put(R,r);show();
+      note('rate',{slug:art,cat:document.body.dataset.cat||'',v});track('rate-'+(v>0?'up':v<0?'down':'clear')+'-'+art)}));
+    show()}
 
   /* in a session, the article's closing "Now for the puzzle" box points to the next step instead.
      Following it counts as finishing this article (a re-read's questions are already answered). */
@@ -89,6 +174,7 @@
   /* games open straight into a practice puzzle with ?mode=practice */
   const practice=new URLSearchParams(location.search).get('mode')==='practice';
 
-  window.SESSION={session,log,minsLeft,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,practice,showGameNext,get,put,KEY:S,LOG:L};
-  if(art){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountArticleNext);else mountArticleNext()}
+  window.SESSION={session,log,minsLeft,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,
+    note,lines,diary,model,articleMins,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
+  if(art){const go=()=>{mountArticleNext();watchArticle()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
 })();

@@ -558,12 +558,14 @@ let level=0,mode='daily',P=null,grid=[],notes=[],sel=12,notesMode=false,undoStac
 const minMoves=()=>P?N*N-Object.keys(P.givens).length:0;
 const movesLine=(m,min)=>m==null?'':m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
+if(window.SESSION)SESSION.gameState=()=>P?{daily:mode==='daily',moves,secs:total()/1000,hints,level:level,solved}:null;  /* read by assets/session.js when a puzzle is left */
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function solvedDays(){return load('skyline-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
 function puzzleDays(){return [...new Set(solvedDays().concat(load('lamplight-solved')||[]))]}
 function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
 function startPuzzle(m){
+  if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   const seed=m==='daily'?'skyline-'+key:'practice-'+Math.random().toString(36).slice(2);
   mode=m;P=generate(seed,10);
   /* difficulty: easier levels build some of the answer's towers for you, the same ones for everyone that day */
@@ -648,7 +650,7 @@ function checkWin(){
   if(clueSprites.some(sp=>clueState(sp.userData.s)!=='ok'))return;
   elapsed=total();runStart=0;solved=true;
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level});setTimeout(prepareCard,0);const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level};save('skyline-results',r)}track('solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000);  /* a step of a Got time? session: assets/session.js */
+  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000,{daily:mode==='daily',moves,hints,level:level});  /* a step of a Got time? session: assets/session.js */
   sync();showWin(true);
 }
 function showWin(fresh){
