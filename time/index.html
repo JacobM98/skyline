@@ -170,17 +170,7 @@ function build(mins,list){
   return items}
 
 /* ---- views ---- */
-const NAMES={skyline:'Skyline',lamplight:'Lamplight'};
-function stepHref(it){
-  if(it.type==='article')return '/articles/'+it.slug+'/';
-  if(it.game==='skyline')return it.practice?'/?mode=practice':'/#play';
-  return it.practice?'/lamplight/?mode=practice':'/lamplight/'}
-function stepKicker(it){
-  if(it.type==='article')return ({today:'Today’s read',new:'Read',again:'Read again'})[it.kind]+' · '+it.cat;
-  return (it.practice?'Practice':'Today’s puzzle')+' · '+NAMES[it.game]}
-function stepTitle(it){
-  if(it.type==='article')return it.title;
-  return it.game==='skyline'?(it.practice?'Build a practice city':'Build today’s city'):(it.practice?'Light a practice street':'Light today’s street')}
+const {stepHref,stepKicker,stepTitle}=SESSION;
 function render(){
   const s=session();
   if(!s){const last=get(SESSION.KEY);if(last&&last.ended&&Date.now()-last.ended<15*6e4){finish(last,last.why);return}  /* the end screen stays a while */
