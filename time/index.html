@@ -133,10 +133,12 @@ function pace(){const l=log(),r=Object.values(l.articles).filter(x=>x.est>0).sor
 function puzzleMins(g){
   const l=log(),own=l.puzzles.filter(p=>p.game===g).slice(-10).map(p=>p.secs/60);
   const res=Object.values(get(g+'-results')||{}).map(r=>r.t/6e4).filter(t=>t>.3).slice(-10);
-  const m=median(own.concat(res));return m?clamp(m,2,30):6}
+  const m=median(own.concat(res));return to5(m?clamp(m,2,30):6)}
 /* categories read most often come first among unread articles */
 function affinity(list){const c={};for(const a of list)if(readDone(a))c[a.cat_slug]=(c[a.cat_slug]||0)+1;return c}
-const artMins=(a,p)=>Math.max(2,Math.round((a.read_mins+1.5)*p));
+/* estimates are rounded to the nearest 5 minutes (12 → 10, 12.5 → 15), never below 5 */
+const to5=m=>Math.max(5,Math.round(m/5)*5);
+const artMins=(a,p)=>to5((a.read_mins+1.5)*p);
 const puzzleSolvedToday=g=>(get(g+'-solved')||[]).includes(key);
 
 /* ---- build the list ---- */
@@ -146,12 +148,13 @@ function build(mins,list){
   const unread=live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1));
   const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
   const again=live.filter(a=>a!==daily&&readDone(a)).sort((a,b)=>lastRead(a)-lastRead(b)||(a.date>b.date?1:-1));
-  const items=[];let used=0;const room=m=>used+m<=mins*1.1;
+  const items=[];let used=0;const room=m=>used+m<=mins;
   const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
   const addPuz=(g,daily)=>{const m=Math.round(puzzleMins(g));items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
-  /* 1. today's Daily comes first, whatever's left of it */
-  if(daily&&!readDone(daily)&&room(artMins(daily,p)))addArt(daily,'today');
+  /* 1. whatever's left of today's Daily comes first */
+  /* today's puzzle leads if it's unsolved, then today's read – each only if it fits the time picked */
   if(!puzzleSolvedToday(todays)&&room(puzzleMins(todays)))addPuz(todays,true);
+  if(daily&&!readDone(daily)&&room(artMins(daily,p)))addArt(daily,'today');
   /* 2. then articles and practice puzzles take turns; read-again articles once the unread ones run out */
   let g=todays==='skyline'?'lamplight':'skyline',wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
   while(mins-used>=2&&guard++<40){
