@@ -128,7 +128,7 @@ def body_for(day: date) -> str:
     else:
         rows.append(step(f"{SITE}assets/icons/games/skyline-256.png", "skyline", not a,
                          "Today’s puzzle · Skyline", "Build today’s city", "No luck, just logic", "Play →",
-                         f"{SITE}?utm_source=email"))
+                         f"{SITE}skyline/?utm_source=email"))
     rows.append(  # the finish point, as on the homepage
         f'<tr><td width="{IC}" align="center" valign="top" style="width:{IC}px;padding:0;">'
         f'<div style="width:4px;height:6px;background-color:{LINE};margin:0 auto;font-size:0;line-height:0;"></div>'

@@ -20,7 +20,7 @@ ROTATION = ["skyline", "lamplight"]
 ROTATION_FROM = date(2026, 12, 4)  # Lamplight joined on No. 6; every day before it was Skyline
 PUZZLES = {
     "skyline": {"puzzle_lede": "Today’s city is ready to build. No luck, just logic.",
-                "puzzle_href": "../../?utm_source=article", "puzzle_go": "Play Skyline →"},
+                "puzzle_href": "../../skyline/?utm_source=article", "puzzle_go": "Play Skyline →"},
     "lamplight": {"puzzle_lede": "Today’s street is waiting to be lit. No luck, just logic.",
                   "puzzle_href": "../../lamplight/?utm_source=article", "puzzle_go": "Play Lamplight →"},
 }
