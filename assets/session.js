@@ -1,4 +1,5 @@
-/* Strivium AntiFeed sessions (strivium.app/antifeed/): a finite list of articles and puzzles that fits the time someone has.
+/* Bump ?v=N on every <script src=".../session.js?v=N"> (index, lamplight, antifeed, templates/article.html) when this file changes: browsers cache it.
+   Strivium AntiFeed sessions (strivium.app/antifeed/): a finite list of articles and puzzles that fits the time someone has.
    This small script is shared by the time page, the articles, Skyline and Lamplight. Everything stays in this browser's
    localStorage – nothing personal is sent anywhere (GoatCounter only gets anonymous, rounded counts):
      af-session  the running session: {v, mins, start, ended, items:[{type:'article'|'puzzle', slug|game, practice, est, done, secs}]}
