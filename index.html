@@ -234,7 +234,7 @@ button:active:not(:disabled){transform:scale(.96)}
 .today[hidden],.hub.away,.day[hidden],.top[hidden]{display:none}
 /* contour lines across the whole screen, behind the homepage (the Today panel is frosted glass) */
 .hub{position:relative}
-#hubTop{position:relative;z-index:1}
+#hubTop{position:relative;z-index:19}  /* above the footer, so the phone tab bar inside it stays tappable */
 .hub .today{position:relative;z-index:1;background:color-mix(in srgb,var(--panel) 76%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 .dots{position:fixed;inset:0;z-index:0;pointer-events:none}
 .dots canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -284,6 +284,15 @@ button:active:not(:disabled){transform:scale(.96)}
 .sitefoot{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--soft);padding:8px 22px 40px}
 .sitefoot a{color:inherit;text-decoration:none}
 .sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* switching between Daily and AntiFeed: the contours, wordmark and tabs stay where they are and only the box changes
+   (Chrome, Edge and Safari; other browsers just change page as before) */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+#dots{view-transition-name:contours}
+#hubTop .wordmark{view-transition-name:wordmark}
+.modes{view-transition-name:modes}
+::view-transition-group(*){animation-duration:.22s}
+#hubTop:not([hidden])~#hub #today{view-transition-name:panel}   /* the box changes shape from one page's box into the other's */
+::view-transition-old(panel),::view-transition-new(panel){height:100%;width:100%;object-fit:none;object-position:top left}
 </style>
 </head>
 <body>
@@ -299,6 +308,37 @@ button:active:not(:disabled){transform:scale(.96)}
     <a class="day" id="play" href="#stage" style="--it:.215;--ib:.857"><img id="playIcon" src="assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k" id="playKicker">Today’s puzzle · Skyline</span><span class="t" id="playTitle">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
     <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endw"><span class="endt" id="endT"></span><button type="button" class="shareday" id="shareDay" hidden>Share today’s Strivium</button></span></div>
   </div>
+  <script>/* paint today's two cards at once, from the copy of the article list this device saved last time, so the box doesn't wait
+     for the 3D puzzle code; the full script below checks the list again and fills in the rest */
+  var DAY=(()=>{
+    const d=new Date(),ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'),key=ymd(d);
+    const dayNo=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,10,29))/864e5)+1;
+    /* the daily puzzle alternates: odd-numbered days Skyline, even-numbered days Lamplight (No. 6 = 4 Dec 2026 is Lamplight).
+       Keep in step with ROTATION in .github/scripts/send_daily_email.py and build_articles.py. */
+    const ROTATION=['skyline','lamplight'];
+    const todays=ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];
+    const $=id=>document.getElementById(id),get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+    /* where each icon's artwork starts and ends on the path's line – measured from the 512px PNGs */
+    const EDGES={nature:[.197,.857],history:[.154,.855],philosophy:[.172,.855],places:[.115,.857],people:[.338,.857],science:[.117,.857],culture:[.324,.857]};
+    function fillRead(a){const r=$('read');
+      $('readCat').textContent=a.category;$('readTitle').textContent=a.title;
+      $('readMeta').textContent=(a.author?a.author+' · ':'')+a.read_mins+' min read';
+      $('readIcon').src='assets/icons/categories/'+a.cat_slug+'-512.webp';
+      const ed=EDGES[a.cat_slug];if(ed){r.style.setProperty('--it',ed[0]);r.style.setProperty('--ib',ed[1])}
+      r.href='articles/'+a.slug+'/'}
+    if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.203);pl.style.setProperty('--ib',.861);
+      $('playIcon').src='assets/icons/games/lamplight-512.webp';$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
+    const saved=get('strivium-index'),early=Array.isArray(saved)&&saved.find(x=>x.date===key)||null;
+    if(early){fillRead(early);
+      const rc=get('recall:'+early.slug),rd=!!rc&&Object.keys(rc).length>=(early.questions||3);
+      const pd=(get(todays==='lamplight'?'lamplight-solved':'skyline-solved')||[]).includes(key);
+      $('read').classList.toggle('done',rd);$('play').classList.toggle('done',pd);$('readGo').textContent=rd?'Read again →':'Read →';
+      const t=$('today');t.classList.toggle('r-done',rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',rd&&pd);t.hidden=false}
+    const idx=fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
+      try{localStorage.setItem('strivium-index',JSON.stringify(list.filter(x=>x.date>=key)))}catch(e){}return list});
+    return{key,dayNo,todays,fillRead,idx};
+  })();
+  </script>
   <section class="signup" id="signup" aria-labelledby="signupTitle" hidden>
     <div id="mailForm">
       <h2 id="signupTitle">Get it in your inbox</h2>
@@ -315,6 +355,7 @@ button:active:not(:disabled){transform:scale(.96)}
     </div>
   </section>
   <div class="dots" aria-hidden="true"><canvas id="dots"></canvas></div>
+  <script src="assets/contours.js?v=2"></script>
   </div>
   <div id="game" hidden>
   <a class="back" id="backBtn" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Back to Strivium</span></a>
@@ -470,11 +511,7 @@ const FONT="'Big Shoulders Display',Impact,sans-serif";
 const today=new Date();
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const key=ymd(today);
-const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,10,29))/864e5)+1;
-/* the daily puzzle alternates: odd-numbered days Skyline, even-numbered days Lamplight (No. 6 = 4 Dec 2026 is Lamplight).
-   Keep in step with ROTATION in .github/scripts/send_daily_email.py and build_articles.py. */
-const ROTATION=['skyline','lamplight'];
-const todays=ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];
+const dayNo=DAY.dayNo,todays=DAY.todays;   /* today's puzzle (Skyline or Lamplight) is worked out at the top of the page */
 let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
 const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(e){return null}};
 const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -870,8 +907,6 @@ fontsReady.then(()=>{
 });
 /* today's article: articles/index.json is written by .github/scripts/build_articles.py */
 var todayArt=null;
-/* where each icon's artwork starts and ends on the path's line – measured from the 512px PNGs */
-const ICON_EDGES={nature:[.197,.857],history:[.154,.855],philosophy:[.172,.855],places:[.115,.857],people:[.338,.857],science:[.117,.857],culture:[.324,.857]};
 function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;showSignup();updateToday()}
 function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions||3)}
 function puzzleDone(){return todays==='lamplight'?(load('lamplight-solved')||[]).includes(key):solvedDays().includes(key)}
@@ -909,8 +944,6 @@ function showHub(){
   $('game').hidden=true;$('hubTop').hidden=false;$('hub').classList.remove('away');
   document.title=HUB_TITLE;updateToday();scrollTo(0,0);
 }
-if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.203);pl.style.setProperty('--ib',.861);
-  $('playIcon').src='assets/icons/games/lamplight-512.webp';$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
 $('play').addEventListener('click',e=>{track('play-card');if(todays==='lamplight')return;e.preventDefault();showGame(true)});
 $('backBtn').addEventListener('click',e=>{e.preventDefault();if(pushedPlay)history.back();else{history.replaceState(null,'',location.pathname+location.search);showHub()}});
 addEventListener('popstate',()=>{location.hash==='#play'?showGame(false):showHub()});
@@ -919,21 +952,17 @@ if((cameFor==='article'||cameFor==='email')&&todays==='lamplight'&&location.hash
 else if(cameFor==='article'||cameFor==='email'||location.hash==='#play'||(window.SESSION&&SESSION.practice))showGame(false);
 addEventListener('pageshow',updateToday);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateToday()});
-fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
+DAY.idx.then(list=>{
   const a=list.find(x=>x.date===ymd(today));if(!a){noArticle();return}
   todayArt=a;
   const url='articles/'+a.slug+'/';
-  $('readCat').textContent=a.category;$('readTitle').textContent=a.title;
-  $('readMeta').textContent=(a.author?a.author+' · ':'')+a.read_mins+' min read';
-  $('readIcon').src='assets/icons/categories/'+a.cat_slug+'-512.webp';
-  const ed=ICON_EDGES[a.cat_slug];if(ed){$('read').style.setProperty('--it',ed[0]);$('read').style.setProperty('--ib',ed[1])}
-  const r=$('read');r.href=url;r.addEventListener('click',()=>track('read-'+a.slug));
+  DAY.fillRead(a);
+  const r=$('read');r.addEventListener('click',()=>track('read-'+a.slug));
   $('today').hidden=false;showSignup();updateToday();
   const w=$('winRead');w.href=url;w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug));
 }).catch(noArticle);
 }
 </script>
-<script src="assets/contours.js?v=1"></script>
 <script>/* keep room under the page for the phone tray, whatever its height */
 {const t=document.getElementById("tray");if(t&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--trayh",(t.offsetHeight+16)+"px")).observe(t)}</script>
 </body>
