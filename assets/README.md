@@ -95,3 +95,11 @@ To add one:
 4. Add a row to the table above.
 
 Avoid AI-generated pictures of real things, and don't use photos of real people without checking the licence and the person's rights.
+
+## The satin icon set and its animations (December 2026)
+
+On 11 December 2026 the clay icons above were replaced by a satin 3D set made in Gemini (Nano Banana 3), one floating object per icon with a thin coral ring. The masters are in `source/icons/` as `<name>-gemini.webp`. Some icons have a second, pixel-aligned copy for their animation, also from Gemini: `lamplight-off`, `skyline-lit`, `philosophy-noring`, `places-noneedle`, `science-nobubbles` and `culture-sad`.
+
+`python3 assets/tools/process_icons.py` turns them into the stills in `icons/categories/` and `icons/games/` (same file names as before, so articles, emails and share images pick them up) and the animation layers in `icons/motion/`. It also measures the parts that move and writes `icons/motion/geometry.js`: the lit windows, the ring's ellipse, the needle's pivot, the acorn's stem, the flask's liquid, and where each icon's artwork starts and ends for the homepage path (`EDGES` in `index.html`; copy new values across after a remake).
+
+`icon-motion.js` animates any `<span class="ic" data-icon="name"><img class="still" …></span>`: Lamplight flickers, Skyline's windows switch on and off, the acorn sways, History and People get a passing light, the ring orbits the dodecahedron, the compass needle swings, bubbles rise in the flask, and the mask turns sad and back. Without the script, or with reduced motion turned on, the still shows. The old clay masters stay in `source/categories/` and `source/games/`.

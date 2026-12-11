@@ -97,7 +97,7 @@ button:active:not(:disabled){transform:scale(.96)}
 /* each step is a row; a path runs down through the icons to the finish point */
 .day{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"img ." "img k" "img t" "img m" "img go" "img .";grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr);column-gap:var(--cg);padding:18px 28px 18px var(--pl);min-height:196px;border-radius:20px;text-decoration:none;color:inherit;transition:background-color .15s}
 .day:hover{background:light-dark(#f3ebe3,#22252c)}
-.day img{grid-area:img;width:var(--ic);height:var(--ic);align-self:center;margin:-12px 0;position:relative;z-index:1}
+.day .ic{grid-area:img;width:var(--ic);height:var(--ic);align-self:center;margin:-12px 0;position:relative;z-index:1;filter:drop-shadow(0 10px 14px rgba(20,16,30,.16))}
 .day::before,.day::after,.dayend::before{content:"";position:absolute;left:calc(var(--pl) + var(--ic) / 2 - 2px);width:4px;background:var(--line);transition:background-color .5s}
 /* --it/--ib: where the icon's artwork starts and ends on the path's line (share of the icon's height) */
 .day::before{top:0;height:calc(50% - var(--ic) / 2 + var(--ic) * var(--it,.2) + 4px)}
@@ -123,8 +123,8 @@ button:active:not(:disabled){transform:scale(.96)}
 .today.all .node{background:var(--coral);border-color:var(--coral);animation:tickIn .4s ease-out}
 .today.all .node svg{opacity:1}
 .today.all .endt{color:var(--ink)}
-@media (max-width:700px){.today{--ic:136px;--pl:10px;--cg:18px}.day{padding-right:20px;min-height:160px}.day img{margin:-8px 0}.day .t{font-size:20px;-webkit-line-clamp:4}}
-@media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day img{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * var(--it,.2) + 3px)}.day::after{top:calc(8px + var(--ic) * var(--ib,.85) - 3px)}.day .k{font-size:11px;letter-spacing:.08em}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.endt{font-size:14px}.shareday{font-size:14px;padding:2px 0 0}}
+@media (max-width:700px){.today{--ic:136px;--pl:10px;--cg:18px}.day{padding-right:20px;min-height:160px}.day .ic{margin:-8px 0}.day .t{font-size:20px;-webkit-line-clamp:4}}
+@media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day .ic{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * var(--it,.2) + 3px)}.day::after{top:calc(8px + var(--ic) * var(--ib,.85) - 3px)}.day .k{font-size:11px;letter-spacing:.08em}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.endt{font-size:14px}.shareday{font-size:14px;padding:2px 0 0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* daily email sign-up, under today's steps (frosted like the Today panel) */
 .signup{position:relative;z-index:1;margin:14px 0 6px;padding:22px 28px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--panel) 76%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
@@ -222,8 +222,8 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
   <div class="hub" id="hub">
   <div class="today" id="today" hidden>
-    <a class="day" id="read" href="#"><img id="readIcon" alt="" width="180" height="180"><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span><span class="go" id="readGo">Read →</span><span class="sr" id="readSr"></span></a>
-    <a class="day" id="play" href="/skyline/" style="--it:.215;--ib:.857"><img id="playIcon" src="/assets/icons/games/skyline-512.webp" alt="" width="180" height="180"><span class="k" id="playKicker">Today’s puzzle · Skyline</span><span class="t" id="playTitle">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
+    <a class="day" id="read" href="#"><span class="ic" id="readIc"><img id="readIcon" class="still" alt="" width="180" height="180"></span><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span><span class="go" id="readGo">Read →</span><span class="sr" id="readSr"></span></a>
+    <a class="day" id="play" href="/skyline/" style="--it:.142;--ib:.820"><span class="ic" id="playIc" data-icon="skyline"><img id="playIcon" class="still" src="/assets/icons/games/skyline-512.webp" alt="" width="180" height="180"></span><span class="k" id="playKicker">Today’s puzzle · Skyline</span><span class="t" id="playTitle">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
     <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endw"><span class="endt" id="endT"></span><button type="button" class="shareday" id="shareDay" hidden>Share today’s Strivium</button></span></div>
   </div>
   <script>/* paint today's two cards at once, from the copy of the article list this device saved last time, so the box doesn't wait
@@ -242,15 +242,18 @@ button:active:not(:disabled){transform:scale(.96)}
      if(q.get('view')==='antifeed'){q.delete('view');const r=q.toString().replace(/=(?=&|$)/g,'');history.replaceState(null,'','/antifeed/'+(r?'?'+r:''))}}
     const $=id=>document.getElementById(id),get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
     /* where each icon's artwork starts and ends on the path's line – measured from the 512px PNGs */
-    const EDGES={nature:[.197,.857],history:[.154,.855],philosophy:[.172,.855],places:[.115,.857],people:[.338,.857],science:[.117,.857],culture:[.324,.857]};
+    const EDGES={nature:[.205,.877],history:[.154,.847],philosophy:[.186,.813],places:[.097,.930],people:[.179,.939],science:[.063,.939],culture:[.221,.812]};
+    /* each icon is a still plus, once icon-motion.js has loaded, a small animation */
+    function setIc(id,name,dir){const w=$(id);if(w.dataset.icon===name)return;w.dataset.icon=name;
+      w.querySelector('img').src='/assets/icons/'+dir+'/'+name+'-512.webp';window.SIcon&&SIcon.mount(w)}
     function fillRead(a){const r=$('read');
       $('readCat').textContent=a.category;$('readTitle').textContent=a.title;
       $('readMeta').textContent=(a.author?a.author+' · ':'')+a.read_mins+' min read';
-      $('readIcon').src='assets/icons/categories/'+a.cat_slug+'-512.webp';
+      setIc('readIc',a.cat_slug,'categories');
       const ed=EDGES[a.cat_slug];if(ed){r.style.setProperty('--it',ed[0]);r.style.setProperty('--ib',ed[1])}
       r.href='articles/'+a.slug+'/'}
-    if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.203);pl.style.setProperty('--ib',.861);
-      $('playIcon').src='assets/icons/games/lamplight-512.webp';$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
+    if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.091);pl.style.setProperty('--ib',.909);
+      setIc('playIc','lamplight','games');$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
     const saved=get('strivium-index'),early=Array.isArray(saved)&&saved.find(x=>x.date===key)||null;
     if(early){fillRead(early);
       const rc=get('recall:'+early.slug),rd=!!rc&&Object.keys(rc).length>=(early.questions||3);
@@ -341,6 +344,8 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="/assets/share-card.js"></script>
 <script src="/assets/session.js?v=4"></script>
+<script src="/assets/icons/motion/geometry.js"></script>
+<script src="/assets/icon-motion.js"></script>
 <script>
 /* Strivium AntiFeed – the first version of the anti-feed idea (spec: Anti Feed v1, 9 Dec 2026).
    Builds a finite list of articles and puzzles that fits the time picked; state lives in assets/session.js's af-session.
