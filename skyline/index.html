@@ -304,7 +304,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=6"></script>
+<script src="../assets/session.js?v=7"></script>
 <script>
 {
 const N=5;
@@ -555,6 +555,7 @@ function checkWin(){
   sync();showWin(true);
 }
 function showWin(fresh){
+  setWinRead();
   const rec=mode==='daily'?load('skyline-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Skyline No. '+dayNo:'Skyline')+' · '+LV[level];
   {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextCityText()]:[]).join(' · ');
@@ -754,7 +755,12 @@ function puzzleDone(){return todays==='lamplight'?(load('lamplight-solved')||[])
 var tutAsked=false;
 function maybeTut(){if(tutAsked||load('skyline-tutorial-seen'))return;tutAsked=true;openTut()}
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);if(!a)return;todayArt=a;prepareCard();
-  const w=$('winRead');w.href='../articles/'+a.slug+'/';w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug))}).catch(()=>{});
+  dailyLink=a;setWinRead()}).catch(()=>{});
+/* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, AntiFeed (assets/session.js) */
+var dailyLink=null;
+function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(window.SESSION&&SESSION.dailyDone&&SESSION.dailyDone(a));
+  w.href=af?'/antifeed/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
+  w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 
 }
 </script>
