@@ -5,7 +5,7 @@
    Older browsers fall back to drawing on the page, as before. */
 {
 /* the whole engine: noise, marching squares and a 15fps timer. It runs as is either inside the worker or on the page. */
-function engine(cv){
+function engine(cv,first){
 const ctx=cv.getContext('2d');
 /* classic Perlin noise in 3D, with a fixed seed and time taken from the clock, so every page shows the same landscape at the same moment
    and switching between Daily and AntiFeed doesn't redraw it (the noise repeats every 256 in z, so the wrap is seamless) */
@@ -32,7 +32,7 @@ function draw(){
       const seg=(p,q)=>{ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1])};
       switch(k){case 1:case 14:seg(Lf,B);break;case 2:case 13:seg(B,R);break;case 3:case 12:seg(Lf,R);break;case 4:case 11:seg(T,R);break;
         case 5:seg(Lf,T);seg(B,R);break;case 6:case 9:seg(T,B);break;case 7:case 8:seg(Lf,T);break;case 10:seg(T,R);seg(Lf,B);break}}
-    ctx.strokeStyle=L===HI?'rgba(255,90,54,.38)':`rgba(${ink},${dark?.1:.09})`;ctx.lineWidth=1;ctx.stroke()})}
+    ctx.strokeStyle=L===HI?'rgba(255,90,54,.38)':`rgba(${ink},${dark?.1:.09})`;ctx.lineWidth=1;ctx.stroke()});if(first){first();first=null}}
 function tick(){timer=0;if(!run)return;draw();timer=setTimeout(tick,66)}
 return {
   size(w,h,dpr){cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);W=w;H=h;draw()},
@@ -44,18 +44,26 @@ const cv=document.getElementById('dots');
 if(cv&&cv.getContext){
 const hub=document.getElementById('hub'),still=matchMedia('(prefers-reduced-motion: reduce)'),darkQ=matchMedia('(prefers-color-scheme: dark)');
 let send;
+/* a gentle start: the lines fade in once their first frame is ready, and hold still until the page has finished loading.
+   While the page loads, the browser is busy with fonts and pictures, and lines that drift then come out jerky. */
+const quiet=still.matches;let settled=false;
+if(!quiet){cv.style.opacity=0;cv.style.transition='opacity .8s ease'}
+function shown(){cv.style.opacity=''}
+setTimeout(shown,1500);   /* never leave the lines hidden */
+const settle=()=>setTimeout(()=>{settled=true;state()},700);
+if(document.readyState==='complete')settle();else addEventListener('load',settle,{once:true});
 try{
   if(!cv.transferControlToOffscreen||!window.Worker)throw 0;
   const off=cv.transferControlToOffscreen();
-  const src=engine.toString()+';let E;onmessage=m=>{const d=m.data;if(d.canvas)E=engine(d.canvas);if(d.size)E.size(...d.size);if(d.state)E.set(d.state)}';
+  const src=engine.toString()+';let E;onmessage=m=>{const d=m.data;if(d.canvas)E=engine(d.canvas,()=>postMessage(\'drawn\'));if(d.size)E.size(...d.size);if(d.state)E.set(d.state)}';
   const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'})),w=new Worker(url);URL.revokeObjectURL(url);
   w.postMessage({canvas:off},[off]);
-  send=m=>w.postMessage(m);
+  send=m=>w.postMessage(m);w.onmessage=shown;
 }catch(e){
-  const E=engine(cv);send=m=>{if(m.size)E.size(...m.size);if(m.state)E.set(m.state)};
+  const E=engine(cv,()=>shown());send=m=>{if(m.size)E.size(...m.size);if(m.state)E.set(m.state)};
 }
 let onScreen=true;
-const state=()=>send({state:{dark:darkQ.matches,run:!still.matches&&onScreen&&!document.hidden&&!(hub&&hub.classList.contains('away'))}});
+function state(){send({state:{dark:darkQ.matches,run:settled&&!still.matches&&onScreen&&!document.hidden&&!(hub&&hub.classList.contains('away'))}})}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;send({size:[w,h,Math.min(2,devicePixelRatio||1)]})}
 state();size();   /* draw straight away, so the first frame of the page (and of a switch between Daily and AntiFeed) already has the lines */
 new ResizeObserver(size).observe(cv);
