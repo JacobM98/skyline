@@ -315,7 +315,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=6"></script>
+<script src="../assets/session.js?v=7"></script>
 <script>
 {
 // Lamplight core: Light Up (Akari) generator + logic solver. Shared by the page and the Node tests.
@@ -654,6 +654,7 @@ function checkWin(){
   sync();status('Every street is lit. Well done, lamplighter.');
   setTimeout(()=>showWin(true),reduced?0:1700)}
 function showWin(){
+  setWinRead();
   const rec=mode==='daily'?load('lamplight-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Lamplight No. '+dayNo:'Lamplight')+' · '+LV[P.lv];
   {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextText()]:[]).join(' · ');
@@ -818,7 +819,12 @@ $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 
 /* today's article, for the link on the finish card (articles/index.json is written by build_articles.py) */
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;lampArt=a;prepareCard();
-  const w=$('winRead');w.href='../articles/'+a.slug+'/';w.hidden=false;w.addEventListener('click',()=>track('read-after-solve-'+a.slug))}).catch(()=>{});
+  dailyLink=a;setWinRead()}).catch(()=>{});
+/* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, AntiFeed (assets/session.js) */
+var dailyLink=null;
+function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(window.SESSION&&SESSION.dailyDone&&SESSION.dailyDone(a));
+  w.href=af?'/antifeed/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
+  w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 /* ---------- go ---------- */
 startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily');prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in buildings){drawFront(buildings[k]);drawRoof(buildings[k])}dirty=true});

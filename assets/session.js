@@ -201,14 +201,44 @@
       top.setAttribute('aria-label',(!t||m<=0?'Time’s up':'About '+m+' minutes left')+' – back to your list')};
     tick();setInterval(tick,15000)}
 
+  /* Strivium Daily, outside a session (Jacob, 11 Dec 2026): the "what next" after an article or a puzzle points to the
+     other Daily item until both are done, in either order, and then to AntiFeed instead.
+     Today's game: keep ROTATION in step with the home page, the games, send_daily_email.py and build_articles.py. */
+  const ROTATION=['skyline','lamplight'];
+  function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function todaysGame(){const d=new Date(),n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,10,29))/864e5);
+    return ROTATION[(n%ROTATION.length+ROTATION.length)%ROTATION.length]}
+  function puzzleSolvedToday(){return (get(todaysGame()+'-solved')||[]).includes(todayKey())}
+  /* a = today's entry from /articles/index.json; read = all its questions answered */
+  function articleRead(a){if(!a)return false;const r=get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions||3)}
+  function dailyDone(a){return !!a&&puzzleSolvedToday()&&articleRead(a)}
+  const AF_LINE='Got more time? Try AntiFeed →';
+  /* on an article, outside a session: once today's puzzle is solved, the closing "Now for the puzzle" box points on instead –
+     to AntiFeed on today's article (or on an older one once today's is read), else to today's article */
+  function mountDailyNext(){
+    if(session()&&myStep(session())>=0)return;
+    const box=document.querySelector('section.next');if(!box||!puzzleSolvedToday())return;
+    fetch('/articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
+      const a=list.find(x=>x.date===todayKey());if(!a)return;
+      const h=box.querySelector('h2'),p=box.querySelector('.lede'),btn=box.querySelector('a.btn');
+      if(a.slug===art||articleRead(a)){
+        if(h)h.textContent='Got more time?';
+        if(p)p.textContent='Tell AntiFeed how long you’ve got and it picks reads and puzzles to fit.';
+        if(btn){btn.href='/antifeed/';btn.textContent='Try AntiFeed →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
+      }else{
+        if(h)h.textContent='Now for today’s read';
+        if(p){p.textContent=a.title;p.style.fontWeight='700'}
+        if(btn){btn.href='/articles/'+a.slug+'/';btn.textContent='Read →'}
+      }}).catch(()=>{})}
+
   /* games open straight into a practice puzzle with ?mode=practice */
   const practice=new URLSearchParams(location.search).get('mode')==='practice';
 
-  window.SESSION={session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,
+  window.SESSION={session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
   function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(it=>it.type==='puzzle'&&it.game===game))return;showGameNext(me)}
   if(game){const go=mountGameNext;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
-  if(art){const go=()=>{mountArticleNext();mountJourneyHeader();watchArticle()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
+  if(art){const go=()=>{mountArticleNext();mountDailyNext();mountJourneyHeader();watchArticle()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
 })();
