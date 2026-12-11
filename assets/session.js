@@ -187,12 +187,11 @@
     el.append(k,t,g);if(!n)el.style.gridTemplateColumns='1fr';
     el.onclick=()=>leave(me,nextFrom(session(),me),0)}
 
-  /* in a session, the page's ways out of the journey point back into it: the wordmark opens the running list (not Daily),
-     and on an article the header's "Today's puzzle →" becomes the time left, also linking to the list (Jacob, 11 Dec 2026) */
+  /* in a session, an article's header "Today's puzzle →" becomes the time left, linking back to the list (Jacob, 11 Dec 2026).
+     The wordmark is left alone: it always goes to Daily, session or not (Jacob, 11 Dec 2026). */
   function mountJourneyHeader(){
-    const s=session();if(!s||myStep(s)<0&&!(game&&s.items.some(it=>it.type==='puzzle'&&it.game===game)))return;
-    const brand=document.querySelector(art?'.bar a.brand':'#backBtn');if(brand)brand.href='/antifeed/';
-    const top=art&&document.querySelector('.bar .to-puzzle');if(!top)return;
+    const s=session();if(!s||!art||myStep(s)<0)return;
+    const top=document.querySelector('.bar .to-puzzle');if(!top)return;
     top.href='/antifeed/';top.classList.add('af-left');
     const tick=()=>{const t=session(),m=t?Math.ceil(minsLeft(t)):0;
       top.textContent=!t||m<=0?'Time’s up →':'About '+m+' min left';
@@ -207,6 +206,6 @@
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
   function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(it=>it.type==='puzzle'&&it.game===game))return;showGameNext(me)}
-  if(game){const go=()=>{mountGameNext();mountJourneyHeader()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
+  if(game){const go=mountGameNext;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(art){const go=()=>{mountArticleNext();mountJourneyHeader();watchArticle()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
 })();
