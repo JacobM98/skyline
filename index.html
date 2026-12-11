@@ -343,7 +343,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=5"></script>
+<script src="/assets/session.js?v=6"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js"></script>
 <script>
@@ -369,7 +369,7 @@ function puzzleMins(g){
   if(!SESSION.learning())return 6;
   const l=log(),own=l.puzzles.filter(p=>p.game===g).slice(-10).map(p=>p.secs/60);
   const res=Object.values(get(g+'-results')||{}).map(r=>r.t/6e4).filter(t=>t>.3).slice(-10);
-  const m=median(own.concat(res));return to5(m?clamp(m,2,30):6)}
+  const m=median(own.concat(res));return toMin(m?clamp(m,2,30):6)}
 /* topic scores from the reading diary: +1 for each article finished, +2 for a thumbs up, −3 for a thumbs down,
    −1 for each one left before halfway. Higher scores come first among unread articles. Nothing when learning is off. */
 const ratings=()=>SESSION.learning()?get(SESSION.RATINGS)||{}:{};
@@ -378,12 +378,15 @@ function affinity(list){const c={};if(!SESSION.learning())return c;
   for(const a of list){if(readDone(a))add(a.cat_slug,1);if(r[a.slug])add(a.cat_slug,r[a.slug]>0?2:-3)}
   for(const l of SESSION.lines())if(l.kind==='article'&&l.end==='left'&&l.depth<.5)add(l.cat,-1);
   return c}
-/* estimates are rounded to the nearest 5 minutes (12 → 10, 12.5 → 15), never below 5 */
-const to5=m=>Math.max(5,Math.round(m/5)*5);
+/* estimates are rounded to the nearest minute (7.4 → 7, 7.5 → 8), never below 1 (Jacob, 11 Dec 2026) */
+const toMin=m=>Math.max(1,Math.round(m));
 /* an article's minutes: its words at this reader's own reading speed, plus their usual time on the questions */
-const artMins=(a,m)=>to5(SESSION.articleMins(a,m));
+const artMins=(a,m)=>toMin(SESSION.articleMins(a,m));
 const puzzleSolvedToday=g=>(get(g+'-solved')||[]).includes(key);
 
+/* a list may run a little over the time picked – 2 min, or a tenth of it for longer sessions – and the session
+   isn't cut off until that's used too; it doesn't need to be exact (Jacob, 11 Dec 2026) */
+const overFor=mins=>Math.max(2,Math.round(mins/10));
 /* ---- build the list ---- */
 function build(mins,list){
   const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key),r=ratings();
@@ -391,9 +394,9 @@ function build(mins,list){
   const unread=live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1));
   const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
   const again=live.filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||(a.date>b.date?1:-1));
-  const items=[];let used=0;const room=m=>used+m<=mins;
+  const items=[];let used=0;const room=m=>used+m<=mins+overFor(mins);
   const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
-  const addPuz=(g,daily)=>{const m=Math.round(puzzleMins(g));items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
+  const addPuz=(g,daily)=>{const m=puzzleMins(g);items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
   /* 1. whatever's left of today's Daily comes first */
   /* today's puzzle leads if it's unsolved, then today's read – each only if it fits the time picked */
   if(!puzzleSolvedToday(todays)&&room(puzzleMins(todays)))addPuz(todays,true);
@@ -421,10 +424,10 @@ function render(){
     if(last&&last.ended&&Date.now()-last.ended<15*6e4&&(!last.shown||reload||endHere)){finish(last,last.why);return}
     $('run').hidden=true;$('end').hidden=true;$('pick').hidden=false;return}
   const left=SESSION.minsLeft(s),next=s.items.findIndex(it=>!it.done&&!it.skipped);
-  if(next<0||left<=0){finish(s,next<0?'done':'time');return}
+  if(next<0||SESSION.timeUp(s)){finish(s,next<0?'done':'time');return}
   $('pick').hidden=true;$('end').hidden=true;$('run').hidden=false;
   $('runKick').textContent='Your '+s.mins+' minutes';
-  $('runLeft').textContent=left<1.5?'About a minute left':'About '+Math.round(left)+' min left';
+  $('runLeft').textContent=left<=0?'Running a little over':left<1.5?'About a minute left':'About '+Math.round(left)+' min left';
   const ol=$('steps');ol.textContent='';
   s.items.forEach((it,i)=>{
     const li=document.createElement('li');li.className='step'+(it.done?' done':'')+(it.skipped?' skipped':'')+(i===next?' now':'');
@@ -517,7 +520,7 @@ let LIST=null;
 const listReady=fetch('/articles/index.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(l=>LIST=l);
 $('fill').addEventListener('click',async()=>{
   const mins=MINS[r.value];put('af-last-mins',mins);await listReady;
-  const items=build(mins,LIST||[]);put(SESSION.KEY,{v:1,mins,start:Date.now(),items});track('time-fill-'+mins);track('time-fill-'+mins+'-'+partOfDay());render();scrollTo(0,0)});
+  const items=build(mins,LIST||[]);put(SESSION.KEY,{v:1,mins,over:overFor(mins),start:Date.now(),items});track('time-fill-'+mins);track('time-fill-'+mins+'-'+partOfDay());render();scrollTo(0,0)});
 $('stop').addEventListener('click',()=>{const s=session();if(s)finish(s,'stop')});
 $('again').addEventListener('click',()=>{try{localStorage.removeItem(SESSION.KEY)}catch(e){}render()});
 /* the view opens: your data for ?data, otherwise the list or "How long have you got?" (a finished session's end screen shows once) */

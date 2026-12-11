@@ -23,6 +23,9 @@
   function session(){const s=get(S);if(!s||s.v!==1||s.ended||Date.now()-s.start>MAX_AGE)return null;return s}
   function log(){const l=get(L)||{};l.articles=l.articles||{};l.puzzles=l.puzzles||[];return l}
   function minsLeft(s){return Math.max(0,s.mins-(Date.now()-s.start)/6e4)}
+  /* a list may run a little over the time picked (s.over minutes, set when it's built), so the session only
+     ends for time once that's used too (Jacob, 11 Dec 2026: it doesn't need to be exact) */
+  function timeUp(s){return (Date.now()-s.start)/6e4>=s.mins+(s.over||0)}
 
   /* ---- the reading diary ---- */
   const D='af-diary',R='af-ratings',PR='af-prefs',MAXL=4000;  /* about a year of daily use; oldest lines go first */
@@ -89,7 +92,7 @@
     const s=session(),i=myStep(s);if(i<0)return false;
     s.items[i].done=true;s.items[i].secs=secs;put(S,s);return true}
   /* the step after this page's one, or null when the list is done or the time is up */
-  function nextFrom(s,me){if(!s||minsLeft(s)<=0)return null;
+  function nextFrom(s,me){if(!s||timeUp(s))return null;
     const i=s.items.findIndex((it,j)=>j!==me&&!it.done&&!it.skipped);return i<0?null:{i,it:s.items[i]}}
   /* what the next step is called on a button: "Play Lamplight →", "Next read: History →" */
   function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':'Play '+NAMES[n.it.game]+' →'}
@@ -201,7 +204,7 @@
   /* games open straight into a practice puzzle with ?mode=practice */
   const practice=new URLSearchParams(location.search).get('mode')==='practice';
 
-  window.SESSION={session,log,minsLeft,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,
+  window.SESSION={session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,
     note,lines,diary,model,articleMins,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
