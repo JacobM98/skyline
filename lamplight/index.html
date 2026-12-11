@@ -511,7 +511,11 @@ const ELEV=0.92,target=new THREE.Vector3(0,0.15,0.35);let radius=20;
 function frameCam(){const tn=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),half=(N+0.9)/2;
   const needW=(half+0.25)/(tn*camera.aspect),needH=(half*Math.sin(ELEV)+0.6)/tn;radius=Math.max(needW,needH)*1.04+half*Math.cos(ELEV)*0.5;
   camera.position.set(target.x,target.y+radius*Math.sin(ELEV),target.z+radius*Math.cos(ELEV));camera.lookAt(target);camera.updateProjectionMatrix();dirty=true}
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;frameCam()}
+const calmDraw=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let wakeAt=performance.now(),lastDraw=0;const wake=()=>{wakeAt=performance.now()};
+['pointerdown','pointermove','pointerup','wheel','keydown','click','touchstart'].forEach(e=>addEventListener(e,wake,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',wake);
+function resize(){wakeAt=performance.now();const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;frameCam()}
 let dirty=true;new ResizeObserver(resize).observe(stage);
 
 /* ---------- game state ---------- */
@@ -692,10 +696,13 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(64,t-last);last=t
   for(const p of pool){if(Math.abs(p.light.intensity-p.target)>0.005){p.light.intensity+=(p.target-p.light.intensity)*Math.min(1,dt/120);anim=true}}
   if(cascadeAt){let pending=false;for(const k in buildings){const b=buildings[k];if(b.cascade)continue;if(t>=b.casAt){b.cascade=true;b.key='';pending=true}else pending=true}
     if(pending){for(const k in buildings){const b=buildings[k];const kk=b.lit+b.state+b.cascade;if(kk!==b.key){b.key=kk;drawFront(b)}}anim=true}else cascadeAt=0}
-  if(anim)dirty=true;
-  /* draw every frame, like Skyline: on some phones a canvas that only draws when something changes shows stale or
-     flickering frames (patchy, half-lit cobbles). The browser pauses this loop when the tab is hidden. */
-  renderer.render(scene,camera);dirty=false
+  if(anim||dirty)wakeAt=t;
+  /* phones draw every frame, like Skyline: on some phones a canvas that only draws when something changes showed stale or
+     flickering frames (patchy, half-lit cobbles). On computers (mouse or trackpad) a still street is only redrawn once a
+     second, and fully for 1.5s after any input, change or animation: drawing it 60–144 times a second kept the GPU busy and
+     made the rest of the computer feel sluggish. No screen draws more than ~72 frames a second. The browser pauses this loop
+     when the tab is hidden. */
+  if(t-lastDraw>=12&&!(calmDraw&&t-wakeAt>1500&&t-lastDraw<1000)){renderer.render(scene,camera);lastDraw=t;dirty=false}
   if(t-lastTick>250){lastTick=t;$('sMoves').textContent=moves}}
 let lastTick=0;
 

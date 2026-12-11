@@ -446,7 +446,8 @@ let theta=0,phi=0.02,radius=14,fov=14,camAnim=null;
 const target=new THREE.Vector3(0,0.7,0);
 function placeCam(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target)}
 function frameCam(){camera.fov=fov;const tn=Math.tan(THREE.MathUtils.degToRad(fov/2));radius=Math.max(4.9/tn,5.4/(tn*Math.max(camera.aspect,0.5)));camera.updateProjectionMatrix();placeCam()}
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;frameCam()}
+let wakeAt=performance.now(),lastDraw=0,shownMoves=-1;const wake=()=>{wakeAt=performance.now()};
+function resize(){wakeAt=performance.now();const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;frameCam()}
 const ro=new ResizeObserver(resize);ro.observe(stage);
 function setView(top){$('cityView').setAttribute('aria-pressed',!top);$('topView').setAttribute('aria-pressed',top);
   const to={theta:top?0:0.55,phi:top?0.02:0.98,fov:top?14:34};let dt=theta-to.theta;dt=Math.atan2(Math.sin(dt),Math.cos(dt));
@@ -737,11 +738,21 @@ $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 let privOpen=false;   /* no privacy sheet on this page; kept for the key handler */
 function closePriv(){}
 /* ---------- loop ---------- */
-function frameLoop(){const now=performance.now();
+/* On computers (mouse or trackpad) the board is only redrawn while something can change: for 1.5s after any input or
+   animation, and once a second otherwise as a safety net. Drawing a still board 60–144 times a second kept the GPU busy and
+   made the rest of the computer feel sluggish. Phones keep drawing every frame (Android showed stale frames when drawing
+   stopped), but no screen draws more than ~72 frames a second. */
+const calmDraw=matchMedia('(hover:hover) and (pointer:fine)').matches;
+['pointerdown','pointermove','pointerup','wheel','keydown','click','touchstart'].forEach(e=>addEventListener(e,wake,{capture:true,passive:true}));
+addEventListener('resize',wake);document.addEventListener('visibilitychange',wake);
+function frameLoop(){const now=performance.now();requestAnimationFrame(frameLoop);
+  if(camAnim||towers.some(g=>g&&g.userData.born))wakeAt=now;
   if(camAnim){const t=Math.max(0,Math.min(1,(now-camAnim.t0)/550)),k=1-(1-t)**3;theta=camAnim.from.theta+(camAnim.to.theta-camAnim.from.theta)*k;phi=camAnim.from.phi+(camAnim.to.phi-camAnim.from.phi)*k;fov=camAnim.from.fov+(camAnim.to.fov-camAnim.from.fov)*k;frameCam();if(t>=1)camAnim=null}
   for(const g of towers)if(g&&g.userData.born){const t=Math.max(0,Math.min(1,(now-g.userData.born)/260));g.scale.y=0.05+0.95*(1-(1-t)**3);if(t>=1)g.userData.born=0}
-  $('sMoves').textContent=moves;
-  if(!$('game').hidden)renderer.render(scene,camera);requestAnimationFrame(frameLoop);
+  if(moves!==shownMoves){shownMoves=moves;$('sMoves').textContent=moves}
+  if($('game').hidden||now-lastDraw<12)return;
+  if(calmDraw&&now-wakeAt>1500&&now-lastDraw<1000)return;
+  renderer.render(scene,camera);lastDraw=now;
 }
 const fontsReady=Promise.race([document.fonts?document.fonts.load('800 80px "Big Shoulders Display"'):Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
 fontsReady.then(()=>{
