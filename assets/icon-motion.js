@@ -19,15 +19,18 @@
 .ic .win img{position:absolute;max-width:none}
 .ic .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .ic .sweep{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;
-  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.42) 50%,transparent 58%) no-repeat;background-size:300% 100%;
-  background-position:120% 0;animation:icSweep 9s ease-in-out infinite;mix-blend-mode:screen}
-@keyframes icSweep{0%,62%{background-position:120% 0}88%,100%{background-position:-20% 0}}
+  background:linear-gradient(100deg,transparent 28%,rgba(255,244,228,.06) 38%,rgba(255,244,228,.2) 47%,rgba(255,244,228,.24) 50%,rgba(255,244,228,.2) 53%,rgba(255,244,228,.06) 62%,transparent 72%) no-repeat;background-size:260% 100%;
+  background-position:115% 0;animation:icSweep 11s cubic-bezier(.42,0,.58,1) infinite;mix-blend-mode:screen}
+@keyframes icSweep{0%,52%{background-position:115% 0}96%,100%{background-position:-15% 0}}
+.ic .dust{position:absolute;border-radius:50%;background:#f3dcb8;box-shadow:0 0 4px 1px rgba(255,226,180,.55);opacity:0;pointer-events:none;transition:transform linear,opacity 1.2s ease}
 .ic.sway>img.still{animation:icSway 8s ease-in-out infinite}
 @keyframes icSway{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(7deg)}79%{transform:rotate(-5deg)}84%{transform:rotate(3deg)}89%{transform:rotate(-1.2deg)}94%{transform:rotate(.4deg)}}
 .ic .needle{animation:icNeedle 7s ease-in-out infinite}
 @keyframes icNeedle{0%,64%,100%{transform:rotate(0)}70%{transform:rotate(-26deg)}76%{transform:rotate(14deg)}82%{transform:rotate(-7deg)}88%{transform:rotate(3deg)}94%{transform:rotate(-1deg)}}
-.ic .sad{opacity:0;animation:icMask 12s ease-in-out infinite}
-@keyframes icMask{0%,58%,100%{opacity:0}66%,84%{opacity:1}92%{opacity:0}}
+.ic.turn>img{animation:icTurn 12s ease-in-out infinite}
+@keyframes icTurn{0%,57%,67%,83%,93%,100%{transform:none}62%,88%{transform:perspective(600px) rotateY(38deg) rotate(-3deg) scale(.97)}}
+.ic .sad,.ic.turn>img.sad{opacity:0;animation:icMask 12s linear infinite,icTurn 12s ease-in-out infinite}
+@keyframes icMask{0%,61.2%,89.2%,100%{opacity:0}62.8%,87.6%{opacity:1}}
 .ic .bubbles{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .ic .bub{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9) 0 18%,rgba(255,255,255,.15) 30%,transparent 70%);
   transition:transform linear,opacity .4s}
@@ -46,7 +49,7 @@
   function clear(el) {
     (el._timers || []).forEach(clearTimeout); el._timers = [];
     if (el._raf) cancelAnimationFrame(el._raf), el._raf = 0;
-    el.classList.remove('sway');
+    el.classList.remove('sway', 'turn');
     el.querySelectorAll(':scope>:not(img.still)').forEach(n => n.remove());
     const s = still(el); s.style.opacity = ''; s.style.transform = ''; s.style.transformOrigin = '';
   }
@@ -95,8 +98,25 @@
       s.style.transformOrigin = h[0] * 100 + '% ' + h[1] * 100 + '%'; el.classList.add('sway');
     },
     /* a soft band of light passes over the object */
-    history(el, s) { const d = document.createElement('span'); d.className = 'sweep'; masked(d, s.src); el.appendChild(d); },
-    people(el, s) { KINDS.history(el, s); },
+    people(el, s) { const d = document.createElement('span'); d.className = 'sweep'; masked(d, s.src); el.appendChild(d); },
+    /* the light passes, and specks of dust drift slowly up through the air around the ruin */
+    history(el, s) {
+      KINDS.people(el, s);
+      const [t, b] = GEO.history && GEO.history.edges || [.15, .85];
+      const mote = () => {
+        if (live(el)) {
+          const d = document.createElement('span'); d.className = 'dust';
+          const z = R(.008, .018), dur = R(5, 8);
+          Object.assign(d.style, { width: z * 100 + '%', height: z * 100 + '%', left: R(.14, .86) * 100 + '%', top: R(t + .1, b) * 100 + '%', transitionDuration: dur + 's, 1.2s' });
+          el.appendChild(d);
+          requestAnimationFrame(() => requestAnimationFrame(() => { d.style.opacity = R(.45, .9); d.style.transform = 'translate(' + R(-250, 250) + '%,' + R(-900, -1600) + '%)'; }));
+          later(el, () => d.style.opacity = 0, dur * 1000 - 1300);
+          later(el, () => d.remove(), dur * 1000 + 100);
+        }
+        later(el, mote, R(350, 800));
+      };
+      later(el, mote, 300);
+    },
     /* the coral ring is drawn here, half behind and half in front, and slowly wobbles */
     philosophy(el, s) {
       const g = GEO.philosophy && GEO.philosophy.ring; if (!g) return;
@@ -152,7 +172,8 @@
       later(el, blow, 600);
     },
     /* the comedy mask slowly turns to tragedy, holds, and smiles again */
-    culture(el) { el.appendChild(img(BASE + 'culture-sad.webp', 'lay sad')); }
+    /* the comedy mask turns away and comes back as tragedy, holds, then turns back to a smile; the swap happens mid-turn */
+    culture(el) { el.classList.add('turn'); el.appendChild(img(BASE + 'culture-sad.webp', 'lay sad')); }
   };
 
   function mount(el) {
