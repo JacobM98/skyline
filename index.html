@@ -369,7 +369,7 @@ function puzzleMins(g){
   if(!SESSION.learning())return 6;
   const l=log(),own=l.puzzles.filter(p=>p.game===g).slice(-10).map(p=>p.secs/60);
   const res=Object.values(get(g+'-results')||{}).map(r=>r.t/6e4).filter(t=>t>.3).slice(-10);
-  const m=median(own.concat(res));return to5(m?clamp(m,2,30):6)}
+  const m=median(own.concat(res));return toMin(m?clamp(m,2,30):6)}
 /* topic scores from the reading diary: +1 for each article finished, +2 for a thumbs up, −3 for a thumbs down,
    −1 for each one left before halfway. Higher scores come first among unread articles. Nothing when learning is off. */
 const ratings=()=>SESSION.learning()?get(SESSION.RATINGS)||{}:{};
@@ -378,10 +378,10 @@ function affinity(list){const c={};if(!SESSION.learning())return c;
   for(const a of list){if(readDone(a))add(a.cat_slug,1);if(r[a.slug])add(a.cat_slug,r[a.slug]>0?2:-3)}
   for(const l of SESSION.lines())if(l.kind==='article'&&l.end==='left'&&l.depth<.5)add(l.cat,-1);
   return c}
-/* estimates are rounded to the nearest 5 minutes (12 → 10, 12.5 → 15), never below 5 */
-const to5=m=>Math.max(5,Math.round(m/5)*5);
+/* estimates are rounded to the nearest minute (7.4 → 7, 7.5 → 8), never below 1 (Jacob, 11 Dec 2026) */
+const toMin=m=>Math.max(1,Math.round(m));
 /* an article's minutes: its words at this reader's own reading speed, plus their usual time on the questions */
-const artMins=(a,m)=>to5(SESSION.articleMins(a,m));
+const artMins=(a,m)=>toMin(SESSION.articleMins(a,m));
 const puzzleSolvedToday=g=>(get(g+'-solved')||[]).includes(key);
 
 /* ---- build the list ---- */
@@ -393,7 +393,7 @@ function build(mins,list){
   const again=live.filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||(a.date>b.date?1:-1));
   const items=[];let used=0;const room=m=>used+m<=mins;
   const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
-  const addPuz=(g,daily)=>{const m=Math.round(puzzleMins(g));items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
+  const addPuz=(g,daily)=>{const m=puzzleMins(g);items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
   /* 1. whatever's left of today's Daily comes first */
   /* today's puzzle leads if it's unsolved, then today's read – each only if it fits the time picked */
   if(!puzzleSolvedToday(todays)&&room(puzzleMins(todays)))addPuz(todays,true);
