@@ -353,7 +353,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=9"></script>
+<script src="/assets/session.js?v=10"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js"></script>
 <script>
@@ -395,7 +395,7 @@ const puzzleSolvedToday=g=>(get(g+'-solved')||[]).includes(key);
    isn't cut off until that's used too; it doesn't need to be exact (Jacob, 11 Dec 2026) */
 const overFor=mins=>Math.max(2,Math.round(mins/10));
 /* ---- build the list ---- */
-function build(mins,list){
+function build(mins,list,bank){
   const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key),r=ratings();
   const daily=live.find(a=>a.date===key);
   const unread=live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1));
@@ -404,6 +404,10 @@ function build(mins,list){
   const items=[];let used=0;const room=m=>used+m<=mins+overFor(mins);
   const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
   const addPuz=(g,daily)=>{const m=puzzleMins(g,daily);items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
+  /* a quick quiz on articles they've already read, from earlier weeks only (Jacob, 12 Dec 2026): at most one a session,
+     after the first two steps, or as the last thing when nothing else fits. None until they've read an older article. */
+  let quiz=SESSION.pickQuiz(live,bank,Date.now());
+  const addQuiz=()=>{items.push(quiz);used+=quiz.est;quiz=null};
   /* 1. whatever's left of today's Daily comes first */
   /* today's puzzle leads if it's unsolved, then today's read – each only if it fits the time picked */
   if(!puzzleSolvedToday(todays)&&room(puzzleMins(todays,true)))addPuz(todays,true);
@@ -412,9 +416,11 @@ function build(mins,list){
   let g=todays==='skyline'?'lamplight':'skyline',wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
   while(mins-used>=2&&guard++<40){
     const pool=unread.length?unread:again,a=pool.find(x=>room(artMins(x,p))),pm=puzzleMins(g);
+    if(quiz&&items.length>=2&&room(quiz.est)){addQuiz();continue}
     if(wantArt&&a){addArt(a,unread.length?'new':'again');pool.splice(pool.indexOf(a),1)}
     else if(room(pm)){addPuz(g,false);g=g==='skyline'?'lamplight':'skyline'}
     else if(a){addArt(a,unread.length?'new':'again');pool.splice(pool.indexOf(a),1)}
+    else if(quiz&&room(quiz.est)){addQuiz();continue}
     else break;
     wantArt=!wantArt}
   /* nothing fits? give the shortest thing there is */
@@ -438,7 +444,7 @@ function render(){
   const ol=$('steps');ol.textContent='';
   s.items.forEach((it,i)=>{
     const li=document.createElement('li');li.className='step'+(it.done?' done':'')+(it.skipped?' skipped':'')+(i===next?' now':'');
-    const icon=it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp';
+    const icon=SESSION.stepIcon(it);
     const a=document.createElement(i===next?'a':'div');a.className='card';if(i===next)a.href=stepHref(it);
     a.innerHTML='<img alt="" width="96" height="96"><span class="k"></span><span class="t"></span><span class="m"></span>'+(i===next?'<span class="gt">Start →</span>':'');
     a.querySelector('img').src=icon;a.querySelector('.k').textContent=stepKicker(it);a.querySelector('.t').textContent=stepTitle(it);
@@ -454,13 +460,14 @@ function finish(s,why){
     /* the session goes in the reading diary: what was picked, when, how much was used, and how each step went */
     const d=new Date(s.start);
     SESSION.note('session',{sess:s.start,mins:s.mins,hour:d.getHours(),dow:d.getDay(),used:Math.round(Math.min(s.mins,(s.ended-s.start)/6e4)*10)/10,why,
-      items:s.items.map(it=>({type:it.type,...(it.slug?{slug:it.slug,cat:it.cat_slug}:{game:it.game,daily:!it.practice}),est:it.est,
+      items:s.items.map(it=>({type:it.type,...(it.type==='quiz'?{n:it.qs.length,right:it.right}:it.slug?{slug:it.slug,cat:it.cat_slug}:{game:it.game,daily:!it.practice}),est:it.est,
         secs:it.secs||0,state:it.done?'done':it.skipped?'skipped':it.opened?'opened':'not reached'}))});
     s.items.forEach(it=>{if(it.skipped)track('af-skip-'+(it.cat_slug||it.game))})}
   endHere=true;if(!s.shown){s.shown=1;put(SESSION.KEY,s)}
   $('pick').hidden=true;$('run').hidden=true;$('end').hidden=false;
-  const arts=s.items.filter(i=>i.done&&i.type==='article').length,puz=s.items.filter(i=>i.done&&i.type==='puzzle').length;
+  const arts=s.items.filter(i=>i.done&&i.type==='article').length,puz=s.items.filter(i=>i.done&&i.type==='puzzle').length,qz=s.items.filter(i=>i.done&&i.type==='quiz');
   const bits=[];if(arts)bits.push(arts+(arts>1?' articles':' article')+' read');if(puz)bits.push(puz+(puz>1?' puzzles':' puzzle')+' solved');
+  if(qz.length)bits.push(qz.length>1?qz.length+' quizzes done':'a quiz'+(qz[0].right!=null?' ('+qz[0].right+' out of '+qz[0].qs.length+')':''));
   $('endKick').textContent=why==='time'?'Time’s up':why==='stop'?'Stopped':'All done';
   $('endTitle').textContent='That’s your '+s.mins+' minutes.';
   $('endText').textContent=bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
@@ -499,6 +506,7 @@ function renderData(){
   const title={};for(const a of list)title[a.slug]=a.title;
   const say=l=>l.kind==='article'?[(l.end==='finished'?'Read ':l.end==='reread'?'Read again ':'Left part-way ('+Math.round(l.depth*100)+'%) '),title[l.slug]||l.slug,' · '+mm(l.readSecs)+' reading'+(l.qSecs?', '+mm(l.qSecs)+' questions':'')+(l.est?' · estimate '+l.est+' min':'')]
     :l.kind==='puzzle'?[(l.end==='solved'?'Solved ':'Left unsolved ')+(l.daily?'today’s ':'a new ')+(l.game==='skyline'?'city':'street'),'',' · '+mm(l.act||l.secs)+(l.est?' · estimate '+l.est+' min':'')]
+    :l.kind==='quiz'?['Quick quiz: '+l.right+' out of '+l.n+' right','',' · '+mm(l.secs)+(l.est?' · estimate '+l.est+' min':'')]
     :l.kind==='rate'?[l.v>0?'Thumbs up for ':l.v<0?'Thumbs down for ':'Took back a rating for ',title[l.slug]||l.slug,'']
     :['AntiFeed: '+l.mins+' min picked, '+Math.round(l.used)+' used, '+({done:'all done',time:'time ran out',stop:'stopped'}[l.why]||l.why),'',''];
   $('diaryList').innerHTML='';
@@ -525,9 +533,10 @@ r.addEventListener('input',dial);
 {const last=get('af-last-mins');if(last&&MINS.includes(last))r.value=MINS.indexOf(last)}dial();
 let LIST=null;
 const listReady=fetch('/articles/index.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(l=>LIST=l);
+const bankReady=fetch('/quiz/bank.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null);
 $('fill').addEventListener('click',async()=>{
-  const mins=MINS[r.value];put('af-last-mins',mins);await listReady;
-  const items=build(mins,LIST||[]);put(SESSION.KEY,{v:1,mins,over:overFor(mins),start:Date.now(),items});track('time-fill-'+mins);track('time-fill-'+mins+'-'+partOfDay());render();scrollTo(0,0)});
+  const mins=MINS[r.value];put('af-last-mins',mins);await listReady;const bank=await bankReady;
+  const items=build(mins,LIST||[],bank);put(SESSION.KEY,{v:1,mins,over:overFor(mins),start:Date.now(),items});track('time-fill-'+mins);track('time-fill-'+mins+'-'+partOfDay());render();scrollTo(0,0)});
 $('stop').addEventListener('click',()=>{const s=session();if(s)finish(s,'stop')});
 $('again').addEventListener('click',()=>{try{localStorage.removeItem(SESSION.KEY)}catch(e){}render()});
 /* the view opens: your data for ?data, otherwise the list or "How long have you got?" (a finished session's end screen shows once) */

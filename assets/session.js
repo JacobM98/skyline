@@ -2,7 +2,7 @@
    Strivium AntiFeed sessions (strivium.app/antifeed/): a finite list of articles and puzzles that fits the time someone has.
    This small script is shared by the time page, the articles, Skyline and Lamplight. Everything stays in this browser's
    localStorage – nothing personal is sent anywhere (GoatCounter only gets anonymous, rounded counts):
-     af-session  the running session: {v, mins, start, ended, items:[{type:'article'|'puzzle', slug|game, practice, est, done, secs}]}
+     af-session  the running session: {v, mins, start, ended, items:[{type:'article'|'puzzle'|'quiz', slug|game|qs, practice, est, done, secs}]}
      af-log      solved puzzles and how long they took: {articles:{slug:{secs,est,at}}, puzzles:[{game,secs,act,at}]}
      af-diary    the reading diary (AntiFeed data plan, 9 Dec 2026): {v, device, lines:[…]}. One line per thing that happened,
                  each with its own id and time, only ever added to – so a future account can sync devices by swapping the
@@ -10,7 +10,9 @@
                    article  {slug, cat, words, readSecs, qSecs, depth, end:'finished'|'left'|'reread', est?, sess?}
                    puzzle   {game, daily, secs, act, moves, hints, level, end:'solved'|'left', est?, sess?}
                    rate     {slug, cat, v: 1 | -1 | 0}
+                   quiz     {n, right, secs, est?, sess?}
                    session  {mins, hour, dow, used, why, items:[{type, slug|game, cat, est, secs, state}]}
+     af-quiz     quick-quiz questions answered, so they aren't asked again: {id: {at, ok}}
      af-ratings  thumbs up/down per article: {slug: 1|-1}
      af-prefs    {learn:false} when the reader has switched learning off (/antifeed/?data)
    Pages tell it something is finished with SESSION.done(...). When that page is a step of a running session, it shows a
@@ -91,24 +93,28 @@
   const NAMES={skyline:'Skyline',lamplight:'Lamplight'};
   function stepHref(it){
     if(it.type==='article')return '/articles/'+it.slug+'/';
+    if(it.type==='quiz')return '/antifeed/quiz/';
     if(it.game==='skyline')return it.practice?'/skyline/?mode=practice':'/skyline/';
     return it.practice?'/lamplight/?mode=practice':'/lamplight/'}
   function stepKicker(it){
     if(it.type==='article')return ({today:'Today’s read',new:'Read',again:'Read again'})[it.kind]+' · '+it.cat;
+    if(it.type==='quiz')return 'Quick quiz · '+it.qs.length+' questions';
     return (it.practice?'Puzzle':'Today’s puzzle')+' · '+NAMES[it.game]}
   function stepTitle(it){
     if(it.type==='article')return it.title;
+    if(it.type==='quiz')return it.title;
     return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):(it.practice?'Light a new street':'Light today’s street')}
 
   /* which page is this? */
   const path=location.pathname;
   const art=(path.match(/\/articles\/([^/]+)\/?$/)||[])[1]||null;
   const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':null;
+  const quizPage=/^\/antifeed\/quiz\/?/.test(path);
   /* a page is a session step only when the reader came to it from the session (the step was opened from the list or a
      "Next" link) and, for a puzzle, it's the same kind (today's or a new one). A session left running doesn't take over
      Daily: today's article or puzzle opened from the Daily tab keeps Daily's own "what next" (Jacob, 12 Dec 2026). */
   const isPractice=()=>new URLSearchParams(location.search).get('mode')==='practice';
-  function mine(it){return it.opened&&(art?it.type==='article'&&it.slug===art:game?it.type==='puzzle'&&it.game===game&&!!it.practice===isPractice():false)}
+  function mine(it){return it.opened&&(art?it.type==='article'&&it.slug===art:game?it.type==='puzzle'&&it.game===game&&!!it.practice===isPractice():quizPage?it.type==='quiz':false)}
   function myStep(s){if(!s)return -1;return s.items.findIndex(it=>!it.done&&mine(it))}
 
   /* active time: counted only while the page is on screen AND the reader has scrolled, tapped or typed recently,
@@ -134,10 +140,14 @@
   function nextFrom(s,me){if(!s||timeUp(s))return null;
     const i=s.items.findIndex((it,j)=>j!==me&&!it.done&&!it.skipped);return i<0?null:{i,it:s.items[i]}}
   /* what the next step is called on a button: "Play Lamplight →", "Next read: History →" */
-  function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':'Play '+NAMES[n.it.game]+' →'}
-  function stepIcon(it){return it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
+  function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':n.it.type==='quiz'?'Take the quiz →':'Play '+NAMES[n.it.game]+' →'}
+  /* a quiz step wears the icon of the first article its questions come from */
+  function stepIcon(it){return it.type==='article'||it.type==='quiz'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
+  /* what a step is called in a heading: the article's topic, "Quick quiz", or the game */
+  function stepName(it){return it.type==='article'?it.cat:it.type==='quiz'?'Quick quiz':NAMES[it.game]}
   function stepLede(it){
     if(it.type==='article')return it.title;
+    if(it.type==='quiz')return it.qs.length+' questions on things you’ve read: '+it.title+'.';
     if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
     return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
   function goHref(n){return n?stepHref(n.it):'/antifeed/'}
@@ -201,7 +211,7 @@
     const box=document.querySelector('section.next');if(!box)return;
     const n=nextFrom(s,me),h=box.querySelector('h2'),p=box.querySelector('.lede'),a=box.querySelector('a.btn');
     /* the box becomes whatever's next: its icon, its name, its button */
-    if(h)h.textContent=n?(n.it.type==='article'?n.it.cat:NAMES[n.it.game]):'That’s your list';
+    if(h)h.textContent=n?stepName(n.it):'That’s your list';
     if(p){p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&n.it.type==='article')p.style.fontWeight='700'}
     if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';img.width=img.height=120;
       img.style.cssText='display:block;width:120px;height:120px;margin:-6px auto 6px';box.prepend(img)}
@@ -223,16 +233,16 @@
     document.body.classList.add('af-on');el.textContent='';
     if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';el.appendChild(img)}
     const k=document.createElement('span'),t=document.createElement('span'),g=document.createElement('span');k.className='k';t.className='t';g.className='g';
-    k.textContent=n?'Up next · '+(n.it.type==='article'?n.it.cat:NAMES[n.it.game]):'Your list is done';
+    k.textContent=n?'Up next · '+stepName(n.it):'Your list is done';
     t.textContent=n?stepTitle(n.it):'See how your '+s.mins+' minutes went';
-    g.textContent=n?(n.it.type==='article'?'Read →':'Play →'):'Finish →';
+    g.textContent=n?(n.it.type==='article'?'Read →':n.it.type==='quiz'?'Start →':'Play →'):'Finish →';
     el.append(k,t,g);if(!n)el.style.gridTemplateColumns='1fr';
     el.onclick=()=>leave(me,nextFrom(session(),me),0)}
 
   /* in a session, an article's header "Today's puzzle →" becomes the time left, linking back to the list (Jacob, 11 Dec 2026).
      The wordmark is left alone: it always goes to Daily, session or not (Jacob, 11 Dec 2026). */
   function mountJourneyHeader(){
-    const s=session();if(!s||!art||myStep(s)<0)return;
+    const s=session();if(!s||!(art||quizPage)||myStep(s)<0)return;
     const top=document.querySelector('.bar .to-puzzle');if(!top)return;
     top.href='/antifeed/';top.classList.add('af-left');
     const tick=()=>{const t=session(),m=t?Math.ceil(minsLeft(t)):0;
@@ -273,11 +283,57 @@
   /* games open straight into a practice puzzle with ?mode=practice */
   const practice=new URLSearchParams(location.search).get('mode')==='practice';
 
-  window.SESSION={session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  /* ---- quick quizzes in AntiFeed (Jacob, 12 Dec 2026) ----
+     Every article has a small bank of fun general-knowledge questions in /quiz/bank.json, the same ones the weekly quiz
+     is written from. A quiz step only asks about articles this reader has read on this device, and never about this
+     week's articles (weeks run Monday to Sunday), so the Saturday quiz is still new to them. Questions answered right
+     aren't asked again; ones answered wrong can come back a day later. */
+  const QZ='af-quiz',QUIZ_MAX=5,QUIZ_MIN=3;
+  /* read = its three questions answered, or most of it read on this device */
+  function wasRead(a){
+    const r=get('recall:'+a.slug);if(r&&Object.keys(r).length>=(a.questions||3))return true;
+    return diary().lines.some(l=>l.kind==='article'&&l.slug===a.slug&&(l.end==='finished'||l.depth>=.6))}
+  function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  const quizSeen=()=>get(QZ)||{};
+  /* up to five questions for a quiz step, or null when there aren't at least three to ask.
+     list = /articles/index.json, bank = /quiz/bank.json. Fresh questions first, then ones got wrong over a day ago;
+     at most two from any one article while others have some left, then shown grouped by article, oldest first,
+     so a follow-up stays beside the question it builds on. */
+  function pickQuiz(list,bank,seed){
+    if(!bank||!bank.articles)return null;
+    const ws=weekStart(),seen=quizSeen(),now=Date.now();
+    const arts=list.filter(a=>a.date<ws&&bank.articles[a.slug]&&wasRead(a)).sort((a,b)=>a.date<b.date?-1:1);
+    const avail=a=>bank.articles[a.slug].qs.filter(q=>!seen[q.id]),retry=a=>bank.articles[a.slug].qs.filter(q=>seen[q.id]&&!seen[q.id].ok&&now-seen[q.id].at>864e5);
+    let rnd=(seed||now)%2147483647||1;const rand=()=>(rnd=rnd*16807%2147483647)/2147483647;
+    const pool=arts.map(a=>({a,qs:avail(a).concat(retry(a))})).filter(x=>x.qs.length);
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    const pick=new Map();let n=0;
+    for(const cap of [2,99])for(const x of pool){const have=pick.get(x.a)||[];
+      while(n<QUIZ_MAX&&have.length<Math.min(cap,x.qs.length)){have.push(x.qs[have.length]);n++}if(have.length)pick.set(x.a,have)}
+    if(n<QUIZ_MIN)return null;
+    const used=arts.filter(a=>pick.has(a)),order=a=>bank.articles[a.slug].qs.map(q=>q.id);
+    const qs=used.flatMap(a=>pick.get(a).sort((p,q)=>order(a).indexOf(p.id)-order(a).indexOf(q.id)).map(q=>q.id));
+    const names=used.map(a=>bank.articles[a.slug].topic);
+    const title=names.length>3?names.slice(0,2).join(', ')+' and more':names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1].replace(/^./,c=>c.toLowerCase()):names[0];
+    return {type:'quiz',qs,arts:used.map(a=>a.slug),title,cat_slug:used[0].cat_slug,est:Math.max(1,Math.round(qs.length*.4))}}
+  /* the quiz page: one question answered (kept with the step, so a refresh carries on), and the quiz finished */
+  function quizAnswer(id,ok){const s=quizSeen();s[id]={at:Date.now(),ok:!!ok};put(QZ,s)}
+  function quizDone(right,n){
+    const secs=onScreen(),info=stepInfo();
+    note('quiz',Object.assign({n,right,secs},info));track('af-quiz-'+right+'-of-'+n);
+    if(info.est)trackAccuracy(info.est,secs);
+    const s=session(),me=myStep(s);if(me<0)return false;s.items[me].right=right;put(S,s);finishStep(secs);showGameNext(me);return true}
+  function quizStep(){const s=session();if(!s)return null;let i=myStep(s);if(i<0)for(let j=s.items.length-1;j>=0;j--)if(mine(s.items[j])){i=j;break}
+    return i<0?null:{s,i,it:s.items[i]}}
+  function quizSave(ans){const s=session(),i=myStep(s);if(i<0)return;s.items[i].ans=ans;put(S,s)}
+
+  window.SESSION={pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
   function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(mine))return;showGameNext(me)}
   if(game){const go=mountGameNext;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
+  if(quizPage){const go=mountJourneyHeader;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(art){const go=()=>{mountArticleNext();mountDailyNext();mountJourneyHeader();watchArticle()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
 })();

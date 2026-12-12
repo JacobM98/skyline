@@ -1,0 +1,206 @@
+{
+ "_about": "Quiz questions for each article: fun general-knowledge questions anyone can have a go at. The weekly quiz (quiz/N/) is written from the week's banks. AntiFeed's quick quizzes use only articles the reader has read, and only from earlier weeks, so the Saturday quiz stays unseen. a = index of the right option; ids never change once used.",
+ "articles": {
+  "starling-murmurations": {
+   "topic": "Starlings",
+   "week": 1,
+   "qs": [
+    {
+     "id": "starling-murmurations-1",
+     "q": "What’s the name for a huge, swirling flock of starlings?",
+     "opts": [
+      "A parliament",
+      "A murmuration",
+      "A clamour",
+      "A mischief"
+     ],
+     "a": 1
+    },
+    {
+     "id": "starling-murmurations-2",
+     "q": "How many starlings can squeeze into one cubic metre of a winter roost?",
+     "opts": [
+      "About 50",
+      "About 100",
+      "More than 500",
+      "More than 5,000"
+     ],
+     "a": 2
+    },
+    {
+     "id": "starling-murmurations-3",
+     "q": "Which 1992 film used computer “flocking” rules to create its swarms of bats and army of penguins?",
+     "opts": [
+      "Jurassic Park",
+      "The Lion King",
+      "Batman Returns",
+      "Hook"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "medieval-nicknames": {
+   "topic": "Medieval nicknames",
+   "week": 1,
+   "qs": [
+    {
+     "id": "medieval-nicknames-1",
+     "q": "Medieval nicknames described people. What did “Charrecrowe” mean?",
+     "opts": [
+      "Chimney sweep",
+      "Crow catcher",
+      "Cart driver",
+      "Scarecrow"
+     ],
+     "a": 3
+    },
+    {
+     "id": "medieval-nicknames-2",
+     "q": "A medieval man was nicknamed “Boltuprith”. What did it mean?",
+     "opts": [
+      "Always in a hurry",
+      "Bolt upright",
+      "Born under a bridge",
+      "Bald as an egg"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  "boredom-heidegger": {
+   "topic": "Boredom",
+   "week": 1,
+   "qs": [
+    {
+     "id": "boredom-heidegger-1",
+     "q": "Which German philosopher thought deep boredom could reveal “beings as a whole”?",
+     "opts": [
+      "Martin Heidegger",
+      "Friedrich Nietzsche",
+      "Immanuel Kant",
+      "Georg Hegel"
+     ],
+     "a": 0
+    },
+    {
+     "id": "boredom-heidegger-2",
+     "q": "Heidegger’s best-known book, from 1927, is called what?",
+     "opts": [
+      "Being and Nothingness",
+      "Thus Spoke Zarathustra",
+      "Being and Time",
+      "The Myth of Sisyphus"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "valley-end-of-world": {
+   "topic": "Svalbard",
+   "week": 1,
+   "qs": [
+    {
+     "id": "valley-end-of-world-1",
+     "q": "The Arctic islands of Svalbard belong to which country?",
+     "opts": [
+      "Norway",
+      "Denmark",
+      "Iceland",
+      "The Netherlands"
+     ],
+     "a": 0
+    },
+    {
+     "id": "valley-end-of-world-2",
+     "q": "Which Dutch explorer discovered Svalbard in 1596?",
+     "opts": [
+      "Abel Tasman",
+      "Henry Hudson",
+      "Willem Barentsz",
+      "James Cook"
+     ],
+     "a": 2
+    },
+    {
+     "id": "valley-end-of-world-3",
+     "q": "Which bird is now much more common in a remote Svalbard valley than in the 1970s?",
+     "opts": [
+      "Blue-footed booby",
+      "Pink-footed goose",
+      "Red-footed booby",
+      "Yellow-footed gull"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  "louis-le-prince": {
+   "topic": "Louis Le Prince",
+   "week": 1,
+   "qs": [
+    {
+     "id": "louis-le-prince-1",
+     "q": "The world’s earliest known surviving film was shot in 1888 in which English city?",
+     "opts": [
+      "Manchester",
+      "Leeds",
+      "Sheffield",
+      "Bradford"
+     ],
+     "a": 1
+    },
+    {
+     "id": "louis-le-prince-2",
+     "q": "What happened to Louis Le Prince, who shot the earliest known surviving film, in 1890?",
+     "opts": [
+      "He sold his camera to Thomas Edison",
+      "He showed the first film to a paying crowd",
+      "He vanished in France and was never seen again",
+      "He was knighted by Queen Victoria"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "giant-apes-extinction": {
+   "topic": "Giant apes",
+   "week": 1,
+   "qs": [
+    {
+     "id": "giant-apes-extinction-1",
+     "q": "What’s the name of the giant “king of apes” that once roamed southern China?",
+     "opts": [
+      "Megalopithecus",
+      "Titanopithecus",
+      "Colossopithecus",
+      "Gigantopithecus"
+     ],
+     "a": 3
+    },
+    {
+     "id": "giant-apes-extinction-2",
+     "q": "How tall did Gigantopithecus, the giant ape of southern China, stand?",
+     "opts": [
+      "About 3 metres",
+      "About 2 metres",
+      "About 4 metres",
+      "About 5 metres"
+     ],
+     "a": 0
+    },
+    {
+     "id": "giant-apes-extinction-3",
+     "q": "Which living ape is the closest relative of Gigantopithecus?",
+     "opts": [
+      "The orangutan",
+      "The gorilla",
+      "The chimpanzee",
+      "The gibbon"
+     ],
+     "a": 0
+    }
+   ]
+  }
+ }
+}
