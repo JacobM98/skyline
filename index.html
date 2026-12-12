@@ -126,6 +126,13 @@ button:active:not(:disabled){transform:scale(.96)}
 @media (max-width:700px){.today{--ic:136px;--pl:10px;--cg:18px}.day{padding-right:20px;min-height:160px}.day .ic{margin:-8px 0}.day .t{font-size:20px;-webkit-line-clamp:4}}
 @media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day .ic{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * var(--it,.2) + 3px)}.day::after{top:calc(8px + var(--ic) * var(--ib,.85) - 3px)}.day .k{font-size:11px;letter-spacing:.08em}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.endt{font-size:14px}.shareday{font-size:14px;padding:2px 0 0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the weekly quiz, a slim frosted link under today's steps (Jacob, 12 Dec 2026) */
+.quizlink{position:relative;z-index:1;display:flex;align-items:center;gap:16px;margin:14px 0 6px;padding:16px 28px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--panel) 76%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);color:inherit;text-decoration:none;transition:background-color .15s}
+.quizlink:hover{background:color-mix(in srgb,light-dark(#f3ebe3,#22252c) 90%,transparent)}
+.quizlink .qk{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.quizlink .qt{display:block;font-weight:700;font-size:19px;line-height:1.3}
+.quizlink .qg{margin-left:auto;font-weight:700;font-size:17px;color:light-dark(#d93d1b,#ff7a5c);white-space:nowrap}
+@media (max-width:480px){.quizlink{padding:14px 16px;border-radius:22px;gap:12px}.quizlink .qk{font-size:11px;letter-spacing:.08em}.quizlink .qt{font-size:16px}.quizlink .qg{font-size:16px}}
 /* daily email sign-up, under today's steps (frosted like the Today panel) */
 .signup{position:relative;z-index:1;margin:14px 0 6px;padding:22px 28px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--panel) 76%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 .signup[hidden]{display:none}
@@ -265,6 +272,7 @@ button:active:not(:disabled){transform:scale(.96)}
     return{key,dayNo,todays,fillRead,idx};
   })();
   </script>
+  <a class="quizlink" id="quizLink" href="/weekly-quiz/"><span><span class="qk">The weekly quiz</span><span class="qt">15 questions on this week’s articles</span></span><span class="qg">Play →</span></a>
   <section class="signup" id="signup" aria-labelledby="signupTitle" hidden>
     <div id="mailForm">
       <h2 id="signupTitle">Get it in your inbox</h2>
@@ -606,6 +614,7 @@ function updateToday(){
   $('endT').textContent=all?'You’re done for today. See you tomorrow.':n?'1 of '+total+' done – one to go':'0 of '+total+' done';
 }
 $('play').addEventListener('click',()=>track('play-card'));
+$('quizLink').addEventListener('click',()=>track('quiz-card'));
 DAY.idx.then(list=>{
   const a=list.find(x=>x.date===key);if(!a){noArticle();return}
   todayArt=a;DAY.fillRead(a);
