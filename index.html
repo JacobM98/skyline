@@ -242,7 +242,7 @@ button:active:not(:disabled){transform:scale(.96)}
      if(q.get('view')==='antifeed'){q.delete('view');const r=q.toString().replace(/=(?=&|$)/g,'');history.replaceState(null,'','/antifeed/'+(r?'?'+r:''))}}
     const $=id=>document.getElementById(id),get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
     /* where each icon's artwork starts and ends on the path's line – measured from the 512px PNGs */
-    const EDGES={nature:[.205,.877],history:[.154,.847],philosophy:[.186,.813],places:[.097,.930],people:[.179,.939],science:[.063,.939],culture:[.221,.812]};
+    const EDGES={nature:[.205,.876],history:[.154,.846],philosophy:[.186,.813],places:[.097,.930],people:[.179,.939],science:[.063,.939],culture:[.221,.812]};
     /* each icon is a still plus, once icon-motion.js has loaded, a small animation */
     function setIc(id,name,dir){const w=$(id);if(w.dataset.icon===name)return;w.dataset.icon=name;
       w.querySelector('img').src='/assets/icons/'+dir+'/'+name+'-512.webp';window.SIcon&&SIcon.mount(w)}
