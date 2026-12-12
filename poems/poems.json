@@ -1,0 +1,362 @@
+{
+ "_about": "AntiFeed poems (Jacob, 12 Dec 2026): public domain only – the poet died over 70 years ago and the poem was published before 1931, so it's free in the UK and the US. Text from public-domain editions (via Wikisource); notes are our own words. season: 'christmas' = 1 Dec–6 Jan only, 'winter' = Nov–Feb only.",
+ "poems": [
+  {
+   "slug": "leisure",
+   "title": "Leisure",
+   "poet": "W.H. Davies",
+   "life": "1871–1940",
+   "year": 1911,
+   "source": "Songs of Joy and Others (1911)",
+   "note": "Before he was a poet, Davies spent years as a tramp in America and Britain, riding freight trains and sleeping rough. He knew what it was to have nothing but time.",
+   "stanzas": [
+    [
+     "What is this life if, full of care,",
+     "We have no time to stand and stare."
+    ],
+    [
+     "No time to stand beneath the boughs",
+     "And stare as long as sheep or cows."
+    ],
+    [
+     "No time to see, when woods we pass,",
+     "Where squirrels hide their nuts in grass."
+    ],
+    [
+     "No time to see, in broad daylight,",
+     "Streams full of stars, like skies at night."
+    ],
+    [
+     "No time to turn at Beauty’s glance,",
+     "And watch her feet, how they can dance."
+    ],
+    [
+     "No time to wait till her mouth can",
+     "Enrich that smile her eyes began."
+    ],
+    [
+     "A poor life this if, full of care,",
+     "We have no time to stand and stare."
+    ]
+   ],
+   "words": 106
+  },
+  {
+   "slug": "adlestrop",
+   "title": "Adlestrop",
+   "poet": "Edward Thomas",
+   "life": "1878–1917",
+   "year": 1917,
+   "source": "Poems (1917)",
+   "note": "In June 1914 Thomas’s train made an unplanned stop at a tiny village station in the Cotswolds. Weeks later the First World War began. He was killed at Arras in 1917, the year this poem came out.",
+   "stanzas": [
+    [
+     "Yes. I remember Adlestrop—",
+     "The name, because one afternoon",
+     "Of heat the express-train drew up there",
+     "Unwontedly. It was late June."
+    ],
+    [
+     "The steam hissed. Someone cleared his throat.",
+     "No one left and no one came",
+     "On the bare platform. What I saw",
+     "Was Adlestrop—only the name"
+    ],
+    [
+     "And willows, willow-herb, and grass,",
+     "And meadowsweet, and haycocks dry,",
+     "No whit less still and lonely fair",
+     "Than the high cloudlets in the sky."
+    ],
+    [
+     "And for that minute a blackbird sang",
+     "Close by, and round him, mistier,",
+     "Farther and farther, all the birds",
+     "Of Oxfordshire and Gloucestershire."
+    ]
+   ],
+   "words": 93
+  },
+  {
+   "slug": "world-too-much",
+   "title": "The World Is Too Much with Us",
+   "poet": "William Wordsworth",
+   "life": "1770–1850",
+   "year": 1807,
+   "source": "Poems, in Two Volumes (1807)",
+   "note": "Over two hundred years ago, Wordsworth worried that buying and selling left people no time to notice the world around them. Proteus and Triton are sea gods from Greek myth.",
+   "stanzas": [
+    [
+     "The world is too much with us; late and soon,",
+     "Getting and spending, we lay waste our powers:",
+     "Little we see in nature that is ours;",
+     "We have given our hearts away, a sordid boon!",
+     "This Sea that bares her bosom to the moon;",
+     "The Winds that will be howling at all hours",
+     "And are up-gathered now like sleeping flowers;",
+     "For this, for every thing, we are out of tune;",
+     "It moves us not—Great God! I’d rather be",
+     "A Pagan suckled in a creed outworn;",
+     "So might I, standing on this pleasant lea,",
+     "Have glimpses that would make me less forlorn;",
+     "Have sight of Proteus coming from the sea;",
+     "Or hear old Triton blow his wreathed horn."
+    ]
+   ],
+   "words": 117
+  },
+  {
+   "slug": "darkling-thrush",
+   "title": "The Darkling Thrush",
+   "poet": "Thomas Hardy",
+   "life": "1840–1928",
+   "year": 1900,
+   "source": "The Graphic (December 1900); Poems of the Past and the Present (1901)",
+   "note": "Hardy wrote this as the nineteenth century ran out, and it first appeared at the very end of December 1900. “Darkling” means in the dark; “bine-stems” are the stems of climbing plants.",
+   "stanzas": [
+    [
+     "I leant upon a coppice gate",
+     "   When Frost was spectre-gray,",
+     "And Winter’s dregs made desolate",
+     "   The weakening eye of day.",
+     "The tangled bine-stems scored the sky",
+     "   Like strings of broken lyres,",
+     "And all mankind that haunted nigh",
+     "   Had sought their household fires."
+    ],
+    [
+     "The land’s sharp features seemed to be",
+     "   The Century’s corpse outleant,",
+     "His crypt the cloudy canopy,",
+     "   The wind his death-lament.",
+     "The ancient pulse of germ and birth",
+     "   Was shrunken hard and dry,",
+     "And every spirit upon earth",
+     "   Seemed fervorless as I."
+    ],
+    [
+     "At once a voice arose among",
+     "   The bleak twigs overhead",
+     "In a full-hearted evensong",
+     "   Of joy illimited;",
+     "An aged thrush, frail, gaunt, and small,",
+     "   In blast-beruffled plume,",
+     "Had chosen thus to fling his soul",
+     "   Upon the growing gloom."
+    ],
+    [
+     "So little cause for carolings",
+     "   Of such ecstatic sound",
+     "Was written on terrestrial things",
+     "   Afar or nigh around,",
+     "That I could think there trembled through",
+     "   His happy good-night air",
+     "Some blessed Hope, whereof he knew",
+     "   And I was unaware."
+    ]
+   ],
+   "words": 160,
+   "season": "winter"
+  },
+  {
+   "slug": "bleak-midwinter",
+   "title": "In the Bleak Midwinter",
+   "poet": "Christina Rossetti",
+   "life": "1830–1894",
+   "year": 1872,
+   "source": "Goblin Market, The Prince’s Progress, and Other Poems (1875)",
+   "note": "Rossetti wrote this as a Christmas poem simply called “A Christmas Carol”. Gustav Holst set it to music in 1906, and it became one of Britain’s best-loved carols.",
+   "stanzas": [
+    [
+     "In the bleak mid-winter",
+     "Frosty wind made moan,",
+     "Earth stood hard as iron,",
+     "Water like a stone;",
+     "Snow had fallen, snow on snow,",
+     "Snow on snow,",
+     "In the bleak mid-winter",
+     "Long ago."
+    ],
+    [
+     "Our God, Heaven cannot hold Him",
+     "Nor earth sustain;",
+     "Heaven and earth shall flee away",
+     "When He comes to reign:",
+     "In the bleak mid-winter",
+     "A stable-place sufficed",
+     "The Lord God Almighty,",
+     "Jesus Christ."
+    ],
+    [
+     "Enough for Him, whom cherubim",
+     "Worship night and day,",
+     "A breastful of milk",
+     "And a mangerful of hay;",
+     "Enough for Him, whom angels",
+     "Fall down before,",
+     "The ox and ass and camel",
+     "Which adore."
+    ],
+    [
+     "Angels and archangels",
+     "May have gathered there,",
+     "Cherubim and seraphim",
+     "Thronged the air;",
+     "But only His mother",
+     "In her maiden bliss,",
+     "Worshipped the Beloved",
+     "With a kiss."
+    ],
+    [
+     "What can I give Him,",
+     "Poor as I am?",
+     "If I were a shepherd",
+     "I would bring a lamb,",
+     "If I were a wise man",
+     "I would do my part,",
+     "Yet what I can I give Him,",
+     "Give my heart."
+    ]
+   ],
+   "words": 166,
+   "season": "christmas"
+  },
+  {
+   "slug": "innisfree",
+   "title": "The Lake Isle of Innisfree",
+   "poet": "W.B. Yeats",
+   "life": "1865–1939",
+   "year": 1890,
+   "source": "The National Observer (1890)",
+   "note": "Yeats was homesick in London when a little fountain in a shop window reminded him of lake water. Innisfree is a tiny island in Lough Gill, near Sligo, where he spent his childhood summers.",
+   "stanzas": [
+    [
+     "I will arise and go now, and go to Innisfree,",
+     "And a small cabin build there, of clay and wattles made:",
+     "Nine bean-rows will I have there, a hive for the honey-bee,",
+     "And live alone in the bee-loud glade."
+    ],
+    [
+     "And I shall have some peace there, for peace comes dropping slow,",
+     "Dropping from the veils of the morning to where the cricket sings;",
+     "There midnight’s all a glimmer, and noon a purple glow,",
+     "And evening full of the linnet’s wings."
+    ],
+    [
+     "I will arise and go now, for always night and day",
+     "I hear lake water lapping with low sounds by the shore;",
+     "While I stand on the roadway, or on the pavements grey,",
+     "I hear it in the deep heart’s core."
+    ]
+   ],
+   "words": 121
+  },
+  {
+   "slug": "ozymandias",
+   "title": "Ozymandias",
+   "poet": "Percy Bysshe Shelley",
+   "life": "1792–1822",
+   "year": 1818,
+   "source": "The Examiner (January 1818)",
+   "note": "Ozymandias is the Greek name for Ramesses II, one of ancient Egypt’s mightiest pharaohs. Shelley wrote it in a friendly contest with his friend Horace Smith, who wrote a sonnet on the same subject.",
+   "stanzas": [
+    [
+     "I met a traveller from an antique land",
+     "Who said: Two vast and trunkless legs of stone",
+     "Stand in the desert . . . Near them, on the sand,",
+     "Half sunk, a shattered visage lies, whose frown,",
+     "And wrinkled lip, and sneer of cold command,",
+     "Tell that its sculptor well those passions read",
+     "Which yet survive, stamped on these lifeless things,",
+     "The hand that mocked them, and the heart that fed:",
+     "And on the pedestal these words appear:",
+     "‘My name is Ozymandias, king of kings:",
+     "Look on my works, ye Mighty, and despair!’",
+     "Nothing beside remains. Round the decay",
+     "Of that colossal wreck, boundless and bare",
+     "The lone and level sands stretch far away."
+    ]
+   ],
+   "words": 114
+  },
+  {
+   "slug": "learned-astronomer",
+   "title": "When I Heard the Learn’d Astronomer",
+   "poet": "Walt Whitman",
+   "life": "1819–1892",
+   "year": 1865,
+   "source": "Leaves of Grass (1882 edition)",
+   "note": "Whitman wrote long, free-flowing lines with no rhyme, which was unusual at the time. This whole poem is a single sentence.",
+   "stanzas": [
+    [
+     "When I heard the learn’d astronomer,",
+     "When the proofs, the figures, were ranged in columns before me,",
+     "When I was shown the charts and diagrams, to add, divide, and measure them,",
+     "When I sitting heard the astronomer where he lectured with much applause in the lecture-room,",
+     "How soon unaccountable I became tired and sick,",
+     "Till rising and gliding out I wander’d off by myself,",
+     "In the mystical moist night-air, and from time to time,",
+     "Look’d up in perfect silence at the stars."
+    ]
+   ],
+   "words": 82
+  },
+  {
+   "slug": "pied-beauty",
+   "title": "Pied Beauty",
+   "poet": "Gerard Manley Hopkins",
+   "life": "1844–1889",
+   "year": 1918,
+   "source": "Poems of Gerard Manley Hopkins (1918)",
+   "note": "Hopkins, a Jesuit priest, wrote this in 1877, but his poems weren’t published until 1918, nearly thirty years after he died. “Pied” means patched with different colours; “brinded” means streaked. The accents show where he wanted the stress.",
+   "stanzas": [
+    [
+     "Glory be to God for dappled things—",
+     "For skies of couple-colour as a brinded cow;",
+     "For rose-moles all in stipple upon trout that swim;",
+     "Fresh-firecoal chestnut-falls; finches’ wings;",
+     "Landscape plotted and pieced—fold, fallow, and plough;",
+     "And áll trádes, their gear and tackle and trim."
+    ],
+    [
+     "All things counter, original, spare, strange;",
+     "Whatever is fickle, freckled (who knows how?)",
+     "With swift, slow; sweet, sour; adazzle, dim;",
+     "He fathers-forth whose beauty is past change:",
+     "Praise him."
+    ]
+   ],
+   "words": 73
+  },
+  {
+   "slug": "hope-feathers",
+   "title": "Hope Is the Thing with Feathers",
+   "poet": "Emily Dickinson",
+   "life": "1830–1886",
+   "year": 1891,
+   "source": "Poems: Second Series (1891)",
+   "note": "Dickinson wrote nearly 1,800 poems, but fewer than a dozen were published while she was alive. This one was printed five years after her death.",
+   "stanzas": [
+    [
+     "Hope is the thing with feathers",
+     "That perches in the soul,",
+     "And sings the tune without the words,",
+     "And never stops at all,"
+    ],
+    [
+     "And sweetest in the gale is heard;",
+     "And sore must be the storm",
+     "That could abash the little bird",
+     "That kept so many warm."
+    ],
+    [
+     "I’ve heard it in the chillest land,",
+     "And on the strangest sea;",
+     "Yet, never, in extremity,",
+     "It asked a crumb of me."
+    ]
+   ],
+   "words": 69
+  }
+ ]
+}
