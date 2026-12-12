@@ -343,7 +343,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=7"></script>
+<script src="/assets/session.js?v=8"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js"></script>
 <script>
@@ -364,12 +364,9 @@ function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.
 const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function readDone(a){const s=get('recall:'+a.slug);return !!s&&Object.keys(s).length>=(a.questions||3)}
-/* puzzle minutes per game: recent solves here plus the daily results each game keeps (in ms) */
-function puzzleMins(g){
-  if(!SESSION.learning())return 6;
-  const l=log(),own=l.puzzles.filter(p=>p.game===g).slice(-10).map(p=>p.secs/60);
-  const res=Object.values(get(g+'-results')||{}).map(r=>r.t/6e4).filter(t=>t>.3).slice(-10);
-  const m=median(own.concat(res));return toMin(m?clamp(m,2,30):6)}
+/* puzzle minutes: the player's own active solve times at the level they'll get, else the typical time for that game
+   and level (assets/session.js puzzleMins). Today's puzzle may already have a level of its own; new puzzles use the one picked. */
+const puzzleMins=(g,daily)=>toMin(SESSION.puzzleMins(g,SESSION.puzzleLevel(g,daily)));
 /* topic scores from the reading diary: +1 for each article finished, +2 for a thumbs up, −3 for a thumbs down,
    −1 for each one left before halfway. Higher scores come first among unread articles. Nothing when learning is off. */
 const ratings=()=>SESSION.learning()?get(SESSION.RATINGS)||{}:{};
@@ -396,10 +393,10 @@ function build(mins,list){
   const again=live.filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||(a.date>b.date?1:-1));
   const items=[];let used=0;const room=m=>used+m<=mins+overFor(mins);
   const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
-  const addPuz=(g,daily)=>{const m=puzzleMins(g);items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
+  const addPuz=(g,daily)=>{const m=puzzleMins(g,daily);items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
   /* 1. whatever's left of today's Daily comes first */
   /* today's puzzle leads if it's unsolved, then today's read – each only if it fits the time picked */
-  if(!puzzleSolvedToday(todays)&&room(puzzleMins(todays)))addPuz(todays,true);
+  if(!puzzleSolvedToday(todays)&&room(puzzleMins(todays,true)))addPuz(todays,true);
   if(daily&&!readDone(daily)&&room(artMins(daily,p)))addArt(daily,'today');
   /* 2. then articles and practice puzzles take turns; read-again articles once the unread ones run out */
   let g=todays==='skyline'?'lamplight':'skyline',wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
@@ -470,12 +467,12 @@ function renderData(){
   $('dataLede').textContent=on?'All of this is kept in this browser only. Nothing here is sent to us.':
     'Learning is off: nothing new is recorded, and AntiFeed uses typical times and no topic order.';
   const timed=L.filter(l=>l.est&&(l.kind==='article'?l.end==='finished':l.end==='solved'));
-  const off=timed.map(l=>(l.kind==='article'?l.readSecs+l.qSecs:l.secs)/60-l.est),near=off.filter(x=>Math.abs(x)<=2.5).length;
+  const off=timed.map(l=>(l.kind==='article'?l.readSecs+l.qSecs:l.act||l.secs)/60-l.est),near=off.filter(x=>Math.abs(x)<=2.5).length;
   const facts=[
     [m.wpm,'words a minute'+(m.reads?', from '+(m.reads>1?'your last '+m.reads+' reads':'1 read'):', typical, until you’ve finished an article')],
     [Math.round(m.qMins*10)/10+' min','on the three questions'],
-    ...['skyline','lamplight'].map(g=>{const s=L.filter(l=>l.kind==='puzzle'&&l.game===g&&l.end==='solved').slice(-10).map(l=>l.secs/60);
-      return [s.length?Math.round(median(s))+' min':'–',(g==='skyline'?'Skyline':'Lamplight')+(s.length?' (typical)':', not timed yet')]}),
+    ...['skyline','lamplight'].map(g=>{const n=L.filter(l=>l.kind==='puzzle'&&l.game===g&&l.end==='solved'&&l.act>=20).length,lv=on?SESSION.puzzleLevel(g,false):0;
+      return [toMin(on?SESSION.puzzleMins(g,lv):SESSION.PUZ_DEF[g][0])+' min',(g==='skyline'?'Skyline':'Lamplight')+' on '+['Normal','Hard','Harder'][lv]+(n?', from your '+(n>1?n+' timed solves':'1 timed solve'):', typical, until you’ve solved one')]}),
     [timed.length?Math.round(near/timed.length*100)+'%':'–',timed.length?'of '+timed.length+' timed steps came within the estimate, give or take 2 min':'estimates checked, once you’ve finished a step'],
     [L.filter(l=>l.kind==='session').length,'AntiFeed sessions']];
   $('facts').innerHTML='';for(const [b,t] of facts){const d=document.createElement('div');d.className='fact';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=b;d.querySelector('span').textContent=t;$('facts').appendChild(d)}
@@ -491,7 +488,7 @@ function renderData(){
   /* the latest diary lines, in words */
   const title={};for(const a of list)title[a.slug]=a.title;
   const say=l=>l.kind==='article'?[(l.end==='finished'?'Read ':l.end==='reread'?'Read again ':'Left part-way ('+Math.round(l.depth*100)+'%) '),title[l.slug]||l.slug,' · '+mm(l.readSecs)+' reading'+(l.qSecs?', '+mm(l.qSecs)+' questions':'')+(l.est?' · estimate '+l.est+' min':'')]
-    :l.kind==='puzzle'?[(l.end==='solved'?'Solved ':'Left unsolved ')+(l.daily?'today’s ':'a new ')+(l.game==='skyline'?'city':'street'),'',' · '+mm(l.secs)+(l.est?' · estimate '+l.est+' min':'')]
+    :l.kind==='puzzle'?[(l.end==='solved'?'Solved ':'Left unsolved ')+(l.daily?'today’s ':'a new ')+(l.game==='skyline'?'city':'street'),'',' · '+mm(l.act||l.secs)+(l.est?' · estimate '+l.est+' min':'')]
     :l.kind==='rate'?[l.v>0?'Thumbs up for ':l.v<0?'Thumbs down for ':'Took back a rating for ',title[l.slug]||l.slug,'']
     :['AntiFeed: '+l.mins+' min picked, '+Math.round(l.used)+' used, '+({done:'all done',time:'time ran out',stop:'stopped'}[l.why]||l.why),'',''];
   $('diaryList').innerHTML='';

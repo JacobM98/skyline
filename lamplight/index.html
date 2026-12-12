@@ -315,7 +315,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=7"></script>
+<script src="../assets/session.js?v=8"></script>
 <script>
 {
 // Lamplight core: Light Up (Akari) generator + logic solver. Shared by the page and the Node tests.
@@ -526,7 +526,9 @@ const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possi
 let moves=0;
 let level=0,waiting=-1,mode='daily',P=null,geo=null,st=[],undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,cur=0,tool='lamp',kbd=false,cascadeAt=0;
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
-if(window.SESSION)SESSION.gameState=()=>P?{daily:mode==='daily',moves,secs:total()/1000,hints,level:(P&&P.lv)||0,solved}:null;  /* read by assets/session.js when a puzzle is left */
+/* active play time for AntiFeed's estimates (assets/session.js playClock): idle gaps and hidden time don't count */
+const PC=window.SESSION&&SESSION.playClock?SESSION.playClock(()=>!!runStart):{set(){},tick(){},ms:0};
+if(window.SESSION)SESSION.gameState=()=>P?{daily:mode==='daily',moves,secs:total()/1000,act:PC.ms/1000,hints,level:(P&&P.lv)||0,solved}:null;  /* read by assets/session.js when a puzzle is left */
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function solvedDays(){return load('lamplight-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
@@ -561,8 +563,8 @@ function startPuzzle(m){
     P.lv=waiting>=0?0:want}
   else if(!(nextPractice&&nextPractice.lv===level)&&level&&practiceWorker){waiting=level;P=generate('lamplight-practice-'+Math.random().toString(36).slice(2));P.lv=0;prepPractice()}  /* a Normal street stands in, locked, until it's ready */
   else{P=(nextPractice&&nextPractice.lv===level?nextPractice:null)||genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),level);P.lv=level;prepPractice()}geo=geometry(P.board);
-  st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;hints=0;moves=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
-  if(m==='daily'){const s=load(dKey(P.lv));if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
+  st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
+  if(m==='daily'){const s=load(dKey(P.lv));if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   cur=P.board.findIndex(isStreet);
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'A new street';
   $('modeBtn').textContent=m==='daily'?'New Street':'Tonight’s Street';
@@ -622,7 +624,7 @@ function sync(fresh,origin){
   $('sHints').textContent=hints;$('sMoves').textContent=moves;$('sStreak').textContent=streak();
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!st.some(Boolean);$('hintBtn').disabled=solved;
   $('lvlBtnL').textContent=LV[level];
-  if(mode==='daily'&&waiting<0)save(dKey(P.lv),{v:GEN,st,elapsed:total(),hints,moves,solved,lv:P.lv});
+  if(mode==='daily'&&waiting<0)save(dKey(P.lv),{v:GEN,st,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:P.lv});
   dirty=true}
 function assignLights(){const lamps=Object.keys(lampObjs).map(Number);
   for(const p of pool)if(p.owner>=0&&!lampObjs[p.owner]){p.owner=-1}
@@ -631,7 +633,7 @@ function assignLights(){const lamps=Object.keys(lampObjs).map(Number);
 function paintCell(i){const c=cells[i];const L=c.L,bad=c.T&&A&&A.from[i]>=0&&A.bad[A.from[i]];
   const m=c.mesh.material;m.color.copy(UNLIT).lerp(LIT,L);if(bad)m.color.lerp(BADLIT,0.5*L);m.emissive.copy(EM_LIT).multiplyScalar(L*0.5)}
 function snapshot(){undoStack.push(st.slice());if(undoStack.length>300)undoStack.shift()}
-function startClock(){if(!runStart&&!solved)runStart=performance.now()}
+function startClock(){if(!runStart&&!solved){runStart=performance.now();PC.tick()}}
 function act(i,how){
   if(solved||i<0)return;if(waiting>=0){status('Laying out '+(mode==='daily'?'tonight’s ':'a ')+LV[waiting]+' street…');return}
   if(!isStreet(P.board[i])){const n=P.board[i];status(n>=0?'That building’s number says <strong>'+n+'</strong> lamp'+(n===1?'':'s')+' stand right beside it. Lamps go on the streets.':'That’s a building – lamps go on the streets.');return}
@@ -649,10 +651,10 @@ function act(i,how){
 function checkWin(){
   if(A.dark||A.bad.some(Boolean))return;
   for(const k in A.nums)if(!A.nums[k].done){if(!A.dark)status('Every street is lit – but the <strong>'+P.board[k]+'</strong> at '+where(+k)+' needs '+(A.nums[k].c<P.board[k]?'more':'fewer')+' lamps beside it.');return}
-  elapsed=total();runStart=0;solved=true;
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv};save('lamplight-results',r)}
+  PC.tick();elapsed=total();runStart=0;solved=true;
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv,a:Math.round(PC.ms)};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',moves,hints,level:(P&&P.lv)||0});  /* a step of an AntiFeed session: assets/session.js */
+  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level:(P&&P.lv)||0});  /* a step of an AntiFeed session: assets/session.js */
   /* every window in the district lights up, one after another */
   const ks=Object.keys(buildings);const now=performance.now();ks.forEach((k,j)=>{buildings[k].casAt=reduced?0:now+250+((cellHash(+k,9)%1000)/1000)*1100});cascadeAt=now;
   sync();status('Every street is lit. Well done, lamplighter.');
