@@ -408,39 +408,56 @@ function build(mins,list,bank,poemData){
   const unread=live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1));
   const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
   const again=live.filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||(a.date>b.date?1:-1));
-  /* poems are a breather between steps (Jacob, 12 Dec 2026): picked first so their minutes are kept free, then slotted in */
-  const poems=SESSION.pickPoems(poemData,SESSION.poemsWanted(mins),Date.now()),reserve=poems.reduce((t,x)=>t+x.est,0);
+  /* the light steps – poems and a quick quiz – are picked first so their minutes are kept free, then slotted in
+     between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about
+     articles they've already read, from earlier weeks; none until they've read an older article. */
+  const poems=SESSION.pickPoems(poemData,SESSION.poemsWanted(mins),Date.now()),quiz=SESSION.pickQuiz(live,bank,Date.now());
+  const lights=[...poems];if(quiz)lights.splice(Math.min(1,lights.length),0,quiz);  /* poem, quiz, poem, … */
+  const reserve=lights.reduce((t,x)=>t+x.est,0);
   const items=[];let used=0;const room=m=>used+m+reserve<=mins+overFor(mins);
   const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
   const addPuz=(g,daily)=>{const m=puzzleMins(g,daily);items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
-  /* a quick quiz on articles they've already read, from earlier weeks only (Jacob, 12 Dec 2026): at most one a session,
-     after the first two steps, or as the last thing when nothing else fits. None until they've read an older article. */
-  let quiz=SESSION.pickQuiz(live,bank,Date.now());
-  const addQuiz=()=>{items.push(quiz);used+=quiz.est;quiz=null};
   /* 1. whatever's left of today's Daily comes first */
   /* today's puzzle leads if it's unsolved, then today's read – each only if it fits the time picked */
   if(!puzzleSolvedToday(todays)&&room(puzzleMins(todays,true)))addPuz(todays,true);
   if(daily&&!readDone(daily)&&room(artMins(daily,p)))addArt(daily,'today');
-  /* 2. then articles and practice puzzles take turns; read-again articles once the unread ones run out */
+  /* 2. then unread articles and new puzzles take turns. Readers aren't sent back to articles they've read (Jacob,
+     12 Dec 2026): once the unread ones run out, puzzles fill the rest, and an old article only comes back if nothing
+     else fits the time left. */
   let g=todays==='skyline'?'lamplight':'skyline',wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
   while(mins-reserve-used>=2&&guard++<40){
-    const pool=unread.length?unread:again,a=pool.find(x=>room(artMins(x,p))),pm=puzzleMins(g);
-    if(quiz&&items.length>=2&&room(quiz.est)){addQuiz();continue}
-    if(wantArt&&a){addArt(a,unread.length?'new':'again');pool.splice(pool.indexOf(a),1)}
+    const a=unread.find(x=>room(artMins(x,p))),pm=puzzleMins(g);
+    if(wantArt&&a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
     else if(room(pm)){addPuz(g,false);g=g==='skyline'?'lamplight':'skyline'}
-    else if(a){addArt(a,unread.length?'new':'again');pool.splice(pool.indexOf(a),1)}
-    else if(quiz&&room(quiz.est)){addQuiz();continue}
+    else if(a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
+    else if(again.find(x=>room(artMins(x,p)))){const b=again.find(x=>room(artMins(x,p)));addArt(b,'again');again.splice(again.indexOf(b),1)}
     else break;
     wantArt=!wantArt}
   /* nothing fits? give the shortest thing there is */
   if(!items.length){const a=[...unread,...again].sort((x,y)=>x.read_mins-y.read_mins)[0];
     if(a&&artMins(a,p)<puzzleMins(g))addArt(a,unread.includes(a)?'new':'again');else addPuz(g,false)}
-  return withPoems(items,poems)}
-/* poems go in the gaps between steps, spread through the list: never first, never last, never two together */
-function withPoems(items,poems){
-  const k=Math.min(poems.length,items.length-1);if(k<1)return items;
-  const gaps=[];for(let j=1;j<=k;j++)gaps.push(Math.round(j*items.length/(k+1)));
-  const out=[];items.forEach((it,i)=>{const g=gaps.indexOf(i);if(g>=0)out.push(poems[g]);out.push(it)});
+  /* a list too short for a gap (one step) can end on the quiz, if there's time for it */
+  if(items.length<2){if(quiz&&used+quiz.est<=mins+overFor(mins))items.push(quiz);return items}
+  return withLights(items,lights)}
+/* light steps (poems, the quick quiz) are breathers between rounds (Jacob, 12 Dec 2026): each goes straight after an
+   article-and-puzzle pair, at least one full round apart, spread through the list. Never first, never last, never two
+   light steps together. When the reader has run out of unread articles, two puzzles make a round instead; a short list
+   without a round takes one in its middle. If there aren't enough
+   places, the quiz is kept and poems are dropped from the end. */
+function withLights(items,lights){
+  const L=items.length,pair=g=>g>=2&&items[g-1].type!==items[g-2].type;
+  const pick=(cands,gap,have)=>{const out=[...have];for(const g of cands)if(out.every(h=>Math.abs(h-g)>=gap))out.push(g);return out.sort((x,y)=>x-y)};
+  let gaps=[];for(let g=2;g<L;g++)if(pair(g))gaps.push(g);
+  gaps=pick(gaps,2,[]);
+  if(gaps.length<lights.length){const any=[];for(let g=2;g<L;g++)any.push(g);gaps=pick(any,2,gaps)}
+  if(gaps.length<lights.length){const rest=[];for(let g=1;g<L;g++)rest.push(g);
+    rest.sort((x,y)=>Math.abs(x-L/2)-Math.abs(y-L/2));gaps=pick(rest,2,gaps)}
+  /* more places than light steps: spread them out */
+  const k=Math.min(lights.length,gaps.length);if(k<1)return items;
+  const keep=[];for(let j=0;j<k;j++)keep.push(gaps[Math.round((j+.5)*gaps.length/k-.5)]);
+  const use=lights.length>k?[...lights.filter(x=>x.type==='quiz'),...lights.filter(x=>x.type!=='quiz')].slice(0,k):lights;
+  const order=lights.filter(x=>use.includes(x));
+  const out=[];items.forEach((it,i)=>{const j=keep.indexOf(i);if(j>=0)out.push(order[j]);out.push(it)});
   return out}
 
 /* ---- views ---- */
