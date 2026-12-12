@@ -315,7 +315,7 @@
     const used=arts.filter(a=>pick.has(a)),order=a=>bank.articles[a.slug].qs.map(q=>q.id);
     const qs=used.flatMap(a=>pick.get(a).sort((p,q)=>order(a).indexOf(p.id)-order(a).indexOf(q.id)).map(q=>q.id));
     const names=used.map(a=>bank.articles[a.slug].topic);
-    const title=names.length>3?names.slice(0,2).join(', ')+' and more':names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1].replace(/^./,c=>c.toLowerCase()):names[0];
+    const title=names.length>3?names.slice(0,3).join(' · ')+' and more':names.join(' · ');  /* topic names as written: some are proper nouns */
     return {type:'quiz',qs,arts:used.map(a=>a.slug),title,cat_slug:used[0].cat_slug,est:Math.max(1,Math.round(qs.length*.4))}}
   /* the quiz page: one question answered (kept with the step, so a refresh carries on), and the quiz finished */
   function quizAnswer(id,ok){const s=quizSeen();s[id]={at:Date.now(),ok:!!ok};put(QZ,s)}
