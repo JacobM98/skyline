@@ -104,7 +104,12 @@
   const path=location.pathname;
   const art=(path.match(/\/articles\/([^/]+)\/?$/)||[])[1]||null;
   const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':null;
-  function myStep(s){if(!s)return -1;return s.items.findIndex(it=>!it.done&&(art?it.type==='article'&&it.slug===art:game?it.type==='puzzle'&&it.game===game:false))}
+  /* a page is a session step only when the reader came to it from the session (the step was opened from the list or a
+     "Next" link) and, for a puzzle, it's the same kind (today's or a new one). A session left running doesn't take over
+     Daily: today's article or puzzle opened from the Daily tab keeps Daily's own "what next" (Jacob, 12 Dec 2026). */
+  const isPractice=()=>new URLSearchParams(location.search).get('mode')==='practice';
+  function mine(it){return it.opened&&(art?it.type==='article'&&it.slug===art:game?it.type==='puzzle'&&it.game===game&&!!it.practice===isPractice():false)}
+  function myStep(s){if(!s)return -1;return s.items.findIndex(it=>!it.done&&mine(it))}
 
   /* active time: counted only while the page is on screen AND the reader has scrolled, tapped or typed recently,
      so a phone left on the table stops counting. Articles split it into reading and the questions. */
@@ -272,7 +277,7 @@
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
-  function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(it=>it.type==='puzzle'&&it.game===game))return;showGameNext(me)}
+  function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(mine))return;showGameNext(me)}
   if(game){const go=mountGameNext;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(art){const go=()=>{mountArticleNext();mountDailyNext();mountJourneyHeader();watchArticle()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
 })();
