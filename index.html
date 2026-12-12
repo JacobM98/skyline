@@ -127,8 +127,9 @@ button:active:not(:disabled){transform:scale(.96)}
 @media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day .ic{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * var(--it,.2) + 3px)}.day::after{top:calc(8px + var(--ic) * var(--ib,.85) - 3px)}.day .k{font-size:11px;letter-spacing:.08em}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.endt{font-size:14px}.shareday{font-size:14px;padding:2px 0 0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* the weekly quiz: a small frosted-coral pill under today's steps, not full width (Jacob, 12 Dec 2026). /quiz/ always opens the newest quiz */
+.quizrow[hidden]{display:none}
 .quizrow{position:relative;z-index:1;display:flex;justify-content:center;margin:16px 0 4px}
-.quizlink{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--coral) 45%,transparent);background:color-mix(in srgb,var(--coral) 16%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:light-dark(#b8320f,#ff9a7e);font-weight:700;font-size:16px;text-decoration:none;transition:background-color .15s}
+.quizlink{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--coral) 45%,transparent);background:color-mix(in srgb,var(--coral) 16%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:light-dark(#b8320f,#ff9a7e);font-weight:700;font-size:16px;text-decoration:none;transition:background-color .15s}
 .quizlink:hover{background:color-mix(in srgb,var(--coral) 26%,transparent)}
 .quizlink .qk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
 @media (max-width:480px){.quizlink{font-size:15px;padding:10px 16px;gap:8px}.quizlink .qk{font-size:11px;letter-spacing:.08em}}
@@ -271,7 +272,9 @@ button:active:not(:disabled){transform:scale(.96)}
     return{key,dayNo,todays,fillRead,idx};
   })();
   </script>
-  <div class="quizrow"><a class="quizlink" id="quizLink" href="/quiz/"><span class="qk">Weekly quiz</span><span>Can you get them all? →</span></a></div>
+  <div class="quizrow" id="quizRow" hidden><a class="quizlink" id="quizLink" href="/quiz/"><span class="qk">Saturday quiz</span><span>Can you get all 15? →</span></a></div>
+  <script>/* the weekly quiz link shows on Saturdays only (Jacob, 12 Dec 2026) */
+  if(new Date().getDay()===6)document.getElementById('quizRow').hidden=false;</script>
   <section class="signup" id="signup" aria-labelledby="signupTitle" hidden>
     <div id="mailForm">
       <h2 id="signupTitle">Get it in your inbox</h2>
