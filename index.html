@@ -176,6 +176,12 @@ button:active:not(:disabled){transform:scale(.96)}
 #af input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #ff5a36}
 #af .ticks{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--soft);padding:2px 4px 0}
 #af .ticks span{width:2ch;text-align:center}
+/* puzzle level for the session, chosen before it starts so the estimates fit (Jacob, 12 Dec 2026) */
+#af .lvrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+#af .lvrow>span{font-size:15px;font-weight:700;color:var(--soft)}
+#af .lvseg{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+#af .lvseg button{font:inherit;font-weight:700;font-size:14px;color:var(--soft);background:none;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:0}
+#af .lvseg button[aria-checked=true]{background:#ff5a36;color:#fff}
 #af .go{display:inline-block;text-decoration:none;font:inherit;font-weight:700;font-size:17px;color:#fff;background:#ff5a36;border:0;border-radius:999px;padding:12px 30px;cursor:pointer;transition:transform .1s}
 #af .go:active{transform:scale(.97)}
 #af .linkb{font:inherit;font-weight:700;font-size:16px;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer}
@@ -300,6 +306,7 @@ button:active:not(:disabled){transform:scale(.96)}
   <label for="mins" class="sr">Minutes you have</label>
   <input type="range" id="mins" min="0" max="6" step="1" value="1" aria-valuetext="10 minutes">
   <div class="ticks" aria-hidden="true"><span>5</span><span>10</span><span>15</span><span>20</span><span>30</span><span>45</span><span>60</span></div>
+  <div class="lvrow" role="radiogroup" aria-labelledby="lvLabel"><span id="lvLabel">Puzzles</span><div class="lvseg" id="lvSeg"><button type="button" role="radio" data-lv="0">Normal</button><button type="button" role="radio" data-lv="1">Hard</button><button type="button" role="radio" data-lv="2">Harder</button></div></div>
 </div>
 <button class="go" id="fill" type="button">Fill it</button>
 <p class="fine" style="font-size:13px">Learns from what you open. Stays on this device · <a href="/antifeed/?data">Your data</a></p>
@@ -550,8 +557,13 @@ const listReady=fetch('/articles/index.json',{cache:'no-cache'}).then(x=>x.ok?x.
 const bankReady=fetch('/quiz/bank.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null);
 let POEMS=null;
 const poemsReady=fetch('/poems/poems.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null).then(d=>POEMS=d);
+/* the puzzle level for this session: it becomes the level both games open at, so the puzzles match their estimates.
+   Starts on the last one picked here, else the player's Skyline level (Normal for someone new) */
+let LV=get('af-level')??get('skyline-level')??0;
+function showLv(){document.querySelectorAll('#lvSeg button').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.lv===LV)))}
+document.querySelectorAll('#lvSeg button').forEach(b=>b.addEventListener('click',()=>{LV=+b.dataset.lv;showLv()}));showLv();
 $('fill').addEventListener('click',async()=>{
-  const mins=MINS[r.value];put('af-last-mins',mins);await listReady;const bank=await bankReady,poemData=await poemsReady;
+  const mins=MINS[r.value];put('af-last-mins',mins);put('af-level',LV);put('skyline-level',LV);put('lamplight-level',LV);track('af-level-'+LV);await listReady;const bank=await bankReady,poemData=await poemsReady;
   const items=build(mins,LIST||[],bank,poemData);put(SESSION.KEY,{v:1,mins,over:overFor(mins),start:Date.now(),items});track('time-fill-'+mins);track('time-fill-'+mins+'-'+partOfDay());render();scrollTo(0,0)});
 $('stop').addEventListener('click',()=>{const s=session();if(s)finish(s,'stop')});
 $('again').addEventListener('click',()=>{try{localStorage.removeItem(SESSION.KEY)}catch(e){}render()});
