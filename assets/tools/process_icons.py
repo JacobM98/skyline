@@ -44,13 +44,15 @@ def frame(ims):
     s = min(SIZE * C / np.sqrt(w * h), MAXDIM * C / max(w, h))
     return (x0, y0, x1, y1), s
 
-def place(im, box, s, size=C):
+def place(im, box, s, size=C, cx=None):
+    """cx: a master x coordinate to centre on, instead of the artwork's middle"""
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
     k = s * size / C
     obj = im.crop(box).resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS)
     out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    out.alpha_composite(obj, ((size - obj.width) // 2, (size - obj.height) // 2))
+    left = (size - obj.width) // 2 if cx is None else round(size / 2 - (cx - x0) * k)
+    out.alpha_composite(obj, (left, (size - obj.height) // 2))
     return out
 
 def to_canvas(pt, box, s, size=1):
@@ -182,4 +184,11 @@ print(json.dumps(geo, indent=1))
 for name in ["quiz", "poem"]:
     if os.path.exists(f"{SRC}/{name}-gemini.webp"):
         im = load(name)
-        save_still(place(im, *frame([im])), "antifeed", name)
+        cx = None
+        if name == "poem":
+            # centre on the inkpot, not the leaning quill (Jacob)
+            A = np.asarray(im).astype(int)
+            pot = (A[..., 3] > 200) & (A[..., 1] > A[..., 2] - 30) & (A[..., 1] > A[..., 0] + 25) & (A[..., 2] > A[..., 0] + 15)
+            xs = np.where(pot)[1]
+            cx = (xs.min() + xs.max() + 1) / 2
+        save_still(place(im, *frame([im]), cx=cx), "antifeed", name)
