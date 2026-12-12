@@ -106,7 +106,7 @@ main{max-width:620px;margin:0 auto;padding:8px 22px 64px}
   </section>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a></footer>
-<script src="/assets/session.js?v=12"></script>
+<script src="/assets/session.js?v=13"></script>
 <script>
 {
 const GOAT="jacobm";
@@ -116,11 +116,13 @@ const COLOURS={nature:['#4e7f3c','#8cc276'],history:['#a86a3a','#e0a878'],philos
   people:['#c9532f','#ff9a78'],science:['#94740c','#e3c05a'],culture:['#b95a78','#f0a6bd']};  /* keep in step with build_articles.py CAT_COLOURS */
 const step=SESSION.quizStep();
 function none(){$('none').hidden=false}
-if(!step)none();
-else Promise.all([fetch('/quiz/bank.json',{cache:'no-cache'}).then(r=>r.json()),fetch('/articles/index.json',{cache:'no-cache'}).then(r=>r.json())]).then(([bank,list])=>{
-  const it=step.it,byQ={};
+Promise.all([fetch('/quiz/bank.json',{cache:'no-cache'}).then(r=>r.json()),fetch('/articles/index.json',{cache:'no-cache'}).then(r=>r.json())]).then(([bank,list])=>{
+  let it=step&&step.it;const byQ={};
   for(const a of list){const b=bank.articles[a.slug];if(b)for(const q of b.qs)byQ[q.id]={q,a,topic:b.topic}}
-  const Q=it.qs.map(id=>byQ[id]).filter(Boolean);if(!Q.length){none();return}
+  let Q=it?it.qs.map(id=>byQ[id]).filter(Boolean):[];
+  /* opened when it isn't a live step of a session (the session has ended or run out of time, or it's an old link or tab):
+     ask a fresh set from the articles they've read instead. "Nothing to ask yet" only when there really is nothing. */
+  if(!Q.length){it=SESSION.pickQuiz(list,bank,Date.now());if(!it){none();return}it.loose=true;Q=it.qs.map(id=>byQ[id]).filter(Boolean);if(!Q.length){none();return}}
   const ans=Object.assign({},it.ans||{});
   const right=()=>Q.filter(x=>ans[x.q.id]===x.q.a).length;
   function progress(cur){$('prog').textContent='';Q.forEach((x,i)=>{const d=document.createElement('i');
@@ -129,6 +131,7 @@ else Promise.all([fetch('/quiz/bank.json',{cache:'no-cache'}).then(r=>r.json()),
     $('ask').hidden=true;$('final').hidden=false;const n=right(),N=Q.length;
     $('total').textContent=n+' / '+N;
     $('line').textContent=n===N?'Every one. Sharp.':n>=N-1?'Nearly all of them.':n>=N/2?'Not bad at all.':'Some of those will stick next time.';
+    if(it.loose){if(!it.done){it.done=true;SESSION.quizDone(n,N)}const a=$('winNext');a.className='btn';a.textContent='Go to AntiFeed';a.href='/antifeed/';a.style.marginTop='18px';a.hidden=false;return}
     if(!it.done)SESSION.quizDone(n,N);else SESSION.showGameNext(step.i)}
   function ask(i){
     if(i>=Q.length){finish();return}

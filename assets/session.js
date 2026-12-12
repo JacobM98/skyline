@@ -29,6 +29,8 @@
   function minsLeft(s){return Math.max(0,s.mins-(Date.now()-s.start)/6e4)}
   /* a list may run a little over the time picked (s.over minutes, set when it's built), so the session only
      ends for time once that's used too (Jacob, 11 Dec 2026: it doesn't need to be exact) */
+  /* Jacob, 12 Dec 2026: it's not a race. A session never ends or stops anyone because the time has gone: if steps take
+     longer than we guessed, the list carries on to the end, and it's our job to guess better. timeUp is only information now. */
   function timeUp(s){return (Date.now()-s.start)/6e4>=s.mins+(s.over||0)}
 
   /* ---- the reading diary ---- */
@@ -141,8 +143,8 @@
   function finishStep(secs){
     const s=session(),i=myStep(s);if(i<0)return false;
     s.items[i].done=true;s.items[i].secs=secs;put(S,s);return true}
-  /* the step after this page's one, or null when the list is done or the time is up */
-  function nextFrom(s,me){if(!s||timeUp(s))return null;
+  /* the step after this page's one, or null when the list is done */
+  function nextFrom(s,me){if(!s)return null;
     const i=s.items.findIndex((it,j)=>j!==me&&!it.done&&!it.skipped);return i<0?null:{i,it:s.items[i]}}
   /* what the next step is called on a button: "Play Lamplight →", "Next read: History →" */
   function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':n.it.type==='quiz'?'Take the quiz →':n.it.type==='poem'?'Read the poem →':'Play '+NAMES[n.it.game]+' →'}
@@ -269,8 +271,8 @@
     const top=document.querySelector('.bar .to-puzzle');if(!top)return;
     top.href='/antifeed/';top.classList.add('af-left');
     const tick=()=>{const t=session(),m=t?Math.ceil(minsLeft(t)):0;
-      top.textContent=!t||m<=0?'Time’s up →':'About '+m+' min left';
-      top.setAttribute('aria-label',(!t||m<=0?'Time’s up':'About '+m+' minutes left')+' – back to your list')};
+      top.textContent=!t?'AntiFeed →':m<=0?'Your list →':'About '+m+' min left';
+      top.setAttribute('aria-label',(!t?'AntiFeed':m<=0?'Your list':'About '+m+' minutes left')+' – back to your list')};
     tick();setInterval(tick,15000)}
 
   /* Strivium Daily, outside a session (Jacob, 11 Dec 2026): the "what next" after an article or a puzzle points to the
