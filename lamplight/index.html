@@ -544,17 +544,24 @@ let nextPractice=null,practiceWorker=null;
 try{const src=document.currentScript.textContent,a=src.indexOf('// Lamplight core'),b=src.indexOf('if(typeof module');
   if(a>=0&&b>a){practiceWorker=new Worker(URL.createObjectURL(new Blob([src.slice(a,b)+'\nonmessage=e=>postMessage({tag:e.data.tag,lv:e.data.lv,P:genLevel(e.data.seed,e.data.lv)});'],{type:'text/javascript'})));
     practiceWorker.onmessage=e=>{const{tag,lv,P:q}=e.data;
-      if(tag==='practice'){if(lv===level){q.lv=lv;nextPractice=q;if(waiting===lv&&mode==='practice')startPuzzle('practice')}return}
+      if(tag==='practice'){if(lv===level){q.lv=lv;nextPractice=q;if(waiting===lv&&mode==='practice')startPuzzle('practice',true)}return}
       q.v=GEN;save(pKey(lv),q);if(waiting===lv&&mode==='daily'){waiting=-1;startPuzzle('daily')}if(lvlOpen)renderLevel()};
     practiceWorker.onerror=()=>{practiceWorker=null}}}catch(e){practiceWorker=null}
 function prepPractice(){nextPractice=null;if(practiceWorker)practiceWorker.postMessage({tag:'practice',lv:level,seed:'lamplight-practice-'+Math.random().toString(36).slice(2)})}
 const asked={};
 function prepDaily(lv){if(lv&&!asked[lv]&&!cachedDaily(lv)&&practiceWorker){asked[lv]=1;practiceWorker.postMessage({tag:'daily',lv,seed:'lamplight-'+key+'-'+LV[lv].toLowerCase()})}}
 const todaySolved=()=>solvedDays().includes(key);
-function startPuzzle(m){
+/* a new street left part-way is kept (lamplight-new), so coming back to it – from an AntiFeed list's "Carry on", or with
+   "New Street" – carries on where you were, like tonight's street does. Only a started, unsolved one from the last 12 hours;
+   asking for a fresh street (a level change) starts a new one. */
+const NEW_KEY='lamplight-new';
+function resumable(){const r=load(NEW_KEY);return r&&r.v===GEN&&r.P&&Array.isArray(r.st)&&r.st.length===N*N&&!r.solved&&(r.moves>0||r.hints>0)&&Date.now()-(r.at||0)<432e5?r:null}
+function startPuzzle(m,fresh){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   mode=m;waiting=-1;
-  if(m==='daily'){
+  const back=m==='practice'&&!fresh?resumable():null;
+  if(back){P=back.P;level=P.lv=back.lv|0}
+  else if(m==='daily'){
     const want=load('lamplight-lv-'+key)??load('lamplight-level')??0;level=want;
     P=cachedDaily(want);
     if(!P&&want&&practiceWorker){prepDaily(want);waiting=want;P=cachedDaily(0)}  /* show Normal's street, locked, until it's ready */
@@ -564,6 +571,7 @@ function startPuzzle(m){
   else if(!(nextPractice&&nextPractice.lv===level)&&level&&practiceWorker){waiting=level;P=generate('lamplight-practice-'+Math.random().toString(36).slice(2));P.lv=0;prepPractice()}  /* a Normal street stands in, locked, until it's ready */
   else{P=(nextPractice&&nextPractice.lv===level?nextPractice:null)||genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),level);P.lv=level;prepPractice()}geo=geometry(P.board);
   st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
+  if(back){st=back.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=back.elapsed||0;PC.set(back.act);hints=back.hints||0;moves=back.moves||0}
   if(m==='daily'){const s=load(dKey(P.lv));if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   cur=P.board.findIndex(isStreet);
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'A new street';
@@ -577,7 +585,7 @@ function startPuzzle(m){
 /* levels: free to switch until tonight's street is lit; each level keeps its own progress */
 function setLevel(lv){
   if(lv===level||(mode==='daily'&&todaySolved()))return;
-  level=lv;save('lamplight-level',lv);if(mode==='daily'){save('lamplight-lv-'+key,lv);startPuzzle('daily');prepPractice()}else{nextPractice=null;startPuzzle('practice')}}
+  level=lv;save('lamplight-level',lv);if(mode==='daily'){save('lamplight-lv-'+key,lv);startPuzzle('daily');prepPractice()}else{nextPractice=null;startPuzzle('practice',true)}}
 let lvlOpen=false;
 function renderLevel(){const r=$('lvlRange'),lock=mode==='daily'&&todaySolved();r.value=level;r.disabled=lock;r.setAttribute('aria-valuetext',LV[level]);
   [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
@@ -625,6 +633,7 @@ function sync(fresh,origin){
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!st.some(Boolean);$('hintBtn').disabled=solved;
   $('lvlBtnL').textContent=LV[level];
   if(mode==='daily'&&waiting<0)save(dKey(P.lv),{v:GEN,st,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:P.lv});
+  if(mode==='practice'&&waiting<0&&(moves>0||hints>0||solved))save(NEW_KEY,{v:GEN,P,st,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:P.lv,at:Date.now()});
   dirty=true}
 function assignLights(){const lamps=Object.keys(lampObjs).map(Number);
   for(const p of pool)if(p.owner>=0&&!lampObjs[p.owner]){p.owner=-1}
