@@ -3,12 +3,12 @@
    This small script is shared by the time page, the articles, Skyline and Lamplight. Everything stays in this browser's
    localStorage – nothing personal is sent anywhere (GoatCounter only gets anonymous, rounded counts):
      af-session  the running session: {v, mins, start, ended, items:[{type:'article'|'puzzle', slug|game, practice, est, done, secs}]}
-     af-log      solved puzzles and how long they took: {articles:{slug:{secs,est,at}}, puzzles:[{game,secs,at}]}
+     af-log      solved puzzles and how long they took: {articles:{slug:{secs,est,at}}, puzzles:[{game,secs,act,at}]}
      af-diary    the reading diary (AntiFeed data plan, 9 Dec 2026): {v, device, lines:[…]}. One line per thing that happened,
                  each with its own id and time, only ever added to – so a future account can sync devices by swapping the
                  lines the other hasn't got. Scores (reading speed, puzzle times, topics) are worked out from it, never stored.
                    article  {slug, cat, words, readSecs, qSecs, depth, end:'finished'|'left'|'reread', est?, sess?}
-                   puzzle   {game, daily, secs, moves, hints, level, end:'solved'|'left', est?, sess?}
+                   puzzle   {game, daily, secs, act, moves, hints, level, end:'solved'|'left', est?, sess?}
                    rate     {slug, cat, v: 1 | -1 | 0}
                    session  {mins, hour, dow, used, why, items:[{type, slug|game, cat, est, secs, state}]}
      af-ratings  thumbs up/down per article: {slug: 1|-1}
@@ -52,6 +52,40 @@
             qMins:qs.length?clamp(median(qs),.5,6):QMINS}}
   /* minutes an article should take this reader: its words at their speed, plus their usual time on the questions */
   function articleMins(a,m){m=m||model();const words=a.words||(a.read_mins||3)*WPM;return words/m.wpm+m.qMins}
+
+  /* ---- puzzle times (Jacob, 12 Dec 2026: AntiFeed should get very good at how long things take) ----
+     The games' own clocks run while the page is on screen, even when nobody's playing, so a board left open on a
+     computer could log half an hour. For estimates we keep a second, active clock: the time between one input and
+     the next counts up to GAP (thinking time), longer gaps and time with the tab hidden or another window in front
+     don't. Each solve stores it as act (seconds) beside the game's secs. */
+  const GAP=90000;
+  function playClock(running){let ms=0,last=0;
+    const tick=()=>{const n=performance.now(),on=running();if(on&&last)ms+=Math.min(n-last,GAP);last=on?n:0};
+    let lastMove=0;
+    ['pointerdown','pointerup','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,tick,{passive:true,capture:true}));
+    addEventListener('pointermove',()=>{const n=performance.now();if(n-lastMove>1000){lastMove=n;tick()}},{passive:true,capture:true});
+    const pause=()=>{last=0};
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('blur',pause);
+    return {set(v){ms=v||0;last=0},tick,get ms(){return ms}}}
+  /* typical minutes before we know this player: Normal, Hard, Harder (a first guess, replaced by their own times) */
+  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,5,7]};
+  /* minutes a puzzle should take this player at a level: their recent active solve times there (the median of the
+     last 10), weighed against the typical time as if it were two extra solves, so one odd day can't swing it.
+     Solves at other levels count too, scaled by how much harder or easier that level usually is. Only solves with
+     an active time count: older ones were timed on the game clock and can include time the board sat open. */
+  function puzzleMins(g,lv){
+    const def=PUZ_DEF[g]||PUZ_DEF.lamplight;lv=Math.min(def.length-1,Math.max(0,lv|0));const d=def[lv];
+    const solves=lines().filter(l=>l.kind==='puzzle'&&l.game===g&&l.end==='solved'&&l.act>=20).slice(-30);
+    let s=solves.filter(l=>(l.level|0)===lv).slice(-10).map(l=>l.act/60);
+    if(s.length<3)s=s.concat(solves.filter(l=>(l.level|0)!==lv).slice(-10).map(l=>l.act/60*d/def[Math.min(def.length-1,l.level|0)])).slice(-10);
+    if(!s.length)return d;
+    const n=s.length;return clamp((n*median(s)+2*d)/(n+2),1,45)}
+  /* the level the player will get: today's own level once begun, otherwise the one they've picked */
+  function puzzleLevel(g,daily){
+    if(daily){const k=new Date(),ymd=k.getFullYear()+'-'+String(k.getMonth()+1).padStart(2,'0')+'-'+String(k.getDate()).padStart(2,'0');
+      const sv=g==='skyline'?get('skyline-day-'+ymd):get('lamplight-lv-'+ymd);
+      if(g==='skyline'&&sv&&sv.lv!=null&&(sv.moves||sv.hints||sv.solved))return sv.lv;if(g==='lamplight'&&sv!=null)return sv}
+    return get(g+'-level')??0}
 
   /* how a step is shown and where it goes – shared with /antifeed/ */
   const NAMES={skyline:'Skyline',lamplight:'Lamplight'};
@@ -120,10 +154,10 @@
     finishStep(secs)}
   /* a puzzle was solved (daily or practice); secs is the game's own play time */
   function puzzleDone(g,secs,o){
-    o=o||{};const l=log();if(secs>0&&learning()){l.puzzles.push({game:g,secs:Math.round(secs),at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
+    o=o||{};const l=log();const act=o.act>0?Math.round(o.act):undefined;if(secs>0&&learning()){l.puzzles.push({game:g,secs:Math.round(secs),act,at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
     const info=stepInfo();
-    if(secs>0)note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved'},info));
-    if(info.est)trackAccuracy(info.est,secs);
+    if(secs>0)note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved'},info));
+    if(info.est)trackAccuracy(info.est,act||secs);
     leftSig='';
     const s=session(),me=myStep(s);if(me<0)return false;finishStep(Math.round(secs));showGameNext(me);return true}
   /* a puzzle left unsolved: the game page is closed, or a new puzzle started, with moves made. Games expose
@@ -134,7 +168,7 @@
     if(!st||st.solved||!(st.moves>0))return;
     /* once per state, however often the page hides – and a saved daily puzzle reopened without a move isn't left again */
     const sig=game+(st.daily?'-d'+new Date().toDateString():'-p')+'-'+st.moves;if(sig===leftSig||sig===get('af-left-last'))return;leftSig=sig;put('af-left-last',sig);
-    note('puzzle',Object.assign({game,daily:!!st.daily,secs:Math.round(st.secs||0),moves:st.moves,hints:st.hints||0,level:st.level||0,end:'left'},stepInfo()));
+    note('puzzle',Object.assign({game,daily:!!st.daily,secs:Math.round(st.secs||0),act:st.act>0?Math.round(st.act):undefined,moves:st.moves,hints:st.hints||0,level:st.level||0,end:'left'},stepInfo()));
     if(!st.daily)track('af-left-puzzle-'+game)}
   /* leaving an article without finishing it this visit: given up part-way, or a re-read */
   function articleLeft(){
@@ -235,7 +269,7 @@
   const practice=new URLSearchParams(location.search).get('mode')==='practice';
 
   window.SESSION={session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
-    note,lines,diary,model,articleMins,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
+    note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
   function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(it=>it.type==='puzzle'&&it.game===game))return;showGameNext(me)}
