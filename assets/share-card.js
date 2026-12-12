@@ -1,7 +1,8 @@
 /* Strivium share card: a square picture (1080\u00d71080) of the day, drawn on a canvas so the result can't be edited
    like text can. Coral contour field, white card: wordmark, the day's number, a tick for the article with one question
    from it, a tick for the puzzle with the move count. Never the board (spoiler). Only the steps done today appear.
-   Used by "Share today's Strivium" on the homepage and by the Skyline and Lamplight finish/stats buttons.
+   Used by "Share today's Strivium" on the homepage, the Skyline and Lamplight finish/stats buttons, and the weekly quiz's
+   "Share your score" (its own layout, drawQuizCard).
    The card is drawn ahead of time (prepare) so the share sheet opens straight from the tap \u2013
    iPhones refuse to open it if the tap is followed by a slow wait. */
 {
@@ -35,6 +36,7 @@ function cardWrap(ctx,text,w,max){
   if(lines.length>max){lines.length=max;let l=lines[max-1];while(l&&ctx.measureText(l+'\u2026\u201d').width>w)l=l.replace(/\s*\S+$/,'');lines[max-1]=l+'\u2026\u201d'}
   return lines}
 async function drawCard(s){
+  if(s.kind==='quiz')return drawQuizCard(s);
   try{await Promise.all(['800 120px "Big Shoulders Display"','700 34px Figtree','500 32px Figtree','italic 500 38px Figtree'].map(f=>document.fonts.load(f)))}catch(e){}
   const cv=document.createElement('canvas');cv.width=cv.height=1080;const ctx=cv.getContext('2d');
   const CORAL='#ff5a36',INK='#221a20',SOFT='#5d4b55',RULE='#f1e6d6';
@@ -68,17 +70,50 @@ async function drawCard(s){
   blocks.forEach((b,i)=>{if(i){rule(by-gap/2-1)}b.draw(by);by+=b.h+gap});
   ctx.fillStyle='#fff';ctx.font='700 38px Figtree,sans-serif';ctx.textAlign='center';ctx.fillText('strivium.app',540,1018);ctx.textAlign='left';
   return new Promise(r=>cv.toBlob(r,'image/png'))}
+/* the weekly quiz's card: same coral field and white card; the score, then one row per round with a dot per question
+   (coral = right, pale = wrong). No questions or answers on it, so it can't spoil the quiz. s = {kind:'quiz', no, n, of, rounds:[{t, r:[bool]}]} */
+async function drawQuizCard(s){
+  try{await Promise.all(['800 220px "Big Shoulders Display"','700 34px Figtree','500 32px Figtree'].map(f=>document.fonts.load(f)))}catch(e){}
+  const cv=document.createElement('canvas');cv.width=cv.height=1080;const ctx=cv.getContext('2d');
+  const CORAL='#ff5a36',INK='#221a20',SOFT='#5d4b55',RULE='#f1e6d6',PALE='#f3e7df';
+  ctx.fillStyle=CORAL;ctx.fillRect(0,0,1080,1080);cardContours(ctx,900+s.no);
+  const X=72,Y=72,CW=936,CH=858,pad=76,L=X+pad,Rr=X+CW-pad,TW=Rr-L;
+  ctx.save();ctx.shadowColor='rgba(120,30,10,.22)';ctx.shadowBlur=50;ctx.shadowOffsetY=18;ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(X,Y,CW,CH,40):ctx.rect(X,Y,CW,CH);ctx.fill();ctx.restore();
+  const wmH=92,sc=wmH/2340,top=Y+70;
+  ctx.save();ctx.translate(L+60*sc,top+2280*sc);ctx.scale(sc,sc);ctx.fillStyle=INK;ctx.fill(new Path2D(CARD_WM));ctx.fillStyle=CORAL;ctx.fill(new Path2D(CARD_DOTS));ctx.restore();
+  ctx.fillStyle=CORAL;ctx.font='800 44px "Big Shoulders Display",Impact,sans-serif';ctx.textAlign='right';
+  ctx.fillText('Quiz No. '+s.no,Rr,top+wmH-8);ctx.textAlign='left';
+  let y=top+wmH+48;ctx.fillStyle=RULE;ctx.fillRect(L,y,TW,2);
+  /* the score, big, with a line beside it */
+  const R=s.rounds||[],rowH=58,rowsH=R.length*rowH,scoreH=190,gap=44,room=Y+CH-pad-(y+2),y0=y+2+Math.max(30,(room-scoreH-gap-rowsH)/2);
+  ctx.font='800 220px "Big Shoulders Display",Impact,sans-serif';const big=String(s.n),bw=ctx.measureText(big).width;
+  ctx.fillStyle=CORAL;ctx.fillText(big,L-6,y0+176);
+  ctx.fillStyle=INK;ctx.font='800 92px "Big Shoulders Display",Impact,sans-serif';ctx.fillText('/ '+s.of,L+bw+10,y0+176);
+  const ow=ctx.measureText('/ '+s.of).width;
+  ctx.fillStyle=SOFT;ctx.font='500 32px Figtree,sans-serif';
+  const line=s.n===s.of?'A perfect week.':s.n>=s.of*.8?'Sharp work.':s.n>=s.of*.5?'A solid week.':'Not bad for a guess.';
+  ctx.fillText('The weekly quiz',L+bw+ow+40,y0+120);ctx.fillStyle=INK;ctx.font='700 34px Figtree,sans-serif';ctx.fillText(line,L+bw+ow+40,y0+168);
+  /* one row per round: name, then a dot per question */
+  let ry=y0+scoreH+gap;const dotsX=Rr-Math.max(...R.map(r=>r.r.length),1)*56+18;
+  R.forEach(r=>{ctx.fillStyle=INK;ctx.font='700 32px Figtree,sans-serif';ctx.textBaseline='middle';
+    let t=r.t;while(ctx.measureText(t).width>dotsX-L-24&&t.length>3)t=t.slice(0,-2)+'…';ctx.fillText(t,L,ry+rowH/2);
+    r.r.forEach((ok,i)=>{const cx=dotsX+i*56+19,cy=ry+rowH/2;ctx.beginPath();ctx.arc(cx,cy,19,0,Math.PI*2);ctx.fillStyle=ok?CORAL:PALE;ctx.fill();
+      if(ok){ctx.strokeStyle='#fff';ctx.lineWidth=4.5;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(cx-9,cy+.5);ctx.lineTo(cx-3,cy+6.5);ctx.lineTo(cx+9.5,cy-6);ctx.stroke()}});
+    ctx.textBaseline='alphabetic';ry+=rowH});
+  ctx.fillStyle='#fff';ctx.font='700 38px Figtree,sans-serif';ctx.textAlign='center';ctx.fillText('strivium.app/quiz',540,1018);ctx.textAlign='left';
+  return new Promise(r=>cv.toBlob(r,'image/png'))}
 let cardSig='',cardBlob=null,cardJob=null;
 /* s = {no, read, q, solved, game, moves, lv}. Draws ahead of time and caches by content, so a tap can share at once. */
 function prepare(s){
-  if(!s||(!s.read&&!s.solved))return null;
+  if(!s||(s.kind!=='quiz'&&!s.read&&!s.solved))return null;
   const sig=JSON.stringify(s);if(sig===cardSig&&cardJob)return cardJob;
   cardSig=sig;cardBlob=null;cardJob=drawCard(s).then(b=>{if(cardSig===sig)cardBlob=b;return b}).catch(()=>null);return cardJob}
 /* opts: {state, caption, text (fallback words), btn, label} */
 async function share(o){
   const btn=o.btn,flash=t=>{if(!btn)return;btn.textContent=t;setTimeout(()=>{btn.textContent=o.label},2400)};
   prepare(o.state);
-  const file=cardBlob&&new File([cardBlob],'strivium-'+o.state.no+'.png',{type:'image/png'});
+  const file=cardBlob&&new File([cardBlob],'strivium-'+(o.state.kind==='quiz'?'quiz-':'')+o.state.no+'.png',{type:'image/png'});
   /* phones: the share sheet, with the picture and the link */
   if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){
     try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:o.caption});return}
@@ -87,7 +122,7 @@ async function share(o){
   /* computers: copy the picture to paste into a chat; if that isn't allowed, download it */
   const job=cardJob||prepare(o.state);
   try{if(!window.ClipboardItem||!job)throw 0;await navigator.clipboard.write([new ClipboardItem({'image/png':job.then(b=>{if(!b)throw 0;return b})})]);flash('Picture copied \u2013 paste it anywhere');return}catch(e){}
-  try{const b=await job;if(!b)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='strivium-'+o.state.no+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);flash('Picture saved');return}catch(e){}
+  try{const b=await job;if(!b)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='strivium-'+(o.state.kind==='quiz'?'quiz-':'')+o.state.no+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);flash('Picture saved');return}catch(e){}
   try{await navigator.clipboard.writeText(o.text);flash('Copied \u2013 paste it anywhere')}catch(e){flash('Couldn\u2019t share')}}
 /* what today's card shows, from what this browser has stored. art = today's entry in articles/index.json (or null) */
 function today(o){

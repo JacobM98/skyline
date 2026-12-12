@@ -149,6 +149,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,60px);lin
   </section>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
+<script src="/assets/share-card.js?v=2"></script>
 <script>
 const GOAT="jacobm", WEEK="1", KEY="quiz:"+WEEK, ANSWERS=[1, 2, 2, 3, 1, 0, 2, 0, 2, 1, 1, 2, 3, 0, 0];
 if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}
@@ -173,11 +174,15 @@ function tally(fresh){
   document.getElementById('line').textContent=n===N?'A perfect week.':n>=12?'Sharp work.':n>=8?'A solid week.':n>=4?'Not bad for a guess.':'There’s always next week.';
   document.getElementById('done').hidden=false;
   if(fresh)track('quiz-'+WEEK+'-'+n);
-  const share=document.getElementById('share'),msg='I got '+n+'/'+N+' on Strivium’s weekly quiz No. 1. Can you beat it?',url='https://strivium.app/quiz/1/?utm_source=share';
-  share.onclick=async()=>{
-    if(navigator.share){try{await navigator.share({text:msg,url});track('quiz-share')}catch(e){}return}
-    try{await navigator.clipboard.writeText(msg+' '+url);document.getElementById('copied').textContent='Copied. Paste it wherever you like.';track('quiz-share')}catch(e){}
-  };
+  /* the score card picture, drawn ahead so the share sheet opens straight from the tap (assets/share-card.js) */
+  const rounds=[...document.querySelectorAll('.round')].map(sec=>({t:sec.querySelector('h2').textContent,r:[...sec.querySelectorAll('.q')].map(q=>{const i=qs.indexOf(q);return saved[i]===ANSWERS[i]})}));
+  const state={kind:'quiz',no:+WEEK,n,of:N,rounds},url='https://strivium.app/quiz/'+WEEK+'/?utm_source=share',msg='I got '+n+'/'+N+' on Strivium’s weekly quiz No. '+WEEK+'. Can you beat it?';
+  if(window.StriviumCard)StriviumCard.prepare(state);
+  const share=document.getElementById('share');
+  share.onclick=()=>{track('quiz-share');
+    if(window.StriviumCard){StriviumCard.share({state,caption:msg+' '+url,text:msg+' '+url,btn:share,label:'Share your score'});return}
+    if(navigator.share){navigator.share({text:msg,url}).catch(()=>{});return}
+    navigator.clipboard&&navigator.clipboard.writeText(msg+' '+url).then(()=>{document.getElementById('copied').textContent='Copied. Paste it wherever you like.'}).catch(()=>{})};
 }
 qs.forEach((q,qi)=>{
   q.querySelectorAll('.opt').forEach((o,i)=>o.addEventListener('click',()=>{if(!(qi in saved)){mark(qi,i,true);tally(true)}}));
