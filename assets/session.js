@@ -153,7 +153,7 @@
   function stepLede(it){
     if(it.type==='article')return it.title;
     if(it.type==='quiz')return it.qs.length+' questions on things you’ve read: '+it.title+'.';
-    if(it.type==='poem')return 'A short breather: '+it.title+', by '+it.poet+'.';
+    if(it.type==='poem')return it.title+', by '+it.poet;  /* just the title and poet (Jacob, 12 Dec 2026) */
     if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
     return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
   function goHref(n){return n?stepHref(n.it):'/antifeed/'}
@@ -218,7 +218,7 @@
     const n=nextFrom(s,me),h=box.querySelector('h2'),p=box.querySelector('.lede'),a=box.querySelector('a.btn');
     /* the box becomes whatever's next: its icon, its name, its button */
     if(h)h.textContent=n?stepName(n.it):'That’s your list';
-    if(p){p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&n.it.type==='article')p.style.fontWeight='700'}
+    if(p){p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.style.fontWeight='700'}
     if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';img.width=img.height=120;
       img.style.cssText='display:block;width:120px;height:120px;margin:-6px auto 6px';box.prepend(img)}
     if(a){a.href=goHref(n);a.textContent=n&&n.it.type==='article'?'Read →':goLabel(n);a.addEventListener('click',()=>leave(me,nextFrom(session(),me),onScreen()))}}
@@ -234,9 +234,26 @@
       '.afnext .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}'+
       '.afnext .t{font-weight:700;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
       '.afnext .g{font-weight:700;color:light-dark(#d93d1b,#ff7a5c)}'+
-      'body.af-on #winRead{display:none!important}';  /* one way on from the finish card, not two */
+      'body.af-on #winRead{display:none!important}'+
+      /* the full-size box on poem and quiz pages, matching the article's "Up next" box */
+      '.afnext.big{display:block;text-align:center;max-width:none;margin:40px 0 0;padding:26px 24px 22px;background:var(--panel)}'+
+      '.afnext.big img{display:block;width:120px;height:120px;margin:-6px auto 6px}'+
+      '.afnext.big .h{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1;text-transform:uppercase;letter-spacing:.01em;margin:0 0 6px}'+
+      '.afnext.big .p{display:block;color:var(--soft);font-size:15px;margin:0 0 20px}.afnext.big .p.strong{font-weight:700}'+
+      '.afnext.big .b{display:inline-block;background:var(--coral,#ff5a36);color:#fff;font-weight:700;font-size:17px;padding:13px 26px;border-radius:999px}'+
+      '@media (max-width:520px){.afnext.big{padding:22px 16px 18px;margin-left:-6px;margin-right:-6px}}';  /* one way on from the finish card, not two */
       document.head.appendChild(st)}
     document.body.classList.add('af-on');el.textContent='';
+    /* on a page of its own (a poem, a quick quiz) "Up next" is the same box as at the end of an article: icon centred
+       above, what it is, then the button. Only a puzzle's finish card, a smaller box, keeps the compact card with the
+       icon on the left (Jacob, 12 Dec 2026). */
+    if(!game){el.classList.add('big');
+      if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';img.width=img.height=120;el.appendChild(img)}
+      const h=document.createElement('span'),p=document.createElement('span'),b=document.createElement('span');h.className='h';p.className='p';b.className='b';
+      h.textContent=n?stepName(n.it):'That’s your list';
+      p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.classList.add('strong');
+      b.textContent=n&&n.it.type==='article'?'Read →':goLabel(n);
+      el.append(h,p,b);el.onclick=()=>leave(me,nextFrom(session(),me),0);return}
     if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';el.appendChild(img)}
     const k=document.createElement('span'),t=document.createElement('span'),g=document.createElement('span');k.className='k';t.className='t';g.className='g';
     k.textContent=n?'Up next · '+stepName(n.it):'Your list is done';
