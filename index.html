@@ -353,7 +353,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=11"></script>
+<script src="/assets/session.js?v=13"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js"></script>
 <script>
@@ -445,10 +445,12 @@ function render(){
     if(last&&last.ended&&Date.now()-last.ended<15*6e4&&(!last.shown||reload||endHere)){finish(last,last.why);return}
     $('run').hidden=true;$('end').hidden=true;$('pick').hidden=false;return}
   const left=SESSION.minsLeft(s),next=s.items.findIndex(it=>!it.done&&!it.skipped);
-  if(next<0||SESSION.timeUp(s)){finish(s,next<0?'done':'time');return}
+  if(next<0){finish(s,'done');return}   /* only when the list is done (or they stop it): never because the time has gone */
   $('pick').hidden=true;$('end').hidden=true;$('run').hidden=false;
   $('runKick').textContent='Your '+s.mins+' minutes';
-  $('runLeft').textContent=left<=0?'Running a little over':left<1.5?'About a minute left':'About '+Math.round(left)+' min left';
+  /* past the time picked, say what's left to do rather than that time is up: it's not a race (Jacob, 12 Dec 2026) */
+  const toGo=s.items.filter(it=>!it.done&&!it.skipped).length;
+  $('runLeft').textContent=left<=0?(toGo>1?toGo+' steps to go':'One step to go'):left<1.5?'About a minute left':'About '+Math.round(left)+' min left';
   const ol=$('steps');ol.textContent='';
   s.items.forEach((it,i)=>{
     const li=document.createElement('li');li.className='step'+(it.done?' done':'')+(it.skipped?' skipped':'')+(i===next?' now':'');
