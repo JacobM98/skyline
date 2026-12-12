@@ -468,20 +468,25 @@ function solvedDays(){return load('skyline-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
 function puzzleDays(){return [...new Set(solvedDays().concat(load('lamplight-solved')||[]))]}
 function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+/* a new city left part-way is kept (skyline-new), so coming back to it – from an AntiFeed list's "Carry on", or with
+   "New City" – carries on where you were, like today's city does. Only a started, unsolved one from the last 12 hours. */
+const NEW_KEY='skyline-new';let seedNow='';
+function resumable(){const r=load(NEW_KEY);return r&&r.seed&&Array.isArray(r.grid)&&r.grid.length===N*N&&!r.solved&&(r.moves>0||r.hints>0)&&Date.now()-(r.at||0)<432e5?r:null}
 function startPuzzle(m){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
-  const seed=m==='daily'?'skyline-'+key:'practice-'+Math.random().toString(36).slice(2);
+  const back=m==='practice'?resumable():null;
+  const seed=m==='daily'?'skyline-'+key:back?back.seed:'practice-'+Math.random().toString(36).slice(2);seedNow=seed;
   mode=m;P=generate(seed,10);
   /* difficulty: easier levels build some of the answer's towers for you, the same ones for everyone that day */
   P.base=Object.assign({},P.givens);P.order=shuffle([...Array(N*N).keys()].filter(k=>P.base[k]==null),mulberry(hashStr(seed+'-reveal')));
-  const saved=m==='daily'?load('skyline-day-'+key):null;
+  const saved=m==='daily'?load('skyline-day-'+key):back;
   /* a day's own level counts once play has begun; otherwise the player's chosen level, else Normal */
   const begun=saved&&(saved.solved||saved.moves||saved.hints||(saved.notes||[]).some(Boolean));
   level=begun&&saved.lv!=null?saved.lv:(load('skyline-level')??0);P.givens=giftsFor(level);
   grid=new Array(N*N).fill(0);notes=new Array(N*N).fill(0);for(const k in P.givens)grid[+k]=P.givens[k];
   undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;sel=12;$('win').classList.remove('on');
   for(let i=0;i<N*N;i++)setTower(i,0);
-  if(m==='daily'&&begun){const s=saved;if(Array.isArray(s.grid)&&s.grid.length===N*N){grid=s.grid;notes=s.notes||notes;elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
+  if(begun){const s=saved;if(Array.isArray(s.grid)&&s.grid.length===N*N){grid=s.grid;notes=s.notes||notes;elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'A new city';
   $('modeBtn').textContent=m==='daily'?'New City':'Today’s City';
   buildClues();
@@ -530,6 +535,7 @@ function sync(fresh){
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]);$('hintBtn').disabled=solved;
   $('lvlBtnL').textContent=LV[level];
   if(mode==='daily'){save('skyline-day-'+key,{grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level});}
+  else if(moves>0||hints>0||solved)save(NEW_KEY,{seed:seedNow,grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level,at:Date.now()});
   return cl;
 }
 function snapshot(){undoStack.push({grid:grid.slice(),notes:notes.slice()});if(undoStack.length>200)undoStack.shift()}
