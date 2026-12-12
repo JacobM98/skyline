@@ -141,8 +141,8 @@
     const i=s.items.findIndex((it,j)=>j!==me&&!it.done&&!it.skipped);return i<0?null:{i,it:s.items[i]}}
   /* what the next step is called on a button: "Play Lamplight →", "Next read: History →" */
   function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':n.it.type==='quiz'?'Take the quiz →':'Play '+NAMES[n.it.game]+' →'}
-  /* a quiz step wears the icon of the first article its questions come from */
-  function stepIcon(it){return it.type==='article'||it.type==='quiz'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
+  /* quizzes (and poems) have their own AntiFeed icons, in /assets/icons/antifeed/ */
+  function stepIcon(it){return it.type==='quiz'?'/assets/icons/antifeed/quiz-256.webp':it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
   /* what a step is called in a heading: the article's topic, "Quick quiz", or the game */
   function stepName(it){return it.type==='article'?it.cat:it.type==='quiz'?'Quick quiz':NAMES[it.game]}
   function stepLede(it){
