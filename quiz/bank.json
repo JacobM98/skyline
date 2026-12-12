@@ -1,0 +1,468 @@
+{
+ "_about": "Quiz questions for each article: fun general-knowledge questions anyone can have a go at. The weekly quiz (quiz/N/) is written from the week's banks. AntiFeed's quick quizzes use only articles the reader has read, and only from earlier weeks, so the Saturday quiz stays unseen. a = index of the right option; ids never change once used.",
+ "articles": {
+  "crows-plan-ahead": {
+   "topic": "Crows",
+   "week": 0,
+   "qs": [
+    {
+     "id": "crows-plan-ahead-1",
+     "q": "New Caledonian crows are famous tool-makers. New Caledonia is in which ocean?",
+     "opts": [
+      "The Indian Ocean",
+      "The Atlantic Ocean",
+      "The Pacific Ocean",
+      "The Southern Ocean"
+     ],
+     "a": 2
+    },
+    {
+     "id": "crows-plan-ahead-2",
+     "q": "In 2002 a crow called Betty amazed scientists by bending a piece of wire into what?",
+     "opts": [
+      "A hook",
+      "A ring",
+      "A spoon",
+      "A spring"
+     ],
+     "a": 0
+    },
+    {
+     "id": "crows-plan-ahead-3",
+     "q": "What’s the collective noun for a group of crows?",
+     "opts": [
+      "A parliament",
+      "A murder",
+      "A charm",
+      "A murmuration"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  "halleys-comet-1066": {
+   "topic": "Halley’s comet",
+   "week": 0,
+   "qs": [
+    {
+     "id": "halleys-comet-1066-1",
+     "q": "Halley’s comet appears on which famous medieval embroidery?",
+     "opts": [
+      "The Apocalypse Tapestry",
+      "The Unicorn Tapestries",
+      "The Devonshire Hunting Tapestries",
+      "The Bayeux Tapestry"
+     ],
+     "a": 3
+    },
+    {
+     "id": "halleys-comet-1066-2",
+     "q": "Roughly how often does Halley’s comet come back?",
+     "opts": [
+      "Every 25 years",
+      "Every 76 years",
+      "Every 120 years",
+      "Every 200 years"
+     ],
+     "a": 1
+    },
+    {
+     "id": "halleys-comet-1066-3",
+     "q": "Which English king, crowned in January 1066, was killed at the Battle of Hastings?",
+     "opts": [
+      "Harold II",
+      "Edward the Confessor",
+      "Æthelred the Unready",
+      "William I"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  "philosophy-in-conflict-zones": {
+   "topic": "Plato",
+   "week": 0,
+   "qs": [
+    {
+     "id": "philosophy-in-conflict-zones-1",
+     "q": "In Plato’s Republic, a magic ring makes its wearer invisible. Whose ring is it?",
+     "opts": [
+      "Midas",
+      "Polycrates",
+      "Gyges",
+      "Solomon"
+     ],
+     "a": 2
+    },
+    {
+     "id": "philosophy-in-conflict-zones-2",
+     "q": "Plato was the student of which philosopher?",
+     "opts": [
+      "Aristotle",
+      "Socrates",
+      "Pythagoras",
+      "Diogenes"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  "venice-sinking": {
+   "topic": "Venice",
+   "week": 0,
+   "qs": [
+    {
+     "id": "venice-sinking-1",
+     "q": "Venice’s lagoon opens onto which sea?",
+     "opts": [
+      "The Tyrrhenian Sea",
+      "The Ionian Sea",
+      "The Ligurian Sea",
+      "The Adriatic Sea"
+     ],
+     "a": 3
+    },
+    {
+     "id": "venice-sinking-2",
+     "q": "Venice is built across a lagoon on how many small islands?",
+     "opts": [
+      "About 10",
+      "About 50",
+      "More than 100",
+      "More than 1,000"
+     ],
+     "a": 2
+    },
+    {
+     "id": "venice-sinking-3",
+     "q": "Which is the oldest bridge across Venice’s Grand Canal?",
+     "opts": [
+      "The Rialto Bridge",
+      "The Bridge of Sighs",
+      "The Accademia Bridge",
+      "The Ponte Vecchio"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  "ada-lovelace-200": {
+   "topic": "Ada Lovelace",
+   "week": 0,
+   "qs": [
+    {
+     "id": "ada-lovelace-200-1",
+     "q": "Ada Lovelace’s father was which poet?",
+     "opts": [
+      "Percy Bysshe Shelley",
+      "John Keats",
+      "Lord Byron",
+      "William Wordsworth"
+     ],
+     "a": 2
+    },
+    {
+     "id": "ada-lovelace-200-2",
+     "q": "Ada Lovelace wrote what’s often called the first computer program, for whose Analytical Engine?",
+     "opts": [
+      "Alan Turing",
+      "Charles Babbage",
+      "Michael Faraday",
+      "Isambard Kingdom Brunel"
+     ],
+     "a": 1
+    },
+    {
+     "id": "ada-lovelace-200-3",
+     "q": "Ada Lovelace Day, celebrating women in science, is held in which month?",
+     "opts": [
+      "March",
+      "June",
+      "October",
+      "December"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "winter-sunsets": {
+   "topic": "Sunsets",
+   "week": 0,
+   "qs": [
+    {
+     "id": "winter-sunsets-1",
+     "q": "The sky looks blue because air scatters blue light more than red. What’s this called?",
+     "opts": [
+      "The Doppler effect",
+      "Rayleigh scattering",
+      "The Coriolis effect",
+      "The Raman effect"
+     ],
+     "a": 1
+    },
+    {
+     "id": "winter-sunsets-2",
+     "q": "Earth’s axis is tilted by about how many degrees?",
+     "opts": [
+      "5",
+      "12",
+      "23.5",
+      "45"
+     ],
+     "a": 2
+    },
+    {
+     "id": "winter-sunsets-3",
+     "q": "Which gas makes up most of Earth’s atmosphere?",
+     "opts": [
+      "Nitrogen",
+      "Oxygen",
+      "Carbon dioxide",
+      "Argon"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  "francis-bacon-human-presence": {
+   "topic": "Francis Bacon",
+   "week": 0,
+   "qs": [
+    {
+     "id": "francis-bacon-human-presence-1",
+     "q": "Bacon’s screaming popes were based on a portrait of Pope Innocent X by which Spanish painter?",
+     "opts": [
+      "Goya",
+      "El Greco",
+      "Picasso",
+      "Velázquez"
+     ],
+     "a": 3
+    },
+    {
+     "id": "francis-bacon-human-presence-2",
+     "q": "In which city was the painter Francis Bacon born, in 1909?",
+     "opts": [
+      "Dublin",
+      "London",
+      "Edinburgh",
+      "Paris"
+     ],
+     "a": 0
+    },
+    {
+     "id": "francis-bacon-human-presence-3",
+     "q": "The painter Francis Bacon shared his name with an Elizabethan philosopher, credited with the saying “Knowledge is…” what?",
+     "opts": [
+      "Freedom",
+      "Power",
+      "Light",
+      "Wealth"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  "starling-murmurations": {
+   "topic": "Starlings",
+   "week": 1,
+   "qs": [
+    {
+     "id": "starling-murmurations-1",
+     "q": "What’s the name for a huge, swirling flock of starlings?",
+     "opts": [
+      "A parliament",
+      "A murmuration",
+      "A clamour",
+      "A mischief"
+     ],
+     "a": 1
+    },
+    {
+     "id": "starling-murmurations-2",
+     "q": "How many starlings can squeeze into one cubic metre of a winter roost?",
+     "opts": [
+      "About 50",
+      "About 100",
+      "More than 500",
+      "More than 5,000"
+     ],
+     "a": 2
+    },
+    {
+     "id": "starling-murmurations-3",
+     "q": "Which 1992 film used computer “flocking” rules to create its swarms of bats and army of penguins?",
+     "opts": [
+      "Jurassic Park",
+      "The Lion King",
+      "Batman Returns",
+      "Hook"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "medieval-nicknames": {
+   "topic": "Medieval nicknames",
+   "week": 1,
+   "qs": [
+    {
+     "id": "medieval-nicknames-1",
+     "q": "Medieval nicknames described people. What did “Charrecrowe” mean?",
+     "opts": [
+      "Chimney sweep",
+      "Crow catcher",
+      "Cart driver",
+      "Scarecrow"
+     ],
+     "a": 3
+    },
+    {
+     "id": "medieval-nicknames-2",
+     "q": "A medieval man was nicknamed “Boltuprith”. What did it mean?",
+     "opts": [
+      "Always in a hurry",
+      "Bolt upright",
+      "Born under a bridge",
+      "Bald as an egg"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  "boredom-heidegger": {
+   "topic": "Boredom",
+   "week": 1,
+   "qs": [
+    {
+     "id": "boredom-heidegger-1",
+     "q": "Which German philosopher thought deep boredom could reveal “beings as a whole”?",
+     "opts": [
+      "Martin Heidegger",
+      "Friedrich Nietzsche",
+      "Immanuel Kant",
+      "Georg Hegel"
+     ],
+     "a": 0
+    },
+    {
+     "id": "boredom-heidegger-2",
+     "q": "Heidegger’s best-known book, from 1927, is called what?",
+     "opts": [
+      "Being and Nothingness",
+      "Thus Spoke Zarathustra",
+      "Being and Time",
+      "The Myth of Sisyphus"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "valley-end-of-world": {
+   "topic": "Svalbard",
+   "week": 1,
+   "qs": [
+    {
+     "id": "valley-end-of-world-1",
+     "q": "The Arctic islands of Svalbard belong to which country?",
+     "opts": [
+      "Norway",
+      "Denmark",
+      "Iceland",
+      "The Netherlands"
+     ],
+     "a": 0
+    },
+    {
+     "id": "valley-end-of-world-2",
+     "q": "Which Dutch explorer discovered Svalbard in 1596?",
+     "opts": [
+      "Abel Tasman",
+      "Henry Hudson",
+      "Willem Barentsz",
+      "James Cook"
+     ],
+     "a": 2
+    },
+    {
+     "id": "valley-end-of-world-3",
+     "q": "Which bird is now much more common in a remote Svalbard valley than in the 1970s?",
+     "opts": [
+      "Blue-footed booby",
+      "Pink-footed goose",
+      "Red-footed booby",
+      "Yellow-footed gull"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  "louis-le-prince": {
+   "topic": "Louis Le Prince",
+   "week": 1,
+   "qs": [
+    {
+     "id": "louis-le-prince-1",
+     "q": "The world’s earliest known surviving film was shot in 1888 in which English city?",
+     "opts": [
+      "Manchester",
+      "Leeds",
+      "Sheffield",
+      "Bradford"
+     ],
+     "a": 1
+    },
+    {
+     "id": "louis-le-prince-2",
+     "q": "What happened to Louis Le Prince, who shot the earliest known surviving film, in 1890?",
+     "opts": [
+      "He sold his camera to Thomas Edison",
+      "He showed the first film to a paying crowd",
+      "He vanished in France and was never seen again",
+      "He was knighted by Queen Victoria"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "giant-apes-extinction": {
+   "topic": "Giant apes",
+   "week": 1,
+   "qs": [
+    {
+     "id": "giant-apes-extinction-1",
+     "q": "What’s the name of the giant “king of apes” that once roamed southern China?",
+     "opts": [
+      "Megalopithecus",
+      "Titanopithecus",
+      "Colossopithecus",
+      "Gigantopithecus"
+     ],
+     "a": 3
+    },
+    {
+     "id": "giant-apes-extinction-2",
+     "q": "How tall did Gigantopithecus, the giant ape of southern China, stand?",
+     "opts": [
+      "About 3 metres",
+      "About 2 metres",
+      "About 4 metres",
+      "About 5 metres"
+     ],
+     "a": 0
+    },
+    {
+     "id": "giant-apes-extinction-3",
+     "q": "Which living ape is the closest relative of Gigantopithecus?",
+     "opts": [
+      "The orangutan",
+      "The gorilla",
+      "The chimpanzee",
+      "The gibbon"
+     ],
+     "a": 0
+    }
+   ]
+  }
+ }
+}

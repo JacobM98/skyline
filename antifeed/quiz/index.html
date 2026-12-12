@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick quiz – Strivium AntiFeed</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* AntiFeed's quick quiz (Jacob, 12 Dec 2026): a step in an AntiFeed session, up to five questions from /quiz/bank.json on
+   articles the reader has read, from earlier weeks only. One question at a time, so a follow-up can't give away the one before.
+   The questions are picked when the session's list is built (assets/session.js pickQuiz); this page asks them. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);
+  --panel:light-dark(#faf6f2,#1a1c22);--line:light-dark(#ebe2da,#2b2e36);--key:light-dark(#f1e9e1,#262931);
+  --coral:#ff5a36;--coral-ink:light-dark(#d93d1b,#ff7a5c);
+  --right:light-dark(#2f7d4f,#6fcf97);--right-bg:light-dark(#e8f5ed,#17301f);
+  --wrong:light-dark(#b3261e,#ff8a80);--wrong-bg:light-dark(#fdecea,#3a1b1a);--cat:var(--coral-ink);
+  --sans:"Figtree",system-ui,sans-serif;--display:"Big Shoulders Display",Impact,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}
+a{color:inherit}
+.bar{display:flex;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:18px max(5vw,16px)}  /* same spot as the wordmark on articles, Skyline and Lamplight */
+.brand{display:block;line-height:0;color:var(--ink);text-decoration:none}
+.brand .wordmark{display:block;height:38px;width:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar .to-puzzle{font-weight:700;font-size:15px;text-decoration:none;color:var(--coral-ink)}
+.bar .to-puzzle:hover{text-decoration:underline}
+main{max-width:620px;margin:0 auto;padding:8px 22px 64px}
+.kicker{display:block;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-ink);text-align:center;margin-top:18px}
+.prog{display:flex;gap:6px;justify-content:center;margin:12px 0 26px}
+.prog i{width:28px;height:5px;border-radius:3px;background:var(--line)}
+.prog i.r{background:var(--right)}.prog i.w{background:var(--wrong)}.prog i.now{background:var(--coral)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 24px 22px}
+.rhead{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.rhead img{display:block;width:56px;height:56px}
+.cat{display:block;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cat)}
+.rhead h2{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;text-transform:uppercase;margin:3px 0 0;letter-spacing:.01em}
+.qt{font-weight:700;font-size:19px;margin:0 0 14px;line-height:1.35}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover:not([disabled]){border-color:var(--coral)}
+.opt:active:not([disabled]){transform:scale(.99)}
+.opt:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.opt .l{flex:none;width:24px;height:24px;border-radius:50%;background:var(--key);display:grid;place-items:center;font-weight:700;font-size:13px}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--right);background:var(--right-bg)}
+.opt.right .l{background:var(--right);color:#fff}
+.opt.wrong{border-color:var(--wrong);background:var(--wrong-bg)}
+.opt.wrong .l{background:var(--wrong);color:#fff}
+.opt.dim{opacity:.55}
+.verdict{font-size:15px;font-weight:700;margin:12px 2px 0;min-height:22px}
+.verdict.r{color:var(--right)}.verdict.w{color:var(--wrong)}
+.row{text-align:center;margin-top:18px}
+.btn{display:inline-block;background:var(--coral);color:#fff;font:inherit;font-weight:700;font-size:17px;text-decoration:none;padding:13px 26px;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+.btn[hidden]{display:none}
+.final{text-align:center;padding:10px 0 0}
+.final b{display:block;font-family:var(--display);font-weight:800;font-size:72px;line-height:1;margin-top:8px}
+.final .line{font-size:17px;margin:8px 0 0}
+.none{text-align:center;padding-top:30px}
+.none h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,8vw,52px);line-height:1;text-transform:uppercase;margin:10px 0 12px}
+.none p{font-size:17px;max-width:440px;margin:0 auto 20px}
+[hidden]{display:none!important}
+.sitefoot{text-align:center;font-size:13px;color:var(--soft);padding:0 22px 40px}
+.sitefoot a{color:inherit;text-decoration:none}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:520px){.card{padding:20px 16px;margin:0 -6px}.qt{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium – today’s article and puzzle</span></a>
+  <a class="to-puzzle" href="/antifeed/">AntiFeed →</a>
+</header>
+<main>
+  <div id="ask" hidden>
+    <span class="kicker">Quick quiz</span>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <section class="card" id="card">
+      <div class="rhead"><img id="ic" alt="" width="56" height="56"><div><span class="cat" id="cat"></span><h2 id="topic"></h2></div></div>
+      <p class="qt" id="qt"></p>
+      <div class="opts" id="opts"></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </section>
+    <div class="row"><button type="button" class="btn" id="nextQ" hidden>Next question →</button></div>
+  </div>
+  <section class="final" id="final" hidden aria-live="polite">
+    <span class="kicker">Quick quiz</span>
+    <b id="total"></b>
+    <p class="line" id="line"></p>
+    <a id="winNext" href="/antifeed/" hidden></a>
+  </section>
+  <section class="none" id="none" hidden>
+    <span class="kicker">Quick quiz</span>
+    <h1>Nothing to ask yet</h1>
+    <p>Quick quizzes turn up in AntiFeed once you’ve read a few articles. They only ask about things you’ve read.</p>
+    <a class="btn" href="/antifeed/">Go to AntiFeed</a>
+  </section>
+</main>
+<footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a></footer>
+<script src="/assets/session.js?v=11"></script>
+<script>
+{
+const GOAT="jacobm";
+if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}
+const $=id=>document.getElementById(id);
+const COLOURS={nature:['#4e7f3c','#8cc276'],history:['#a86a3a','#e0a878'],philosophy:['#6e5596','#b7a0dc'],places:['#3f73b0','#8fb7e6'],
+  people:['#c9532f','#ff9a78'],science:['#94740c','#e3c05a'],culture:['#b95a78','#f0a6bd']};  /* keep in step with build_articles.py CAT_COLOURS */
+const step=SESSION.quizStep();
+function none(){$('none').hidden=false}
+if(!step)none();
+else Promise.all([fetch('/quiz/bank.json',{cache:'no-cache'}).then(r=>r.json()),fetch('/articles/index.json',{cache:'no-cache'}).then(r=>r.json())]).then(([bank,list])=>{
+  const it=step.it,byQ={};
+  for(const a of list){const b=bank.articles[a.slug];if(b)for(const q of b.qs)byQ[q.id]={q,a,topic:b.topic}}
+  const Q=it.qs.map(id=>byQ[id]).filter(Boolean);if(!Q.length){none();return}
+  const ans=Object.assign({},it.ans||{});
+  const right=()=>Q.filter(x=>ans[x.q.id]===x.q.a).length;
+  function progress(cur){$('prog').textContent='';Q.forEach((x,i)=>{const d=document.createElement('i');
+    if(x.q.id in ans)d.className=ans[x.q.id]===x.q.a?'r':'w';else if(i===cur)d.className='now';$('prog').appendChild(d)})}
+  function finish(){
+    $('ask').hidden=true;$('final').hidden=false;const n=right(),N=Q.length;
+    $('total').textContent=n+' / '+N;
+    $('line').textContent=n===N?'Every one. Sharp.':n>=N-1?'Nearly all of them.':n>=N/2?'Not bad at all.':'Some of those will stick next time.';
+    if(!it.done)SESSION.quizDone(n,N);else SESSION.showGameNext(step.i)}
+  function ask(i){
+    if(i>=Q.length){finish();return}
+    const x=Q[i],c=COLOURS[x.a.cat_slug];
+    $('card').style.setProperty('--cat',c?'light-dark('+c[0]+','+c[1]+')':'var(--coral-ink)');
+    $('ic').src='/assets/icons/categories/'+x.a.cat_slug+'-256.webp';
+    $('cat').textContent='Question '+(i+1)+' of '+Q.length+' · '+x.a.category;$('topic').textContent=x.topic;
+    $('qt').textContent=x.q.q;$('verdict').textContent='';$('verdict').className='verdict';$('nextQ').hidden=true;
+    progress(i);
+    const box=$('opts');box.textContent='';
+    const btns=x.q.opts.map((o,k)=>{const b=document.createElement('button');b.type='button';b.className='opt';
+      b.innerHTML='<span class="l"></span><span></span>';b.firstChild.textContent='ABCD'[k];b.lastChild.textContent=o;box.appendChild(b);return b});
+    const mark=pick=>{btns.forEach((b,k)=>{b.disabled=true;b.classList.add(k===x.q.a?'right':k===pick?'wrong':'dim')});
+      const ok=pick===x.q.a;$('verdict').textContent=ok?'Right.':'Not quite – it’s '+'ABCD'[x.q.a]+'.';$('verdict').className='verdict '+(ok?'r':'w');
+      $('nextQ').textContent=i+1<Q.length?'Next question →':'See your score →';$('nextQ').hidden=false;$('nextQ').onclick=()=>{ask(i+1);scrollTo(0,0)};progress(i);$('nextQ').focus({preventScroll:true})};
+    btns.forEach((b,k)=>b.addEventListener('click',()=>{if(x.q.id in ans)return;ans[x.q.id]=k;SESSION.quizAnswer(x.q.id,k===x.q.a);SESSION.quizSave(ans);mark(k)}));
+    if(x.q.id in ans)mark(ans[x.q.id])}
+  $('ask').hidden=false;
+  /* carry on where they were: the first question not yet answered (or the score, if all are) */
+  const first=Q.findIndex(x=>!(x.q.id in ans));
+  if(it.done||first<0)finish();else ask(first);
+}).catch(none);
+}
+</script>
+</body>
+</html>
