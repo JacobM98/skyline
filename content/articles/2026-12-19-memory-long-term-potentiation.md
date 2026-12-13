@@ -12,6 +12,15 @@ original_url: https://knowablemagazine.org/content/article/mind/2025/memory-form
 original_date: 2025-03-04
 author: Tim Vernimmen
 byline_html: Tim Vernimmen, <em>Knowable Magazine</em>
+photo_src: https://upload.wikimedia.org/wikipedia/commons/f/fc/Cultured_Rat_Hippocampal_Neuron_%2824327909026%29.jpg
+photo_w: 1918
+photo_h: 1219
+photo_alt: A glowing green nerve cell with long branching red and green fibres spreading out on a black background
+photo_caption: A nerve cell from a rat’s hippocampus, grown in a dish and stained to show its branches.
+photo_credit: ZEISS Microscopy
+photo_credit_url: https://commons.wikimedia.org/wiki/File:Cultured_Rat_Hippocampal_Neuron_(24327909026).jpg
+photo_licence: CC BY 2.0
+photo_licence_url: https://creativecommons.org/licenses/by/2.0
 canonical: https://knowablemagazine.org/content/article/mind/2025/memory-formation-long-term-potentiation
 attribution_html: This article originally appeared in <a href="https://knowablemagazine.org/" rel="noopener"><em>Knowable Magazine</em></a>, a nonprofit publication dedicated to making scientific knowledge accessible to all. <a href="https://knowablemagazine.org/newsletter-signup" rel="noopener">Sign up for <em>Knowable Magazine</em>’s newsletter</a>. Shared under a <a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noopener license">CC BY-ND 4.0</a> licence. Read the <a href="https://knowablemagazine.org/content/article/mind/2025/memory-formation-long-term-potentiation" rel="noopener">original article</a>.
 ---
@@ -28,6 +37,12 @@ attribution_html: This article originally appeared in <a href="https://knowablem
 <h2>The origins of memory</h2>
 
 <p>Lømo first discovered LTP while looking for something else. In Oslo, he was studying a brain region called the hippocampus which some evidence suggested was key to storing memories in mammals. Lømo wanted to know if repeated electrical pulses, roughly mimicking neuronal signals, would make hippocampal neurons more sensitive to subsequent stimulation, as previous studies suggested they might. To find out, he delivered timed pulses of electrical current to the neurons in live rabbits. To his surprise, the cells’ responses increased, sometimes for longer than a few minutes. But these long-lasting effects were time-consuming to study, and he had a lot of other work to do.</p>
+<figure class="inline">
+<img alt="Black ink drawing of the curled layers of the hippocampus, with nerve cells and arrows tracing how signals flow between them" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/CajalHippocampus_%28modified%29.png/960px-CajalHippocampus_%28modified%29.png"/>
+<figcaption>
+<span class="caption">The wiring of the rodent hippocampus, drawn by the neuroscientist Santiago Ramón y Cajal in 1911 (arrows added later to show the direction of signals).</span> <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:CajalHippocampus_(modified).png" rel="noopener">Santiago Ramón y Cajal</a>, public domain</span>
+</figcaption>
+</figure>
 
 <p>But then British neuroscientist Tim Bliss arrived in Oslo. During his own PhD studies at McGill University in Canada, he had tried in vain to find a similar phenomenon in the brains of cats. So when he learned of Lømo’s intriguing discovery, he persuaded him to free up one day per week to further explore it.</p>
 

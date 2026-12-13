@@ -12,6 +12,15 @@ original_url: https://knowablemagazine.org/content/article/living-world/2025/wei
 original_date: 2025-04-28
 author: Katarina Zimmer
 byline_html: Katarina Zimmer, <em>Knowable Magazine</em>
+photo_src: https://upload.wikimedia.org/wikipedia/commons/9/9f/Thelenota_ananas_at_Umm_Kararim.JPG
+photo_w: 3760
+photo_h: 2820
+photo_alt: A large orange-brown sea cucumber covered in star-shaped spiky bumps, lying on pale sand on a reef
+photo_caption: A pineapple sea cucumber (Thelenota ananas) on a reef in the Red Sea.
+photo_credit: Alexander Vasenin
+photo_credit_url: https://commons.wikimedia.org/wiki/File:Thelenota_ananas_at_Umm_Kararim.JPG
+photo_licence: CC BY-SA 3.0
+photo_licence_url: https://creativecommons.org/licenses/by-sa/3.0
 canonical: https://knowablemagazine.org/content/article/living-world/2025/weird-wondrous-sea-cucumbers
 attribution_html: This article originally appeared in <a href="https://knowablemagazine.org/" rel="noopener"><em>Knowable Magazine</em></a>, a nonprofit publication dedicated to making scientific knowledge accessible to all. <a href="https://knowablemagazine.org/newsletter-signup" rel="noopener">Sign up for <em>Knowable Magazine</em>’s newsletter</a>. Shared under a <a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noopener license">CC BY-ND 4.0</a> licence. Read the <a href="https://knowablemagazine.org/content/article/living-world/2025/weird-wondrous-sea-cucumbers" rel="noopener">original article</a>.
 ---
@@ -34,6 +43,12 @@ attribution_html: This article originally appeared in <a href="https://knowablem
 <p>Though their larvae can swim, adults are slow-moving, using sticky tube feet to peruse the surfaces they meander over. Some arch their bodies upwards, extending feathery tentacles into the water to capture plankton. Others rhythmically burrow through and ingest seafloor sediment, extracting bacteria and algae and leaving moundlike trails of cleaner excreted material as they go.</p>
 
 <p>With these laborious methods of locomotion, sea cucumbers were long thought to never exceed speeds of about a yard a day. But scientists recently spotted them detaching from the seafloor and moving much faster. For instance, a deep-sea species called the <a href="https://www.youtube.com/watch?v=_5FDzqoaDlo">headless chicken sea monster</a> was observed using winglike veils to swim, “like ethereal aquatic angels,” as noted in <a href="https://www.sciencedirect.com/book/9780323953771/the-world-of-sea-cucumbers"><em>The World of Sea Cucumbers</em></a>, a 2023 book cowritten and coedited by Mercier.</p>
+<figure class="inline">
+<img alt="A translucent pink sea cucumber with a frilled veil, drifting in dark water above the seabed" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Enypniastes_eximia_Puerto_Rico.jpg/960px-Enypniastes_eximia_Puerto_Rico.jpg"/>
+<figcaption>
+<span class="caption">The swimming deep-sea sea cucumber <em>Enypniastes eximia</em>, nicknamed the headless chicken sea monster, filmed off Puerto Rico.</span> <span class="credit"><a href="https://commons.wikimedia.org/wiki/File:Enypniastes_eximia_Puerto_Rico.jpg" rel="noopener">NOAA Okeanos Explorer</a>, public domain</span>
+</figcaption>
+</figure>
 
 <p>And in 2019, Mercier’s lab discovered that the North Atlantic orange-footed sea cucumber and an Indo-Pacific species known as the sandfish can float by taking up water through the mouth and anus, making themselves more buoyant. Detaching from the seafloor, they can <a href="https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/1365-2656.12943">bob along in the current for hundreds of meters</a> and escape crowded conditions or dirty or not-salty-enough waters. “They can essentially move away from a situation that is unfavorable to them,” Mercier says.</p>
 

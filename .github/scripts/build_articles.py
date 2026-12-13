@@ -59,6 +59,12 @@ def inline(text):
     return re.sub(r"\x00(\d+)\x00", put, text)
 
 
+def wikimedia_thumb(src, width):
+    """https://upload.wikimedia.org/wikipedia/commons/a/ab/Name.jpg -> its <width>px thumbnail."""
+    head, name = src.split("?")[0].rsplit("/", 1)
+    return f"{head.replace('/commons/', '/commons/thumb/', 1)}/{name}/{width}px-{name}"
+
+
 def photo_size(path):
     from PIL import Image
     with Image.open(path) as im:
@@ -158,6 +164,11 @@ def render(meta, body, questions, src_items, credit):
         sep = "&" if "?" in src else "?"
         wp = meta.get("photo_size_param", "w")  # the image CDN's width parameter (PDR's uses "width")
         w1, w2 = f"{src}{sep}{wp}=754", f"{src}{sep}{wp}=1508" + ("&q=30" if wp == "w" else "")
+        og_src, d1, d2 = f"{src}{sep}{wp}=1200", 754, 1508
+        if "upload.wikimedia.org/wikipedia/commons/" in src:
+            # Wikimedia Commons: hotlink its standard thumbnail widths
+            w1, w2, og_src = (wikimedia_thumb(src, n) for n in (960, 1920, 1280))
+            d1, d2 = 960, 1920
         dims = (meta.get("photo_w"), meta.get("photo_h"))
         w, h = (754, round(754 * int(dims[1]) / int(dims[0]))) if all(dims) else (None, None)
         size_attr = f' width="{w}" height="{h}"' if w else ""
@@ -168,10 +179,10 @@ def render(meta, body, questions, src_items, credit):
         if meta.get("photo_licence"):
             credit += f', <a href="{html.escape(meta["photo_licence_url"])}" rel="noopener license">{esc("photo_licence")}</a>'
         lead = f"""  <figure class="photo">
-    <img src="{html.escape(w1)}" srcset="{html.escape(w1)} 754w, {html.escape(w2)} 1508w" sizes="(min-width: 860px) 756px, 100vw"{size_attr} alt="{esc('photo_alt')}" fetchpriority="high">
+    <img src="{html.escape(w1)}" srcset="{html.escape(w1)} {d1}w, {html.escape(w2)} {d2}w" sizes="(min-width: 860px) 756px, 100vw"{size_attr} alt="{esc('photo_alt')}" fetchpriority="high">
     <figcaption>{esc('photo_caption')} <span class="credit">{credit}</span></figcaption>
   </figure>"""
-        og = {"og_image": f"{src}{sep}{wp}=1200", "og_w": 1200 if w else "", "og_h": round(1200 * h / w) if w else "",
+        og = {"og_image": og_src, "og_w": 1200 if w else "", "og_h": round(1200 * h / w) if w else "",
               "og_alt": esc("photo_alt"), "twitter_card": "summary_large_image"}
     elif meta.get("photo"):
         # web copies made from assets/source/photos by assets/tools/make_article_photo.py
