@@ -270,11 +270,4 @@ print(json.dumps(geo, indent=1))
 for name in ["quiz", "poem"]:
     if os.path.exists(f"{SRC}/{name}-gemini.webp"):
         im = load(name)
-        cx = None
-        if name == "poem":
-            # centre on the inkpot, not the leaning quill (Jacob)
-            A = np.asarray(im).astype(int)
-            pot = (A[..., 3] > 200) & (A[..., 1] > A[..., 2] - 30) & (A[..., 1] > A[..., 0] + 25) & (A[..., 2] > A[..., 0] + 15)
-            xs = np.where(pot)[1]
-            cx = (xs.min() + xs.max() + 1) / 2
-        save_still(place(im, *frame([im]), cx=cx), "antifeed", name)
+        save_still(place(im, *frame([im])), "antifeed", name)
