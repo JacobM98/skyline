@@ -306,7 +306,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=15"></script>
+<script src="../assets/session.js?v=16"></script>
 <script>
 {
 const N=5;
@@ -475,8 +475,11 @@ function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!se
 const NEW_KEY='skyline-new';let seedNow='';
 /* on page load a finished city comes back too, so a refresh shows the same one (Jacob, 13 Dec 2026); "New City" skips a finished one */
 /* only a real refresh (or back/forward) brings a finished one back: opening the puzzle afresh, e.g. from a new AntiFeed list, gives a new one (Jacob, 13 Dec 2026) */
+/* a finished one comes back on a refresh, or when it belongs to the same AntiFeed step (or to no session, if none is running);
+   a new AntiFeed step gets a new one (Jacob, 13 Dec 2026) */
+const stepTag=()=>window.SESSION&&SESSION.stepTag?SESSION.stepTag():null;
 const reloaded=()=>{const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];return !!n&&(n.type==='reload'||n.type==='back_forward')};
-function resumable(onLoad){const r=load(NEW_KEY);return r&&r.seed&&Array.isArray(r.grid)&&r.grid.length===N*N&&(onLoad&&reloaded()||!r.solved)&&Date.now()-(r.at||0)<432e5?r:null}
+function resumable(onLoad){const r=load(NEW_KEY);return r&&r.seed&&Array.isArray(r.grid)&&r.grid.length===N*N&&(!r.solved||onLoad&&(reloaded()||(r.sess??null)===stepTag()))&&Date.now()-(r.at||0)<432e5?r:null}
 function startPuzzle(m,onLoad){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   const back=m==='practice'?resumable(onLoad):null;
@@ -543,7 +546,7 @@ function sync(fresh){
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]);$('hintBtn').disabled=solved;
   $('lvlBtnL').textContent=LV[level];
   if(mode==='daily'){save('skyline-day-'+key,{grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level});}
-  else save(NEW_KEY,{seed:seedNow,grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level,at:Date.now()});
+  else save(NEW_KEY,{sess:stepTag(),seed:seedNow,grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level,at:Date.now()});
   return cl;
 }
 function snapshot(){undoStack.push({grid:grid.slice(),notes:notes.slice()});if(undoStack.length>200)undoStack.shift()}
