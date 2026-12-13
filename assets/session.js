@@ -265,7 +265,7 @@
     if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';el.appendChild(img)}
     const k=document.createElement('span'),t=document.createElement('span'),g=document.createElement('span');k.className='k';t.className='t';g.className='g';
     k.textContent=n?'Up next · '+stepName(n.it):'Your list is done';
-    t.textContent=n?stepTitle(n.it):'See how your '+s.mins+' minutes went';
+    t.textContent=n?(n.it.type==='poem'&&n.it.poet?n.it.title+', by '+n.it.poet:stepTitle(n.it)):'See how your '+s.mins+' minutes went';  /* a poem names its poet too (Jacob, 13 Dec 2026) */
     g.textContent=n?(n.it.type==='article'?'Read →':n.it.type==='quiz'?'Start →':n.it.type==='poem'?'Read →':'Play →'):'Finish →';
     el.append(k,t,g);if(!n)el.style.gridTemplateColumns='1fr';
     el.onclick=()=>leave(me,nextFrom(session(),me),0)}
