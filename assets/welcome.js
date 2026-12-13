@@ -1,0 +1,149 @@
+/* Welcome: a five-screen introduction for first-time visitors to the homepage (Daily and AntiFeed views) – Jacob, 13 Dec 2026.
+   Shows once per device. Not shown to people who have already used Strivium on this device (any recall, puzzle or AntiFeed data),
+   and never on article or puzzle pages (it's only loaded by index.html). Add ?welcome to the address to see it again.
+   Copy rules: no "calm", "hand-picked" not "curated", and don't advertise "no accounts" or "stays on your device" (accounts are planned). */
+(function(){
+  var KEY='strivium-welcomed';
+  var q=new URLSearchParams(location.search),force=q.has('welcome');
+  var store=null;try{store=localStorage;store.getItem('x')}catch(e){}
+  function get(k){try{return store?store.getItem(k):null}catch(e){return null}}
+  function set(k,v){try{if(store)store.setItem(k,v)}catch(e){}}
+  function usedBefore(){if(!store)return true;
+    for(var i=0;i<store.length;i++){var k=store.key(i)||'';if(/^(recall|skyline-|lamplight-|af-)/.test(k))return true}return false}
+  if(!force){if(!store||get(KEY))return;if(usedBefore()){set(KEY,'1');return}}
+  if(force){q.delete('welcome');var s=q.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash)}
+
+  function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+
+  var css=
+  '.wl{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:12px;background:rgba(34,26,32,.5);font-family:Figtree,system-ui,sans-serif;animation:wlIn .25s ease-out}'+
+  '.wl[hidden]{display:none}'+
+  '@keyframes wlIn{from{opacity:0}to{opacity:1}}'+
+  '.wl-card{position:relative;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:28px;width:min(520px,100%);height:min(640px,calc(100vh - 24px));height:min(640px,calc(100dvh - 24px));display:flex;flex-direction:column;padding:22px 30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden}'+
+  '.wl-top{display:flex;justify-content:flex-end;align-items:center;min-height:28px}'+
+  '.wl-skip{background:none;border:0;padding:4px 0;min-height:0;font:600 15px Figtree,system-ui,sans-serif;color:var(--soft);cursor:pointer}'+
+  '.wl-skip:hover{color:var(--ink)}.wl-card:focus{outline:none}'+
+  '.wl-body{flex:1;display:flex;flex-direction:column;min-height:0}'+
+  '.wl-body.go{animation:wlSlide .28s ease-out}.wl-body.back{animation:wlSlideB .28s ease-out}'+
+  '@keyframes wlSlide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}'+
+  '@keyframes wlSlideB{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}'+
+  '.wl-vis{flex:1;display:grid;place-items:center;padding:16px 0 10px;position:relative;min-height:0}'+
+  '.wl h2{font:800 40px/1.02 "Big Shoulders Display",Impact,sans-serif;letter-spacing:.01em;margin:0 0 12px}'+
+  '.wl p{margin:0 0 10px;font-size:17px;line-height:1.5;color:var(--soft)}'+
+  '.wl-nav{display:flex;align-items:center;gap:12px;margin-top:18px}'+
+  '.wl-dots{display:flex;gap:7px;margin-right:auto}'+
+  '.wl-dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .2s,background-color .2s}'+
+  '.wl-dots i.on{width:22px;background:var(--coral)}'+
+  '.wl-nav button{min-height:48px;border-radius:999px;font:700 17px Figtree,system-ui,sans-serif;cursor:pointer;border:0}'+
+  '.wl-back{background:none;color:var(--soft);padding:0 10px}.wl-back:hover{color:var(--ink)}'+
+  '.wl-next{background:var(--coral);color:#fff;padding:0 26px}'+
+  '.wl button:focus-visible,.wl input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}'+
+  '.wl-rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}'+
+  '.wl-rings svg{width:120%;height:120%;color:var(--coral);opacity:.35}'+
+  '.wl-wm{position:relative;z-index:1;width:min(300px,72vw);height:auto;color:var(--ink)}'+
+  '.wl-tests{display:grid;gap:12px;width:100%}'+
+  '.wl-test{display:flex;align-items:center;gap:16px;padding:18px;border-radius:18px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:19px}'+
+  '.wl-test span{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;font:800 22px "Big Shoulders Display",sans-serif}'+
+  '.wl-icons{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;max-width:350px;margin:0 auto}'+
+  '.wl-icons img{width:80px;height:80px;filter:drop-shadow(0 6px 8px rgba(20,16,30,.14))}'+
+  '.wl-games{display:flex;justify-content:center;gap:10px;margin-top:6px;padding-top:12px;border-top:1px dashed var(--line)}'+
+  '.wl-games img{width:96px;height:96px}'+
+  '.wl-ways{display:grid;gap:12px;width:100%}'+
+  '.wl-way{padding:16px 18px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}'+
+  '.wl-way h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:19px}'+
+  '.wl-way h3 svg{width:24px;height:24px;color:var(--coral)}'+
+  '.wl-way p{font-size:15.5px;margin:0}'+
+  '.wl-chips{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}'+
+  '.wl-chips em{font-style:normal;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}'+
+  '.wl-chips em.on{background:var(--coral);border-color:var(--coral);color:#fff}'+
+  '.wl-inbox{width:100%;max-width:380px;padding:16px 18px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 30px rgba(20,16,30,.08)}'+
+  '.wl-mrow{display:flex;justify-content:space-between;font-size:16px}.wl-mrow span{color:var(--soft);font-size:14px}'+
+  '.wl-msub{font-weight:700;margin:2px 0 12px}'+
+  '.wl-mprev{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}'+
+  '.wl-mprev img{width:52px;height:52px}.wl-mprev small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em}'+
+  '.wl-mail{display:flex;gap:8px;width:100%;margin-top:4px}'+
+  '.wl-mail input{flex:1;min-height:48px;font:16px Figtree,system-ui,sans-serif;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}'+
+  '.wl-mail button{min-height:48px;border-radius:12px;border:0;padding:0 14px;font:700 16px Figtree,system-ui,sans-serif;background:var(--key);color:var(--ink);cursor:pointer}'+
+  '.wl-sent{font-weight:600;color:var(--ink)!important}'+
+  '@media(max-width:600px){'+
+    '.wl{padding:0;background:transparent;place-items:stretch}'+
+    '.wl-card{width:100%;height:100%;border-radius:0;border:0;padding:calc(16px + env(safe-area-inset-top)) 24px calc(22px + env(safe-area-inset-bottom));box-shadow:none}'+
+    '.wl h2{font-size:38px}.wl-icons img{width:72px;height:72px}.wl-icons{max-width:320px}'+
+  '}'+
+  '@media(max-height:640px){.wl h2{font-size:32px}.wl p{font-size:15.5px}.wl-icons img{width:56px;height:56px}.wl-games img{width:64px;height:64px}.wl-test{padding:12px}}'+
+  '@media(prefers-reduced-motion:reduce){.wl,.wl-body.go,.wl-body.back{animation:none}}';
+
+  var sun='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="4.5"/><path d="M12 3v2.5M4.5 13H2.5M21.5 13h-2M6.3 7.3 5 6M17.7 7.3 19 6M3 20h18"/></svg>',
+  glass='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg>';
+  function blob(r,s){var d='';for(var a=0;a<=64;a++){var t=a/64*Math.PI*2,k=r*(1+.08*Math.sin(3*t+s)+.05*Math.cos(5*t-s*1.3));d+=(a?'L':'M')+(k*Math.cos(t)).toFixed(1)+' '+(k*.72*Math.sin(t)).toFixed(1)}return d+'Z'}
+  var rings='<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true">'+[18,30,42,54,66,78,90].map(function(r,i){return '<path d="'+blob(r,i)+'"/>'}).join('')+'</svg>';
+  var wmEl=document.querySelector('.wordmark'),WM='';
+  if(wmEl){var c=wmEl.cloneNode(true);c.setAttribute('class','wl-wm');c.setAttribute('role','img');c.setAttribute('aria-label','Strivium');c.removeAttribute('aria-hidden');WM=c.outerHTML}
+  var cats=['nature','history','philosophy','places','people','science','culture'];
+  var signed=!!get('skyline-mail-signed');
+
+  var S=[
+   {v:'<div class="wl-rings">'+rings+'</div>'+WM,
+    h:'An antidote to endless scrolling.',
+    p:'<p>No feed and no endless choice. Just things that feed your mind, for the moments you’d normally reach for your phone: first thing in the morning, or waiting for the train.</p>'},
+   {v:'<div class="wl-tests"><div class="wl-test"><span>1</span>Will you learn something?</div><div class="wl-test"><span>2</span>Will it make you think?</div></div>',
+    h:'Worth the effort.',
+    p:'<p>Feeds are built to be easy, so the good stuff gets buried. Everything on Strivium passes two tests instead. Some days that means reading something you wouldn’t have picked. That’s often where the best surprises are.</p>'},
+   {v:'<div><div class="wl-icons">'+cats.map(function(c){return '<img src="/assets/icons/categories/'+c+'-256.webp" alt="" width="80" height="80">'}).join('')+'</div><div class="wl-games"><img src="/assets/icons/games/skyline-256.webp" alt="" width="96" height="96"><img src="/assets/icons/games/lamplight-256.webp" alt="" width="96" height="96"></div></div>',
+    h:'Read widely. Think ahead.',
+    p:'<p>Hand-picked articles on nature, history, philosophy, places, people, science and culture. Logic puzzles scored in moves, not speed, so you think before you play.</p>'},
+   {v:'<div class="wl-ways"><div class="wl-way"><h3>'+sun+'Daily</h3><p>One article and one puzzle, every day.</p></div><div class="wl-way"><h3>'+glass+'AntiFeed</h3><p>Tell us how long you’ve got, and we’ll fill it with things worth your time.</p><div class="wl-chips" aria-hidden="true"><em>5 min</em><em class="on">15 min</em><em>30 min</em><em>1 hour</em></div></div></div>',
+    h:'Two ways in.',p:''},
+   {v:'<div class="wl-inbox" aria-hidden="true"><div class="wl-mrow"><b>Strivium</b><span>7:30</span></div><div class="wl-msub">Strivium No. 16</div><div class="wl-mprev"><img src="/assets/icons/categories/nature-256.webp" alt=""><div><small>TODAY’S READ · NATURE</small>One hand-picked article, and today’s puzzle</div></div></div>',
+    h:'Ready?',
+    p:signed?'<p>Start with today’s article, or tell AntiFeed how long you’ve got.</p>'
+     :'<p>Start with today’s article, or tell AntiFeed how long you’ve got. Want it waiting for you each morning? Get it by email at 7:30am.</p>'+
+      '<form class="wl-mail" id="wlForm" method="post" target="_blank" action="https://buttondown.com/api/emails/embed-subscribe/strivium"><label for="wlEmail" class="sr">Your email address</label><input type="email" name="email" id="wlEmail" required autocomplete="email" placeholder="you@example.com"><input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="skyline-site"><button type="submit">Sign up</button></form>',
+    last:1}
+  ];
+
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  var root=document.createElement('div');root.className='wl';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','wlTitle');
+  root.innerHTML='<div class="wl-card" tabindex="-1" id="wlCard"><div class="wl-top"><button type="button" class="wl-skip" id="wlSkip">Skip</button></div><div class="wl-body" id="wlBody"></div><div class="wl-nav"><div class="wl-dots" aria-hidden="true">'+S.map(function(){return '<i></i>'}).join('')+'</div><button type="button" class="wl-back" id="wlBack">Back</button><button type="button" class="wl-next" id="wlNext">Next</button></div></div>';
+  document.body.appendChild(root);
+  var $=function(id){return document.getElementById(id)},n=0,prevOverflow=document.documentElement.style.overflow,lastFocus=document.activeElement;
+  document.documentElement.style.overflow='hidden';
+  var bg=[].slice.call(document.body.children).filter(function(el){return el!==root&&!el.inert&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE'});
+  bg.forEach(function(el){el.inert=true});
+
+  function render(dir){
+    var s=S[n],b=$('wlBody');
+    b.innerHTML='<div class="wl-vis">'+s.v+'</div><h2 id="wlTitle">'+s.h+'</h2>'+s.p;
+    b.className='wl-body'+(dir?' '+dir:'');
+    [].forEach.call(root.querySelectorAll('.wl-dots i'),function(d,i){d.className=i===n?'on':''});
+    $('wlBack').hidden=!n;$('wlSkip').style.visibility=s.last?'hidden':'visible';
+    $('wlNext').textContent=s.last?'Start reading':'Next';
+    var f=$('wlForm');
+    if(f)f.addEventListener('submit',function(){setTimeout(function(){set('skyline-mail-signed','1');track('email-signup');track('welcome-signup');
+      f.outerHTML='<p class="wl-sent">Nearly there: finish in the Buttondown tab that opened, then click the link in the confirmation email.</p>';
+      var hub=$('mailForm'),done=$('mailDone');if(hub&&done){hub.hidden=true;done.hidden=false}},50)});
+    track('welcome-'+(n+1));
+  }
+  function close(how){
+    set(KEY,'1');track('welcome-'+how);
+    bg.forEach(function(el){el.inert=false});
+    document.documentElement.style.overflow=prevOverflow;
+    root.remove();st.remove();
+    removeEventListener('keydown',onKey);
+    if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}
+  }
+  function next(){if(n<S.length-1){n++;render('go')}else close('done')}
+  function back(){if(n>0){n--;render('back')}}
+  function onKey(e){
+    if(e.target&&e.target.tagName==='INPUT')return;
+    if(e.key==='Escape')close('skip-'+(n+1));else if(e.key==='ArrowRight')next();else if(e.key==='ArrowLeft')back()}
+  $('wlNext').onclick=next;$('wlBack').onclick=back;$('wlSkip').onclick=function(){close('skip-'+(n+1))};
+  addEventListener('keydown',onKey);
+  /* swipe between screens on phones */
+  var x0=null,y0=0;
+  root.addEventListener('touchstart',function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+  root.addEventListener('touchend',function(e){if(x0==null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0){if(n<S.length-1)next()}else back()}},{passive:true});
+  render();
+  $('wlCard').focus({preventScroll:true});
+})();
