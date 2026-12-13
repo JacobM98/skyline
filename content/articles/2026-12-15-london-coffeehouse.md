@@ -4,6 +4,7 @@ slug: london-coffeehouse
 date: 2026-12-15
 category: History
 summary: Eighteenth-century London had more coffeehouses than any city but Constantinople. Matthew Green visits the smoky rooms where strangers argued over the news, a king tried and failed to shut them down, and a marble lion ate readers' letters.
+clue: 18th-century London · arguing strangers · a lion that ate letters
 share_question: Why did a king try to shut down London's coffeehouses?
 body_format: html
 source: The Public Domain Review

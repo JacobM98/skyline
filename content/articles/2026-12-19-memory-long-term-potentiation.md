@@ -4,6 +4,7 @@ slug: memory-long-term-potentiation
 date: 2026-12-19
 category: Science
 summary: In 1973 two young scientists showed that a brain connection used often enough gets stronger for hours. Fifty years on, they look back on the rabbit experiments that became the basis of how we think memories form, and on what the discovery still can't explain.
+clue: A rabbit · 1973 · how memories stick
 share_question: Why do we remember things better when we come back to them again and again?
 body_format: html
 source: Knowable Magazine

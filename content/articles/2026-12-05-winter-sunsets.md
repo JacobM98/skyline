@@ -4,6 +4,7 @@ slug: winter-sunsets
 date: 2026-12-05
 category: Science
 summary: A solar physicist explains how the Sun's low winter path and drier air combine to make winter sunsets more vivid – and make them linger.
+clue: December · a low Sun · why the sky glows
 body_format: html
 source: The Conversation
 source_url: https://theconversation.com/uk

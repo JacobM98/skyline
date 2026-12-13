@@ -12,7 +12,7 @@ style, keep every link, credit author and Knowable in the byline, end with
 their credit line, and put the canonical link to the original in the page
 head. Photos aren't covered, so the code's empty image and slideshow slots are
 left out, and so is the newsletter box (their credit line carries the sign-up
-link instead). Afterwards, fill in by hand: summary, share_question, a lead
+link instead). Afterwards, fill in by hand: summary, clue (cards show it instead of the title), share_question, a lead
 photo we're allowed to use (Wikimedia Commons), corrections, recall questions.
 """
 import re, sys
@@ -60,6 +60,7 @@ home = "https://knowablemagazine.org/"
 fm = {
     "title": title, "slug": slug, "date": date, "category": category,
     "summary": "TODO – one or two sentences in our own words",
+    "clue": "TODO – three short clue tags for the cards, e.g. Strasbourg · 1518 · a cure that backfired",
     "body_format": "html", "source": "Knowable Magazine", "source_url": home,
     "original_url": canonical, "original_date": published, "author": author,
     "byline_html": f"{author}, <em>Knowable Magazine</em>",
