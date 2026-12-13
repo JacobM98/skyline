@@ -186,11 +186,11 @@
       gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;
 uniform sampler2D art,flow;uniform vec4 box;uniform vec3 s1,s2;uniform vec2 moon;uniform float t;
 vec2 twist(vec2 p,vec3 c,float k,float ph){vec2 d=p-c.xy;float r=length(d)/c.z;
- float a=k*sin(t*.42+ph-r*2.6)*exp(-r*r*.9);float cs=cos(a),sn=sin(a);return c.xy+mat2(cs,sn,-sn,cs)*d;}
+ float a=k*sin(t*.55+ph-r*2.6)*exp(-r*r*.9);float cs=cos(a),sn=sin(a);return c.xy+mat2(cs,sn,-sn,cs)*d;}
 void main(){vec4 f=texture2D(flow,v);float m=f.r;
  vec2 e=min(v,1.-v);m*=smoothstep(0.,.05,min(e.x,e.y));
- vec2 q=twist(v,s1,.075,0.);q=twist(q,s2,-.11,1.7);
- q+=vec2(sin(v.y*11.+t*.55)+.6*sin(v.y*23.-t*.8+v.x*6.),sin(v.x*9.-t*.47)+.6*sin(v.x*19.+t*.7+v.y*5.))*.0035;
+ vec2 q=twist(v,s1,.13,0.);q=twist(q,s2,-.19,1.7);
+ q+=vec2(sin(v.y*11.+t*.55)+.6*sin(v.y*23.-t*.8+v.x*6.),sin(v.x*9.-t*.47)+.6*sin(v.x*19.+t*.7+v.y*5.))*.006;
  vec2 u=mix(v,q,m);u=clamp(u,.003,.997);
  vec4 col=texture2D(art,box.xy+u*box.zw);
  col.rgb+=f.g*(.5+.5*sin(t*.9))*vec3(1.,.82,.45)*.09;
