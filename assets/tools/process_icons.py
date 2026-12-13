@@ -165,32 +165,50 @@ for name in CATS + GAMES:
         save_layer(P(Image.fromarray(empty.astype("uint8"), "RGBA")), "philosophy-empty")
         save_layer(P(masked(extras["top"], keep_mask(binary_dilation(st, iterations=3), 3))), "philosophy-topsand")
         save_layer(P(masked(extras["bottom"], keep_mask(binary_dilation(sb, iterations=3), 3))), "philosophy-botsand")
-        # the stream: cut from the main picture itself, from the funnel of sand above the neck down to where it meets
-        # the lower heap; the top fades into the upper heap and the foot fades out just above the lower heap
+        # the middle: the neck and the stream, lifted straight from the main picture. It is whatever differs from
+        # the empty-topped copy, starting where the funnel of sand above the neck narrows, down to the lower heap.
+        dm = binary_opening(np.abs(Mn[..., :3] - B[..., :3]).sum(-1) > 45, iterations=1)
         sandy = (Mn[..., 0] - Mn[..., 2] > 25) & (Mn[..., 0] > 120)
-        mh = sandy & (np.arange(T.shape[0])[:, None] > neck)
         foot = neck + 1
-        while foot < T.shape[0] and np.count_nonzero(mh[foot, cx - 120:cx + 120]) < 60: foot += 1   # top of the lower heap here
-        ya, yb = neck - 110, foot - 6
+        while foot < T.shape[0] and np.count_nonzero(sandy[foot, cx - 120:cx + 120]) < 60: foot += 1   # top of the lower heap
+        width = lambda y: np.count_nonzero(dm[y, cx - 200:cx + 200])
+        ya = neck
+        while ya > yt.min() and width(ya - 1) < 200: ya -= 1      # up the funnel until it opens into the bowl
+        ya -= 30
+        loose = binary_opening((Mn[..., 0] - Mn[..., 2] > 18) & (Mn[..., 0] > 110), iterations=1)
+        ext = {}
+        for y in range(ya, foot):
+            row = loose[y, cx - 200:cx + 200]
+            lab1, n1 = label(row)
+            if not n1: continue
+            k = lab1[200] or np.bincount(lab1[lab1 > 0]).argmax()   # the run through the centre
+            xs = np.where(lab1 == k)[0] + cx - 200
+            ext[y] = (xs.min(), xs.max())
+        ws = [b - a for y, (a, b) in ext.items() if y > neck + 30]
+        wmed = np.median(ws)
+        yb = next((y for y in sorted(ext) if y > neck + 30 and ext[y][1] - ext[y][0] > 2.5 * wmed), foot) - 6   # where it meets the heap
+        ys = [y for y in sorted(ext) if y < yb]
+        e0 = {y: ext[y] for y in ys}
+        for y in ys:   # a running median over a few rows irons out stray glints and rows a highlight eats into
+            near = [e0[j] for j in range(y - 5, y + 6) if j in e0]
+            ext[y] = (int(np.median([e[0] for e in near])), int(np.median([e[1] for e in near])))
         X = np.arange(Mn.shape[1])
         lay = np.zeros(Mn.shape, "uint8"); lay[..., :3] = Mn[..., :3]
-        for y in range(ya, yb):
-            xs = np.where(sandy[y, cx - 60:cx + 60])[0] + cx - 60
-            if not len(xs): continue
-            half = min(60, (y - ya) * .5 + 12) if y < neck else 60     # a funnel that narrows into the neck
-            xs = xs[np.abs(xs - xs.mean()) <= half]
-            if not len(xs): continue
-            m = np.clip(np.minimum(X - xs.min() + 1.5, xs.max() + 1.5 - X), 0, 1.5) / 1.5
-            m *= min(1, (y - ya) / 40)
+        for y in ys:
+            x0, x1 = ext[y]
+            m = np.clip(np.minimum(X - x0 + 1.5, x1 + 1.5 - X), 0, 1.5) / 1.5 * min(1, (y - ya) / 30)
             lay[y, :, 3] = (m * 255).astype("uint8")
-        # below that the main picture's heap hides it, so carry the stream on down to the floor of the glass;
+        yb = ys[-1] + 1
+        # below that the main picture's heap hides it, so carry it on down to the floor of the glass;
         # the page trims it to wherever the lower heap has risen to
         last = lay[yb - 1].copy()
         for y in range(yb, ybt.max()):
             lay[y] = last
+        stream_top = ya
         save_layer(P(Image.fromarray(lay, "RGBA")), "philosophy-stream")
         g["sand"] = {"x": share((cx, neck), box, s)[0], "top": [share((cx, yt.min()), box, s)[1], share((cx, yt.max()), box, s)[1]],
-                     "bottom": [share((cx, ybt.min()), box, s)[1], share((cx, ybt.max()), box, s)[1]]}
+                     "bottom": [share((cx, ybt.min()), box, s)[1], share((cx, ybt.max()), box, s)[1]],
+                     "stream": share((cx, stream_top), box, s)[1]}
 
     if name == "science":
         # the glowing centre: the lit picture, only around the sphere (what differs from the unlit copy)

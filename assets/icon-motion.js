@@ -119,28 +119,29 @@
       s.src = BASE + 'philosophy-empty.webp';
       const top = img(BASE + 'philosophy-topsand.webp'), bot = img(BASE + 'philosophy-botsand.webp'), st = img(BASE + 'philosophy-stream.webp');
       [bot, top, st].forEach(l => { l.style.transition = 'opacity .6s'; el.appendChild(l); });
-      st.style.transformOrigin = g.x * 100 + '% 0'; st.style.transition = 'opacity .6s, transform 1.4s ease-in';
       const F = 2.5, pc = v => (v * 100).toFixed(2) + '%';
       const wipe = (l, dir, line) => /* shows the layer below the line */ { const m = 'linear-gradient(' + dir + ',transparent calc(' + pc(line) + ' - ' + F + '%),#000 calc(' + pc(line) + ' + ' + F + '%))';
         l.style.webkitMaskImage = l.style.maskImage = m; };
-      const RUN = 10, HOLD = 1.6, REFILL = 1.4, CYCLE = RUN + HOLD + REFILL;
+      const RUN = 10, DRAIN = 1.3, HOLD = 1.4, REFILL = 1.4, CYCLE = RUN + DRAIN + HOLD + REFILL;
       let t0 = performance.now() - .35 * RUN * 1000, last = 0, phase = '';
       const draw = now => {
         el._raf = requestAnimationFrame(draw);
         if (!live(el) || now - last < 50) return;
         if (now - last > 1000 && last) t0 += now - last - 50;   /* don't jump ahead after a pause */
         last = now;
-        const t = ((now - t0) / 1000) % CYCLE, p = Math.min(1, t / RUN);
-        const e = p * p * .15 + p * .85;   /* the top empties a touch faster at the end, as a real one does */
-        wipe(top, 'to bottom', g.top[0] + (g.top[1] - g.top[0]) * e - .01);
+        const t = ((now - t0) / 1000) % CYCLE, p = Math.min(1, t / (RUN + DRAIN));
+        const e = Math.min(1, t / RUN), et = e * e * .15 + e * .85;   /* the top empties a touch faster at the end, as a real one does */
         const heap = g.bottom[1] - (g.bottom[1] - g.bottom[0]) * p - .01;
+        wipe(top, 'to bottom', g.top[0] + (g.top[1] - g.top[0]) * et - .01);
         wipe(bot, 'to bottom', heap);
-        wipe(st, 'to top', 1 - heap - .03);   /* the stream reaches down into the heap, wherever it has risen to */
-        const ph = t < RUN - 1.2 ? 'run' : t < RUN + HOLD ? 'hold' : 'refill';
+        /* once the top bowl is empty, the sand left in the neck runs down after it */
+        const d = Math.max(0, Math.min(1, (t - RUN) / DRAIN)), from = g.stream - .03 + (heap + .03 - g.stream) * d * d;
+        const m = 'linear-gradient(to bottom,transparent ' + pc(from) + ',#000 ' + pc(from + .012) + ',#000 ' + pc(heap + .02) + ',transparent ' + pc(heap + .035) + ')';
+        st.style.webkitMaskImage = st.style.maskImage = m;
+        const ph = t < RUN + DRAIN ? 'run' : t < RUN + DRAIN + HOLD ? 'hold' : 'refill';
         if (ph !== phase) {
           phase = ph;
           st.style.opacity = ph === 'run' ? 1 : 0;
-          st.style.transform = ph === 'run' ? 'none' : 'scaleX(.15)';
           if (ph === 'refill') { top.style.webkitMaskImage = top.style.maskImage = 'none'; top.style.opacity = 0; requestAnimationFrame(() => top.style.opacity = 1); bot.style.opacity = 0; }
           if (ph === 'run') bot.style.opacity = 1;
         }
