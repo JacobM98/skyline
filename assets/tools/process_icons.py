@@ -204,6 +204,15 @@ for name in CATS + GAMES:
         last = lay[yb - 1].copy()
         for y in range(yb, ybt.max()):
             lay[y] = last
+        # below the neck it narrows to a fine point about halfway down the lower bowl
+        y_s, y_e = neck + 30, (neck + ybt.max()) // 2
+        for y in range(y_s, lay.shape[0]):
+            xs = np.where(lay[y, :, 3] > 0)[0]
+            if not len(xs): continue
+            f = max(0., 1 - (y - y_s) / (y_e - y_s)) ** .85
+            c, hw = (xs.min() + xs.max()) / 2, (xs.max() - xs.min() + 1) / 2 * f
+            m = np.clip(hw + .5 - np.abs(X - c), 0, 1) * min(1, f / .2)
+            lay[y, :, 3] = (lay[y, :, 3] * m).astype("uint8")
         stream_top = ya
         save_layer(P(Image.fromarray(lay, "RGBA")), "philosophy-stream")
         g["sand"] = {"x": share((cx, neck), box, s)[0], "top": [share((cx, yt.min()), box, s)[1], share((cx, yt.max()), box, s)[1]],
