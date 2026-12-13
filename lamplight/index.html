@@ -565,11 +565,12 @@ const todaySolved=()=>solvedDays().includes(key);
    asking for a fresh street (a level change) starts a new one. A street is kept from the moment it's shown, so a refresh
    brings back the same one, not a new one (Jacob, 13 Dec 2026). */
 const NEW_KEY='lamplight-new';
-function resumable(){const r=load(NEW_KEY);return r&&r.v===GEN&&r.P&&Array.isArray(r.st)&&r.st.length===N*N&&!r.solved&&(r.lv|0)===(load('lamplight-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
-function startPuzzle(m,fresh){
+/* on page load a lit street comes back too, so a refresh shows the same one (Jacob, 13 Dec 2026); "New Street" skips a lit one */
+function resumable(onLoad){const r=load(NEW_KEY);return r&&r.v===GEN&&r.P&&Array.isArray(r.st)&&r.st.length===N*N&&(onLoad||!r.solved)&&(r.lv|0)===(load('lamplight-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
+function startPuzzle(m,fresh,onLoad){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   mode=m;waiting=-1;
-  const back=m==='practice'&&!fresh?resumable():null;
+  const back=m==='practice'&&!fresh?resumable(onLoad):null;
   if(m==='practice'&&!back)level=load('lamplight-level')??0;  /* a new street is at the level picked (in AntiFeed, the one picked with the time) */
   if(back){P=back.P;level=P.lv=back.lv|0}
   else if(m==='daily'){
@@ -582,7 +583,7 @@ function startPuzzle(m,fresh){
   else if(!(nextPractice&&nextPractice.lv===level)&&level&&practiceWorker){waiting=level;P=genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),0);P.lv=0;prepPractice()}  /* a Normal street stands in, locked, until it's ready */
   else{P=(nextPractice&&nextPractice.lv===level?nextPractice:null)||genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),level);P.lv=level;prepPractice()}geo=geometry(P.board);
   st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
-  if(back){st=back.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=back.elapsed||0;PC.set(back.act);hints=back.hints||0;moves=back.moves||0}
+  if(back){st=back.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=back.elapsed||0;PC.set(back.act);hints=back.hints||0;moves=back.moves||0;solved=!!back.solved}
   if(m==='daily'){const s=load(dKey(P.lv));if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   cur=P.board.findIndex(isStreet);
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'A new street';
@@ -857,7 +858,7 @@ function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(
   w.href=af?'/antifeed/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
   w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 /* ---------- go ---------- */
-startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily');prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);
+startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily',false,true);prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in buildings){drawFront(buildings[k]);drawRoof(buildings[k])}dirty=true});
 if(!load('lamplight-tutorial-seen'))openTut();
 window.__lamplight={get P(){return P},act,get st(){return st},hint};
