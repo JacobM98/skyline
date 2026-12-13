@@ -318,7 +318,7 @@
     return ROTATION[(n%ROTATION.length+ROTATION.length)%ROTATION.length]}
   function puzzleSolvedToday(){return (get(todaysGame()+'-solved')||[]).includes(todayKey())}
   /* a = today's entry from /articles/index.json; read = all its questions answered */
-  function articleRead(a){if(!a)return false;const r=get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions||3)}
+  function articleRead(a){if(!a)return false;const r=get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions??3)}
   function dailyDone(a){return !!a&&puzzleSolvedToday()&&articleRead(a)}
   const AF_LINE='Got more time? Try AntiFeed →';
   /* on an article, outside a session: once today's puzzle is solved, the closing "Now for the puzzle" box points on instead –
@@ -350,7 +350,7 @@
   const QZ='af-quiz',QUIZ_MAX=5,QUIZ_MIN=3;
   /* read = its three questions answered, or most of it read on this device */
   /* an article's three questions are all answered on this device (index.json entry) */
-  function answered(a){const s=get('recall:'+a.slug);return !!s&&Object.keys(s).length>=(a.questions||3)}
+  function answered(a){const s=get('recall:'+a.slug);return !!s&&Object.keys(s).length>=(a.questions??3)}
   /* thumbs per article, or nothing when learning is off */
   const ratings=()=>learning()?get(R)||{}:{};
   /* topic scores from the reading diary: +1 for each article finished, +2 for a thumbs up, −3 for a thumbs down,
@@ -362,7 +362,7 @@
     for(const l of lines())if(l.kind==='article'&&l.end==='left'&&l.depth<.5)add(l.cat,-1);
     return c}
   function wasRead(a){
-    const r=get('recall:'+a.slug);if(r&&Object.keys(r).length>=(a.questions||3))return true;
+    const r=get('recall:'+a.slug);if(r&&Object.keys(r).length>=(a.questions??3))return true;
     return diary().lines.some(l=>l.kind==='article'&&l.slug===a.slug&&(l.end==='finished'||l.depth>=.6))}
   function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));
     return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}

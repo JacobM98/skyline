@@ -265,7 +265,7 @@ button:active:not(:disabled){transform:scale(.96)}
       setIc('playIc','lamplight','games');$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
     const saved=get('strivium-index'),early=Array.isArray(saved)&&saved.find(x=>x.date===key)||null;
     if(early){fillRead(early);
-      const rc=get('recall:'+early.slug),rd=!!rc&&Object.keys(rc).length>=(early.questions||3);
+      const rc=get('recall:'+early.slug),rd=!!rc&&Object.keys(rc).length>=(early.questions??3);
       const pd=(get(todays==='lamplight'?'lamplight-solved':'skyline-solved')||[]).includes(key);
       $('read').classList.toggle('done',rd);$('play').classList.toggle('done',pd);$('readGo').textContent=rd?'Read again →':'Read →';
       const t=$('today');t.classList.toggle('r-done',rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',rd&&pd);t.hidden=false}
@@ -570,7 +570,7 @@ addEventListener('keydown',e=>{if(privOpen&&e.key==='Escape')closePriv()});
 /* ---------- Daily: today's read and puzzle ---------- */
 var todayArt=null;
 function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;showSignup();updateToday()}
-function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions||3)}
+function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions??3)}
 function puzzleDone(){return todays==='lamplight'?(load('lamplight-solved')||[]).includes(key):solvedDays().includes(key)}
 function updateToday(){
   const rd=readDone(),pd=puzzleDone();

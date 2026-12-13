@@ -138,10 +138,14 @@ def render(meta, body, questions, src_items, credit):
         meta_html = (f'    <div class="byline">By {byline}</div>\n'
                      f'    <div class="meta">First published in <a href="{e("original_url")}" rel="noopener">{e("source")}</a>'
                      f' · {d_orig.day} {d_orig:%B %Y} · {read}</div>')
-        attribution = (f'  <p class="attribution">This article is republished from <a href="{e("source_url")}" rel="noopener">{e("source")}</a> '
-                       f'under a Creative Commons license. Read the <a href="{e("original_url")}" rel="noopener">original article</a>.'
-                       + (f'<img src="{e("counter")}" alt="{e("source")}" width="1" height="1" referrerpolicy="no-referrer-when-downgrade">' if meta.get("counter") else "")
-                       + '</p>')
+        if meta.get("attribution_html"):
+            # publishers with their own licence wording (PDR's CC BY-SA, Knowable, public domain)
+            attribution = f'  <p class="attribution">{meta["attribution_html"]}</p>'
+        else:
+            attribution = (f'  <p class="attribution">This article is republished from <a href="{e("source_url")}" rel="noopener">{e("source")}</a> '
+                           f'under a Creative Commons license. Read the <a href="{e("original_url")}" rel="noopener">original article</a>.'
+                           + (f'<img src="{e("counter")}" alt="{e("source")}" width="1" height="1" referrerpolicy="no-referrer-when-downgrade">' if meta.get("counter") else "")
+                           + '</p>')
     else:
         meta_html = f'    <div class="meta">{read}</div>'
         attribution = ""
@@ -152,7 +156,8 @@ def render(meta, body, questions, src_items, credit):
         # hotlinked from the original publisher, as their republish code does
         src = meta["photo_src"]
         sep = "&" if "?" in src else "?"
-        w1, w2 = f"{src}{sep}w=754", f"{src}{sep}w=1508&q=30"
+        wp = meta.get("photo_size_param", "w")  # the image CDN's width parameter (PDR's uses "width")
+        w1, w2 = f"{src}{sep}{wp}=754", f"{src}{sep}{wp}=1508" + ("&q=30" if wp == "w" else "")
         dims = (meta.get("photo_w"), meta.get("photo_h"))
         w, h = (754, round(754 * int(dims[1]) / int(dims[0]))) if all(dims) else (None, None)
         size_attr = f' width="{w}" height="{h}"' if w else ""
@@ -166,7 +171,7 @@ def render(meta, body, questions, src_items, credit):
     <img src="{html.escape(w1)}" srcset="{html.escape(w1)} 754w, {html.escape(w2)} 1508w" sizes="(min-width: 860px) 756px, 100vw"{size_attr} alt="{esc('photo_alt')}" fetchpriority="high">
     <figcaption>{esc('photo_caption')} <span class="credit">{credit}</span></figcaption>
   </figure>"""
-        og = {"og_image": f"{src}{sep}w=1200", "og_w": 1200 if w else "", "og_h": round(1200 * h / w) if w else "",
+        og = {"og_image": f"{src}{sep}{wp}=1200", "og_w": 1200 if w else "", "og_h": round(1200 * h / w) if w else "",
               "og_alt": esc("photo_alt"), "twitter_card": "summary_large_image"}
     elif meta.get("photo"):
         # web copies made from assets/source/photos by assets/tools/make_article_photo.py
@@ -192,6 +197,8 @@ def render(meta, body, questions, src_items, credit):
         "sources_section": sources_section, "title_class": ' class="long"' if len(meta["title"]) > 60 else "",
         "title": inline(meta["title"]), "summary": html.escape(smart(meta["summary"])),
         "site_name": html.escape(SITE["name"]), "site_url": SITE["url"], "url": url,
+        # some licences (Knowable's) ask that the canonical link points at the original
+        "canonical": html.escape(meta.get("canonical", url)),
         "root": "../../", "date": meta["date"],
         **PUZZLES["skyline" if d < ROTATION_FROM else ROTATION[(d - LAUNCH).days % len(ROTATION)]], "date_long": f"{d:%A} {d.day} {d:%B %Y}",
         "category": cat, "cat_slug": cat.lower(), "cat_colour": f"light-dark({light},{dark})",
@@ -202,6 +209,14 @@ def render(meta, body, questions, src_items, credit):
         "answers_json": json.dumps([q["answer"] for q in questions]),
     }
     out = re.sub(r"\{\{(\w+)\}\}", lambda m: str(values[m.group(1)]), TEMPLATE)
+    if not questions:
+        # no-questions article (Sundays): keep only the thumbs, shown straight away
+        def no_questions(m):
+            sec = m.group(0).replace('aria-labelledby="recall-h"', 'aria-label="Rate this article"')
+            sec = re.sub(r'\s*<h2 id="recall-h">.*?</h2>', "", sec)
+            sec = re.sub(r'\s*<div class="score".*?</div>', "", sec)
+            return sec.replace('<div class="rate" id="rate" hidden>', '<div class="rate" id="rate" style="margin-top:0">')
+        out = re.sub(r'<section class="box" id="recall".*?</section>', no_questions, out, flags=re.S)
     return out, words
 
 

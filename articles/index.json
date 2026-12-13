@@ -159,5 +159,89 @@
   "words": 812,
   "questions": 3,
   "share_q": "Is the Bayeux tapestry really a comic strip?"
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "sea-cucumbers",
+  "title": "Weird and wondrous sea cucumbers",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Katarina Zimmer",
+  "read_mins": 6,
+  "words": 1280,
+  "questions": 3,
+  "share_q": "Which animal can split itself in two and regrow the missing half?"
+ },
+ {
+  "date": "2026-12-15",
+  "slug": "london-coffeehouse",
+  "title": "The Lost World of the London Coffeehouse",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Matthew Green",
+  "read_mins": 11,
+  "words": 2446,
+  "questions": 3,
+  "share_q": "Why did a king try to shut down London's coffeehouses?"
+ },
+ {
+  "date": "2026-12-16",
+  "slug": "frolicsome-engines",
+  "title": "Frolicsome Engines: The Long Prehistory of Artificial Intelligence",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jessica Riskin",
+  "read_mins": 12,
+  "words": 2564,
+  "questions": 3,
+  "share_q": "What was really inside the famous chess-playing machine of the 1770s?"
+ },
+ {
+  "date": "2026-12-17",
+  "slug": "ravenser-odd",
+  "title": "Ravenser Odd, the sunken medieval island that continues to inspire and obsess",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Emily Robinson",
+  "read_mins": 10,
+  "words": 2293,
+  "questions": 3,
+  "share_q": "Which English town rose out of the sea and sank again in 130 years?"
+ },
+ {
+  "date": "2026-12-18",
+  "slug": "humphry-davy-nitrous-oxide",
+  "title": "“O, Excellent Air Bag”: Humphry Davy and Nitrous Oxide",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Mike Jay",
+  "read_mins": 10,
+  "words": 2088,
+  "questions": 3,
+  "share_q": "Which famous scientist breathed laughing gas until he passed out, on Boxing Day?"
+ },
+ {
+  "date": "2026-12-19",
+  "slug": "memory-long-term-potentiation",
+  "title": "It began with a rabbit: Unraveling the mystery of memory",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Tim Vernimmen",
+  "read_mins": 12,
+  "words": 2557,
+  "questions": 3,
+  "share_q": "Why do we remember things better when we come back to them again and again?"
+ },
+ {
+  "date": "2026-12-20",
+  "slug": "woolf-the-cinema",
+  "title": "The Cinema",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Virginia Woolf",
+  "read_mins": 9,
+  "words": 2030,
+  "questions": 0,
+  "share_q": "What did Virginia Woolf think films could become, back in 1926?"
  }
 ]

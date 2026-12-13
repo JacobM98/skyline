@@ -316,6 +316,13 @@ if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcou
 function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const qs=[...document.querySelectorAll('.q')];
+if(!qs.length){
+  /* an article with no questions (Sunday's): reaching its end counts as read */
+  const end=document.querySelector('.attribution')||document.querySelector('article');
+  const done=()=>{if(localStorage.getItem(KEY))return;try{localStorage.setItem(KEY,'{}')}catch(e){}
+    track('read-'+KEY.split(':')[1]);if(window.SESSION)SESSION.articleDone(4)};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){done();io.disconnect()}});io.observe(end)}
+}
 function mark(qi,pick,fresh){
   const q=qs[qi],opts=[...q.querySelectorAll('.opt')],right=ANSWERS[qi],v=q.querySelector('.verdict');
   opts.forEach((o,i)=>{o.disabled=true;o.setAttribute('aria-disabled','true');
@@ -326,7 +333,7 @@ function mark(qi,pick,fresh){
   score(fresh);
 }
 function score(fresh){
-  if(Object.keys(saved).length<qs.length)return;
+  if(!qs.length||Object.keys(saved).length<qs.length)return;
   const n=qs.reduce((t,_,i)=>t+(saved[i]===ANSWERS[i]?1:0),0);
   const el=document.getElementById('score');
   el.querySelector('b').textContent=n+' / '+qs.length;
