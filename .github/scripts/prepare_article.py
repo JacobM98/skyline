@@ -7,7 +7,7 @@ Reads content/fetched/<date>-<slug>.html (+ .json) and writes
 content/articles/<date>-<slug>.md. The article text is copied exactly as
 published; only the parts our template adds itself are taken out (title,
 byline, closing attribution, page counter). Afterwards, fill in by hand:
-summary, photo_alt (look at the photo), any corrections, and the three
+summary, clue (a vague "On ..." line shown on cards instead of the title), photo_alt (look at the photo), any corrections, and the three
 recall questions.
 """
 import json, re, sys
@@ -115,6 +115,7 @@ blocks = [one(str(k)) if k.name == "p" else str(k).strip()
 fm = {
     "title": title, "slug": slug, "date": date, "category": category,
     "summary": "TODO – one or two sentences in our own words",
+    "clue": "TODO – a vague clue for the cards, e.g. On a garden, a few seconds of footage and a man who vanished",
     "body_format": "html", "source": "The Conversation", "source_url": "https://theconversation.com/uk",
     "original_url": original_url, "original_date": info.get("published", ""),
     "author": " and ".join(authors), "byline_html": byline_html, "counter": counter, **photo,

@@ -242,7 +242,9 @@ if __name__ == "__main__":
                          "words": words,  # AntiFeed estimates reading time from each reader's own words-per-minute
                          "questions": len(parts[1]),
                          # one hooky question from the article, shown on the share card (falls back to the title)
-                         **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})
+                         **({"share_q": meta["share_question"]} if meta.get("share_question") else {}),
+                         # "blind date with a book": cards show this clue instead of the title, which the article page reveals (Jacob, 13 Dec 2026)
+                         **({"clue": meta["clue"]} if meta.get("clue", "").strip() and not meta["clue"].startswith("TODO") else {})})
         dest = ROOT / "articles" / meta["slug"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page)

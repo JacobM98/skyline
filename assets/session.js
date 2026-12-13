@@ -122,8 +122,12 @@
     if(it.type==='quiz')return 'Quick quiz · '+it.qs.length+' questions';
     if(it.type==='poem')return 'Poem · '+it.poet;
     return (it.practice?'Puzzle':'Today’s puzzle')+' · '+NAMES[it.game]}
+  /* "blind date with a book" (Jacob, 13 Dec 2026): an article's card shows a vague clue ("On ...") instead of its
+     title until it's been read; the article page itself always shows the real headline and credit */
+  function cardTitle(a,read){return a.clue&&!read?a.clue:a.title}
+  function stepClued(it){return it.type==='article'&&!!it.clue&&!(it.done||it.kind==='again'||answered(it))}
   function stepTitle(it){
-    if(it.type==='article')return it.title;
+    if(it.type==='article')return stepClued(it)?it.clue:it.title;
     if(it.type==='quiz'||it.type==='poem')return it.title;
     return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):(it.practice?'Light a new street':'Light today’s street')}
 
@@ -175,7 +179,7 @@
   /* what a step is called in a heading: the article's topic, "Quick quiz", or the game */
   function stepName(it){return it.type==='article'?it.cat:it.type==='quiz'?'Quick quiz':it.type==='poem'?'A poem':NAMES[it.game]}
   function stepLede(it){
-    if(it.type==='article')return it.title;
+    if(it.type==='article')return stepTitle(it);
     if(it.type==='quiz')return it.qs.length+' questions on things you’ve read: '+it.title+'.';
     if(it.type==='poem')return it.title+', by '+it.poet;  /* just the title and poet (Jacob, 12 Dec 2026) */
     if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
@@ -275,7 +279,7 @@
       if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';img.width=img.height=120;el.appendChild(img)}
       const h=document.createElement('span'),p=document.createElement('span'),b=document.createElement('span');h.className='h';p.className='p';b.className='b';
       h.textContent=n?stepName(n.it):'That’s your list';
-      p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.classList.add('strong');
+      p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.classList.add('strong');if(n&&stepClued(n.it))p.classList.add('clue');
       b.textContent=n&&n.it.type==='article'?'Read →':goLabel(n);
       el.append(h,p,b);el.onclick=()=>leave(me,nextFrom(session(),me),0);return}
     if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';el.appendChild(img)}
@@ -335,7 +339,7 @@
         if(btn){btn.href='/antifeed/';btn.textContent='Try AntiFeed →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
       }else{
         if(h)h.textContent='Now for today’s read';
-        if(p){p.textContent=a.title;p.style.fontWeight='700'}
+        if(p){p.textContent=cardTitle(a,false);p.style.fontWeight='700'}
         if(btn){btn.href='/articles/'+a.slug+'/';btn.textContent='Read →'}
       }}).catch(()=>{})}
 
@@ -439,7 +443,7 @@
   /* "Next" on the poem page counts as having read it */
   function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
-  window.SESSION={stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */

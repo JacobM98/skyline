@@ -4,6 +4,7 @@ slug: humphry-davy-nitrous-oxide
 date: 2026-12-18
 category: People
 summary: In 1799 a 20-year-old Humphry Davy, later one of Britain's great scientists, sealed himself in a box and breathed laughing gas until he blacked out. Mike Jay tells the story of the Bristol experiments where chemists, doctors and poets tried to put an indescribable feeling into words.
+clue: On a sealed box, a strange gas and poets lost for words
 share_question: Which famous scientist breathed laughing gas until he passed out, on Boxing Day?
 body_format: html
 source: The Public Domain Review
