@@ -46,7 +46,7 @@
   function still(el) { let s = el.querySelector('img.still') || el.querySelector('img'); s.classList.add('still'); return s; }
   function stillSrc(name) { return '/assets/icons/' + (GAMES[name] ? 'games' : 'categories') + '/' + name + '-512.webp'; }
   function clear(el) {
-    (el._timers || []).forEach(clearTimeout); el._timers = [];
+    (el._timers || []).forEach(clearTimeout); el._timers = []; el._token = null;
     if (el._raf) cancelAnimationFrame(el._raf), el._raf = 0;
     el.classList.remove('sway');
     el.querySelectorAll(':scope>:not(img.still)').forEach(n => n.remove());
@@ -55,6 +55,265 @@
   function later(el, fn, ms) { const t = setTimeout(() => { if (el.isConnected) fn(); }, ms); (el._timers = el._timers || []).push(t); }
   function masked(node, src) { node.style.webkitMaskImage = node.style.maskImage = 'url(' + src + ')'; }
   function sweep(el, s, cls) { const d = document.createElement('span'); d.className = 'sweep' + (cls ? ' ' + cls : ''); masked(d, stillSrc(el.dataset.icon)); el.appendChild(d); }
+
+  /* People: sunlight glides across the bust. Jacob's relighting: it reads the still picture, estimates the
+     bust's surface shape and hollows from it, and relights it in a canvas, so it needs no extra layers. */
+  function boxBlur(field, S, radius, passes) {
+    if (radius < 1) return;
+    const tmp = new Float32Array(S * S);
+    const inv = 1 / (radius * 2 + 1);
+    for (let pass = 0; pass < passes; pass++) {
+      for (let y = 0; y < S; y++) {
+        const row = y * S;
+        let sum = 0;
+        for (let k = -radius; k <= radius; k++) sum += field[row + Math.max(0, Math.min(S - 1, k))];
+        for (let x = 0; x < S; x++) {
+          tmp[row + x] = sum * inv;
+          sum += field[row + Math.min(S - 1, x + radius + 1)] - field[row + Math.max(0, x - radius)];
+        }
+      }
+      for (let x = 0; x < S; x++) {
+        let sum = 0;
+        for (let k = -radius; k <= radius; k++) sum += tmp[Math.max(0, Math.min(S - 1, k)) * S + x];
+        for (let y = 0; y < S; y++) {
+          field[y * S + x] = sum * inv;
+          sum += tmp[Math.min(S - 1, y + radius + 1) * S + x] - tmp[Math.max(0, y - radius) * S + x];
+        }
+      }
+    }
+  }
+
+  function distanceMap(px, S) {
+    const d = new Float32Array(S * S);
+    for (let i = 0; i < S * S; i++) d[i] = px[i * 4 + 3] >= 128 ? 1e6 : 0;
+    for (let y = 1; y < S - 1; y++) {
+      const r = y * S;
+      for (let x = 1; x < S - 1; x++) {
+        const i = r + x;
+        if (!d[i]) continue;
+        d[i] = Math.min(d[i], d[i - 1] + 3, d[i - S] + 3, d[i - S - 1] + 4, d[i - S + 1] + 4);
+      }
+    }
+    for (let y = S - 2; y >= 1; y--) {
+      const r = y * S;
+      for (let x = S - 2; x >= 1; x--) {
+        const i = r + x;
+        if (!d[i]) continue;
+        d[i] = Math.min(d[i], d[i + 1] + 3, d[i + S] + 3, d[i + S + 1] + 4, d[i + S - 1] + 4);
+      }
+    }
+    const maxD = 95 * (S / 512);
+    for (let i = 0; i < S * S; i++) d[i] = Math.min(maxD, d[i] / 3);
+    return d;
+  }
+  function relight(el, s) {
+    const token = el._token = {};
+    const im = new Image(); im.decoding = 'async';
+    im.onload = () => { if (el._token === token && el.isConnected) relightDraw(el, s, im); };
+    im.src = stillSrc('people');
+  }
+  function relightDraw(el, s, img) {
+    const rect = el.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const S = Math.min(256, Math.max(160, Math.round((rect.width || 128) * dpr)));
+    const scale = S / 512;
+
+    const work = document.createElement('canvas');
+    work.width = S;
+    work.height = S;
+    const wCtx = work.getContext('2d');
+    wCtx.drawImage(img, 0, 0, S, S);
+    const imgData = wCtx.getImageData(0, 0, S, S);
+    const src = imgData.data;
+
+    const active = [];
+    const lumRaw = new Float32Array(S * S);
+    let xMin = S, xMax = 0, yMin = S, yMax = 0;
+
+    for (let y = 0; y < S; y++) {
+      for (let x = 0; x < S; x++) {
+        const idx = y * S + x;
+        const p = idx * 4;
+        if (src[p + 3] >= 6) {
+          active.push(idx);
+          if (x < xMin) xMin = x;
+          if (x > xMax) xMax = x;
+          if (y < yMin) yMin = y;
+          if (y > yMax) yMax = y;
+          lumRaw[idx] = (0.299 * src[p] + 0.587 * src[p + 1] + 0.114 * src[p + 2]) / 255;
+        } else {
+          lumRaw[idx] = 0.48;
+        }
+      }
+    }
+
+    const activeIdx = new Uint32Array(active);
+    const bustW = Math.max(1, xMax - xMin);
+    const bustH = Math.max(1, yMax - yMin);
+
+    const smoothDist = distanceMap(src, S);
+    boxBlur(smoothDist, S, Math.max(2, Math.round(16 * scale)), 2);
+
+    const lumFine = new Float32Array(lumRaw);
+    boxBlur(lumFine, S, Math.max(1, Math.round(2 * scale)), 1);
+
+    const lumMed = new Float32Array(lumRaw);
+    boxBlur(lumMed, S, Math.max(2, Math.round(5 * scale)), 2);
+
+    const lumWide = new Float32Array(lumRaw);
+    boxBlur(lumWide, S, Math.max(4, Math.round(18 * scale)), 2);
+
+    // Pre-fuse normal components and cavity AO once per opaque pixel
+    const nX = new Float32Array(activeIdx.length);
+    const nY = new Float32Array(activeIdx.length);
+    const nZ = new Float32Array(activeIdx.length);
+    const aoArr = new Float32Array(activeIdx.length);
+    const edgeArr = new Float32Array(activeIdx.length);
+    const uXArr = new Float32Array(activeIdx.length);
+    const uYArr = new Float32Array(activeIdx.length);
+
+    const gradScale = 1 / Math.max(0.25, scale);
+
+    for (let i = 0; i < activeIdx.length; i++) {
+      const idx = activeIdx[i];
+      const x = idx % S;
+      const y = (idx - x) / S;
+      const a = src[idx * 4 + 3] / 255;
+
+      const edgeW = Math.min(1, a * Math.min(1, smoothDist[idx] / Math.max(1, 3.5 * scale)));
+      edgeArr[i] = edgeW;
+
+      const l = lumRaw[idx];
+      const cavity = Math.max(0.25, Math.min(1.05, (l + 0.06) / (lumWide[idx] + 0.12)));
+      const absTone = Math.pow(Math.max(0, Math.min(1, l / 0.68)), 0.72);
+      aoArr[i] = Math.max(0.08, Math.min(1, 0.16 + 0.84 * absTone * cavity));
+
+      uXArr[i] = (x - xMin) / bustW;
+      uYArr[i] = (y - yMin) / bustH;
+
+      let mx = 0, my = 0, rx = 0, ry = 0;
+      if (x >= 2 && x < S - 2 && y >= 2 && y < S - 2) {
+        const gx = (smoothDist[idx + 2] - smoothDist[idx - 2]) * 0.25 * gradScale;
+        const gy = (smoothDist[idx + S * 2] - smoothDist[idx - S * 2]) * 0.25 * gradScale;
+        mx = -gx * 1.15;
+        my = -gy * 0.95;
+
+        const dxF = (lumFine[idx + 1] - lumFine[idx - 1]) * 0.5 * gradScale;
+        const dyF = (lumFine[idx + S] - lumFine[idx - S]) * 0.5 * gradScale;
+        const dxM = (lumMed[idx + 2] - lumMed[idx - 2]) * 0.25 * gradScale;
+        const dyM = (lumMed[idx + S * 2] - lumMed[idx - S * 2]) * 0.25 * gradScale;
+        const rw = 0.55 + 0.45 * edgeW;
+        rx = -(dxF * 8.5 + dxM * 16.0) * rw;
+        ry = -(dyF * 8.5 + dyM * 16.0) * rw;
+      }
+
+      const mInv = 1 / Math.hypot(mx, my, 1.0);
+      const rInv = 1 / Math.hypot(rx, ry, 1.0);
+      const fx = mx * mInv * 0.62 + rx * rInv * 0.52;
+      const fy = my * mInv * 0.62 + ry * rInv * 0.52;
+      const fz = mInv * 0.62 + rInv * 0.52;
+      const fInv = 1 / Math.hypot(fx, fy, fz);
+
+      nX[i] = fx * fInv;
+      nY[i] = fy * fInv;
+      nZ[i] = fz * fInv;
+    }
+
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = S;
+    outCanvas.height = S;
+    outCanvas.className = 'lay'; outCanvas.style.pointerEvents = 'none';
+    el.appendChild(outCanvas);
+    s.style.opacity = '0';
+
+    const ctx = outCanvas.getContext('2d');
+    const outData = wCtx.createImageData(S, S);
+    const dst = outData.data;
+    dst.set(src);
+
+    // Calm 13s gallery cycle: 8.8s smooth sunlit pass across the 3D form, 4.2s serene rest
+    const CYCLE = 13.0;
+    const ACTIVE = 0.68;
+    const twoSigmaSq = 2 * 0.44 * 0.44;
+    let t0 = performance.now() - 0.16 * CYCLE * 1000;
+    let last = 0;
+    let drewRest = false;
+
+
+    function drawFrame(now) {
+      el._raf = requestAnimationFrame(drawFrame);
+      if (!live(el)) return;
+      // Smooth 24 fps cadence keeps CPU light on category grids
+      if (now - last < 41) return;
+      if (last && now - last > 800) t0 += now - last - 41;
+      last = now;
+
+      const cp = (((now - t0) / 1000) % CYCLE) / CYCLE;
+      if (cp >= ACTIVE) {
+        if (!drewRest) {
+          ctx.clearRect(0, 0, S, S);
+          ctx.drawImage(img, 0, 0, S, S);
+          drewRest = true;
+        }
+        return;
+      }
+      drewRest = false;
+
+      const u = cp / ACTIVE;
+      const eased = 0.5 - 0.5 * Math.cos(Math.PI * u);
+      const fadeIn = Math.min(1, u / 0.16);
+      const fadeOut = Math.min(1, (1 - u) / 0.18);
+      const envelope = (0.5 - 0.5 * Math.cos(Math.PI * fadeIn)) * (0.5 - 0.5 * Math.cos(Math.PI * fadeOut));
+
+      const lxR = -0.74 + eased * 1.48;
+      const lyR = -0.48 - Math.sin(u * Math.PI) * 0.16;
+      const lzR = 0.64;
+      const lInv = 1 / Math.hypot(lxR, lyR, lzR);
+      const lx = lxR * lInv;
+      const ly = lyR * lInv;
+      const lz = lzR * lInv;
+
+      const hInv = 1 / Math.hypot(lx, ly, lz + 1);
+      const hx = lx * hInv;
+      const hy = ly * hInv;
+      const hz = (lz + 1) * hInv;
+
+      const beamCenter = -0.26 + eased * 1.52;
+
+      for (let i = 0; i < activeIdx.length; i++) {
+        const idx = activeIdx[i];
+        const p = idx * 4;
+
+        const axis = 0.5 + (uXArr[i] - 0.5) * 0.94 + (uYArr[i] - 0.45) * 0.34;
+        const dA = axis - beamCenter;
+        const beam = Math.exp(-(dA * dA) / twoSigmaSq);
+        const mask = envelope * beam;
+
+        const nx = nX[i], ny = nY[i], nz = nZ[i];
+        const ndotl = Math.max(0, nx * lx + ny * ly + nz * lz);
+        const wrap = Math.pow(Math.min(1, ndotl * 0.88 + 0.12), 1.38);
+        const ndoth = Math.max(0, nx * hx + ny * hy + nz * hz);
+
+        const ao = aoArr[i];
+        const edge = edgeArr[i];
+        const spec = Math.pow(ndoth, 18) * 0.21 * ao * edge;
+        const gain = mask * 0.28 * wrap * ao * (0.4 + 0.6 * edge);
+        const dip = envelope * 0.028 * Math.max(0, 0.55 - ndotl) * (0.35 + 0.65 * beam);
+        const specAdd = mask * spec * 175;
+
+        const r0 = src[p], g0 = src[p + 1], b0 = src[p + 2];
+        dst[p] = Math.max(0, Math.min(255, Math.round(r0 * (1 + gain * 1.09 - dip) + specAdd)));
+        dst[p + 1] = Math.max(0, Math.min(255, Math.round(g0 * (1 + gain * 0.96 - dip) + specAdd * 0.94)));
+        dst[p + 2] = Math.max(0, Math.min(255, Math.round(b0 * (1 + gain * 0.81 - dip * 0.85) + specAdd * 0.83)));
+      }
+
+      wCtx.putImageData(outData, 0, 0);
+      ctx.clearRect(0, 0, S, S);
+      ctx.drawImage(work, 0, 0);
+    }
+
+    el._raf = requestAnimationFrame(drawFrame);
+  }
 
   const KINDS = {
     /* the lantern flickers now and then: the lit lantern sits over an unlit copy and dips */
@@ -166,7 +425,7 @@
       later(el, flake, 200);
     },
     /* a soft band of light passes slowly over the bust */
-    people(el, s) { sweep(el, s, 'slow'); },
+    people(el, s) { relight(el, s); },
     /* the light at the centre slowly brightens and dims */
     science(el, s) {
       s.src = BASE + 'science-unlit.webp';
