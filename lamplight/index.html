@@ -391,7 +391,12 @@ function generate(seedStr,opt={}){
     const lamps=placeLamps(board,geo,rnd);
     const full=board.map((v,i)=>v===-1?-1:geo.adj[i].filter(j=>lamps[j]).length);
     const empty=new Array(N*N).fill(0);
-    const order=shuffle(full.map((v,i)=>v>=0?i:-1).filter(i=>i>=0),rnd);
+    /* openers (Normal, Jacob 13 Dec 2026): numbers whose lamps are forced at a glance – a 4, a 3 against the edge or a
+       building, a 2 in a corner – so there's always an obvious place to start. opt.open of them are kept, at least one a 3 or 4. */
+    let keep=new Set();
+    if(opt.open){const op=shuffle(full.map((v,i)=>v>0&&geo.adj[i].filter(j=>isStreet(board[j])).length===v?i:-1).filter(i=>i>=0),rnd).sort((x,y)=>full[y]-full[x]);
+      if(op.length<opt.open||full[op[0]]<3)continue;keep=new Set(op.slice(0,opt.open))}
+    const order=shuffle(full.map((v,i)=>v>=0&&!keep.has(i)?i:-1).filter(i=>i>=0),rnd);
     let cur=full.slice();
     for(const i of order){const keep=cur[i];cur[i]=-2;const s=solve(cur,geometry(cur),empty,3,hi);if(!s.solved||s.look>hi)cur[i]=keep}
     const s=solve(cur,geometry(cur),empty,3,hi);
@@ -402,10 +407,12 @@ function generate(seedStr,opt={}){
     if(score>bestScore){bestScore=score;best=cand}
     if(s.look>=lo&&attempt>=tries-1)break}
   return best}
-// Levels. Normal is the generator as it always was. Hard and Harder are separate streets that need more "what if" steps:
-// Normal ~5–9, Hard 11+, Harder 16+. A street that falls short is re-rolled from a derived seed (up to 6 times).
-const LEVEL_OPTS=[null,{lo:11,hi:15,tries:24,min:11},{lo:16,hi:24,tries:40,min:16}];
-function genLevel(seed,lv){const o=LEVEL_OPTS[lv];if(!o)return generate(seed);let best=null;
+// Levels. Hard and Harder are separate streets that need more "what if" steps: Normal ~3–6, Hard 11+, Harder 16+.
+// A street that falls short is re-rolled from a derived seed (up to 6 times). Normal was made easier on 13 Dec 2026 (Jacob):
+// fewer what-ifs (it was ~5–9) and always two openers, one of them a 3 or 4, so there's an obvious first move.
+const NORMAL_OPTS={lo:3,hi:6,open:1,tries:40};
+const LEVEL_OPTS=[NORMAL_OPTS,{lo:11,hi:15,tries:24,min:11},{lo:16,hi:24,tries:40,min:16}];
+function genLevel(seed,lv){const o=LEVEL_OPTS[lv];if(!lv)return generate(seed,o);let best=null;
   for(let r=0;r<6;r++){const P=generate(seed+(r?'#'+r:''),o);if(P&&(!best||P.look>best.look))best=P;if(best&&best.look>=o.min)break}return best}
 if(typeof module!=='undefined')module.exports={N,generate,genLevel,firstPass,solve,propagate,geometry,lightsAll,hashStr,mulberry,isStreet};
 
@@ -423,7 +430,7 @@ let statusT=0;const phoneTray=matchMedia('(max-width:860px)');
 const status=h=>{$('status').innerHTML=h;clearTimeout(statusT);if(h&&phoneTray.matches)statusT=setTimeout(()=>{$('status').innerHTML=''},4500)};  /* on phones messages fade after a few seconds */
 const where=i=>'row '+(Math.floor(i/N)+1)+', column '+(i%N+1);
 const SITE='https://strivium.app/lamplight/';
-const GEN=2;// generator version – bump when puzzle generation changes
+const GEN=3;// generator version – bump when puzzle generation changes
 const cellHash=(i,s)=>((i*2654435761)^(s*40503))>>>0;
 
 /* ---------- three.js scene ---------- */
@@ -568,9 +575,9 @@ function startPuzzle(m,fresh){
     P=cachedDaily(want);
     if(!P&&want&&practiceWorker){prepDaily(want);waiting=want;P=cachedDaily(0)}  /* show Normal's street, locked, until it's ready */
     if(!P&&want&&!practiceWorker){P=genLevel('lamplight-'+key+'-'+LV[want].toLowerCase(),want);P.v=GEN;save(pKey(want),P)}
-    if(!P){P=generate('lamplight-'+key);P.v=GEN;save(pKey(0),P)}
+    if(!P){P=genLevel('lamplight-'+key,0);P.v=GEN;save(pKey(0),P)}
     P.lv=waiting>=0?0:want}
-  else if(!(nextPractice&&nextPractice.lv===level)&&level&&practiceWorker){waiting=level;P=generate('lamplight-practice-'+Math.random().toString(36).slice(2));P.lv=0;prepPractice()}  /* a Normal street stands in, locked, until it's ready */
+  else if(!(nextPractice&&nextPractice.lv===level)&&level&&practiceWorker){waiting=level;P=genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),0);P.lv=0;prepPractice()}  /* a Normal street stands in, locked, until it's ready */
   else{P=(nextPractice&&nextPractice.lv===level?nextPractice:null)||genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),level);P.lv=level;prepPractice()}geo=geometry(P.board);
   st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
   if(back){st=back.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=back.elapsed||0;PC.set(back.act);hints=back.hints||0;moves=back.moves||0}
