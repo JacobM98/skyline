@@ -165,21 +165,29 @@ for name in CATS + GAMES:
         save_layer(P(Image.fromarray(empty.astype("uint8"), "RGBA")), "philosophy-empty")
         save_layer(P(masked(extras["top"], keep_mask(binary_dilation(st, iterations=3), 3))), "philosophy-topsand")
         save_layer(P(masked(extras["bottom"], keep_mask(binary_dilation(sb, iterations=3), 3))), "philosophy-botsand")
-        # the stream: a thin line of sand from the neck down, tapering away to nothing before it reaches the heap
-        col = np.zeros_like(st); col[yt.max() - 10:ybt.min() + 60, cx - 40:cx + 40] = True
-        streamm = binary_opening((np.abs(Mn[..., :3] - empty[..., :3]).sum(-1) > 60) & col, iterations=1)
-        rows = [(y, np.where(streamm[y])[0]) for y in range(neck, ybt.min())]
-        rows = [(y, xs) for y, xs in rows if len(xs)]
-        w0 = np.median([np.ptp(xs) + 1 for y, xs in rows[len(rows) // 4: len(rows) // 2]]) / 2   # its width below the neck
-        sc = Mn[[y for y, _ in rows], [int(xs.mean()) for _, xs in rows]][:, :3].mean(0)          # its colour
-        y0, y1 = yt.max() - 6, ybt.min() - 10   # from where the top heap pours out, so it's joined on at full width
-        lay = np.zeros(Mn.shape, "uint8"); lay[..., :3] = sc.astype("uint8")
+        # the stream: cut from the main picture itself, from the funnel of sand above the neck down to where it meets
+        # the lower heap; the top fades into the upper heap and the foot fades out just above the lower heap
+        sandy = (Mn[..., 0] - Mn[..., 2] > 25) & (Mn[..., 0] > 120)
+        mh = sandy & (np.arange(T.shape[0])[:, None] > neck)
+        foot = neck + 1
+        while foot < T.shape[0] and np.count_nonzero(mh[foot, cx - 120:cx + 120]) < 60: foot += 1   # top of the lower heap here
+        ya, yb = neck - 110, foot - 6
         X = np.arange(Mn.shape[1])
-        for y in range(y0, y1):
-            t = (y - y0) / (y1 - y0)
-            hw = max(.6, w0 * (1 - t) ** .9)
-            a = np.clip(hw + .5 - np.abs(X - cx), 0, 1) * min(1, (1 - t) / .35)
-            lay[y, :, 3] = (a * 255).astype("uint8")
+        lay = np.zeros(Mn.shape, "uint8"); lay[..., :3] = Mn[..., :3]
+        for y in range(ya, yb):
+            xs = np.where(sandy[y, cx - 60:cx + 60])[0] + cx - 60
+            if not len(xs): continue
+            half = min(60, (y - ya) * .5 + 12) if y < neck else 60     # a funnel that narrows into the neck
+            xs = xs[np.abs(xs - xs.mean()) <= half]
+            if not len(xs): continue
+            m = np.clip(np.minimum(X - xs.min() + 1.5, xs.max() + 1.5 - X), 0, 1.5) / 1.5
+            m *= min(1, (y - ya) / 40)
+            lay[y, :, 3] = (m * 255).astype("uint8")
+        # below that the main picture's heap hides it, so carry the stream on down to the floor of the glass;
+        # the page trims it to wherever the lower heap has risen to
+        last = lay[yb - 1].copy()
+        for y in range(yb, ybt.max()):
+            lay[y] = last
         save_layer(P(Image.fromarray(lay, "RGBA")), "philosophy-stream")
         g["sand"] = {"x": share((cx, neck), box, s)[0], "top": [share((cx, yt.min()), box, s)[1], share((cx, yt.max()), box, s)[1]],
                      "bottom": [share((cx, ybt.min()), box, s)[1], share((cx, ybt.max()), box, s)[1]]}

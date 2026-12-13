@@ -133,7 +133,9 @@
         const t = ((now - t0) / 1000) % CYCLE, p = Math.min(1, t / RUN);
         const e = p * p * .15 + p * .85;   /* the top empties a touch faster at the end, as a real one does */
         wipe(top, 'to bottom', g.top[0] + (g.top[1] - g.top[0]) * e - .01);
-        wipe(bot, 'to bottom', g.bottom[1] - (g.bottom[1] - g.bottom[0]) * p - .01);
+        const heap = g.bottom[1] - (g.bottom[1] - g.bottom[0]) * p - .01;
+        wipe(bot, 'to bottom', heap);
+        wipe(st, 'to top', 1 - heap - .03);   /* the stream reaches down into the heap, wherever it has risen to */
         const ph = t < RUN - 1.2 ? 'run' : t < RUN + HOLD ? 'hold' : 'refill';
         if (ph !== phase) {
           phase = ph;
