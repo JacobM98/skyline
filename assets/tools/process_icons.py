@@ -21,7 +21,7 @@ OUT = "assets/icons"
 CATS = ["nature", "history", "philosophy", "places", "people", "science", "culture"]
 GAMES = ["skyline", "lamplight"]
 EXTRA = {"lamplight": ["off"], "skyline": ["lit"], "nature": ["nosprout", "sprout"],
-         "philosophy": ["top", "bottom"], "science": ["unlit"], "culture": ["base", "page", "ribbon"]}
+         "philosophy": ["top", "bottom"], "science": ["unlit"], "people": ["turned"], "culture": ["base", "page", "ribbon"]}
 C = 1024          # working canvas
 SIZE = 0.70       # sqrt(width*height) of the artwork as a share of the canvas
 MAXDIM = 0.88     # but never wider or taller than this
@@ -115,7 +115,7 @@ for name in CATS + GAMES:
     # the still: Gemini's picture, or for icons whose moving parts are separate layers, those layers put together,
     # so the still and the first frame of the animation are the same picture
     if name == "nature":
-        main = comp(extras["nosprout"], extras["sprout"])
+        main = comp(extras["sprout"], extras["nosprout"])   # the sprout grows from behind the acorn
     if name == "culture":
         main = comp(extras["base"], extras["page"], extras["ribbon"])
     still = P(main)
@@ -165,11 +165,23 @@ for name in CATS + GAMES:
         save_layer(P(Image.fromarray(empty.astype("uint8"), "RGBA")), "philosophy-empty")
         save_layer(P(masked(extras["top"], keep_mask(binary_dilation(st, iterations=3), 3))), "philosophy-topsand")
         save_layer(P(masked(extras["bottom"], keep_mask(binary_dilation(sb, iterations=3), 3))), "philosophy-botsand")
-        # the stream: what the main picture has over the empty glass, in a narrow column from the neck down
+        # the stream: a thin line of sand from the neck down, tapering away to nothing before it reaches the heap
         col = np.zeros_like(st); col[yt.max() - 10:ybt.min() + 60, cx - 40:cx + 40] = True
-        stream = binary_opening((np.abs(Mn[..., :3] - empty[..., :3]).sum(-1) > 60) & col, iterations=1)
-        save_layer(P(masked(main, keep_mask(stream, 1.5))), "philosophy-stream")
-        g["sand"] = {"top": [share((cx, yt.min()), box, s)[1], share((cx, yt.max()), box, s)[1]],
+        streamm = binary_opening((np.abs(Mn[..., :3] - empty[..., :3]).sum(-1) > 60) & col, iterations=1)
+        rows = [(y, np.where(streamm[y])[0]) for y in range(neck, ybt.min())]
+        rows = [(y, xs) for y, xs in rows if len(xs)]
+        w0 = np.median([np.ptp(xs) + 1 for y, xs in rows[len(rows) // 4: len(rows) // 2]]) / 2   # its width below the neck
+        sc = Mn[[y for y, _ in rows], [int(xs.mean()) for _, xs in rows]][:, :3].mean(0)          # its colour
+        y0, y1 = neck + 6, ybt.min() - 10
+        lay = np.zeros(Mn.shape, "uint8"); lay[..., :3] = sc.astype("uint8")
+        X = np.arange(Mn.shape[1])
+        for y in range(y0, y1):
+            t = (y - y0) / (y1 - y0)
+            hw = max(.6, w0 * (1 - t) ** .9)
+            a = np.clip(hw + .5 - np.abs(X - cx), 0, 1) * min(1, (1 - t) / .35) * min(1, (y - y0) / 8)
+            lay[y, :, 3] = (a * 255).astype("uint8")
+        save_layer(P(Image.fromarray(lay, "RGBA")), "philosophy-stream")
+        g["sand"] = {"x": share((cx, neck), box, s)[0], "top": [share((cx, yt.min()), box, s)[1], share((cx, yt.max()), box, s)[1]],
                      "bottom": [share((cx, ybt.min()), box, s)[1], share((cx, ybt.max()), box, s)[1]]}
 
     if name == "science":
@@ -182,14 +194,24 @@ for name in CATS + GAMES:
         Y, X = np.mgrid[0:d.shape[0], 0:d.shape[1]]
         dist = np.hypot(X - cx, Y - cy)
         save_layer(P(masked(main, np.clip((r * 1.9 - dist) / (r * .6), 0, 1))), "science-glow")
-        # the rings, for the glint to run along: the brass within the outer ring, not the sphere or the stand
-        a = np.asarray(main)[..., 3] > 128
-        ys2, xs2 = np.where(a)
-        R = (xs2.max() - xs2.min()) / 2 * .98
-        ring = a & (dist > r * 1.25) & (dist < R) & (Y < cy + R * .8)
-        m = np.zeros((*a.shape, 4), "uint8"); m[..., :3] = 255; m[..., 3] = (keep_mask(ring, 1.5) * 255).astype("uint8")
-        save_layer(P(Image.fromarray(m, "RGBA")), "science-rings")
         g["centre"] = share((cx, cy), box, s)
+
+    if name == "history":
+        # a small chip of stone, cut from the pebble at the foot of the column, falls now and then behind the
+        # capital and the broken stump: it starts hidden behind one and lands hidden behind the other
+        A = np.asarray(main)
+        a = A[..., 3] > 128
+        lab, n = label(a)
+        sizes = sorted(((lab == i).sum(), i) for i in range(1, n + 1))
+        small = [i for sz, i in sizes if 300 < sz < 20000]
+        i = min(small, key=lambda i: (lab == i).sum())   # the smallest loose stone
+        ys, xs = np.where(lab == i)
+        chip = Image.fromarray(A[ys.min() - 4:ys.max() + 5, xs.min() - 4:xs.max() + 5].copy(), "RGBA")
+        k = s * M / C
+        os.makedirs(f"{OUT}/motion", exist_ok=True)
+        chip.resize((max(1, round(chip.width * k)), max(1, round(chip.height * k))), Image.LANCZOS).save(f"{OUT}/motion/history-chip.webp", quality=90, method=6)
+        # where it starts (behind the right-hand scroll of the capital) and lands (behind the stump), picked by eye on this master
+        g["chip"] = {"w": round(chip.width * s / C, 4), "h": round(chip.height * s / C, 4), "from": [.523, .219], "to": [.596, .645]}
 
     if name == "culture":
         # the top right page lifts from the book's spine; the ribbon sways from where it leaves the spine

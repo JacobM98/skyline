@@ -30,11 +30,13 @@
 @keyframes icPage{0%,18%,100%{transform:none}52%{transform:rotate(-2.2deg) translateY(-.9%)}}
 .ic .ribbon{animation:icRibbon 6.5s ease-in-out infinite}
 @keyframes icRibbon{0%,24%,100%{transform:none}58%{transform:rotate(1.6deg) translateY(-.5%)}}
-.ic .glow{animation:icGlow 5s ease-in-out infinite}
-@keyframes icGlow{0%,100%{opacity:.5}50%{opacity:1}}
-.ic .glint{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;mix-blend-mode:screen}
-.ic .glint>span{position:absolute;width:200%;height:200%;background:conic-gradient(from 0deg,transparent 0 336deg,rgba(255,238,200,.15) 344deg,rgba(255,244,220,.85) 352deg,rgba(255,238,200,.15) 357deg,transparent 360deg);animation:icGlint 9s linear infinite}
-@keyframes icGlint{to{transform:rotate(360deg)}}
+.ic .glow{animation:icGlow 4.5s ease-in-out infinite}
+@keyframes icGlow{0%,100%{opacity:.25}50%{opacity:1}}
+.ic .flake{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(70,70,90,.35);opacity:0;pointer-events:none;transition:transform linear,opacity 1.2s ease}
+.ic.turn>img{animation:icTurn 11s ease-in-out infinite}
+@keyframes icTurn{0%,30%,85%,100%{transform:none}45%,70%{transform:perspective(700px) rotateY(-5deg) translateX(-.6%)}}
+.ic .turned{opacity:0;animation:icTurned 11s ease-in-out infinite,icTurn 11s ease-in-out infinite}
+@keyframes icTurned{0%,31%,84%,100%{opacity:0}44%,71%{opacity:1}}
 .ic.paused *,.ic.paused>img.still{animation-play-state:paused!important}
 `;
   document.head.appendChild(css);
@@ -50,7 +52,7 @@
   function clear(el) {
     (el._timers || []).forEach(clearTimeout); el._timers = [];
     if (el._raf) cancelAnimationFrame(el._raf), el._raf = 0;
-    el.classList.remove('sway');
+    el.classList.remove('sway', 'turn');
     el.querySelectorAll(':scope>:not(img.still)').forEach(n => n.remove());
     const s = still(el); s.style.opacity = ''; s.style.transform = ''; s.style.transformOrigin = '';
   }
@@ -94,20 +96,34 @@
       };
       later(el, step, 900);
     },
-    /* the sprout sways slowly from the top of the acorn, which stays put */
+    /* the sprout sways slowly from behind the acorn, which stays put */
     nature(el, s) {
       const p = GEO.nature && GEO.nature.pivot; if (!p) return;
       s.src = BASE + 'nature-nosprout.webp';
-      const sp = img(BASE + 'nature-sprout.webp', 'lay sprout'); sp.style.transformOrigin = p[0] * 100 + '% ' + p[1] * 100 + '%'; el.appendChild(sp);
+      const sp = img(BASE + 'nature-sprout.webp', 'lay sprout'); sp.style.transformOrigin = p[0] * 100 + '% ' + p[1] * 100 + '%'; el.insertBefore(sp, s);
     },
-    /* a soft band of light drifts across the stone, like moving daylight */
-    history(el, s) { sweep(el, s, 'slow'); },
+    /* now and then a chip of stone drops from the capital: it starts hidden behind the scroll and lands
+       hidden behind the broken stump, so it never visibly appears or vanishes */
+    history(el, s) {
+      const c = GEO.history && GEO.history.chip; if (!c) return;
+      const ch = img(BASE + 'history-chip.webp', 'chip');
+      Object.assign(ch.style, { position: 'absolute', width: c.w * 100 + '%', height: c.h * 100 + '%', left: (c.from[0] - c.w / 2) * 100 + '%', top: (c.from[1] - c.h / 2) * 100 + '%' });
+      el.insertBefore(ch, s);
+      const dx = (c.to[0] - c.from[0]) / c.w * 100, dy = (c.to[1] - c.from[1]) / c.h * 100;
+      const drop = () => {
+        if (live(el) && ch.animate) ch.animate([{ transform: 'none' }, { transform: 'translate(' + dx + '%,' + dy + '%) rotate(' + R(140, 260) + 'deg)' }],
+          { duration: 1100, easing: 'cubic-bezier(.55,0,1,.7)', fill: 'forwards' });
+        later(el, drop, R(6000, 11000));
+      };
+      later(el, drop, R(1500, 3500));
+    },
     /* sand drains from the top bulb to the bottom one, then the glass quietly refills and it runs again */
     philosophy(el, s) {
       const g = GEO.philosophy && GEO.philosophy.sand; if (!g) return;
       s.src = BASE + 'philosophy-empty.webp';
       const top = img(BASE + 'philosophy-topsand.webp'), bot = img(BASE + 'philosophy-botsand.webp'), st = img(BASE + 'philosophy-stream.webp');
       [bot, top, st].forEach(l => { l.style.transition = 'opacity .6s'; el.appendChild(l); });
+      st.style.transformOrigin = g.x * 100 + '% 0'; st.style.transition = 'opacity .6s, transform 1.4s ease-in';
       const F = 2.5, pc = v => (v * 100).toFixed(2) + '%';
       const wipe = (l, dir, line) => /* shows the layer below the line */ { const m = 'linear-gradient(' + dir + ',transparent calc(' + pc(line) + ' - ' + F + '%),#000 calc(' + pc(line) + ' + ' + F + '%))';
         l.style.webkitMaskImage = l.style.maskImage = m; };
@@ -122,10 +138,11 @@
         const e = p * p * .15 + p * .85;   /* the top empties a touch faster at the end, as a real one does */
         wipe(top, 'to bottom', g.top[0] + (g.top[1] - g.top[0]) * e - .01);
         wipe(bot, 'to bottom', g.bottom[1] - (g.bottom[1] - g.bottom[0]) * p - .01);
-        const ph = t < RUN - .25 ? 'run' : t < RUN + HOLD ? 'hold' : 'refill';
+        const ph = t < RUN - 1.2 ? 'run' : t < RUN + HOLD ? 'hold' : 'refill';
         if (ph !== phase) {
           phase = ph;
           st.style.opacity = ph === 'run' ? 1 : 0;
+          st.style.transform = ph === 'run' ? 'none' : 'scaleX(.15)';
           if (ph === 'refill') { top.style.webkitMaskImage = top.style.maskImage = 'none'; top.style.opacity = 0; requestAnimationFrame(() => top.style.opacity = 1); bot.style.opacity = 0; }
           if (ph === 'run') bot.style.opacity = 1;
         }
@@ -133,18 +150,31 @@
       };
       el._raf = requestAnimationFrame(draw);
     },
-    /* light shifts slowly over the ridge and the path, like the sun moving round */
-    places(el, s) { sweep(el, s, 'slow warm'); },
-    /* a soft band of light passes over the bust */
-    people(el, s) { sweep(el, s); },
-    /* the light at the centre breathes, and a glint runs round the brass rings */
+    /* snow falls gently over the mountain */
+    places(el) {
+      const flake = () => {
+        if (live(el)) {
+          const d = document.createElement('span'); d.className = 'flake';
+          const z = R(.012, .024), dur = R(4.5, 7.5), x = R(.18, .82);
+          Object.assign(d.style, { width: z * 100 + '%', height: z * 100 + '%', left: x * 100 + '%', top: R(.04, .2) * 100 + '%', transitionDuration: dur + 's, 1.2s' });
+          el.appendChild(d);
+          requestAnimationFrame(() => requestAnimationFrame(() => { d.style.opacity = R(.75, 1); d.style.transform = 'translate(' + R(-300, 300) + '%,' + R(2400, 3400) + '%)'; }));
+          later(el, () => d.style.opacity = 0, dur * 1000 - 1300);
+          later(el, () => d.remove(), dur * 1000 + 100);
+        }
+        later(el, flake, R(160, 420));
+      };
+      later(el, flake, 200);
+    },
+    /* the bust turns a few degrees one way, pauses, and turns back: a second, turned render fades in as it turns */
+    people(el, s) {
+      el.classList.add('turn');
+      el.appendChild(img(BASE + 'people-turned.webp', 'lay turned'));
+    },
+    /* the light at the centre slowly brightens and dims */
     science(el, s) {
-      const c = GEO.science && GEO.science.centre; if (!c) return;
       s.src = BASE + 'science-unlit.webp';
       el.appendChild(img(BASE + 'science-glow.webp', 'lay glow'));
-      const gl = document.createElement('span'); gl.className = 'glint'; masked(gl, BASE + 'science-rings.webp');
-      const r = document.createElement('span'); Object.assign(r.style, { left: (c[0] - 1) * 100 + '%', top: (c[1] - 1) * 100 + '%' });
-      gl.appendChild(r); el.appendChild(gl);
     },
     /* the top page and the ribbon lift and settle, as if in a faint breeze */
     culture(el, s) {
