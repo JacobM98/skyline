@@ -360,7 +360,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=14"></script>
+<script src="/assets/session.js?v=15"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js"></script>
 <script>
@@ -684,6 +684,8 @@ function setView(v){
   $('hub').hidden=af;$('af').hidden=!af;
   document.querySelectorAll('.modes a').forEach(a=>{if(a.dataset.view===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.title=af?AF_TITLE:HUB_TITLE;
+  /* the wordmark keeps you in the part you're in: on AntiFeed it goes to AntiFeed's start (or your list), not Daily (Jacob, 13 Dec 2026) */
+  const wm=document.querySelector('.wmhome');if(wm){wm.href=af?'/antifeed/':'/';wm.dataset.view=v}
   if(af)window.AF&&AF.show();else updateToday()}
 const viewOf=()=>/^\/antifeed\/?$/.test(location.pathname)?'antifeed':'daily';
 function go(v,url){
