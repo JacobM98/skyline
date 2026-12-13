@@ -553,13 +553,15 @@ function prepDaily(lv){if(lv&&!asked[lv]&&!cachedDaily(lv)&&practiceWorker){aske
 const todaySolved=()=>solvedDays().includes(key);
 /* a new street left part-way is kept (lamplight-new), so coming back to it – from an AntiFeed list's "Carry on", or with
    "New Street" – carries on where you were, like tonight's street does. Only a started, unsolved one from the last 12 hours;
-   asking for a fresh street (a level change) starts a new one. */
+   asking for a fresh street (a level change) starts a new one. A street is kept from the moment it's shown, so a refresh
+   brings back the same one, not a new one (Jacob, 13 Dec 2026). */
 const NEW_KEY='lamplight-new';
-function resumable(){const r=load(NEW_KEY);return r&&r.v===GEN&&r.P&&Array.isArray(r.st)&&r.st.length===N*N&&!r.solved&&(r.moves>0||r.hints>0)&&Date.now()-(r.at||0)<432e5?r:null}
+function resumable(){const r=load(NEW_KEY);return r&&r.v===GEN&&r.P&&Array.isArray(r.st)&&r.st.length===N*N&&!r.solved&&(r.lv|0)===(load('lamplight-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
 function startPuzzle(m,fresh){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   mode=m;waiting=-1;
   const back=m==='practice'&&!fresh?resumable():null;
+  if(m==='practice'&&!back)level=load('lamplight-level')??0;  /* a new street is at the level picked (in AntiFeed, the one picked with the time) */
   if(back){P=back.P;level=P.lv=back.lv|0}
   else if(m==='daily'){
     const want=load('lamplight-lv-'+key)??load('lamplight-level')??0;level=want;
@@ -583,15 +585,17 @@ function startPuzzle(m,fresh){
   if(solved)showWin(false);
 }
 /* levels: free to switch until tonight's street is lit; each level keeps its own progress */
+/* in an AntiFeed session the level was picked with the time, so it's locked here (Jacob, 13 Dec 2026) */
+const afLock=()=>document.body.classList.contains('af-step');
 function setLevel(lv){
-  if(lv===level||(mode==='daily'&&todaySolved()))return;
+  if(afLock()||lv===level||(mode==='daily'&&todaySolved()))return;
   level=lv;save('lamplight-level',lv);if(mode==='daily'){save('lamplight-lv-'+key,lv);startPuzzle('daily');prepPractice()}else{nextPractice=null;startPuzzle('practice',true)}}
 let lvlOpen=false;
-function renderLevel(){const r=$('lvlRange'),lock=mode==='daily'&&todaySolved();r.value=level;r.disabled=lock;r.setAttribute('aria-valuetext',LV[level]);
+function renderLevel(){const r=$('lvlRange'),af=afLock(),lock=af||mode==='daily'&&todaySolved();r.value=level;r.disabled=lock;r.setAttribute('aria-valuetext',LV[level]);
   [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
   const what=mode==='daily'?'Tonight’s street':'A new street';
   $('lvlNote').innerHTML=[what+' as it comes.','A street that needs more careful thinking.','A street that needs the most careful thinking.'][level]+
-    (lock?'<small>Tonight’s street is lit.</small>':waiting>=0?'<small>Laying it out – a moment…</small>':'');
+    (af?'<small>Set for your AntiFeed list.</small>':lock?'<small>Tonight’s street is lit.</small>':waiting>=0?'<small>Laying it out – a moment…</small>':'');
   $('lvlBtnL').textContent=LV[level]}
 function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
 function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}
@@ -633,7 +637,7 @@ function sync(fresh,origin){
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!st.some(Boolean);$('hintBtn').disabled=solved;
   $('lvlBtnL').textContent=LV[level];
   if(mode==='daily'&&waiting<0)save(dKey(P.lv),{v:GEN,st,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:P.lv});
-  if(mode==='practice'&&waiting<0&&(moves>0||hints>0||solved))save(NEW_KEY,{v:GEN,P,st,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:P.lv,at:Date.now()});
+  if(mode==='practice'&&waiting<0)save(NEW_KEY,{v:GEN,P,st,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:P.lv,at:Date.now()});
   dirty=true}
 function assignLights(){const lamps=Object.keys(lampObjs).map(Number);
   for(const p of pool)if(p.owner>=0&&!lampObjs[p.owner]){p.owner=-1}

@@ -471,7 +471,7 @@ function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!se
 /* a new city left part-way is kept (skyline-new), so coming back to it – from an AntiFeed list's "Carry on", or with
    "New City" – carries on where you were, like today's city does. Only a started, unsolved one from the last 12 hours. */
 const NEW_KEY='skyline-new';let seedNow='';
-function resumable(){const r=load(NEW_KEY);return r&&r.seed&&Array.isArray(r.grid)&&r.grid.length===N*N&&!r.solved&&(r.moves>0||r.hints>0)&&Date.now()-(r.at||0)<432e5?r:null}
+function resumable(){const r=load(NEW_KEY);return r&&r.seed&&Array.isArray(r.grid)&&r.grid.length===N*N&&!r.solved&&Date.now()-(r.at||0)<432e5?r:null}
 function startPuzzle(m){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   const back=m==='practice'?resumable():null;
@@ -499,18 +499,20 @@ const LV=['Normal','Hard','Harder'],GIFTS=[6,3,0];
 function giftsFor(lv){const g=Object.assign({},P.base);for(const k of P.order.slice(0,GIFTS[lv]))g[k]=P.sol[k];return g}
 const started=()=>moves>0||hints>0||grid.some((v,k)=>v&&!isGiven(k))||notes.some(Boolean);
 /* you can make the puzzle easier at any point, but not harder once you've started */
+/* in an AntiFeed session the level was picked with the time, so it's locked here (Jacob, 13 Dec 2026) */
+const afLock=()=>document.body.classList.contains('af-step');
 function setLevel(lv){
-  if(!P||solved||lv===level||(lv>level&&started()))return false;
+  if(afLock()||!P||solved||lv===level||(lv>level&&started()))return false;
   const was=P.givens;P.givens=giftsFor(lv);level=lv;save('skyline-level',lv);
   for(let k=0;k<N*N;k++){if(P.givens[k]!=null&&was[k]==null){const v=P.sol[k];grid[k]=v;notes[k]=0;const r=Math.floor(k/N),c=k%N;for(let j=0;j<N;j++){notes[r*N+j]&=~(1<<v);notes[j*N+c]&=~(1<<v)}}
     else if(P.givens[k]==null&&was[k]!=null)grid[k]=0}
   undoStack=[];sync();return true}
 let lvlOpen=false;
-function renderLevel(){const r=$('lvlRange'),lock=solved?2:started()?level:-1;r.value=level;r.disabled=solved;r.setAttribute('aria-valuetext',LV[level]);
+function renderLevel(){const r=$('lvlRange'),af=afLock();r.value=level;r.disabled=solved||af;r.setAttribute('aria-valuetext',LV[level]);
   [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
   const what=mode==='daily'?'today’s city':'this city';
   $('lvlNote').innerHTML=(level===2?'No help: '+what+' as it comes.':GIFTS[level]+' towers are already built for you.')+
-    (solved?'<small>This city is built.</small>':started()&&level<2?'<small>You’ve started, so it can only get easier now.</small>':started()?'<small>You’ve started – slide left if you’d like some help.</small>':'');
+    (af?'<small>Set for your AntiFeed list.</small>':solved?'<small>This city is built.</small>':started()&&level<2?'<small>You’ve started, so it can only get easier now.</small>':started()?'<small>You’ve started – slide left if you’d like some help.</small>':'');
   $('lvlBtnL').textContent=LV[level]}
 function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
 function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}
@@ -535,7 +537,7 @@ function sync(fresh){
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]);$('hintBtn').disabled=solved;
   $('lvlBtnL').textContent=LV[level];
   if(mode==='daily'){save('skyline-day-'+key,{grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level});}
-  else if(moves>0||hints>0||solved)save(NEW_KEY,{seed:seedNow,grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level,at:Date.now()});
+  else save(NEW_KEY,{seed:seedNow,grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level,at:Date.now()});
   return cl;
 }
 function snapshot(){undoStack.push({grid:grid.slice(),notes:notes.slice()});if(undoStack.length>200)undoStack.shift()}
