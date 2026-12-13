@@ -5,7 +5,7 @@ usage (from the repo root):  python3 assets/tools/process_icons.py
 needs: pip install pillow numpy scipy
 
 Reads   assets/source/icons/<name>-gemini.webp and its extra copies
-        (<name>-off / -lit / -noring / -noneedle / -nobubbles / -sad)
+        (<name>-off / -lit / -noring / -noneedle / -nobubbles / -plain)
 Writes  assets/icons/{categories,games}/<name>-{512,256}.{png,webp}   the still icons
         assets/icons/motion/<name>-<layer>.webp                       animation layers (512px)
         assets/icons/motion/geometry.json                             measurements for assets/icon-motion.js
@@ -14,18 +14,19 @@ Each pair is cropped and scaled with the same box, so layers line up pixel for p
 import json, os
 import numpy as np
 from PIL import Image
-from scipy.ndimage import label, binary_opening, binary_closing, binary_dilation
+from scipy.ndimage import label, binary_opening, binary_closing, binary_dilation, gaussian_filter
 
 SRC = "assets/source/icons"
 OUT = "assets/icons"
 CATS = ["nature", "history", "philosophy", "places", "people", "science", "culture"]
 GAMES = ["skyline", "lamplight"]
 EXTRA = {"lamplight": ["off"], "skyline": ["lit"], "philosophy": ["noring"],
-         "places": ["noneedle"], "science": ["nobubbles"], "culture": ["sad"]}
+         "places": ["noneedle"], "science": ["nobubbles"], "culture": ["plain"]}
 C = 1024          # working canvas
 SIZE = 0.70       # sqrt(width*height) of the artwork as a share of the canvas
 MAXDIM = 0.88     # but never wider or taller than this
 M = 512           # size of the motion layers
+NO_LAYER = {"plain"}   # copies used only for measuring, not shipped
 
 def load(name):
     return Image.open(f"{SRC}/{name}-gemini.webp").convert("RGBA")
@@ -33,7 +34,9 @@ def load(name):
 def alpha(im):
     return np.asarray(im)[..., 3] > 40
 
-def frame(ims):
+SCALE = {"culture": .9}   # a solid square frame looks bigger than the other shapes at the same area
+
+def frame(ims, name=None):
     """One crop box and scale for a set of aligned images."""
     a = np.zeros_like(alpha(ims[0]))
     for im in ims:
@@ -41,7 +44,7 @@ def frame(ims):
     ys, xs = np.where(a)
     x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
     w, h = x1 - x0, y1 - y0
-    s = min(SIZE * C / np.sqrt(w * h), MAXDIM * C / max(w, h))
+    s = min(SIZE * C / np.sqrt(w * h), MAXDIM * C / max(w, h)) * SCALE.get(name, 1)
     return (x0, y0, x1, y1), s
 
 def place(im, box, s, size=C, cx=None):
@@ -89,12 +92,13 @@ geo = {}
 for name in CATS + GAMES:
     main = load(name)
     extras = {k: Image.open(f"{SRC}/{name}-{k}-gemini.webp").convert("RGBA") for k in EXTRA.get(name, [])}
-    box, s = frame([main, *extras.values()])
+    box, s = frame([main, *extras.values()], name)
     still = place(main, box, s)
     save_still(still, "games" if name in GAMES else "categories", name)
     g = {"edges": edges(still)}
     for k, im in extras.items():
-        save_layer(place(im, box, s), f"{name}-{k}")
+        if k not in NO_LAYER:
+            save_layer(place(im, box, s), f"{name}-{k}")
 
     if name == "skyline":
         # windows that light up in the "lit" copy: each becomes its own little light
@@ -171,6 +175,61 @@ for name in CATS + GAMES:
         ys, xs = np.where(m)
         p0 = to_canvas((xs.min(), ys.min()), box, s, 1); p1 = to_canvas((xs.max(), ys.max()), box, s, 1)
         g["liquid"] = [round(p0[0], 4), round(p0[1], 4), round(p1[0], 4), round(p1[1], 4)]
+
+
+    if name == "culture":
+        # The painting: the swirls and the moon are what the plain-sky copy lacks. The page warps the
+        # painted canvas (inside the frame) with a small shader, so it needs the canvas's position and
+        # a "flow" map of how much each pixel may move: R = swirls (feathered, 0 on the hills, the moon
+        # and the edges of the canvas), G = the moon's halo, which glows a little.
+        A = np.asarray(main).astype(int); P = np.asarray(extras["plain"]).astype(int)
+        a = A[..., 3] > 128
+        # the canvas is the dark painted square inside the frame: the run of dark pixels through the middle
+        mid = A.shape[0] // 2
+        dark = lambda v: (v[..., :3].sum(-1) < 330) & (v[..., 3] > 200)
+        xs = np.where(dark(A[mid]))[0]; ys = np.where(dark(A[:, mid]))[0]
+        x0, x1 = xs.min() + 4, xs.max() - 3; y0, y1 = ys.min() + 4, ys.max() - 3
+        sw = np.abs(A[..., :3] - P[..., :3]).sum(-1) > 90
+        inner = np.zeros_like(sw); inner[y0 + 20:y1 - 20, x0 + 20:x1 - 20] = True   # not the frame's bevel
+        sw = binary_opening(sw & inner, iterations=2)
+        # the moon: the biggest bright, warm round blob
+        warm = (A[..., 0] > 200) & (A[..., 1] > 170) & (A[..., 2] < 150) & sw
+        lab, n = label(binary_opening(warm, iterations=4))
+        sizes = [(lab == i).sum() for i in range(1, n + 1)]
+        # roundest big blob: area close to its bounding circle
+        best, score = 0, 0
+        for i in range(1, n + 1):
+            if sizes[i - 1] < 3000: continue
+            yy, xx = np.where(lab == i)
+            r = max(np.ptp(xx), np.ptp(yy)) / 2
+            sc = sizes[i - 1] / (np.pi * r * r)
+            if sc > score: best, score = i, sc
+        yy, xx = np.where(lab == best)
+        mx, my, mr = xx.mean(), yy.mean(), max(np.ptp(xx), np.ptp(yy)) / 2
+        Y, X = np.mgrid[0:A.shape[0], 0:A.shape[1]]
+        dm = np.hypot(X - mx, Y - my) / mr
+        # the hills: everything below the lowest swirl pixel in each column (in the lower half)
+        hills = np.zeros_like(sw)
+        for x in range(x0, x1):
+            col = np.where(sw[y0 + (y1 - y0) // 2:y1, x])[0]
+            if len(col): hills[y0 + (y1 - y0) // 2 + col.max() + 1:, x] = True
+        flow = binary_dilation(sw, iterations=18).astype(float)
+        flow[dm < 2.2] = 0; flow[hills] = 0
+        flow = gaussian_filter(flow, 14)
+        flow[hills] = 0
+        flow = gaussian_filter(flow, 4) * (~hills)
+        halo = np.clip(1 - np.abs(dm - 1.35) / .75, 0, 1) ** 1.5
+        sq = lambda v: v[y0:y1, x0:x1]
+        out = np.zeros((y1 - y0, x1 - x0, 3), "uint8")
+        out[..., 0] = np.clip(sq(flow) * 255, 0, 255); out[..., 1] = np.clip(sq(halo) * 255, 0, 255)
+        os.makedirs(f"{OUT}/motion", exist_ok=True)
+        Image.fromarray(out, "RGB").resize((256, 256), Image.LANCZOS).save(f"{OUT}/motion/culture-flow.webp", quality=90, method=6)
+        p0 = to_canvas((x0, y0), box, s, 1); p1 = to_canvas((x1, y1), box, s, 1)
+        g["canvas"] = [round(p0[0], 4), round(p0[1], 4), round(p1[0], 4), round(p1[1], 4)]
+        # the centres the two swirls turn about (picked by eye on this master), as shares of the canvas
+        g["swirls"] = [[round((cx - x0) / (x1 - x0), 3), round((cy - y0) / (y1 - y0), 3), round(r / (x1 - x0), 3)]
+                       for cx, cy, r in [(927, 1025, 230), (1207, 1139, 120)]]
+        g["moon"] = [round((mx - x0) / (x1 - x0), 3), round((my - y0) / (y1 - y0), 3)]
 
     geo[name] = g
 

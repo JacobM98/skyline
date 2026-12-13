@@ -10,6 +10,7 @@
   const GAMES = { skyline: 1, lamplight: 1 };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const R = (a, b) => a + Math.random() * (b - a);
+  const PAINT = { n: 0, max: 6 };   /* live WebGL canvases for the painting; browsers allow only a handful */
   const css = document.createElement('style');
   css.textContent = `
 .ic{position:relative;display:block}
@@ -27,10 +28,7 @@
 @keyframes icSway{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(7deg)}79%{transform:rotate(-5deg)}84%{transform:rotate(3deg)}89%{transform:rotate(-1.2deg)}94%{transform:rotate(.4deg)}}
 .ic .needle{animation:icNeedle 7s ease-in-out infinite}
 @keyframes icNeedle{0%,64%,100%{transform:rotate(0)}70%{transform:rotate(-26deg)}76%{transform:rotate(14deg)}82%{transform:rotate(-7deg)}88%{transform:rotate(3deg)}94%{transform:rotate(-1deg)}}
-.ic.turn>img{animation:icTurn 12s ease-in-out infinite}
-@keyframes icTurn{0%,57%,67%,83%,93%,100%{transform:none}62%,88%{transform:perspective(600px) rotateY(38deg) rotate(-3deg) scale(.97)}}
-.ic .sad,.ic.turn>img.sad{opacity:0;animation:icMask 12s linear infinite,icTurn 12s ease-in-out infinite}
-@keyframes icMask{0%,61.2%,89.2%,100%{opacity:0}62.8%,87.6%{opacity:1}}
+.ic canvas.paint{position:absolute;pointer-events:none}
 .ic .bubbles{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .ic .bub{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9) 0 18%,rgba(255,255,255,.15) 30%,transparent 70%);
   transition:transform linear,opacity .4s}
@@ -49,7 +47,8 @@
   function clear(el) {
     (el._timers || []).forEach(clearTimeout); el._timers = [];
     if (el._raf) cancelAnimationFrame(el._raf), el._raf = 0;
-    el.classList.remove('sway', 'turn');
+    el.classList.remove('sway');
+    if (el._gl) { const x = el._gl.getExtension('WEBGL_lose_context'); x && x.loseContext(); el._gl = null; PAINT.n--; }
     el.querySelectorAll(':scope>:not(img.still)').forEach(n => n.remove());
     const s = still(el); s.style.opacity = ''; s.style.transform = ''; s.style.transformOrigin = '';
   }
@@ -171,9 +170,67 @@
       };
       later(el, blow, 600);
     },
-    /* the comedy mask slowly turns to tragedy, holds, and smiles again */
-    /* the comedy mask turns away and comes back as tragedy, holds, then turns back to a smile; the swap happens mid-turn */
-    culture(el) { el.classList.add('turn'); el.appendChild(img(BASE + 'culture-sad.webp', 'lay sad')); }
+    /* the night sky in the painting churns slowly: the swirls wind and unwind about their centres and
+       drift a little, and the moon's halo breathes. A small WebGL shader warps the painted canvas
+       (the still's own pixels, inside the frame) by the flow map; the frame and hills never move. */
+    culture(el, s) {
+      const g = GEO.culture; if (!g || !g.canvas || PAINT.n >= PAINT.max) return;
+      const [x0, y0, x1, y1] = g.canvas;
+      const c = document.createElement('canvas'); c.className = 'paint';
+      Object.assign(c.style, { left: x0 * 100 + '%', top: y0 * 100 + '%', width: (x1 - x0) * 100 + '%', height: (y1 - y0) * 100 + '%' });
+      const gl = c.getContext('webgl', { premultipliedAlpha: false, antialias: false, alpha: true });
+      if (!gl) return;
+      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+      const pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x,-p.y)*.5+.5;gl_Position=vec4(p,0,1);}'));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;
+uniform sampler2D art,flow;uniform vec4 box;uniform vec3 s1,s2;uniform vec2 moon;uniform float t;
+vec2 twist(vec2 p,vec3 c,float k,float ph){vec2 d=p-c.xy;float r=length(d)/c.z;
+ float a=k*sin(t*.42+ph-r*2.6)*exp(-r*r*.9);float cs=cos(a),sn=sin(a);return c.xy+mat2(cs,sn,-sn,cs)*d;}
+void main(){vec4 f=texture2D(flow,v);float m=f.r;
+ vec2 e=min(v,1.-v);m*=smoothstep(0.,.05,min(e.x,e.y));
+ vec2 q=twist(v,s1,.075,0.);q=twist(q,s2,-.11,1.7);
+ q+=vec2(sin(v.y*11.+t*.55)+.6*sin(v.y*23.-t*.8+v.x*6.),sin(v.x*9.-t*.47)+.6*sin(v.x*19.+t*.7+v.y*5.))*.0035;
+ vec2 u=mix(v,q,m);u=clamp(u,.003,.997);
+ vec4 col=texture2D(art,box.xy+u*box.zw);
+ col.rgb+=f.g*(.5+.5*sin(t*.9))*vec3(1.,.82,.45)*.09;
+ gl_FragColor=col;}`));
+      gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = n => gl.getUniformLocation(pr, n);
+      gl.uniform4f(U('box'), x0, y0, x1 - x0, y1 - y0);
+      gl.uniform3f(U('s1'), ...g.swirls[0]); gl.uniform3f(U('s2'), ...g.swirls[1]); gl.uniform2f(U('moon'), ...g.moon);
+      gl.uniform1i(U('art'), 0); gl.uniform1i(U('flow'), 1);
+      const tex = (unit, im) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); };
+      const ready = im => im.complete && im.naturalWidth ? Promise.resolve(im) : new Promise((ok, no) => { im.addEventListener('load', () => ok(im)); im.addEventListener('error', no); });
+      const art = new Image(); art.src = stillSrc('culture');   /* the 512 still, whatever size the page shows */
+      const fl = img(BASE + 'culture-flow.webp', '');
+      el._gl = gl; PAINT.n++;
+      c.addEventListener('webglcontextlost', () => { if (el._raf) cancelAnimationFrame(el._raf), el._raf = 0; c.remove(); });
+      Promise.all([ready(art), ready(fl)]).then(() => {
+        if (el._gl !== gl) return;
+        tex(0, art); tex(1, fl);
+        el.appendChild(c);
+        const t0 = performance.now() - R(0, 20000); let last = 0;
+        const draw = now => {
+          el._raf = requestAnimationFrame(draw);
+          if (!live(el) || now - last < 33) return;   /* ~30fps is plenty for a slow drift */
+          last = now;
+          const w = Math.min(512, Math.round(c.clientWidth * (devicePixelRatio || 1)));
+          if (w && c.width !== w) { c.width = c.height = w; gl.viewport(0, 0, w, w); }
+          gl.uniform1f(U('t'), (now - t0) / 1000);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
+        el._raf = requestAnimationFrame(draw);
+      }).catch(() => {});
+    }
   };
 
   function mount(el) {
