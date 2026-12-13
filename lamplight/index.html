@@ -398,7 +398,9 @@ function generate(seedStr,opt={}){
       if(op.length<opt.open||full[op[0]]<3)continue;keep=new Set(op.slice(0,opt.open))}
     const order=shuffle(full.map((v,i)=>v>=0&&!keep.has(i)?i:-1).filter(i=>i>=0),rnd);
     let cur=full.slice();
-    for(const i of order){const keep=cur[i];cur[i]=-2;const s=solve(cur,geometry(cur),empty,3,hi);if(!s.solved||s.look>hi)cur[i]=keep}
+    let nums=order.length+keep.size;
+    for(const i of order){if(opt.nums&&nums<=opt.nums)break;  /* Normal keeps at least opt.nums numbers, so the street isn't bare */
+      const keep=cur[i];cur[i]=-2;const s=solve(cur,geometry(cur),empty,3,hi);if(!s.solved||s.look>hi)cur[i]=keep;else nums--}
     const s=solve(cur,geometry(cur),empty,3,hi);
     if(!s.solved)continue;
     const sol=s.st.map(v=>v===1?1:0),fp=firstPass(cur);
@@ -409,8 +411,8 @@ function generate(seedStr,opt={}){
   return best}
 // Levels. Hard and Harder are separate streets that need more "what if" steps: Normal ~3–6, Hard 11+, Harder 16+.
 // A street that falls short is re-rolled from a derived seed (up to 6 times). Normal was made easier on 13 Dec 2026 (Jacob):
-// fewer what-ifs (it was ~5–9) and always two openers, one of them a 3 or 4, so there's an obvious first move.
-const NORMAL_OPTS={lo:3,hi:6,open:1,tries:40};
+// fewer what-ifs (it was ~5–9), a 3 or 4 opener so there's an obvious first move, and at least 10 numbers so it isn't bare.
+const NORMAL_OPTS={lo:3,hi:6,open:1,tries:40,nums:10};
 const LEVEL_OPTS=[NORMAL_OPTS,{lo:11,hi:15,tries:24,min:11},{lo:16,hi:24,tries:40,min:16}];
 function genLevel(seed,lv){const o=LEVEL_OPTS[lv];if(!lv)return generate(seed,o);let best=null;
   for(let r=0;r<6;r++){const P=generate(seed+(r?'#'+r:''),o);if(P&&(!best||P.look>best.look))best=P;if(best&&best.look>=o.min)break}return best}
@@ -430,7 +432,7 @@ let statusT=0;const phoneTray=matchMedia('(max-width:860px)');
 const status=h=>{$('status').innerHTML=h;clearTimeout(statusT);if(h&&phoneTray.matches)statusT=setTimeout(()=>{$('status').innerHTML=''},4500)};  /* on phones messages fade after a few seconds */
 const where=i=>'row '+(Math.floor(i/N)+1)+', column '+(i%N+1);
 const SITE='https://strivium.app/lamplight/';
-const GEN=3;// generator version – bump when puzzle generation changes
+const GEN=4;// generator version – bump when puzzle generation changes
 const cellHash=(i,s)=>((i*2654435761)^(s*40503))>>>0;
 
 /* ---------- three.js scene ---------- */
