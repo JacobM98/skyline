@@ -264,16 +264,28 @@
     el.append(k,t,g);if(!n)el.style.gridTemplateColumns='1fr';
     el.onclick=()=>leave(me,nextFrom(session(),me),0)}
 
-  /* in a session, an article's header "Today's puzzle →" becomes the time left, linking back to the list (Jacob, 11 Dec 2026).
-     The wordmark is left alone: it always goes to Daily, session or not (Jacob, 11 Dec 2026). */
+  /* where a session has got to, in steps rather than minutes: no countdown, it's not a race (Jacob, 12 Dec 2026) */
+  function stepOf(s,i){return 'Step '+(i+1)+' of '+s.items.length}
+  /* in a session, an article's header "Today's puzzle →" becomes the step it is, linking back to the list (Jacob, 11 Dec 2026;
+     steps instead of "About N min left" since 12 Dec). The wordmark goes back to the list too (mountSessionStay). */
   function mountJourneyHeader(){
-    const s=session();if(!s||!(art||quizPage||poemPage)||myStep(s)<0)return;
+    const s=session(),i=myStep(s);if(!s||!(art||quizPage||poemPage)||i<0)return;
     const top=document.querySelector('.bar .to-puzzle');if(!top)return;
     top.href='/antifeed/';top.classList.add('af-left');
-    const tick=()=>{const t=session(),m=t?Math.ceil(minsLeft(t)):0;
-      top.textContent=!t?'AntiFeed →':m<=0?'Your list →':'About '+m+' min left';
-      top.setAttribute('aria-label',(!t?'AntiFeed':m<=0?'Your list':'About '+m+' minutes left')+' – back to your list')};
-    tick();setInterval(tick,15000)}
+    top.textContent=stepOf(s,i);top.setAttribute('aria-label',stepOf(s,i)+' – back to your list')}
+
+  /* once a session is running, its pages keep you in it (Jacob, 13 Dec 2026, replacing the 11 Dec "wordmark always goes to
+     Daily"): on a page that's a session step, the Strivium wordmark goes back to the list, and a puzzle hides its
+     "New City" / "New Street" button so it can't lead off to puzzles outside the session */
+  function mountSessionStay(){
+    const s=session();if(!s)return;
+    if(game?myStep(s)<0&&!s.items.some(mine):!(art||quizPage||poemPage)||myStep(s)<0)return;
+    document.body.classList.add('af-step');
+    if(!document.getElementById('afStepCss')){const st=document.createElement('style');st.id='afStepCss';
+      st.textContent='body.af-step #modeBtn{display:none!important}';document.head.appendChild(st)}
+    const wm=document.querySelector(game?'#backBtn':'a.brand');if(!wm)return;
+    wm.href='/antifeed/';const sr=wm.querySelector('.sr');if(sr)sr.textContent='Back to your AntiFeed list';
+    else wm.setAttribute('aria-label','Strivium – back to your AntiFeed list')}
 
   /* Strivium Daily, outside a session (Jacob, 11 Dec 2026): the "what next" after an article or a puzzle points to the
      other Daily item until both are done, in either order, and then to AntiFeed instead.
@@ -392,11 +404,12 @@
   /* "Next" on the poem page counts as having read it */
   function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
-  window.SESSION={pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={stepOf,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
   function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(mine))return;showGameNext(me)}
+  {const go=mountSessionStay;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(game){const go=mountGameNext;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(quizPage||poemPage){const go=mountJourneyHeader;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(art){const go=()=>{mountArticleNext();mountDailyNext();mountJourneyHeader();watchArticle()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
