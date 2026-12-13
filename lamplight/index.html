@@ -80,6 +80,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .help{min-height:40px;font-size:15px;background:var(--key)}
 .linkb{background:transparent;color:var(--amber);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:40px;font-size:15px}
 .linkb.small{font-size:13px;min-height:0;color:var(--soft)}
+.reopen{position:absolute;right:12px;bottom:12px;z-index:2;min-height:0;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;background:var(--key);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18)}.reopen[hidden]{display:none}  /* brings the finish card back after "See the city/street" (Jacob, 13 Dec 2026) */
 .win{position:absolute;inset:0;display:none;place-items:center;z-index:3;background:rgba(6,8,22,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .win.on{display:grid;animation:fadeIn .6s ease-out}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -225,6 +226,7 @@ button:active:not(:disabled){transform:scale(.96)}
     <div class="stage" id="stage">
       <div class="moon"></div>
       <p class="tip" id="tip"></p>
+      <button class="reopen" id="reopenWin" type="button" hidden>Your result</button>
       <div class="win" id="win" role="dialog" aria-live="polite">
         <div class="card">
           <svg class="lamp" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="17" r="16" fill="#ffb54d" opacity=".18"/><path d="M15 10h14l-2 3H17z" fill="#3a3550"/><rect x="16.5" y="13" width="11" height="12" rx="1.5" fill="#ffd58a"/><path d="M14 25h16l-2 3H16z" fill="#3a3550"/><rect x="20.6" y="28" width="2.8" height="12" fill="#3a3550"/><rect x="17" y="39" width="10" height="3" rx="1" fill="#3a3550"/></svg>
@@ -593,6 +595,7 @@ function startPuzzle(m,fresh,onLoad){
   sync(true);
   status(waiting>=0?'Laying out '+(mode==='daily'?'tonight’s ':'a ')+LV[waiting]+' street…':'');  /* otherwise no opening message: it changed the tray's height, nudging the board */
   if(solved)showWin(false);
+  syncReopen();
 }
 /* levels: free to switch until tonight's street is lit; each level keeps its own progress */
 /* in an AntiFeed session the level was picked with the time, so it's locked here (Jacob, 13 Dec 2026) */
@@ -740,6 +743,10 @@ $('toolLamp').onclick=()=>setTool('lamp');$('toolMark').onclick=()=>setTool('mar
 $('undoBtn').onclick=undo;$('hintBtn').onclick=hint;
 $('resetBtn').onclick=()=>{if(solved||!st.some(Boolean))return;snapshot();st=st.map(()=>0);sync();status('Every lamp taken down – press <strong>Undo</strong> if you want them back.')};
 $('closeWin').onclick=()=>$('win').classList.remove('on');
+/* the small "Your result" button shows only on a finished puzzle while its finish card is closed */
+const syncReopen=()=>{$('reopenWin').hidden=!solved||$('win').classList.contains('on')};
+new MutationObserver(syncReopen).observe($('win'),{attributes:true,attributeFilter:['class']});
+$('reopenWin').onclick=()=>$('win').classList.add('on');
 $('modeBtn').onclick=()=>startPuzzle(mode==='daily'?'practice':'daily');
 /* tap, long-press and right-click on the stage */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0),hitP=new THREE.Vector3();
