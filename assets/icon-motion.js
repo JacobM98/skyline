@@ -315,6 +315,371 @@
     el._raf = requestAnimationFrame(drawFrame);
   }
 
+  /* Philosophy: the hourglass, drawn in a canvas from the four sand layers (Jacob's Gemini version): the top
+     drains with a dip over the neck, a cone of sand builds below with a few falling grains, it rests, then the
+     sand dissolves back to the top without the frame flipping. */
+  function loadImg(src) { return new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
+  function extractBounds(data, S) {
+    const minY = new Float32Array(S);
+    const maxY = new Float32Array(S);
+    const valid = new Uint8Array(S);
+    const px = data.data;
+    let xMin = S;
+    let xMax = 0;
+
+    for (let x = 0; x < S; x++) {
+      let first = -1;
+      let last = -1;
+      for (let y = 0; y < S; y++) {
+        if (px[(y * S + x) * 4 + 3] >= 20) {
+          if (first === -1) first = y;
+          last = y;
+        }
+      }
+      if (first !== -1 && last - first >= 2) {
+        valid[x] = 1;
+        minY[x] = first;
+        maxY[x] = last;
+        if (x < xMin) xMin = x;
+        if (x > xMax) xMax = x;
+      }
+    }
+    return { minY, maxY, valid, xMin, xMax };
+  }
+
+  function sampleBilinear(src, S, x, y, out) {
+    const x0 = Math.max(0, Math.min(S - 2, x | 0));
+    const y0 = Math.max(0, Math.min(S - 2, y | 0));
+    const fx = x - x0;
+    const fy = y - y0;
+    const i00 = (y0 * S + x0) * 4;
+    const i10 = i00 + 4;
+    const i01 = ((y0 + 1) * S + x0) * 4;
+    const i11 = i01 + 4;
+    const w00 = (1 - fx) * (1 - fy);
+    const w10 = fx * (1 - fy);
+    const w01 = (1 - fx) * fy;
+    const w11 = fx * fy;
+    out[0] = src[i00] * w00 + src[i10] * w10 + src[i01] * w01 + src[i11] * w11;
+    out[1] = src[i00 + 1] * w00 + src[i10 + 1] * w10 + src[i01 + 1] * w01 + src[i11 + 1] * w11;
+    out[2] = src[i00 + 2] * w00 + src[i10 + 2] * w10 + src[i01 + 2] * w01 + src[i11 + 2] * w11;
+    out[3] = src[i00 + 3] * w00 + src[i10 + 3] * w10 + src[i01 + 3] * w01 + src[i11 + 3] * w11;
+  }
+
+  function sineEase(v) {
+    return 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, v)));
+  }
+
+  async function hourglass(el, s) {
+    const rect = el.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const S = Math.min(256, Math.max(160, Math.round((rect.width || 128) * dpr)));
+
+    const token = el._token = {};
+    let emptyImg, topImg, botImg, streamImg;
+    try {
+      [emptyImg, topImg, botImg, streamImg] = await Promise.all(['empty', 'topsand', 'botsand', 'stream'].map(n => loadImg(BASE + 'philosophy-' + n + '.webp')));
+    } catch (e) {
+      return;
+    }
+    if (el._token !== token || !el.isConnected) return;
+
+    const makeBuf = (img) => {
+      const c = document.createElement('canvas');
+      c.width = S;
+      c.height = S;
+      const cx = c.getContext('2d');
+      cx.drawImage(img, 0, 0, S, S);
+      return { canvas: c, ctx: cx, data: cx.getImageData(0, 0, S, S) };
+    };
+
+    const emptyBuf = makeBuf(emptyImg);
+    const topSrc = makeBuf(topImg).data;
+    const botSrc = makeBuf(botImg).data;
+    const topB = extractBounds(topSrc, S);
+    const botB = extractBounds(botSrc, S);
+
+    const topCenterX = (topB.xMin + topB.xMax) * 0.5;
+    const botCenterX = Math.round((botB.xMin + botB.xMax) * 0.5);
+    let topRimY = S, topNeckY = 0;
+    for (let x = topB.xMin; x <= topB.xMax; x++) {
+      if (!topB.valid[x]) continue;
+      if (topB.minY[x] < topRimY) topRimY = topB.minY[x];
+      if (topB.maxY[x] > topNeckY) topNeckY = topB.maxY[x];
+    }
+    let botPeakY = S, botFloorY = 0;
+    for (let x = botB.xMin; x <= botB.xMax; x++) {
+      if (!botB.valid[x]) continue;
+      if (botB.minY[x] < botPeakY) botPeakY = botB.minY[x];
+      if (botB.maxY[x] > botFloorY) botFloorY = botB.maxY[x];
+    }
+    const streamTopY = Math.round(0.438 * S);
+    const streamBotY = Math.round(0.67 * S);
+
+    const glossCanvas = document.createElement('canvas');
+    glossCanvas.width = S;
+    glossCanvas.height = S;
+    const gctx = glossCanvas.getContext('2d');
+    const gOut = gctx.createImageData(S, S);
+    for (let y = Math.round(0.21 * S); y < Math.round(0.8 * S); y++) {
+      for (let x = Math.round(0.32 * S); x < Math.round(0.68 * S); x++) {
+        const i = (y * S + x) * 4;
+        if (emptyBuf.data.data[i + 3] < 180) continue;
+        const lum = emptyBuf.data.data[i] * 0.299 + emptyBuf.data.data[i + 1] * 0.587 + emptyBuf.data.data[i + 2] * 0.114;
+        if (lum > 220) {
+          gOut.data[i] = 255;
+          gOut.data[i + 1] = 253;
+          gOut.data[i + 2] = 249;
+          gOut.data[i + 3] = Math.round(Math.min(1, (lum - 220) / 22) * 110);
+        }
+      }
+    }
+    gctx.putImageData(gOut, 0, 0);
+
+    const sw = streamImg.naturalWidth || 512;
+    const sh = streamImg.naturalHeight || 512;
+    const sliceW = Math.max(8, Math.round((40 / 512) * S));
+    const sliceH = Math.max(8, Math.round((42 / 512) * S));
+    const sliceCanvas = document.createElement('canvas');
+    sliceCanvas.width = sliceW;
+    sliceCanvas.height = sliceH;
+    sliceCanvas.getContext('2d').drawImage(
+      streamImg,
+      (236 / 512) * sw,
+      (290 / 512) * sh,
+      (40 / 512) * sw,
+      (42 / 512) * sh,
+      0, 0, sliceW, sliceH
+    );
+
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = S;
+    outCanvas.height = S;
+    outCanvas.className = 'lay'; outCanvas.style.pointerEvents = 'none';
+    el.appendChild(outCanvas);
+    s.style.opacity = '0';
+
+    const ctx = outCanvas.getContext('2d');
+    const topWork = document.createElement('canvas');
+    topWork.width = S;
+    topWork.height = S;
+    const topCtx = topWork.getContext('2d');
+    const topOut = topCtx.createImageData(S, S);
+
+    const botWork = document.createElement('canvas');
+    botWork.width = S;
+    botWork.height = S;
+    const botCtx = botWork.getContext('2d');
+    const botOut = botCtx.createImageData(S, S);
+
+    const rgba = [0, 0, 0, 0];
+    const grains = [];
+    // Calm philosophy pacing without frame rotation: 20s drain, 3.5s rest, 1.9s smooth refill, 0.5s settle
+    const RUN = 20;
+    const HOLD = 3.5;
+    const REFILL = 1.9;
+    const PAUSE = 0.5;
+    const CYCLE = RUN + HOLD + REFILL + PAUSE;
+    let t0 = performance.now() - 0.3 * RUN * 1000;
+    let last = 0;
+
+
+    function drawFrame(now) {
+      el._raf = requestAnimationFrame(drawFrame);
+      if (!live(el)) return;
+      if (now - last < 41) return;
+      if (last && now - last > 800) t0 += now - last - 41;
+      const dt = Math.min(0.06, last ? (now - last) / 1000 : 0.041);
+      last = now;
+
+      const t = ((now - t0) / 1000) % CYCLE;
+      const isRefilling = t >= RUN + HOLD && t < RUN + HOLD + REFILL;
+      const isPausedTop = t >= RUN + HOLD + REFILL;
+      const rp = isRefilling ? (t - RUN - HOLD) / REFILL : 0;
+      const p = isPausedTop ? 0 : isRefilling ? 1 : Math.min(1, t / RUN);
+
+      const k = S / 512;
+      const centerX = 256 * k;
+      const maxR = 80.5 * k;
+      const maxH = 104 * k;
+      const floorOrigin = 412 * k;
+      const hFactor = Math.pow(p, 0.43);
+      const apexY = floorOrigin - maxH * hFactor;
+
+      // Top sand buffer (0 during refill fade-in, normal p during drain)
+      const topP = isRefilling ? 0 : p;
+      const tDst = topOut.data;
+      tDst.fill(0);
+      if (topP < 0.996) {
+        const dropF = 1 - Math.pow(1 - topP, 0.56);
+        const fEnv = Math.min(1, topP / 0.12) * Math.min(1, (1 - topP) / 0.16) * 0.75;
+        const halfW = (topB.xMax - topB.xMin) * 0.5;
+        const avgDrop = dropF * (topNeckY - topRimY);
+
+        for (let x = topB.xMin; x <= topB.xMax; x++) {
+          if (!topB.valid[x]) continue;
+          const u = (x - topCenterX) / halfW;
+          const origTop = topB.minY[x];
+          const wallBot = topB.maxY[x];
+          const baseY = origTop + avgDrop;
+          const rem = Math.max(0, topNeckY - baseY);
+          const span = 0.58 - 0.18 * dropF;
+          const dip = fEnv * Math.exp(-(u * u) / (2 * span * span)) * Math.min(S * 0.066, rem * 0.52);
+          const colTop = Math.min(wallBot, baseY + dip);
+          const hNew = wallBot - colTop;
+          if (hNew <= 0.6) continue;
+          const hOrig = wallBot - origTop;
+          const topBand = Math.min(S * 0.036, hNew * 0.45);
+          const srcBand = Math.min(S * 0.04, hOrig * 0.45);
+          const fade = Math.min(1, hNew / 2);
+
+          for (let y = Math.max(0, Math.floor(colTop)); y <= Math.min(S - 1, Math.ceil(wallBot)); y++) {
+            const dy = y - colTop;
+            if (dy < 0) continue;
+            const srcY =
+              dy <= topBand
+                ? origTop + (dy / Math.max(0.5, topBand)) * srcBand
+                : wallBot - Math.min(1, (wallBot - y) / Math.max(1, hNew - topBand)) * Math.max(1, hOrig - srcBand);
+            sampleBilinear(topSrc.data, S, x, srcY, rgba);
+            if (rgba[3] < 4) continue;
+            const shade = dy < topBand * 1.4 && fEnv > 0.02 ? 1 - (1 - dy / (topBand * 1.4)) * Math.exp(-(u * u) / 0.08) * 0.14 * fEnv : 1;
+            const i = (y * S + x) * 4;
+            tDst[i] = Math.min(255, rgba[0] * shade);
+            tDst[i + 1] = Math.min(255, rgba[1] * shade);
+            tDst[i + 2] = Math.min(255, rgba[2] * shade);
+            tDst[i + 3] = Math.round(rgba[3] * fade);
+          }
+        }
+      }
+      topCtx.putImageData(topOut, 0, 0);
+
+      // Smooth bottom sand buffer
+      const botP = isRefilling ? 1 : p;
+      const bDst = botOut.data;
+      bDst.fill(0);
+      if (botP > 0.005) {
+        const bR = maxR * Math.pow(botP, 0.36);
+        const bConeH = maxH * Math.pow(botP, 0.43);
+        const wallSpread = botP > 0.44 ? Math.pow((botP - 0.44) / 0.56, 1.35) : 0;
+        const tipBase = Math.sqrt(0.024);
+        const tipSpan = Math.sqrt(1.024) - tipBase;
+        const x0 = Math.max(0, Math.floor(centerX - bR - 1));
+        const x1 = Math.min(S - 1, Math.ceil(centerX + bR + 1));
+
+        for (let x = x0; x <= x1; x++) {
+          const dx = x - centerX;
+          const uBowl = dx / maxR;
+          if (Math.abs(uBowl) >= 1) continue;
+          const uCone = dx / Math.max(1, bR);
+          const rAbs = Math.abs(uCone);
+          if (rAbs >= 1) continue;
+
+          const floorY = (413 - 34 * (1 - Math.pow(Math.max(0, 1 - uBowl * uBowl), 0.56))) * k;
+          const tip = (Math.sqrt(rAbs * rAbs + 0.024) - tipBase) / tipSpan;
+          const colH = Math.max(0, bConeH * (1 - tip) + wallSpread * 34 * k * Math.pow(rAbs, 1.35));
+          if (colH < 0.6) continue;
+          const colTop = floorY - colH;
+          const colA = Math.min(1, (bR - Math.abs(dx)) / 1.5) * Math.min(1, (maxR - Math.abs(dx)) / 1.5) * Math.min(1, colH / 1.5);
+          if (colA <= 0.01) continue;
+
+          const texX = (254 + rAbs * 40) * k;
+          const slopeLight = 1.02 - uCone * 0.075 + 0.03 * Math.exp(-uCone * uCone * 16);
+          const vSpan = Math.min(1, colH / maxH);
+
+          for (let y = Math.max(0, Math.floor(colTop)); y <= Math.min(S - 1, Math.ceil(floorY)); y++) {
+            const tr = (y - colTop) / Math.max(0.5, colH);
+            if (tr < -0.02 || tr > 1.02) continue;
+            const tC = Math.max(0, Math.min(1, tr));
+            sampleBilinear(botSrc.data, S, texX, (338 + tC * vSpan * 48) * k, rgba);
+            const rB = rgba[3] > 200 ? rgba[0] : 204;
+            const gB = rgba[3] > 200 ? rgba[1] : 178;
+            const bB = rgba[3] > 200 ? rgba[2] : 140;
+            const rim = tC > 0.76 ? 1 - 0.42 * Math.pow((tC - 0.76) / 0.24, 1.35) : 1;
+            const shade = slopeLight * rim;
+            const topAA = y - colTop < 1.1 ? Math.max(0, Math.min(1, (y - colTop + 0.3) / 1.1)) : 1;
+            const botAA = floorY - y < 1.1 ? Math.max(0, Math.min(1, (floorY - y + 0.3) / 1.1)) : 1;
+            const i = (y * S + x) * 4;
+            bDst[i] = Math.max(0, Math.min(255, rB * shade));
+            bDst[i + 1] = Math.max(0, Math.min(255, gB * shade));
+            bDst[i + 2] = Math.max(0, Math.min(255, bB * shade));
+            bDst[i + 3] = Math.round(255 * topAA * botAA * colA);
+          }
+        }
+      }
+      botCtx.putImageData(botOut, 0, 0);
+
+      // Composite final frame
+      ctx.clearRect(0, 0, S, S);
+      ctx.drawImage(emptyImg, 0, 0, S, S);
+
+      if (isRefilling) {
+        const botFade = 1 - sineEase(rp / 0.58);
+        const topFade = sineEase((rp - 0.34) / 0.66);
+        if (botFade > 0.005) {
+          ctx.save();
+          ctx.globalAlpha = botFade;
+          ctx.drawImage(botWork, 0, (1 - botFade) * (S * 0.005));
+          ctx.restore();
+        }
+        if (topFade > 0.005) {
+          ctx.save();
+          ctx.globalAlpha = topFade;
+          ctx.drawImage(topWork, 0, -(1 - topFade) * (S * 0.004));
+          ctx.restore();
+        }
+        grains.length = 0;
+      } else {
+        ctx.drawImage(botWork, 0, 0);
+        ctx.drawImage(topWork, 0, 0);
+
+        if (!isPausedTop && p > 0.004 && p < 0.995) {
+          const pinch = p > 0.97 ? (p - 0.97) / 0.03 : 0;
+          const activeTop = streamTopY + pinch * pinch * (apexY - streamTopY);
+          const sway = Math.sin(now * 0.01) * (S * 0.0004);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0.42 * S, activeTop, 0.16 * S, Math.max(0, apexY + 2 - activeTop));
+          ctx.clip();
+          ctx.drawImage(streamImg, sway, 0, S, S);
+          if (apexY + 2 > streamBotY - 4) {
+            const extY = streamBotY - 6;
+            ctx.drawImage(sliceCanvas, (236 / 512) * S + sway, extY, sliceW, Math.max(1, apexY + 3 - extY));
+          }
+          ctx.restore();
+
+          if (grains.length < 12 && Math.random() < 0.5) {
+            grains.push({
+              x: botCenterX + (Math.random() - 0.5) * (S * 0.006),
+              y: topNeckY,
+              vy: S * 0.28 + Math.random() * S * 0.1,
+              vx: (Math.random() - 0.5) * S * 0.006,
+            });
+          }
+          ctx.fillStyle = 'rgba(218, 192, 152, 0.45)';
+          for (let i = grains.length - 1; i >= 0; i--) {
+            const g = grains[i];
+            g.vy += S * 0.65 * dt;
+            g.x += g.vx * dt;
+            g.y += g.vy * dt;
+            if (g.y >= apexY) {
+              grains.splice(i, 1);
+              continue;
+            }
+            ctx.fillRect(g.x, g.y, Math.max(1, S * 0.004), Math.max(1, S * 0.006));
+          }
+        }
+      }
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = 0.68;
+      ctx.drawImage(glossCanvas, 0, 0);
+      ctx.restore();
+    }
+
+    el._raf = requestAnimationFrame(drawFrame);
+  }
+
   const KINDS = {
     /* the lantern flickers now and then: the lit lantern sits over an unlit copy and dips */
     lamplight(el, s) {
@@ -372,42 +737,8 @@
       };
       later(el, drop, R(1500, 3500));
     },
-    /* sand drains from the top bulb to the bottom one, then the glass quietly refills and it runs again */
-    philosophy(el, s) {
-      const g = GEO.philosophy && GEO.philosophy.sand; if (!g) return;
-      s.src = BASE + 'philosophy-empty.webp';
-      const top = img(BASE + 'philosophy-topsand.webp'), bot = img(BASE + 'philosophy-botsand.webp'), st = img(BASE + 'philosophy-stream.webp');
-      [bot, top, st].forEach(l => { l.style.transition = 'opacity .6s'; el.appendChild(l); });
-      const F = 2.5, pc = v => (v * 100).toFixed(2) + '%';
-      const wipe = (l, dir, line) => /* shows the layer below the line */ { const m = 'linear-gradient(' + dir + ',transparent calc(' + pc(line) + ' - ' + F + '%),#000 calc(' + pc(line) + ' + ' + F + '%))';
-        l.style.webkitMaskImage = l.style.maskImage = m; };
-      const RUN = 10, DRAIN = 1.3, HOLD = 1.4, REFILL = 1.4, CYCLE = RUN + DRAIN + HOLD + REFILL;
-      let t0 = performance.now() - .35 * RUN * 1000, last = 0, phase = '';
-      const draw = now => {
-        el._raf = requestAnimationFrame(draw);
-        if (!live(el) || now - last < 50) return;
-        if (now - last > 1000 && last) t0 += now - last - 50;   /* don't jump ahead after a pause */
-        last = now;
-        const t = ((now - t0) / 1000) % CYCLE, p = Math.min(1, t / (RUN + DRAIN));
-        const e = Math.min(1, t / RUN), et = e * e * .15 + e * .85;   /* the top empties a touch faster at the end, as a real one does */
-        const heap = g.bottom[1] - (g.bottom[1] - g.bottom[0]) * p - .01;
-        wipe(top, 'to bottom', g.top[0] + (g.top[1] - g.top[0]) * et - .01);
-        wipe(bot, 'to bottom', heap);
-        /* once the top bowl is empty, the sand left in the neck runs down after it */
-        const d = Math.max(0, Math.min(1, (t - RUN) / DRAIN)), from = g.stream - .03 + (heap + .03 - g.stream) * d * d;
-        const m = 'linear-gradient(to bottom,transparent ' + pc(from) + ',#000 ' + pc(from + .012) + ',#000 ' + pc(heap + .02) + ',transparent ' + pc(heap + .035) + ')';
-        st.style.webkitMaskImage = st.style.maskImage = m;
-        const ph = t < RUN + DRAIN ? 'run' : t < RUN + DRAIN + HOLD ? 'hold' : 'refill';
-        if (ph !== phase) {
-          phase = ph;
-          st.style.opacity = ph === 'run' ? 1 : 0;
-          if (ph === 'refill') { top.style.webkitMaskImage = top.style.maskImage = 'none'; top.style.opacity = 0; requestAnimationFrame(() => top.style.opacity = 1); bot.style.opacity = 0; }
-          if (ph === 'run') bot.style.opacity = 1;
-        }
-        if (ph === 'refill') { top.style.webkitMaskImage = top.style.maskImage = 'none'; bot.style.opacity = 0; }
-      };
-      el._raf = requestAnimationFrame(draw);
-    },
+    /* sand drains, rests, and dissolves back to the top */
+    philosophy(el, s) { hourglass(el, s); },
     /* snow falls gently over the mountain */
     places(el) {
       const flake = () => {
