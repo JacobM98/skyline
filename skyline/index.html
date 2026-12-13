@@ -474,7 +474,9 @@ function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!se
    "New City" – carries on where you were, like today's city does. Only a started, unsolved one from the last 12 hours. */
 const NEW_KEY='skyline-new';let seedNow='';
 /* on page load a finished city comes back too, so a refresh shows the same one (Jacob, 13 Dec 2026); "New City" skips a finished one */
-function resumable(onLoad){const r=load(NEW_KEY);return r&&r.seed&&Array.isArray(r.grid)&&r.grid.length===N*N&&(onLoad||!r.solved)&&Date.now()-(r.at||0)<432e5?r:null}
+/* only a real refresh (or back/forward) brings a finished one back: opening the puzzle afresh, e.g. from a new AntiFeed list, gives a new one (Jacob, 13 Dec 2026) */
+const reloaded=()=>{const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];return !!n&&(n.type==='reload'||n.type==='back_forward')};
+function resumable(onLoad){const r=load(NEW_KEY);return r&&r.seed&&Array.isArray(r.grid)&&r.grid.length===N*N&&(onLoad&&reloaded()||!r.solved)&&Date.now()-(r.at||0)<432e5?r:null}
 function startPuzzle(m,onLoad){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   const back=m==='practice'?resumable(onLoad):null;
