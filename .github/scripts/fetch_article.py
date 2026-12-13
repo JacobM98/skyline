@@ -5,6 +5,11 @@ Conversation, the republish code (article HTML, credits and page-view counter,
 with any images we may not reuse already stripped) comes from /share/<id>,
 the same panel as the "Republish this article" button. It is saved untouched
 to content/fetched/<date>-<slug>.html for build_from_fetched.py to use.
+
+Other publishers (Knowable Magazine, The Public Domain Review, public-domain
+texts) have no republish endpoint we can call, so their article page is saved
+untouched to content/fetched/<date>-<slug>.page.html. The body is then cut
+out of that saved page (never retyped) when the article is prepared.
 """
 import html, json, re, sys, urllib.request
 from pathlib import Path
@@ -29,7 +34,21 @@ for q in sorted((ROOT / "queue").glob("*.json")):
     job = json.loads(q.read_text())
     url = job["url"].split("?")[0].rstrip("/")
     if "theconversation.com" not in url:
-        print(f"skip {q.name}: only The Conversation is supported so far")
+        # other publishers: keep the whole article page as served
+        page_out = out.with_suffix(".page.html")
+        if page_out.exists() and info.exists():
+            continue
+        try:
+            req = urllib.request.Request(job["url"], headers={"User-Agent": UA})
+            page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+        except Exception as e:
+            print(f"FAILED {q.name}: {e}"); failed = True; continue
+        m = (re.search(r'article:published_time"\s+content="(\d{4}-\d{2}-\d{2})', page)
+             or re.search(r'<time[^>]*datetime="(\d{4}-\d{2}-\d{2})', page))
+        page_out.parent.mkdir(parents=True, exist_ok=True)
+        page_out.write_text(page)
+        info.write_text(json.dumps({"url": job["url"], "published": m.group(1) if m else ""}, indent=1) + "\n")
+        print(f"fetched page {q.name} -> {page_out.relative_to(ROOT)} ({len(page)} chars)")
         continue
     aid = re.search(r"-(\d+)$", url).group(1)
     req = urllib.request.Request(f"https://theconversation.com/share/{aid}",
