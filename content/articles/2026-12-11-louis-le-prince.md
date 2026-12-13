@@ -4,7 +4,7 @@ slug: louis-le-prince
 date: 2026-12-11
 category: People
 summary: In 1888 Louis Le Prince filmed his family in a Leeds garden, and two years later he vanished. A film historian asks whether that makes him the inventor of cinema.
-clue: Leeds · 1888 · a man who vanished
+clue: A garden · a few seconds · a man who vanished
 share_question: Who really shot the first film – and why did he vanish?
 body_format: html
 source: The Conversation

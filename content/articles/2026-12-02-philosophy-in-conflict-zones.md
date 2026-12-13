@@ -4,7 +4,7 @@ slug: philosophy-in-conflict-zones
 date: 2026-12-02
 category: Philosophy
 summary: A philosopher takes Plato's thought experiments to students in East Jerusalem, Hasidic Jews in Brooklyn and friends in Cairo – and makes the case that disagreeing well is a skill worth learning.
-clue: Jerusalem to Cairo · Plato · disagreeing well
+clue: Old questions · tense places · disagreeing well
 body_format: html
 source: The Conversation
 source_url: https://theconversation.com/uk

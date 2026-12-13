@@ -4,7 +4,7 @@ slug: boredom-heidegger
 date: 2026-12-09
 category: Philosophy
 summary: A philosophy researcher turns to Martin Heidegger to argue that boredom, the feeling our phones never let us reach, is where real reflection begins.
-clue: Your phone · a German thinker · doing nothing
+clue: Your phone · an old thinker · doing nothing
 share_question: Could being bored actually be good for you?
 body_format: html
 source: The Conversation

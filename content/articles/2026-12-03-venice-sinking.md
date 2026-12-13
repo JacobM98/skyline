@@ -4,7 +4,7 @@ slug: venice-sinking
 date: 2026-12-03
 category: Places
 summary: Three climate scientists weigh up every way of keeping Venice above water – its flood barriers, dykes, a sealed-off lagoon, even moving the city – and find that each one would change it for ever.
-clue: A lagoon · rising water · no easy rescue
+clue: Rising water · a famous city · no easy rescue
 body_format: html
 source: The Conversation
 source_url: https://theconversation.com/uk

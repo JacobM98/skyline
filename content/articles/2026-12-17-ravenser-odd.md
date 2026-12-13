@@ -4,7 +4,7 @@ slug: ravenser-odd
 date: 2026-12-17
 category: Places
 summary: A rich medieval port rose out of the Humber estuary, sent two MPs to Parliament, was accused of piracy, and then vanished under the sea. A historian goes looking for Ravenser Odd and the people who can't stop thinking about it.
-clue: The Humber · a medieval port · swallowed by the sea
+clue: Rich merchants · a piracy charge · lost to the sea
 share_question: Which English town rose out of the sea and sank again in 130 years?
 body_format: html
 source: The Conversation

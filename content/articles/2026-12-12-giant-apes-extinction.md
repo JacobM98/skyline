@@ -4,7 +4,7 @@ slug: giant-apes-extinction
 date: 2026-12-12
 category: Science
 summary: The team that tracked Gigantopithecus, the biggest ape that ever lived, through the caves of southern China explain how a changing forest and a fussy diet drove it to extinction.
-clue: Southern China · cave teeth · a fussy eater
+clue: Old teeth · a lost giant · a fussy eater
 share_question: Why did the biggest ape that ever lived die out?
 body_format: html
 source: The Conversation
