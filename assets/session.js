@@ -123,6 +123,12 @@
   const isPractice=()=>new URLSearchParams(location.search).get('mode')==='practice';
   function mine(it){return it.opened&&(art?it.type==='article'&&it.slug===art:game?it.type==='puzzle'&&it.game===game&&!!it.practice===isPractice():quizPage?it.type==='quiz':poemPage?it.type==='poem'&&it.slug===poemPage:false)}
   function myStep(s){if(!s)return -1;return s.items.findIndex(it=>!it.done&&mine(it))}
+  /* which session step this puzzle page is (the session's start + the step's place), or null outside a session. Once the
+     step is done it's the last done step of this kind, so a refresh after solving still names the same step. The games
+     keep a finished new puzzle with this tag, and bring it back only for the same step (Jacob, 13 Dec 2026). */
+  function stepTag(){const s=session();if(!s||!game)return null;let i=myStep(s);
+    if(i<0)for(let j=s.items.length-1;j>=0;j--)if(s.items[j].done&&mine(s.items[j])){i=j;break}
+    return i<0?null:s.start+':'+i}
 
   /* active time: counted only while the page is on screen AND the reader has scrolled, tapped or typed recently,
      so a phone left on the table stops counting. Articles split it into reading and the questions. */
@@ -404,7 +410,7 @@
   /* "Next" on the poem page counts as having read it */
   function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
-  window.SESSION={stepOf,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
