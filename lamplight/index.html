@@ -568,7 +568,9 @@ const todaySolved=()=>solvedDays().includes(key);
    brings back the same one, not a new one (Jacob, 13 Dec 2026). */
 const NEW_KEY='lamplight-new';
 /* on page load a lit street comes back too, so a refresh shows the same one (Jacob, 13 Dec 2026); "New Street" skips a lit one */
-function resumable(onLoad){const r=load(NEW_KEY);return r&&r.v===GEN&&r.P&&Array.isArray(r.st)&&r.st.length===N*N&&(onLoad||!r.solved)&&(r.lv|0)===(load('lamplight-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
+/* only a real refresh (or back/forward) brings a finished one back: opening the puzzle afresh, e.g. from a new AntiFeed list, gives a new one (Jacob, 13 Dec 2026) */
+const reloaded=()=>{const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];return !!n&&(n.type==='reload'||n.type==='back_forward')};
+function resumable(onLoad){const r=load(NEW_KEY);return r&&r.v===GEN&&r.P&&Array.isArray(r.st)&&r.st.length===N*N&&(onLoad&&reloaded()||!r.solved)&&(r.lv|0)===(load('lamplight-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
 function startPuzzle(m,fresh,onLoad){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   mode=m;waiting=-1;
