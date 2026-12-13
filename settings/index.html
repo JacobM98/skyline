@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settings – Strivium</title>
+<meta name="description" content="Choose your puzzle level, the topics AntiFeed brings you and whether it includes poems.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://strivium.app/settings/">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Settings (Jacob, 13 Dec 2026): puzzle level, AntiFeed topics, poems. In the About page's frame, laid out like an app's
+   settings screen: grouped rows, switches, saved the moment they change. Everything is kept in this browser
+   (assets/session.js: af-prefs for topics and poems, the games' own saved level for puzzles). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);--panel:light-dark(#faf6f2,#1a1c22);--line:light-dark(#ebe2da,#2b2e36);--coral:#ff5a36;--coral-ink:light-dark(#d93d1b,#ff7a5c);--display:"Big Shoulders Display",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
+a{color:var(--coral-ink)}
+a,button,label{touch-action:manipulation}
+.bar{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px)}  /* same spot as the wordmark on articles, Skyline and Lamplight */
+.brand{display:inline-block;line-height:0;color:var(--ink)}
+.brand .wordmark{display:block;height:38px;width:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main{max-width:620px;margin:0 auto;padding:16px 18px 40px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,56px);line-height:1;text-transform:uppercase;margin:0 0 22px}
+/* a group: small caps label, then a rounded box of rows */
+.grp{margin:0 0 26px}
+.grp>h2{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 8px 4px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:60px}
+.row+.row{border-top:1px solid var(--line)}
+.row .txt{flex:1}
+.nm{display:block;font-weight:700}
+.ds{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:2px}
+.row img{width:44px;height:44px;flex:none;margin:-4px 0}
+label.row{cursor:pointer}
+.note{font-size:14px;color:var(--soft);margin:8px 4px 0;line-height:1.45}
+/* the switch: a real checkbox, drawn as a pill */
+.sw{position:relative;flex:none;width:50px;height:30px}
+.sw input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:light-dark(#ddd3cb,#3a3d46);transition:background-color .18s;pointer-events:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+.sw input:checked+i{background:var(--coral)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:3px solid var(--coral);outline-offset:2px}
+.sw input:disabled{cursor:not-allowed}
+/* puzzle level: the AntiFeed picker's segmented control, full width */
+.lv{display:block;padding:14px 16px 16px}
+.seg{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--bg);border:1px solid var(--line);margin-top:12px}
+.seg button{flex:1;font:inherit;font-weight:700;font-size:15px;color:var(--soft);background:none;border:0;border-radius:999px;padding:9px 6px;min-height:40px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform .08s}
+.seg button[aria-checked=true]{background:var(--coral);color:#fff}
+.seg button:active{transform:scale(.96)}
+.seg button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.lv .ds{margin-top:10px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.saved{font-size:14px;color:var(--soft)}
+.done{display:inline-block;font-weight:700;font-size:17px;color:#fff;background:var(--coral);border-radius:999px;padding:11px 30px;text-decoration:none;transition:transform .1s}
+.done:active{transform:scale(.97)}
+.sitefoot{text-align:center;font-size:13px;color:var(--soft);padding:0 22px 40px}
+.sitefoot a{color:inherit;text-decoration:none}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium – today’s article and puzzle</span></a></header>
+<main>
+<h1>Settings</h1>
+
+<section class="grp" aria-labelledby="pzH">
+<h2 id="pzH">Puzzles</h2>
+<div class="box">
+  <div class="lv" role="radiogroup" aria-labelledby="lvN">
+    <span class="nm" id="lvN">Difficulty</span>
+    <div class="seg" id="seg"><button type="button" role="radio" data-lv="0">Normal</button><button type="button" role="radio" data-lv="1">Hard</button><button type="button" role="radio" data-lv="2">Harder</button></div>
+    <span class="ds" id="lvD"></span>
+  </div>
+</div>
+<p class="note">For Skyline and Lamplight, in Daily and AntiFeed. A puzzle you’ve already started keeps its level.</p>
+</section>
+
+<section class="grp" aria-labelledby="tpH">
+<h2 id="tpH">AntiFeed topics</h2>
+<div class="box" id="topics"></div>
+<p class="note" id="tpNote">Daily always has today’s article, whatever the topic.</p>
+</section>
+
+<section class="grp" aria-labelledby="pmH">
+<h2 id="pmH">AntiFeed extras</h2>
+<div class="box">
+  <label class="row"><span class="txt"><span class="nm">Poems</span><span class="ds">A short poem between steps, in sessions of 10 minutes or more</span></span><span class="sw"><input type="checkbox" id="poems"><i></i></span></label>
+</div>
+</section>
+
+<div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
+</main>
+<footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
+<script src="/assets/session.js?v=18"></script>
+<script>
+{
+const $=id=>document.getElementById(id),S=window.SESSION;
+function track(n){S&&S.track(n)}
+function flash(){const e=$('saved');e.textContent='Saved';clearTimeout(flash.t);flash.t=setTimeout(()=>e.textContent='Saved on this device as you go',1600)}
+
+/* puzzle level */
+const LVD=['A good place to start.','Puzzles that need more careful thinking.','Puzzles that need the most careful thinking.'];
+function showLv(){const lv=S.level();document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.lv===lv)));$('lvD').textContent=LVD[lv]||LVD[0]}
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{const lv=+b.dataset.lv;if(lv===S.level()&&S.get('skyline-level')===S.get('lamplight-level'))return;S.setLevel(lv);showLv();flash();track('set-level-'+lv)}));
+/* arrow keys move along the levels, like a radio group */
+$('seg').addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();
+  const lv=Math.min(2,Math.max(0,S.level()+d));S.setLevel(lv);showLv();flash();document.querySelector('#seg [data-lv="'+lv+'"]').focus()});
+
+/* topics: the seven article categories. At least one stays on. */
+const TOPICS=[['nature','Nature'],['history','History'],['philosophy','Philosophy'],['places','Places'],['people','People'],['science','Science'],['culture','Culture']];
+function showTopics(){
+  const box=$('topics');box.textContent='';const hide=S.prefs().hide||[],on=TOPICS.filter(t=>!hide.includes(t[0])).length;
+  for(const [slug,name] of TOPICS){
+    const l=document.createElement('label');l.className='row';
+    l.innerHTML='<img alt="" width="44" height="44"><span class="txt"><span class="nm"></span></span><span class="sw"><input type="checkbox"><i></i></span>';
+    l.querySelector('img').src='/assets/icons/categories/'+slug+'-256.webp';l.querySelector('.nm').textContent=name;
+    const c=l.querySelector('input');c.checked=!hide.includes(slug);c.disabled=c.checked&&on===1;c.setAttribute('aria-label',name);
+    c.addEventListener('change',()=>{const h=(S.prefs().hide||[]).filter(x=>x!==slug);if(!c.checked)h.push(slug);S.setPref('hide',h.length?h:undefined);
+      track('set-topic-'+slug+'-'+(c.checked?'on':'off'));flash();showTopics()});
+    box.appendChild(l)}
+  $('tpNote').textContent=on===1?'Keep at least one topic on. Daily always has today’s article, whatever the topic.':'Daily always has today’s article, whatever the topic.'}
+
+/* poems */
+$('poems').addEventListener('change',e=>{S.setPref('poems',e.target.checked?undefined:false);track('set-poems-'+(e.target.checked?'on':'off'));flash()});
+
+function show(){showLv();showTopics();$('poems').checked=S.poemsOn()}
+show();addEventListener('pageshow',e=>{if(e.persisted)show()});
+
+/* Done goes back to where you came from on Strivium (Daily or AntiFeed), else to Daily */
+$('done').addEventListener('click',e=>{let r=null;try{r=new URL(document.referrer)}catch(_){}
+  if(r&&r.origin===location.origin&&r.pathname!==location.pathname&&history.length>1){e.preventDefault();history.back()}});
+}
+</script>
+</body>
+</html>

@@ -16,7 +16,8 @@
      af-quiz     quick-quiz questions answered, so they aren't asked again: {id: {at, ok}}
      af-poems    poems read and how they went down: {slug: {at, v?}} (v = thumbs, 1 | -1)
      af-ratings  thumbs up/down per article: {slug: 1|-1}
-     af-prefs    {learn:false} when the reader has switched learning off (/antifeed/?data)
+     af-prefs    {learn:false} when the reader has switched learning off (/antifeed/?data), and the reader's settings
+                 (/settings/): {hide:[topic slugs left out of AntiFeed], poems:false}
    Pages tell it something is finished with SESSION.done(...). When that page is a step of a running session, it shows a
    "Next" link back to /antifeed/ (at the end of an article, and on the puzzle finish card in #winNext). */
 (function(){
@@ -37,6 +38,19 @@
   const D='af-diary',R='af-ratings',PR='af-prefs',MAXL=4000;  /* about a year of daily use; oldest lines go first */
   const uid=()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}};
   const learning=()=>(get(PR)||{}).learn!==false;
+  /* settings (/settings/, Jacob 13 Dec 2026) live in af-prefs beside the learning switch, so they're never cleared with the data:
+       hide    topic slugs left out of AntiFeed (Daily always shows today's article)
+       poems   false when poems are switched off in AntiFeed
+     Change one key at a time with setPref, which keeps the others. */
+  const prefs=()=>get(PR)||{};
+  function setPref(k,v){const p=prefs();if(v===undefined)delete p[k];else p[k]=v;put(PR,p)}
+  const topicOn=slug=>!(prefs().hide||[]).includes(slug);
+  const poemsOn=()=>prefs().poems!==false;
+  /* puzzle level: one saved level for both games, in Daily and AntiFeed (skyline-level and lamplight-level, plus af-level for
+     the AntiFeed picker). The games can still change their own level on the board; if they differ, the one last picked
+     in AntiFeed or Settings wins. A puzzle already begun keeps the level it started at. */
+  function level(){const s=get('skyline-level'),l=get('lamplight-level');return s!=null&&s===l?s:get('af-level')??s??l??0}
+  function setLevel(lv){put('af-level',lv);put('skyline-level',lv);put('lamplight-level',lv)}
   function diary(){const d=get(D);return d&&d.v===1&&Array.isArray(d.lines)?d:{v:1,device:uid(),lines:[]}}
   function lines(){return learning()?diary().lines:[]}
   function note(kind,data){if(!learning())return null;
@@ -384,6 +398,7 @@
     if(p.season==='christmas')return (mo===11)||(mo===0&&day<=6);
     if(p.season==='winter')return mo>=10||mo<=1;return true}
   function poemsWanted(mins){
+    if(!poemsOn())return 0;  /* switched off in Settings */
     let n=mins<10?0:mins<30?1:mins<60?2:3;
     const seen=poemSeen(),v=Object.values(seen),up=v.filter(x=>x.v>0).length,down=v.filter(x=>x.v<0).length;
     const skips=lines().filter(l=>l.kind==='session').reduce((k,l)=>k+(l.items||[]).filter(i=>i.type==='poem'&&i.state==='skipped').length,0);
@@ -411,7 +426,7 @@
   function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
   window.SESSION={stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
-    note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
+    note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
   function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(mine))return;showGameNext(me)}
