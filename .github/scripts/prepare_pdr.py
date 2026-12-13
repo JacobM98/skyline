@@ -13,7 +13,7 @@ Footnotes, if any, follow the text under "Notes".
 
 Only for essays whose end note says the text is CC BY-SA – the script stops
 otherwise (book excerpts are often under copyright). Afterwards, fill in by
-hand: summary, share_question, photo_alt (look at the image), any
+hand: summary, clue (cards show it instead of the title), share_question, photo_alt (look at the image), any
 corrections, and the recall questions.
 """
 import json, re, sys
@@ -116,6 +116,7 @@ if not published:
 fm = {
     "title": title, "slug": slug, "date": date, "category": category,
     "summary": "TODO – one or two sentences in our own words",
+    "clue": "TODO – a vague clue for the cards, e.g. On a garden, a few seconds of footage and a man who vanished",
     "body_format": "html", "source": "The Public Domain Review",
     "source_url": "https://publicdomainreview.org/", "original_url": info["url"],
     "original_date": published, "author": author, "author_url": author_url,

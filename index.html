@@ -198,6 +198,7 @@ button:active:not(:disabled){transform:scale(.96)}
 #af .card img{grid-area:img;width:72px;height:72px;align-self:center}
 #af .card .k{grid-area:k;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px}
 #af .card .t{grid-area:t;font-weight:700;font-size:18px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#af .card .t.clue{font-size:16px;-webkit-line-clamp:3}  /* an article's clue, in place of its title until it's read (13 Dec 2026) */
 #af .card .m{grid-area:m;font-size:14px;color:var(--soft)}
 #af .card .gt{grid-area:g;font-weight:700;color:var(--coral-ink);padding:6px 0 4px}
 #af .step.now .card{border-color:#ff5a36;border-width:2px}
@@ -207,7 +208,7 @@ button:active:not(:disabled){transform:scale(.96)}
 #af .skip{font-size:14px;padding:6px 0 0 18px}
 #af .row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 #af #run h1,#af #end h1{margin-bottom:8px}
-@media (max-width:480px){#af .card{grid-template-columns:60px minmax(0,1fr);column-gap:12px}#af .card img{width:60px;height:60px}#af .card .t{font-size:17px}}
+@media (max-width:480px){#af .card{grid-template-columns:60px minmax(0,1fr);column-gap:12px}#af .card img{width:60px;height:60px}#af .card .t{font-size:17px}#af .card .t.clue{font-size:15px}}
 
 /* switching between Daily and AntiFeed happens on this page: the contours, wordmark and tabs stay put and the box changes shape
    (a view transition where the browser has one; otherwise it just swaps) */
@@ -255,8 +256,10 @@ button:active:not(:disabled){transform:scale(.96)}
     /* each icon is a still plus, once icon-motion.js has loaded, a small animation */
     function setIc(id,name,dir){const w=$(id);if(w.dataset.icon===name)return;w.dataset.icon=name;
       w.querySelector('img').src='/assets/icons/'+dir+'/'+name+'-512.webp';window.SIcon&&SIcon.mount(w)}
-    function fillRead(a){const r=$('read');
-      $('readCat').textContent=a.category;$('readTitle').textContent=a.title;
+    /* the card shows the article's clue until it's been read, then its title (Jacob, 13 Dec 2026: "blind date with a book") */
+    function readTitle(a,read){const t=$('readTitle'),c=!!a.clue&&!read;t.textContent=c?a.clue:a.title;t.classList.toggle('clue',c)}
+    function fillRead(a,read){const r=$('read');
+      $('readCat').textContent=a.category;readTitle(a,read);
       $('readMeta').textContent=(a.author?a.author+' · ':'')+a.read_mins+' min read';
       setIc('readIc',a.cat_slug,'categories');
       const ed=EDGES[a.cat_slug];if(ed){r.style.setProperty('--it',ed[0]);r.style.setProperty('--ib',ed[1])}
@@ -264,14 +267,13 @@ button:active:not(:disabled){transform:scale(.96)}
     if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.091);pl.style.setProperty('--ib',.909);
       setIc('playIc','lamplight','games');$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
     const saved=get('strivium-index'),early=Array.isArray(saved)&&saved.find(x=>x.date===key)||null;
-    if(early){fillRead(early);
-      const rc=get('recall:'+early.slug),rd=!!rc&&Object.keys(rc).length>=(early.questions??3);
+    if(early){const rc=get('recall:'+early.slug),rd=!!rc&&Object.keys(rc).length>=(early.questions??3);fillRead(early,rd);
       const pd=(get(todays==='lamplight'?'lamplight-solved':'skyline-solved')||[]).includes(key);
       $('read').classList.toggle('done',rd);$('play').classList.toggle('done',pd);$('readGo').textContent=rd?'Read again →':'Read →';
       const t=$('today');t.classList.toggle('r-done',rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',rd&&pd);t.hidden=false}
     const idx=fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
       try{localStorage.setItem('strivium-index',JSON.stringify(list.filter(x=>x.date>=key)))}catch(e){}return list});
-    return{key,dayNo,todays,fillRead,idx};
+    return{key,dayNo,todays,fillRead,readTitle,idx};
   })();
   </script>
   <div class="quizrow" id="quizRow" hidden><a class="quizlink" id="quizLink" href="/quiz/"><span class="qk">Saturday quiz</span><span>Can you get all 15? →</span></a></div>
@@ -339,7 +341,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=20"></script>
+<script src="/assets/session.js?v=21"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js"></script>
 <script>
@@ -387,7 +389,7 @@ function build(mins,list,bank,poemData){
   const lights=[...poems];if(quiz)lights.splice(Math.min(1,lights.length),0,quiz);  /* poem, quiz, poem, … */
   const reserve=lights.reduce((t,x)=>t+x.est,0);
   const items=[];let used=0;const room=m=>used+m+reserve<=mins+overFor(mins);
-  const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
+  const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
   const addPuz=(g,daily)=>{const m=puzzleMins(g,daily);items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
   /* 1. whatever's left of today's Daily comes first */
   /* today's puzzle leads if it's unsolved, then today's read – each only if it fits the time picked */
@@ -452,7 +454,7 @@ function render(){
     const icon=SESSION.stepIcon(it);
     const a=document.createElement(i===next?'a':'div');a.className='card';if(i===next)a.href=stepHref(it);
     a.innerHTML='<img alt="" width="96" height="96"><span class="k"></span><span class="t"></span><span class="m"></span>'+(i===next?'<span class="gt">Start →</span>':'');
-    a.querySelector('img').src=icon;a.querySelector('.k').textContent=stepKicker(it);a.querySelector('.t').textContent=stepTitle(it);
+    a.querySelector('img').src=icon;a.querySelector('.k').textContent=stepKicker(it);a.querySelector('.t').textContent=stepTitle(it);if(SESSION.stepClued(it))a.querySelector('.t').classList.add('clue');
     a.querySelector('.m').textContent=it.done?'Done':it.skipped?'Skipped':'About '+it.est+' min';
     if(i===next){it.opened&&(a.querySelector('.gt').textContent='Carry on →');a.addEventListener('click',()=>{const t=session();if(t){t.items[i].opened=true;put(SESSION.KEY,t)}track('time-start-'+(it.slug||it.game))})}
     li.appendChild(a);
@@ -574,7 +576,7 @@ function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.sl
 function puzzleDone(){return todays==='lamplight'?(load('lamplight-solved')||[]).includes(key):solvedDays().includes(key)}
 function updateToday(){
   const rd=readDone(),pd=puzzleDone();
-  if(todayArt)$('read').classList.toggle('done',rd);$('readGo').textContent=rd?'Read again →':'Read →';$('readSr').textContent=rd?' – completed':'';
+  if(todayArt){$('read').classList.toggle('done',rd);DAY.readTitle(todayArt,rd)}$('readGo').textContent=rd?'Read again →':'Read →';$('readSr').textContent=rd?' – completed':'';
   $('play').classList.toggle('done',pd);$('playSr').textContent=pd?' – completed':'';
   let started;
   if(todays==='lamplight'){const l=load('lamplight-lv-'+key),s=load('lamplight-day-'+key+(l?'-'+l:''));started=!pd&&s&&Array.isArray(s.st)&&s.st.some(Boolean)}

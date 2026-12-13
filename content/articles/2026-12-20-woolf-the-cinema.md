@@ -4,6 +4,7 @@ slug: woolf-the-cinema
 date: 2026-12-20
 category: Culture
 summary: In 1926, when films were silent and mostly adaptations of novels, Virginia Woolf sat in the cinema and asked what this new art could become if it stopped borrowing from books and found its own language.
+clue: On a great novelist, silent films and a new art
 share_question: What did Virginia Woolf think films could become, back in 1926?
 body_format: html
 source: The Nation and Athenaeum
