@@ -680,6 +680,253 @@
     el._raf = requestAnimationFrame(drawFrame);
   }
 
+  /* Places: a gale of snow (Jacob's Gemini version): three depths of flakes, some behind the peak, streaking
+     in gusts, with spindrift whipped off the summit. Drawn in a canvas over the still picture. */
+  function makeSprite(size, kind) {
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext('2d');
+    const r = size * 0.5;
+    const g = ctx.createRadialGradient(r, r, 0, r, r, r);
+    if (kind === 0) {
+      g.addColorStop(0, 'rgba(255,255,255,1)');
+      g.addColorStop(0.45, 'rgba(248,251,255,0.94)');
+      g.addColorStop(0.75, 'rgba(205,219,236,0.38)');
+      g.addColorStop(1, 'rgba(180,198,220,0)');
+    } else if (kind === 1) {
+      g.addColorStop(0, 'rgba(255,255,255,0.96)');
+      g.addColorStop(0.38, 'rgba(246,250,255,0.80)');
+      g.addColorStop(0.76, 'rgba(210,224,240,0.24)');
+      g.addColorStop(1, 'rgba(190,208,228,0)');
+    } else if (kind === 2) {
+      g.addColorStop(0, 'rgba(255,255,255,0.78)');
+      g.addColorStop(0.42, 'rgba(242,248,255,0.48)');
+      g.addColorStop(0.8, 'rgba(212,225,242,0.14)');
+      g.addColorStop(1, 'rgba(200,215,235,0)');
+    } else {
+      g.addColorStop(0, 'rgba(255,255,255,0.32)');
+      g.addColorStop(0.55, 'rgba(244,248,255,0.14)');
+      g.addColorStop(1, 'rgba(235,242,250,0)');
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+    return c;
+  }
+
+  async function blizzard(el, s) {
+    const token = el._token = {};
+    let img;
+    try {
+      img = await loadImg(stillSrc('places'));
+    } catch (e) {
+      return;
+    }
+    if (el._token !== token || !el.isConnected) return;
+
+    const rect = el.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const S = Math.min(260, Math.max(160, Math.round((rect.width || 140) * dpr)));
+    const k = S / 512;
+
+    // Build mountain-hugging atmospheric mask
+    const maskCanvas = document.createElement('canvas');
+    maskCanvas.width = S;
+    maskCanvas.height = S;
+    const mCtx = maskCanvas.getContext('2d');
+    const skyG = mCtx.createRadialGradient(255 * k, 218 * k, 65 * k, 255 * k, 253 * k, 235 * k);
+    skyG.addColorStop(0, 'rgba(255,255,255,1)');
+    skyG.addColorStop(0.68, 'rgba(255,255,255,0.85)');
+    skyG.addColorStop(1, 'rgba(255,255,255,0)');
+    mCtx.fillStyle = skyG;
+    mCtx.fillRect(0, 0, S, S);
+    mCtx.drawImage(img, 0, 0, S, S);
+    mCtx.globalCompositeOperation = 'destination-out';
+    const footG = mCtx.createLinearGradient(0, 403 * k, 0, 447 * k);
+    footG.addColorStop(0, 'rgba(0,0,0,0)');
+    footG.addColorStop(1, 'rgba(0,0,0,1)');
+    mCtx.fillStyle = footG;
+    mCtx.fillRect(0, 403 * k, S, 64 * k);
+    mCtx.globalCompositeOperation = 'source-over';
+
+    const workCanvas = document.createElement('canvas');
+    workCanvas.width = S;
+    workCanvas.height = S;
+    const wCtx = workCanvas.getContext('2d');
+
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = S;
+    outCanvas.height = S;
+    outCanvas.className = 'lay'; outCanvas.style.pointerEvents = 'none';
+    el.appendChild(outCanvas);
+    s.style.opacity = '0';
+
+    const ctx = outCanvas.getContext('2d');
+    const sprites = [makeSprite(16, 0), makeSprite(22, 1), makeSprite(32, 2)];
+    const wispSprite = makeSprite(48, 3);
+
+    const xMin = 70 * k, xMax = 440 * k, yMin = 83 * k, yMax = 427 * k;
+    const WIND_STRENGTH = 1.35;
+    const FLUTTER = 1.35;
+    const FALL_SPEED = 1.5;
+    const TARGET_FLAKES = 133;
+    const flakes = [];
+    const wisps = [];
+
+    function spawnFlake(seeded) {
+      const roll = Math.random();
+      const depth = roll < 0.25 ? 0 : roll < 0.84 ? 1 : 2;
+      const spriteIdx = depth === 2 ? 2 : Math.random() < 0.62 ? 0 : 1;
+      const startY = yMin - 42 * k + Math.random() * 160 * k;
+      const endY = yMax - 6 * k;
+      const maxLife = R(2.6, 5.4);
+      const life = seeded ? Math.random() * maxLife * 0.85 : 0;
+      const baseVy = depth === 0 ? R(34, 58) : depth === 1 ? R(46, 80) : R(68, 102);
+      flakes.push({
+        x: xMin - 30 * k + Math.random() * (xMax - xMin + 60 * k),
+        y: seeded ? startY + (life / maxLife) * (endY - startY) : startY,
+        baseVy,
+        vxNow: 30,
+        vyNow: baseVy,
+        size: (depth === 0 ? R(3.0, 5.5) : depth === 1 ? R(3.2, 7.0) : R(6.2, 10.8)) * k,
+        depth,
+        spriteIdx,
+        swayAmp: depth === 2 ? 32 : R(18, 42),
+        swayFreq: R(1.8, 3.9),
+        phase: Math.random() * Math.PI * 2,
+        spin: Math.random() * Math.PI * 2,
+        spinSpeed: R(-2.1, 2.1),
+        squash: R(0.65, 1.0),
+        alpha: depth === 0 ? R(0.50, 0.78) : depth === 1 ? R(0.72, 0.98) : R(0.38, 0.66),
+        life,
+        maxLife,
+      });
+    }
+
+    for (let i = 0; i < 110; i++) spawnFlake(true);
+
+    function drawDepth(targetCtx, depth) {
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        if (f.depth !== depth) continue;
+        const u = f.life / f.maxLife;
+        const a = f.alpha * Math.min(1, u / 0.12) * Math.min(1, (1 - u) / 0.2);
+        if (a <= 0.01) continue;
+        const speed = Math.hypot(f.vxNow, f.vyNow);
+        const stretch = Math.min(2.15, 1 + Math.max(0, speed - 48) / 95);
+        const motionAngle = Math.atan2(f.vyNow, f.vxNow);
+        targetCtx.save();
+        targetCtx.globalAlpha = a;
+        targetCtx.translate(f.x, f.y);
+        targetCtx.rotate(motionAngle);
+        targetCtx.scale(stretch, f.squash * (0.85 + 0.15 * Math.cos(f.spin)));
+        targetCtx.drawImage(sprites[f.spriteIdx], -f.size * 0.5, -f.size * 0.5, f.size, f.size);
+        targetCtx.restore();
+      }
+    }
+
+    let last = 0;
+    let simTime = 0;
+
+    function drawFrame(now) {
+      el._raf = requestAnimationFrame(drawFrame);
+      if (!live(el)) return;
+      // 24 fps delivers fierce blizzard motion while keeping CPU light on icon grids
+      if (now - last < 41) return;
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.041);
+      last = now;
+      simTime += dt;
+
+      while (flakes.length < TARGET_FLAKES) spawnFlake(false);
+
+      const squallWave = 36 + 22 * Math.sin(simTime * 0.85) + 13 * Math.sin(simTime * 2.15 + 0.8);
+      const windBase = WIND_STRENGTH * squallWave;
+
+      for (let i = flakes.length - 1; i >= 0; i--) {
+        const f = flakes[i];
+        f.life += dt;
+        if (f.life >= f.maxLife || f.y > yMax + 14 * k) {
+          flakes.splice(i, 1);
+          continue;
+        }
+        const dWind = f.depth === 0 ? 0.65 : f.depth === 1 ? 1.05 : 1.4;
+        const flutterVx =
+          FLUTTER *
+          f.swayAmp *
+          (Math.cos(simTime * f.swayFreq + f.phase) * 0.68 +
+            Math.cos(simTime * f.swayFreq * 2.4 + f.phase * 1.7) * 0.32);
+        const vx = windBase * dWind + flutterVx;
+        const vy = f.baseVy * FALL_SPEED * (1 + 0.16 * Math.sin(simTime * 1.9 + f.phase));
+        f.vxNow = vx;
+        f.vyNow = vy;
+        f.x += vx * k * dt;
+        f.y += vy * k * dt;
+        f.spin += f.spinSpeed * dt;
+        if (f.x < xMin - 34 * k) f.x = xMax + 30 * k;
+        else if (f.x > xMax + 34 * k) f.x = xMin - 30 * k;
+        if (f.y < yMin - 52 * k) f.y = yMin - 52 * k;
+      }
+
+      if (wisps.length < 22 && Math.random() < 0.45) {
+        const r = Math.random();
+        wisps.push({
+          x: (r < 0.6 ? 255 + R(-14, 14) : r < 0.82 ? 172 + R(-9, 9) : 338 + R(-10, 10)) * k,
+          y: (r < 0.6 ? R(92, 120) : R(178, 196)) * k,
+          vx: R(42, 90) * k,
+          vy: R(4, 14) * k,
+          size: R(30, 62) * k,
+          alpha: R(0.28, 0.48),
+          life: 0,
+          maxLife: R(1.2, 2.3),
+        });
+      }
+      const breezeFactor = 0.55 + WIND_STRENGTH * 0.85;
+      for (let i = wisps.length - 1; i >= 0; i--) {
+        const w = wisps[i];
+        w.life += dt;
+        if (w.life >= w.maxLife) {
+          wisps.splice(i, 1);
+          continue;
+        }
+        w.x += w.vx * breezeFactor * dt;
+        w.y += w.vy * dt;
+      }
+
+      ctx.clearRect(0, 0, S, S);
+
+      // 1. Far snow behind mountain peaks
+      wCtx.clearRect(0, 0, S, S);
+      drawDepth(wCtx, 0);
+      wCtx.globalCompositeOperation = 'destination-in';
+      wCtx.drawImage(maskCanvas, 0, 0);
+      wCtx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(workCanvas, 0, 0);
+
+      // 2. Mountain illustration
+      ctx.drawImage(img, 0, 0, S, S);
+
+      // 3. Summit spindrift + mid & near snowfall
+      wCtx.clearRect(0, 0, S, S);
+      for (let i = 0; i < wisps.length; i++) {
+        const w = wisps[i];
+        wCtx.save();
+        wCtx.globalAlpha = w.alpha * Math.sin((w.life / w.maxLife) * Math.PI);
+        wCtx.translate(w.x, w.y);
+        wCtx.scale(1.45, 0.55);
+        wCtx.drawImage(wispSprite, -w.size * 0.5, -w.size * 0.5, w.size, w.size);
+        wCtx.restore();
+      }
+      drawDepth(wCtx, 1);
+      drawDepth(wCtx, 2);
+      wCtx.globalCompositeOperation = 'destination-in';
+      wCtx.drawImage(maskCanvas, 0, 0);
+      wCtx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(workCanvas, 0, 0);
+    }
+
+    el._raf = requestAnimationFrame(drawFrame);
+  }
+
   const KINDS = {
     /* the lantern flickers now and then: the lit lantern sits over an unlit copy and dips */
     lamplight(el, s) {
@@ -739,22 +986,8 @@
     },
     /* sand drains, rests, and dissolves back to the top */
     philosophy(el, s) { hourglass(el, s); },
-    /* snow falls gently over the mountain */
-    places(el) {
-      const flake = () => {
-        if (live(el)) {
-          const d = document.createElement('span'); d.className = 'flake';
-          const z = R(.007, .014), dur = R(4.5, 7.5), x = R(.18, .82);
-          Object.assign(d.style, { width: z * 100 + '%', height: z * 100 + '%', left: x * 100 + '%', top: R(.04, .2) * 100 + '%', transitionDuration: dur + 's, 1.2s' });
-          el.appendChild(d);
-          requestAnimationFrame(() => requestAnimationFrame(() => { d.style.opacity = R(.75, 1); d.style.transform = 'translate(' + R(-300, 300) + '%,' + R(2400, 3400) + '%)'; }));
-          later(el, () => d.style.opacity = 0, dur * 1000 - 1300);
-          later(el, () => d.remove(), dur * 1000 + 100);
-        }
-        later(el, flake, R(160, 420));
-      };
-      later(el, flake, 200);
-    },
+    /* snow blows across the mountain */
+    places(el, s) { blizzard(el, s); },
     /* a soft band of light passes slowly over the bust */
     people(el, s) { relight(el, s); },
     /* the light at the centre slowly brightens and dims */
