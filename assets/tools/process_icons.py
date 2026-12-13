@@ -21,7 +21,7 @@ OUT = "assets/icons"
 CATS = ["nature", "history", "philosophy", "places", "people", "science", "culture"]
 GAMES = ["skyline", "lamplight"]
 EXTRA = {"lamplight": ["off"], "skyline": ["lit"], "nature": ["nosprout", "sprout"],
-         "philosophy": ["top", "bottom"], "science": ["unlit"], "people": ["turned"], "culture": ["base", "page", "ribbon"]}
+         "philosophy": ["top", "bottom"], "science": ["unlit"], "culture": ["base", "page", "ribbon"]}
 C = 1024          # working canvas
 SIZE = 0.70       # sqrt(width*height) of the artwork as a share of the canvas
 MAXDIM = 0.88     # but never wider or taller than this
@@ -172,13 +172,13 @@ for name in CATS + GAMES:
         rows = [(y, xs) for y, xs in rows if len(xs)]
         w0 = np.median([np.ptp(xs) + 1 for y, xs in rows[len(rows) // 4: len(rows) // 2]]) / 2   # its width below the neck
         sc = Mn[[y for y, _ in rows], [int(xs.mean()) for _, xs in rows]][:, :3].mean(0)          # its colour
-        y0, y1 = neck + 6, ybt.min() - 10
+        y0, y1 = yt.max() - 6, ybt.min() - 10   # from where the top heap pours out, so it's joined on at full width
         lay = np.zeros(Mn.shape, "uint8"); lay[..., :3] = sc.astype("uint8")
         X = np.arange(Mn.shape[1])
         for y in range(y0, y1):
             t = (y - y0) / (y1 - y0)
             hw = max(.6, w0 * (1 - t) ** .9)
-            a = np.clip(hw + .5 - np.abs(X - cx), 0, 1) * min(1, (1 - t) / .35) * min(1, (y - y0) / 8)
+            a = np.clip(hw + .5 - np.abs(X - cx), 0, 1) * min(1, (1 - t) / .35)
             lay[y, :, 3] = (a * 255).astype("uint8")
         save_layer(P(Image.fromarray(lay, "RGBA")), "philosophy-stream")
         g["sand"] = {"x": share((cx, neck), box, s)[0], "top": [share((cx, yt.min()), box, s)[1], share((cx, yt.max()), box, s)[1]],

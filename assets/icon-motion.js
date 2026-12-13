@@ -33,10 +33,6 @@
 .ic .glow{animation:icGlow 4.5s ease-in-out infinite}
 @keyframes icGlow{0%,100%{opacity:.25}50%{opacity:1}}
 .ic .flake{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(70,70,90,.35);opacity:0;pointer-events:none;transition:transform linear,opacity 1.2s ease}
-.ic.turn>img{animation:icTurn 11s ease-in-out infinite}
-@keyframes icTurn{0%,30%,85%,100%{transform:none}45%,70%{transform:perspective(700px) rotateY(-5deg) translateX(-.6%)}}
-.ic .turned{opacity:0;animation:icTurned 11s ease-in-out infinite,icTurn 11s ease-in-out infinite}
-@keyframes icTurned{0%,31%,84%,100%{opacity:0}44%,71%{opacity:1}}
 .ic.paused *,.ic.paused>img.still{animation-play-state:paused!important}
 `;
   document.head.appendChild(css);
@@ -52,7 +48,7 @@
   function clear(el) {
     (el._timers || []).forEach(clearTimeout); el._timers = [];
     if (el._raf) cancelAnimationFrame(el._raf), el._raf = 0;
-    el.classList.remove('sway', 'turn');
+    el.classList.remove('sway');
     el.querySelectorAll(':scope>:not(img.still)').forEach(n => n.remove());
     const s = still(el); s.style.opacity = ''; s.style.transform = ''; s.style.transformOrigin = '';
   }
@@ -155,7 +151,7 @@
       const flake = () => {
         if (live(el)) {
           const d = document.createElement('span'); d.className = 'flake';
-          const z = R(.012, .024), dur = R(4.5, 7.5), x = R(.18, .82);
+          const z = R(.007, .014), dur = R(4.5, 7.5), x = R(.18, .82);
           Object.assign(d.style, { width: z * 100 + '%', height: z * 100 + '%', left: x * 100 + '%', top: R(.04, .2) * 100 + '%', transitionDuration: dur + 's, 1.2s' });
           el.appendChild(d);
           requestAnimationFrame(() => requestAnimationFrame(() => { d.style.opacity = R(.75, 1); d.style.transform = 'translate(' + R(-300, 300) + '%,' + R(2400, 3400) + '%)'; }));
@@ -166,11 +162,8 @@
       };
       later(el, flake, 200);
     },
-    /* the bust turns a few degrees one way, pauses, and turns back: a second, turned render fades in as it turns */
-    people(el, s) {
-      el.classList.add('turn');
-      el.appendChild(img(BASE + 'people-turned.webp', 'lay turned'));
-    },
+    /* a soft band of light passes slowly over the bust */
+    people(el, s) { sweep(el, s, 'slow'); },
     /* the light at the centre slowly brightens and dims */
     science(el, s) {
       s.src = BASE + 'science-unlit.webp';
