@@ -16,8 +16,8 @@
      af-quiz     quick-quiz questions answered, so they aren't asked again: {id: {at, ok}}
      af-poems    poems read and how they went down: {slug: {at, v?}} (v = thumbs, 1 | -1)
      af-ratings  thumbs up/down per article: {slug: 1|-1}
-     af-prefs    {learn:false} when the reader has switched learning off (/antifeed/?data), and the reader's settings
-                 (/settings/): {hide:[topic slugs left out of AntiFeed], poems:false}
+     af-prefs    {learn:false} when the reader has switched learning off (Settings → My data, /settings/?data), and the reader's settings
+                 (/settings/): {hide:[topic slugs left out of AntiFeed], poems:false, quiz:false}
    Pages tell it something is finished with SESSION.done(...). When that page is a step of a running session, it shows a
    "Next" link back to /antifeed/ (at the end of an article, and on the puzzle finish card in #winNext). */
 (function(){
@@ -41,11 +41,13 @@
   /* settings (/settings/, Jacob 13 Dec 2026) live in af-prefs beside the learning switch, so they're never cleared with the data:
        hide    topic slugs left out of AntiFeed (Daily always shows today's article)
        poems   false when poems are switched off in AntiFeed
+       quiz    false when quick quizzes are switched off in AntiFeed
      Change one key at a time with setPref, which keeps the others. */
   const prefs=()=>get(PR)||{};
   function setPref(k,v){const p=prefs();if(v===undefined)delete p[k];else p[k]=v;put(PR,p)}
   const topicOn=slug=>!(prefs().hide||[]).includes(slug);
   const poemsOn=()=>prefs().poems!==false;
+  const quizOn=()=>prefs().quiz!==false;
   /* puzzle level: one saved level for both games, in Daily and AntiFeed (skyline-level and lamplight-level, plus af-level for
      the AntiFeed picker). The games can still change their own level on the board; if they differ, the one last picked
      in AntiFeed or Settings wins. A puzzle already begun keeps the level it started at. */
@@ -347,6 +349,18 @@
      aren't asked again; ones answered wrong can come back a day later. */
   const QZ='af-quiz',QUIZ_MAX=5,QUIZ_MIN=3;
   /* read = its three questions answered, or most of it read on this device */
+  /* an article's three questions are all answered on this device (index.json entry) */
+  function answered(a){const s=get('recall:'+a.slug);return !!s&&Object.keys(s).length>=(a.questions||3)}
+  /* thumbs per article, or nothing when learning is off */
+  const ratings=()=>learning()?get(R)||{}:{};
+  /* topic scores from the reading diary: +1 for each article finished, +2 for a thumbs up, −3 for a thumbs down,
+     −1 for each one left before halfway. Higher scores come first among unread articles. Nothing when learning is off.
+     Used by AntiFeed's list and the My data tab in Settings. */
+  function affinity(list){const c={};if(!learning())return c;
+    const add=(k,v)=>{if(k)c[k]=(c[k]||0)+v},r=ratings();
+    for(const a of list){if(answered(a))add(a.cat_slug,1);if(r[a.slug])add(a.cat_slug,r[a.slug]>0?2:-3)}
+    for(const l of lines())if(l.kind==='article'&&l.end==='left'&&l.depth<.5)add(l.cat,-1);
+    return c}
   function wasRead(a){
     const r=get('recall:'+a.slug);if(r&&Object.keys(r).length>=(a.questions||3))return true;
     return diary().lines.some(l=>l.kind==='article'&&l.slug===a.slug&&(l.end==='finished'||l.depth>=.6))}
@@ -426,7 +440,7 @@
   function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
   window.SESSION={stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
-    note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
+    note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
   function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(mine))return;showGameNext(me)}
