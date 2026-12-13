@@ -5,7 +5,7 @@ usage (from the repo root):  python3 assets/tools/process_icons.py
 needs: pip install pillow numpy scipy
 
 Reads   assets/source/icons/<name>-gemini.webp and its extra copies
-        (<name>-off / -lit / -noring / -noneedle / -nobubbles / -sad)
+        (<name>-off / -lit / -nosprout / -sprout / -top / -bottom / -unlit / -base / -page / -ribbon)
 Writes  assets/icons/{categories,games}/<name>-{512,256}.{png,webp}   the still icons
         assets/icons/motion/<name>-<layer>.webp                       animation layers (512px)
         assets/icons/motion/geometry.json                             measurements for assets/icon-motion.js
@@ -14,18 +14,20 @@ Each pair is cropped and scaled with the same box, so layers line up pixel for p
 import json, os
 import numpy as np
 from PIL import Image
-from scipy.ndimage import label, binary_opening, binary_closing, binary_dilation
+from scipy.ndimage import label, binary_opening, binary_closing, binary_dilation, binary_fill_holes, gaussian_filter
 
 SRC = "assets/source/icons"
 OUT = "assets/icons"
 CATS = ["nature", "history", "philosophy", "places", "people", "science", "culture"]
 GAMES = ["skyline", "lamplight"]
-EXTRA = {"lamplight": ["off"], "skyline": ["lit"], "philosophy": ["noring"],
-         "places": ["noneedle"], "science": ["nobubbles"], "culture": ["sad"]}
+EXTRA = {"lamplight": ["off"], "skyline": ["lit"], "nature": ["nosprout", "sprout"],
+         "philosophy": ["top", "bottom"], "science": ["unlit"], "culture": ["base", "page", "ribbon"]}
 C = 1024          # working canvas
 SIZE = 0.70       # sqrt(width*height) of the artwork as a share of the canvas
 MAXDIM = 0.88     # but never wider or taller than this
 M = 512           # size of the motion layers
+NO_LAYER = {"top", "bottom"}   # copies used only to make other layers, not shipped
+SCALE = {}        # per-icon size adjustment, if one looks too big or small beside the others
 
 def load(name):
     return Image.open(f"{SRC}/{name}-gemini.webp").convert("RGBA")
@@ -33,7 +35,7 @@ def load(name):
 def alpha(im):
     return np.asarray(im)[..., 3] > 40
 
-def frame(ims):
+def frame(ims, name=None):
     """One crop box and scale for a set of aligned images."""
     a = np.zeros_like(alpha(ims[0]))
     for im in ims:
@@ -41,7 +43,7 @@ def frame(ims):
     ys, xs = np.where(a)
     x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
     w, h = x1 - x0, y1 - y0
-    s = min(SIZE * C / np.sqrt(w * h), MAXDIM * C / max(w, h))
+    s = min(SIZE * C / np.sqrt(w * h), MAXDIM * C / max(w, h)) * SCALE.get(name, 1)
     return (x0, y0, x1, y1), s
 
 def place(im, box, s, size=C, cx=None):
@@ -85,16 +87,43 @@ def diff(a, b, t=60):
     A = np.asarray(a).astype(int); B = np.asarray(b).astype(int)
     return (np.abs(A[..., :3] - B[..., :3]).sum(-1) > t) & ((A[..., 3] > 128) | (B[..., 3] > 128))
 
+def comp(*ims):
+    out = ims[0].copy()
+    for im in ims[1:]:
+        out.alpha_composite(im)
+    return out
+
+def share(pt, box, s):
+    c = to_canvas(pt, box, s, 1)
+    return [round(c[0], 4), round(c[1], 4)]
+
+def keep_mask(m, feather=6):
+    """a soft-edged alpha mask from a boolean one"""
+    return np.clip(gaussian_filter(m.astype(float), feather) * 1.6, 0, 1)
+
+def masked(im, m):
+    A = np.asarray(im).copy()
+    A[..., 3] = (A[..., 3] * m).astype("uint8")
+    return Image.fromarray(A, "RGBA")
+
 geo = {}
 for name in CATS + GAMES:
     main = load(name)
     extras = {k: Image.open(f"{SRC}/{name}-{k}-gemini.webp").convert("RGBA") for k in EXTRA.get(name, [])}
-    box, s = frame([main, *extras.values()])
-    still = place(main, box, s)
+    box, s = frame([main, *extras.values()], name)
+    P = lambda im: place(im, box, s)
+    # the still: Gemini's picture, or for icons whose moving parts are separate layers, those layers put together,
+    # so the still and the first frame of the animation are the same picture
+    if name == "nature":
+        main = comp(extras["nosprout"], extras["sprout"])
+    if name == "culture":
+        main = comp(extras["base"], extras["page"], extras["ribbon"])
+    still = P(main)
     save_still(still, "games" if name in GAMES else "categories", name)
     g = {"edges": edges(still)}
     for k, im in extras.items():
-        save_layer(place(im, box, s), f"{name}-{k}")
+        if k not in NO_LAYER:
+            save_layer(P(im), f"{name}-{k}")
 
     if name == "skyline":
         # windows that light up in the "lit" copy: each becomes its own little light
@@ -110,67 +139,67 @@ for name in CATS + GAMES:
             wins.append([round(p0[0], 4), round(p0[1], 4), round(p1[0] - p0[0], 4), round(p1[1] - p0[1], 4)])
         g["windows"] = wins
 
-    if name == "philosophy":
-        # fit an ellipse to the coral ring (pixels that differ from the ring-less copy)
-        A = np.asarray(main).astype(int)
-        coral = (A[..., 0] > 170) & (A[..., 1] < 140) & (A[..., 2] < 120) & (A[..., 3] > 128)
-        ys, xs = np.where(coral)
-        X = np.stack([xs * xs, xs * ys, ys * ys, xs, ys], 1).astype(float)
-        sol, *_ = np.linalg.lstsq(X, np.ones(len(xs)), rcond=None)
-        a_, b_, c_, d_, e_ = sol
-        M2 = np.array([[a_, b_ / 2], [b_ / 2, c_]])
-        cx, cy = np.linalg.solve(2 * M2, [-d_, -e_])
-        f_ = 1 + a_ * cx * cx + b_ * cx * cy + c_ * cy * cy
-        vals, vecs = np.linalg.eigh(M2)
-        rx, ry = np.sqrt(f_ / vals)          # axis lengths along the eigenvectors
-        ang = np.degrees(np.arctan2(vecs[1, 0], vecs[0, 0]))
-        if rx < ry:
-            rx, ry, ang = ry, rx, ang + 90
-        # tube thickness: coral pixels per unit length of the ring
-        per = np.pi * (3 * (rx + ry) - np.sqrt((3 * rx + ry) * (rx + 3 * ry)))
-        thick = 1.25 * len(xs) / per   # part of the tube hides behind the solid, so pixels undercount it
-        c = to_canvas((cx, cy), box, s, 1)
-        k = s / C
-        col = A[coral][:, :3].mean(0)
-        g["ring"] = {"cx": round(c[0], 4), "cy": round(c[1], 4), "rx": round(rx * k, 4), "ry": round(ry * k, 4),
-                     "angle": round(float(ang % 180), 2), "width": round(thick * k, 4),
-                     "colour": "#%02x%02x%02x" % tuple(int(v) for v in col)}
-
-    if name == "places":
-        # the needle (and its glow) = what the needle-less copy lacks; it turns about the centre pin
-        A = np.asarray(main).astype(float); B = np.asarray(extras["noneedle"]).astype(float)
-        dd = np.abs(A[..., :3] - B[..., :3]).sum(-1)
-        al = np.clip((dd - 12) / 60, 0, 1)
-        lab, n = label(al > 0.3)
-        big = max(range(1, n + 1), key=lambda i: (lab == i).sum())
-        keep = binary_dilation(lab == big, iterations=6)
-        al = al * keep
-        needle = np.dstack([A[..., :3], al * 255]).astype("uint8")
-        save_layer(place(Image.fromarray(needle, "RGBA"), box, s), "places-needle")
-        # pivot: the small round pin is the darkest gold blob near the needle's middle
-        ys, xs = np.where(lab == big)
-        c = to_canvas((xs.mean(), ys.mean()), box, s, 1)
-        g["pivot"] = [round(c[0], 4), round(c[1], 4)]
-
     if name == "nature":
-        # the acorn sways from the tip of its stem
-        a = np.asarray(still)[..., 3] > 128
+        # the sprout sways from the bottom of its stem
+        a = np.asarray(extras["sprout"])[..., 3] > 128
         ys, xs = np.where(a)
-        top = ys.min()
-        g["hang"] = [round(xs[ys == top].mean() / C, 4), round(top / C, 4)]
+        g["pivot"] = share((xs[ys >= ys.max() - 6].mean(), ys.max() - 10), box, s)
+
+    if name == "philosophy":
+        # sand: what the all-on-top copy has and the all-at-the-bottom copy lacks, and the other way round.
+        # The page builds an empty hourglass (top half of one, bottom half of the other) and lays the two heaps
+        # of sand and the falling stream over it, each wiped in or out by a soft line.
+        T, B, Mn = (np.asarray(extras["top"]).astype(int), np.asarray(extras["bottom"]).astype(int), np.asarray(main).astype(int))
+        d = np.abs(T[..., :3] - B[..., :3]).sum(-1) > 70
+        d = binary_opening(d & (T[..., 3] > 100) & (B[..., 3] > 100), iterations=3)
+        lab, n = label(d)
+        parts = sorted(range(1, n + 1), key=lambda i: -(lab == i).sum())[:2]   # the two heaps
+        heaps = sorted([lab == i for i in parts], key=lambda m: np.where(m)[0].mean())
+        st, sb = (binary_fill_holes(binary_closing(h, iterations=8)) for h in heaps)
+        sb &= B[..., :3].sum(-1) > 330   # not the dark stand seen through the empty glass
+        yt, ybt = np.where(st)[0], np.where(sb)[0]
+        neck = (yt.max() + ybt.min()) // 2
+        cx = int(np.where(st)[1].mean())
+        rows = np.arange(T.shape[0])[:, None, None]
+        empty = np.where(rows < neck, B, T)
+        save_layer(P(Image.fromarray(empty.astype("uint8"), "RGBA")), "philosophy-empty")
+        save_layer(P(masked(extras["top"], keep_mask(binary_dilation(st, iterations=3), 3))), "philosophy-topsand")
+        save_layer(P(masked(extras["bottom"], keep_mask(binary_dilation(sb, iterations=3), 3))), "philosophy-botsand")
+        # the stream: what the main picture has over the empty glass, in a narrow column from the neck down
+        col = np.zeros_like(st); col[yt.max() - 10:ybt.min() + 60, cx - 40:cx + 40] = True
+        stream = binary_opening((np.abs(Mn[..., :3] - empty[..., :3]).sum(-1) > 60) & col, iterations=1)
+        save_layer(P(masked(main, keep_mask(stream, 1.5))), "philosophy-stream")
+        g["sand"] = {"top": [share((cx, yt.min()), box, s)[1], share((cx, yt.max()), box, s)[1]],
+                     "bottom": [share((cx, ybt.min()), box, s)[1], share((cx, ybt.max()), box, s)[1]]}
 
     if name == "science":
-        # the glowing liquid, as a mask the bubbles stay inside
-        B = np.asarray(extras["nobubbles"]).astype(int)
-        cyan = (B[..., 2] > 180) & (B[..., 1] > 170) & (B[..., 0] < 170) & (B[..., 3] > 200)
-        lab, n = label(cyan)
+        # the glowing centre: the lit picture, only around the sphere (what differs from the unlit copy)
+        d = binary_opening(diff(main, extras["unlit"], 80), iterations=3)
+        lab, n = label(d)
         big = max(range(1, n + 1), key=lambda i: (lab == i).sum())
-        m = binary_closing(lab == big, iterations=6)
-        mask = np.zeros(B.shape, "uint8"); mask[..., 3] = m * 255; mask[..., :3] = 255
-        save_layer(place(Image.fromarray(mask, "RGBA"), box, s), "science-liquid")
-        ys, xs = np.where(m)
-        p0 = to_canvas((xs.min(), ys.min()), box, s, 1); p1 = to_canvas((xs.max(), ys.max()), box, s, 1)
-        g["liquid"] = [round(p0[0], 4), round(p0[1], 4), round(p1[0], 4), round(p1[1], 4)]
+        ys, xs = np.where(lab == big)
+        cx, cy, r = xs.mean(), ys.mean(), (np.ptp(xs) + np.ptp(ys)) / 4
+        Y, X = np.mgrid[0:d.shape[0], 0:d.shape[1]]
+        dist = np.hypot(X - cx, Y - cy)
+        save_layer(P(masked(main, np.clip((r * 1.9 - dist) / (r * .6), 0, 1))), "science-glow")
+        # the rings, for the glint to run along: the brass within the outer ring, not the sphere or the stand
+        a = np.asarray(main)[..., 3] > 128
+        ys2, xs2 = np.where(a)
+        R = (xs2.max() - xs2.min()) / 2 * .98
+        ring = a & (dist > r * 1.25) & (dist < R) & (Y < cy + R * .8)
+        m = np.zeros((*a.shape, 4), "uint8"); m[..., :3] = 255; m[..., 3] = (keep_mask(ring, 1.5) * 255).astype("uint8")
+        save_layer(P(Image.fromarray(m, "RGBA")), "science-rings")
+        g["centre"] = share((cx, cy), box, s)
+
+    if name == "culture":
+        # the top right page lifts from the book's spine; the ribbon sways from where it leaves the spine
+        a = np.asarray(extras["page"])[..., 3] > 128
+        ys, xs = np.where(a)
+        left = xs.min()
+        g["page"] = share((left, ys[xs <= left + 8].mean()), box, s)
+        a = np.asarray(extras["ribbon"])[..., 3] > 128
+        ys, xs = np.where(a)
+        g["ribbon"] = share((xs[ys <= ys.min() + 8].mean(), ys.min()), box, s)
 
     geo[name] = g
 

@@ -78,8 +78,8 @@ def authors(names: str) -> str:
 
 IC = 88  # icon size in the email
 # where each icon's artwork starts and ends (share of its height) – as on the homepage
-EDGES = {"nature": (.197, .857), "history": (.154, .855), "philosophy": (.172, .855), "places": (.115, .857),
-         "people": (.338, .857), "science": (.117, .857), "culture": (.324, .857), "skyline": (.215, .857),
+EDGES = {"nature": (0.180, 0.890), "history": (0.113, 0.887), "philosophy": (0.073, 0.927), "places": (0.162, 0.837),
+         "people": (0.060, 0.939), "science": (0.135, 0.895), "culture": (0.246, 0.749), "skyline": (.215, .857),
          "lamplight": (.203, .861)}
 
 
