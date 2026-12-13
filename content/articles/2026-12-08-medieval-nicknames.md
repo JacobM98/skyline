@@ -4,7 +4,7 @@ slug: medieval-nicknames
 date: 2026-12-08
 category: History
 summary: A historian takes a stroll through 12th-century Winchester to show what nicknames like Toadbollock and Softebred reveal about ordinary medieval lives.
-clue: Rude names · old streets · ordinary lives
+clue: On rude names and the ordinary lives behind them
 share_question: What can a medieval nickname tell you about the person who had it?
 body_format: html
 source: The Conversation

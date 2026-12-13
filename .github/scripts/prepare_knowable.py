@@ -60,7 +60,7 @@ home = "https://knowablemagazine.org/"
 fm = {
     "title": title, "slug": slug, "date": date, "category": category,
     "summary": "TODO – one or two sentences in our own words",
-    "clue": "TODO – three short clue tags for the cards, e.g. Strasbourg · 1518 · a cure that backfired",
+    "clue": "TODO – a vague clue for the cards, e.g. On a garden, a few seconds of footage and a man who vanished",
     "body_format": "html", "source": "Knowable Magazine", "source_url": home,
     "original_url": canonical, "original_date": published, "author": author,
     "byline_html": f"{author}, <em>Knowable Magazine</em>",

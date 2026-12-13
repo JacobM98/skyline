@@ -4,7 +4,7 @@ slug: frolicsome-engines
 date: 2026-12-16
 category: Philosophy
 summary: Long before computers, people built birds that drank, Christs that frowned, a duck that seemed to digest its dinner and a chess player with a man hidden inside. Historian Jessica Riskin traces the centuries-old roots of robots and AI, and what each age thought a machine could be.
-clue: A clockwork duck · a hidden player · minds of metal
+clue: On a clockwork duck, a hidden player and minds of metal
 share_question: What was really inside the famous chess-playing machine of the 1770s?
 body_format: html
 source: The Public Domain Review

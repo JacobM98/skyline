@@ -4,7 +4,7 @@ slug: francis-bacon-human-presence
 date: 2026-12-06
 category: Culture
 summary: A review of the National Portrait Gallery's Francis Bacon exhibition, and of how his dissolving, violently painted faces turned portraiture into a study of death.
-clue: Melting faces · a gallery · a painter of dread
+clue: On melting faces and a painter of dread
 body_format: html
 source: The Conversation
 source_url: https://theconversation.com/uk

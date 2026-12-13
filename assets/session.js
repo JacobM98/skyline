@@ -122,7 +122,7 @@
     if(it.type==='quiz')return 'Quick quiz · '+it.qs.length+' questions';
     if(it.type==='poem')return 'Poem · '+it.poet;
     return (it.practice?'Puzzle':'Today’s puzzle')+' · '+NAMES[it.game]}
-  /* "blind date with a book" (Jacob, 13 Dec 2026): an article's card shows a clue (three short tags) instead of its
+  /* "blind date with a book" (Jacob, 13 Dec 2026): an article's card shows a vague clue ("On ...") instead of its
      title until it's been read; the article page itself always shows the real headline and credit */
   function cardTitle(a,read){return a.clue&&!read?a.clue:a.title}
   function stepClued(it){return it.type==='article'&&!!it.clue&&!(it.done||it.kind==='again'||answered(it))}

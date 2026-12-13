@@ -116,7 +116,7 @@ if not published:
 fm = {
     "title": title, "slug": slug, "date": date, "category": category,
     "summary": "TODO – one or two sentences in our own words",
-    "clue": "TODO – three short clue tags for the cards, e.g. Strasbourg · 1518 · a cure that backfired",
+    "clue": "TODO – a vague clue for the cards, e.g. On a garden, a few seconds of footage and a man who vanished",
     "body_format": "html", "source": "The Public Domain Review",
     "source_url": "https://publicdomainreview.org/", "original_url": info["url"],
     "original_date": published, "author": author, "author_url": author_url,

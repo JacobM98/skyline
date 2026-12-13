@@ -4,7 +4,7 @@ slug: sea-cucumbers
 date: 2026-12-14
 category: Nature
 summary: Brainless, eyeless and slimy, sea cucumbers turn out to be some of the busiest animals on the seabed: they float, split in two, regrow their guts and keep coral reefs healthy. Now many are being fished to the brink.
-clue: The seabed · no brain · splits in two
+clue: On a brainless creature that can split itself in two
 share_question: Which animal can split itself in two and regrow the missing half?
 body_format: html
 source: Knowable Magazine
