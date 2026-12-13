@@ -411,8 +411,8 @@ function generate(seedStr,opt={}){
   return best}
 // Levels. Hard and Harder are separate streets that need more "what if" steps: Normal ~3–6, Hard 11+, Harder 16+.
 // A street that falls short is re-rolled from a derived seed (up to 6 times). Normal was made easier on 13 Dec 2026 (Jacob):
-// fewer what-ifs (it was ~5–9), a 3 or 4 opener so there's an obvious first move, and at least 10 numbers so it isn't bare.
-const NORMAL_OPTS={lo:3,hi:6,open:1,tries:40,nums:10};
+// fewer what-ifs (it was ~5–9), a 3 or 4 opener so there's an obvious first move, and at least 8 numbers so it isn't bare.
+const NORMAL_OPTS={lo:3,hi:6,open:1,tries:40,nums:8};
 const LEVEL_OPTS=[NORMAL_OPTS,{lo:11,hi:15,tries:24,min:11},{lo:16,hi:24,tries:40,min:16}];
 function genLevel(seed,lv){const o=LEVEL_OPTS[lv];if(!lv)return generate(seed,o);let best=null;
   for(let r=0;r<6;r++){const P=generate(seed+(r?'#'+r:''),o);if(P&&(!best||P.look>best.look))best=P;if(best&&best.look>=o.min)break}return best}
