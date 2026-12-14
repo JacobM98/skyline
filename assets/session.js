@@ -138,6 +138,38 @@
   const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':null;
   const quizPage=/^\/antifeed\/quiz\/?/.test(path);
   const poemPage=/^\/antifeed\/poem\/?/.test(path)?new URLSearchParams(location.search).get('p'):null;
+
+  /* ---- one fluid session (Jacob, 14 Dec 2026: the items felt stitched together; he wants one experience) ----
+     A running session plays in /antifeed/play/, which shows each step in a frame of its own under one fixed bar.
+     A page shown there (window.name 'af-step') hides its own header, footer and finish card, its "what next" becomes
+     a quiet "Carry on", and it tells the player what's happening: ready (with its background colour, so the bar
+     can match it), how far down the page the reader is, and when to move on. Links leave the frame: our own pages open
+     in the whole window, other sites in a new tab. Opened on its own, every page works exactly as before. */
+  const EMBED=(()=>{try{return window.name==='af-step'&&window.parent!==window&&window.parent.location.origin===location.origin}catch(e){return false}})();
+  function tell(m){if(EMBED)try{window.parent.postMessage(Object.assign({af:1},m),location.origin)}catch(e){}}
+  if(EMBED){
+    window.goatcounter=Object.assign(window.goatcounter||{},{allow_frame:true});  /* GoatCounter skips pages in frames unless told */
+    const h=document.documentElement;h.classList.add('af-embed');if(poemPage)h.classList.add('af-poem');if(/^\/antifeed\/quiz\/?/.test(path))h.classList.add('af-quiz');
+    const st=document.createElement('style');st.textContent=
+      'html.af-embed header.bar,html.af-embed #backBtn,html.af-embed footer,html.af-embed .sitefoot,html.af-embed .suggest,html.af-embed #win,html.af-embed #reopenWin,html.af-embed #back{display:none!important}'+
+      /* a soft colour of their own for the breathers, so the page shifts a little as the session moves on */
+      'html.af-embed.af-poem{--bg:light-dark(#f2eff6,#17151f)}html.af-embed.af-quiz{--bg:light-dark(#fff3ee,#1c1514)}'+
+      'html.af-embed section.next{background:none;border:0;padding:0;margin-top:30px;text-align:center}'+
+      '.afcarry{display:flex!important;align-items:center;justify-content:center;gap:8px;width:max-content;margin:34px auto 8px;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 16px/1 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}'+
+      '.afcarry:hover{border-color:var(--coral,#ff5a36)}.afcarry:focus-visible{outline:3px solid var(--coral,#ff5a36);outline-offset:2px}.afcarry span{color:var(--coral,#ff5a36)}';
+    (document.head||h).appendChild(st);
+    document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||'carry' in a.dataset)return;
+      const href=a.getAttribute('href');if(!href||href[0]==='#'||/^(mailto|tel):/i.test(href))return;
+      if(new URL(a.href,location.href).origin===location.origin)a.target='_top';else{a.target='_blank';a.rel='noopener'}},true);
+    const ready=()=>setTimeout(()=>tell({ready:1,bg:getComputedStyle(document.body).backgroundColor}),80);
+    if(document.readyState==='complete')ready();else addEventListener('load',ready,{once:true});
+    const scrolled=()=>{const d=document.documentElement,room=d.scrollHeight-innerHeight;tell({p:room>40?Math.min(1,Math.max(0,scrollY/room)):0})};
+    let st2=0;addEventListener('scroll',()=>{if(!st2)st2=setTimeout(()=>{st2=0;scrolled()},150)},{passive:true})}
+  /* the quiet way on from a page in the player: this step counts as finished, and the player moves to the next */
+  function carry(el,me){
+    el.textContent='';el.className='afcarry';el.hidden=false;el.href='#';el.dataset.carry='';el.removeAttribute('style');
+    el.append('Carry on ');const ar=document.createElement('span');ar.setAttribute('aria-hidden','true');ar.textContent='↓';el.appendChild(ar);
+    el.onclick=e=>{if(e)e.preventDefault();const s=session();if(s)leave(me,nextFrom(s,me),onScreen());tell({next:1})}}
   /* a page is a session step only when the reader came to it from the session (the step was opened from the list or a
      "Next" link) and, for a puzzle, it's the same kind (today's or a new one). A session left running doesn't take over
      Daily: today's article or puzzle opened from the Daily tab keeps Daily's own "what next" (Jacob, 12 Dec 2026). */
@@ -209,7 +241,9 @@
     if(secs>0)note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved'},info));
     if(info.est)trackAccuracy(info.est,act||secs);
     leftSig='';
-    const s=session(),me=myStep(s);if(me<0)return false;finishStep(Math.round(secs));showGameNext(me);return true}
+    const s=session(),me=myStep(s);if(me<0)return false;finishStep(Math.round(secs));
+    if(EMBED){tell({next:1,wait:2200});return true}  /* the player moves on once the street or city has had its moment */
+    showGameNext(me);return true}
   /* a puzzle left unsolved: the game page is closed, or a new puzzle started, with moves made. Games expose
      SESSION.gameState = () => ({daily, moves, secs, hints, level, solved}). */
   let leftSig='';
@@ -244,6 +278,7 @@
   function mountArticleNext(){
     const s=session(),me=myStep(s);if(me<0)return;
     const box=document.querySelector('section.next');if(!box)return;
+    if(EMBED){box.textContent='';const a=document.createElement('a');box.appendChild(a);carry(a,me);return}
     const n=nextFrom(s,me),h=box.querySelector('h2'),p=box.querySelector('.lede'),a=box.querySelector('a.btn');
     /* the box becomes whatever's next: its icon, its name, its button */
     if(h)h.textContent=n?stepName(n.it):'That’s your list';
@@ -255,6 +290,7 @@
   function showGameNext(me){
     const el=document.getElementById('winNext');if(!el)return;
     const s=session();if(!s){el.hidden=true;return}
+    if(EMBED){if(game)el.hidden=true;else carry(el,me);return}  /* in the player: no finish card, just the way on */
     /* the finish card shows the next step as a small card of its own: icon, what it is, its button */
     const n=nextFrom(s,me);el.href=goHref(n);el.className='afnext';el.hidden=false;
     if(!document.getElementById('afNextCss')){const st=document.createElement('style');st.id='afNextCss';st.textContent=
@@ -444,11 +480,29 @@
   /* "Next" on the poem page counts as having read it */
   function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
-  window.SESSION={cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  /* ---- the end of a session: shared by the list (/antifeed/) and the player (/antifeed/play/) ----
+     endSession marks it ended once and writes it to the reading diary: what was picked, when, how much was used, and how
+     each step went. endLine is the sentence under "That's your N minutes." */
+  function endSession(s,why){
+    if(s.ended)return s;s.ended=Date.now();s.why=why;put(S,s);track('time-end-'+why+'-'+s.mins);
+    const d=new Date(s.start);
+    note('session',{sess:s.start,mins:s.mins,hour:d.getHours(),dow:d.getDay(),used:Math.round(Math.min(s.mins,(s.ended-s.start)/6e4)*10)/10,why,
+      items:s.items.map(it=>({type:it.type,...(it.type==='quiz'?{n:it.qs.length,right:it.right}:it.slug?{slug:it.slug,cat:it.cat_slug}:{game:it.game,daily:!it.practice}),est:it.est,
+        secs:it.secs||0,state:it.done?'done':it.skipped?'skipped':it.opened?'opened':'not reached'}))});
+    s.items.forEach(it=>{if(it.skipped)track('af-skip-'+(it.type==='poem'?'poem':it.cat_slug||it.game))});
+    return s}
+  function endLine(s){
+    const arts=s.items.filter(i=>i.done&&i.type==='article').length,puz=s.items.filter(i=>i.done&&i.type==='puzzle').length,qz=s.items.filter(i=>i.done&&i.type==='quiz'),pm=s.items.filter(i=>i.done&&i.type==='poem').length;
+    const bits=[];if(arts)bits.push(arts+(arts>1?' articles':' article')+' read');if(puz)bits.push(puz+(puz>1?' puzzles':' puzzle')+' solved');
+    if(qz.length)bits.push(qz.length>1?qz.length+' quizzes done':'a quiz'+(qz[0].right!=null?' ('+qz[0].right+' out of '+qz[0].qs.length+')':''));
+    if(pm)bits.push(pm>1?pm+' poems':'a poem');
+    return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
+
+  window.SESSION={EMBED,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
-  function mountGameNext(){const s=session();if(!s||!game)return;const me=myStep(s);if(me<0&&!s.items.some(mine))return;showGameNext(me)}
+  function mountGameNext(){const s=session();if(!s||!game||EMBED)return;const me=myStep(s);if(me<0&&!s.items.some(mine))return;showGameNext(me)}
   {const go=mountSessionStay;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(game){const go=mountGameNext;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(quizPage||poemPage){const go=mountJourneyHeader;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
