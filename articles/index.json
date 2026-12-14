@@ -8,7 +8,8 @@
   "author": "Alex Taylor",
   "read_mins": 3,
   "words": 674,
-  "questions": 3
+  "questions": 3,
+  "clue": "On a bent wire, a hungry thinker and three moves ahead"
  },
  {
   "date": "2026-12-01",
@@ -19,7 +20,8 @@
   "author": "Giles Gasper and Brian Tanner",
   "read_mins": 5,
   "words": 998,
-  "questions": 3
+  "questions": 3,
+  "clue": "On a spring sky, a nervous king and an omen"
  },
  {
   "date": "2026-12-02",
@@ -30,7 +32,8 @@
   "author": "Carlos Fraenkel",
   "read_mins": 6,
   "words": 1180,
-  "questions": 3
+  "questions": 3,
+  "clue": "On old questions asked in tense places"
  },
  {
   "date": "2026-12-03",
@@ -41,7 +44,8 @@
   "author": "Robert James Nicholls and Marjolijn Haasnoot and Piero Lionello",
   "read_mins": 4,
   "words": 727,
-  "questions": 3
+  "questions": 3,
+  "clue": "On rising water and a famous city with no easy rescue"
  },
  {
   "date": "2026-12-04",
@@ -52,7 +56,8 @@
   "author": "Ursula Martin",
   "read_mins": 4,
   "words": 779,
-  "questions": 3
+  "questions": 3,
+  "clue": "On an engine never built and a poet’s daughter"
  },
  {
   "date": "2026-12-05",
@@ -63,7 +68,8 @@
   "author": "Chloe Wilkins",
   "read_mins": 4,
   "words": 692,
-  "questions": 3
+  "questions": 3,
+  "clue": "On short days, low light and a better glow"
  },
  {
   "date": "2026-12-06",
@@ -74,7 +80,8 @@
   "author": "Rina Arya",
   "read_mins": 4,
   "words": 824,
-  "questions": 3
+  "questions": 3,
+  "clue": "On melting faces and a painter of dread"
  },
  {
   "date": "2026-12-07",
@@ -86,7 +93,8 @@
   "read_mins": 4,
   "words": 770,
   "questions": 3,
-  "share_q": "How do starlings know not to crash into one another?"
+  "share_q": "How do starlings know not to crash into one another?",
+  "clue": "On winter dusk and thousands of wings that never crash"
  },
  {
   "date": "2026-12-08",
@@ -98,7 +106,8 @@
   "read_mins": 4,
   "words": 826,
   "questions": 3,
-  "share_q": "What can a medieval nickname tell you about the person who had it?"
+  "share_q": "What can a medieval nickname tell you about the person who had it?",
+  "clue": "On rude names and the ordinary lives behind them"
  },
  {
   "date": "2026-12-09",
@@ -110,7 +119,8 @@
   "read_mins": 4,
   "words": 849,
   "questions": 3,
-  "share_q": "Could being bored actually be good for you?"
+  "share_q": "Could being bored actually be good for you?",
+  "clue": "On your phone, an old thinker and doing nothing"
  },
  {
   "date": "2026-12-10",
@@ -122,7 +132,8 @@
   "read_mins": 5,
   "words": 921,
   "questions": 3,
-  "share_q": "Why is a remote Arctic valley turning green?"
+  "share_q": "Why is a remote Arctic valley turning green?",
+  "clue": "On the far north, an old map and something green"
  },
  {
   "date": "2026-12-11",
@@ -134,7 +145,8 @@
   "read_mins": 4,
   "words": 844,
   "questions": 3,
-  "share_q": "Who really shot the first film – and why did he vanish?"
+  "share_q": "Who really shot the first film – and why did he vanish?",
+  "clue": "On a garden, a few seconds of footage and a man who vanished"
  },
  {
   "date": "2026-12-12",
@@ -146,7 +158,8 @@
   "read_mins": 4,
   "words": 787,
   "questions": 3,
-  "share_q": "Why did the biggest ape that ever lived die out?"
+  "share_q": "Why did the biggest ape that ever lived die out?",
+  "clue": "On old teeth, a lost giant and a fussy eater"
  },
  {
   "date": "2026-12-13",
@@ -158,6 +171,98 @@
   "read_mins": 4,
   "words": 812,
   "questions": 3,
-  "share_q": "Is the Bayeux tapestry really a comic strip?"
+  "share_q": "Is the Bayeux tapestry really a comic strip?",
+  "clue": "On needle and thread and a story told in panels"
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "sea-cucumbers",
+  "title": "Weird and wondrous sea cucumbers",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Katarina Zimmer",
+  "read_mins": 6,
+  "words": 1280,
+  "questions": 3,
+  "share_q": "Which animal can split itself in two and regrow the missing half?",
+  "clue": "On a brainless creature that can split itself in two"
+ },
+ {
+  "date": "2026-12-15",
+  "slug": "london-coffeehouse",
+  "title": "The Lost World of the London Coffeehouse",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Matthew Green",
+  "read_mins": 11,
+  "words": 2446,
+  "questions": 3,
+  "share_q": "Why did a king try to shut down London's coffeehouses?",
+  "clue": "On smoky rooms, arguing strangers and a lion that ate letters"
+ },
+ {
+  "date": "2026-12-16",
+  "slug": "frolicsome-engines",
+  "title": "Frolicsome Engines: The Long Prehistory of Artificial Intelligence",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jessica Riskin",
+  "read_mins": 12,
+  "words": 2564,
+  "questions": 3,
+  "share_q": "What was really inside the famous chess-playing machine of the 1770s?",
+  "clue": "On a clockwork duck, a hidden player and minds of metal"
+ },
+ {
+  "date": "2026-12-17",
+  "slug": "ravenser-odd",
+  "title": "Ravenser Odd, the sunken medieval island that continues to inspire and obsess",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Emily Robinson",
+  "read_mins": 10,
+  "words": 2293,
+  "questions": 3,
+  "share_q": "Which English town rose out of the sea and sank again in 130 years?",
+  "clue": "On rich merchants, a piracy charge and a town lost to the sea"
+ },
+ {
+  "date": "2026-12-18",
+  "slug": "humphry-davy-nitrous-oxide",
+  "title": "“O, Excellent Air Bag”: Humphry Davy and Nitrous Oxide",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Mike Jay",
+  "read_mins": 10,
+  "words": 2088,
+  "questions": 3,
+  "share_q": "Which famous scientist breathed laughing gas until he passed out, on Boxing Day?",
+  "clue": "On a sealed box, a strange gas and poets lost for words"
+ },
+ {
+  "date": "2026-12-19",
+  "slug": "memory-long-term-potentiation",
+  "title": "It began with a rabbit: Unraveling the mystery of memory",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Tim Vernimmen",
+  "read_mins": 12,
+  "words": 2557,
+  "questions": 3,
+  "share_q": "Why do we remember things better when we come back to them again and again?",
+  "clue": "On a rabbit and why some things stick"
+ },
+ {
+  "date": "2026-12-20",
+  "slug": "woolf-the-cinema",
+  "title": "The Cinema",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Virginia Woolf",
+  "read_mins": 9,
+  "words": 2030,
+  "questions": 0,
+  "share_q": "What did Virginia Woolf think films could become, back in 1926?",
+  "clue": "On a great novelist, silent films and a new art"
  }
 ]

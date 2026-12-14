@@ -4,6 +4,7 @@ slug: crows-plan-ahead
 date: 2026-11-30
 category: Nature
 summary: In 2002 a crow called Betty bent a piece of wire into a hook. Seventeen years later, researchers proved her species can plan three moves ahead.
+clue: On a bent wire, a hungry thinker and three moves ahead
 body_format: html
 source: The Conversation
 source_url: https://theconversation.com/uk

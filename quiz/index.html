@@ -5,8 +5,8 @@
 <title>The weekly quiz – Strivium</title>
 <!-- /quiz/ always opens the newest quiz: bump the number each week when you add /quiz/N/ -->
 <link rel="canonical" href="https://strivium.app/quiz/1/">
-<meta http-equiv="refresh" content="0; url=/quiz/1/">
-<script>location.replace('/quiz/1/'+location.search)</script>
+<script>/* quiz No. 2 opens on Saturday 19 December (visitor's own date) */
+location.replace((new Date()>=new Date(2026,11,19)?'/quiz/2/':'/quiz/1/')+location.search)</script>
 </head>
 <body><p>This week’s quiz is at <a href="/quiz/1/">strivium.app/quiz/1/</a>.</p></body>
 </html>

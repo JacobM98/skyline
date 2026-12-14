@@ -25,6 +25,7 @@ jobs:
       - name: Fetch republish code
         run: python .github/scripts/fetch_article.py
       - name: Save it
+        if: always()  # keep what did download even if one article failed
         run: |
           if [ -n "$(git status --porcelain content/fetched/)" ]; then
             git config user.name "skyline-bot"

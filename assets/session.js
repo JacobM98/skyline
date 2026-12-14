@@ -122,8 +122,12 @@
     if(it.type==='quiz')return 'Quick quiz · '+it.qs.length+' questions';
     if(it.type==='poem')return 'Poem · '+it.poet;
     return (it.practice?'Puzzle':'Today’s puzzle')+' · '+NAMES[it.game]}
+  /* "blind date with a book" (Jacob, 13 Dec 2026): an article's card shows a vague clue ("On ...") instead of its
+     title until it's been read; the article page itself always shows the real headline and credit */
+  function cardTitle(a,read){return a.clue&&!read?a.clue:a.title}
+  function stepClued(it){return it.type==='article'&&!!it.clue&&!(it.done||it.kind==='again'||answered(it))}
   function stepTitle(it){
-    if(it.type==='article')return it.title;
+    if(it.type==='article')return stepClued(it)?it.clue:it.title;
     if(it.type==='quiz'||it.type==='poem')return it.title;
     return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):(it.practice?'Light a new street':'Light today’s street')}
 
@@ -171,11 +175,11 @@
   /* what the next step is called on a button: "Play Lamplight →", "Next read: History →" */
   function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':n.it.type==='quiz'?'Take the quiz →':n.it.type==='poem'?'Read the poem →':'Play '+NAMES[n.it.game]+' →'}
   /* quizzes and poems have their own AntiFeed icons, in /assets/icons/antifeed/ */
-  function stepIcon(it){return it.type==='quiz'||it.type==='poem'?'/assets/icons/antifeed/'+it.type+'-256.webp':it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
+  function stepIcon(it){return it.type==='quiz'||it.type==='poem'?'/assets/icons/antifeed/'+it.type+'-256.webp?v=2':it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
   /* what a step is called in a heading: the article's topic, "Quick quiz", or the game */
   function stepName(it){return it.type==='article'?it.cat:it.type==='quiz'?'Quick quiz':it.type==='poem'?'A poem':NAMES[it.game]}
   function stepLede(it){
-    if(it.type==='article')return it.title;
+    if(it.type==='article')return stepTitle(it);
     if(it.type==='quiz')return it.qs.length+' questions on things you’ve read: '+it.title+'.';
     if(it.type==='poem')return it.title+', by '+it.poet;  /* just the title and poet (Jacob, 12 Dec 2026) */
     if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
@@ -275,7 +279,7 @@
       if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';img.width=img.height=120;el.appendChild(img)}
       const h=document.createElement('span'),p=document.createElement('span'),b=document.createElement('span');h.className='h';p.className='p';b.className='b';
       h.textContent=n?stepName(n.it):'That’s your list';
-      p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.classList.add('strong');
+      p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.classList.add('strong');if(n&&stepClued(n.it))p.classList.add('clue');
       b.textContent=n&&n.it.type==='article'?'Read →':goLabel(n);
       el.append(h,p,b);el.onclick=()=>leave(me,nextFrom(session(),me),0);return}
     if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';el.appendChild(img)}
@@ -318,7 +322,7 @@
     return ROTATION[(n%ROTATION.length+ROTATION.length)%ROTATION.length]}
   function puzzleSolvedToday(){return (get(todaysGame()+'-solved')||[]).includes(todayKey())}
   /* a = today's entry from /articles/index.json; read = all its questions answered */
-  function articleRead(a){if(!a)return false;const r=get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions||3)}
+  function articleRead(a){if(!a)return false;const r=get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions??3)}
   function dailyDone(a){return !!a&&puzzleSolvedToday()&&articleRead(a)}
   const AF_LINE='Got more time? Try AntiFeed →';
   /* on an article, outside a session: once today's puzzle is solved, the closing "Now for the puzzle" box points on instead –
@@ -335,7 +339,7 @@
         if(btn){btn.href='/antifeed/';btn.textContent='Try AntiFeed →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
       }else{
         if(h)h.textContent='Now for today’s read';
-        if(p){p.textContent=a.title;p.style.fontWeight='700'}
+        if(p){p.textContent=cardTitle(a,false);p.style.fontWeight='700'}
         if(btn){btn.href='/articles/'+a.slug+'/';btn.textContent='Read →'}
       }}).catch(()=>{})}
 
@@ -350,7 +354,7 @@
   const QZ='af-quiz',QUIZ_MAX=5,QUIZ_MIN=3;
   /* read = its three questions answered, or most of it read on this device */
   /* an article's three questions are all answered on this device (index.json entry) */
-  function answered(a){const s=get('recall:'+a.slug);return !!s&&Object.keys(s).length>=(a.questions||3)}
+  function answered(a){const s=get('recall:'+a.slug);return !!s&&Object.keys(s).length>=(a.questions??3)}
   /* thumbs per article, or nothing when learning is off */
   const ratings=()=>learning()?get(R)||{}:{};
   /* topic scores from the reading diary: +1 for each article finished, +2 for a thumbs up, −3 for a thumbs down,
@@ -362,7 +366,7 @@
     for(const l of lines())if(l.kind==='article'&&l.end==='left'&&l.depth<.5)add(l.cat,-1);
     return c}
   function wasRead(a){
-    const r=get('recall:'+a.slug);if(r&&Object.keys(r).length>=(a.questions||3))return true;
+    const r=get('recall:'+a.slug);if(r&&Object.keys(r).length>=(a.questions??3))return true;
     return diary().lines.some(l=>l.kind==='article'&&l.slug===a.slug&&(l.end==='finished'||l.depth>=.6))}
   function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));
     return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -439,7 +443,7 @@
   /* "Next" on the poem page counts as having read it */
   function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
-  window.SESSION={stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */

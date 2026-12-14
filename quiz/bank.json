@@ -463,6 +463,207 @@
      "a": 0
     }
    ]
+  },
+  "sea-cucumbers": {
+   "topic": "Sea cucumbers",
+   "week": 2,
+   "qs": [
+    {
+     "id": "sea-cucumbers-1",
+     "q": "Sea cucumbers are close relatives of which animals?",
+     "opts": [
+      "Jellyfish and corals",
+      "Starfish and sea urchins",
+      "Squid and octopuses",
+      "Sea slugs and snails"
+     ],
+     "a": 1
+    },
+    {
+     "id": "sea-cucumbers-2",
+     "q": "Which deep-sea animal is nicknamed the “headless chicken monster”?",
+     "opts": [
+      "A sea cucumber",
+      "A squid",
+      "A jellyfish",
+      "An anglerfish"
+     ],
+     "a": 0
+    },
+    {
+     "id": "sea-cucumbers-3",
+     "q": "Which small fish is known for living inside sea cucumbers, entering through their bottoms?",
+     "opts": [
+      "Clownfish",
+      "Pufferfish",
+      "Pearlfish",
+      "Lionfish"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "london-coffeehouse": {
+   "topic": "The London coffeehouse",
+   "week": 2,
+   "qs": [
+    {
+     "id": "london-coffeehouse-1",
+     "q": "London’s first coffeehouse opened in 1652 in which part of the City?",
+     "opts": [
+      "Cornhill",
+      "Covent Garden",
+      "Soho",
+      "Southwark"
+     ],
+     "a": 0
+    },
+    {
+     "id": "london-coffeehouse-2",
+     "q": "Which famous insurance market grew out of a 17th-century coffeehouse?",
+     "opts": [
+      "Prudential",
+      "Legal & General",
+      "Aviva",
+      "Lloyd’s of London"
+     ],
+     "a": 3
+    },
+    {
+     "id": "london-coffeehouse-3",
+     "q": "Which king tried to ban coffeehouses in 1675?",
+     "opts": [
+      "Charles I",
+      "James II",
+      "Charles II",
+      "William III"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "frolicsome-engines": {
+   "topic": "Automata",
+   "week": 2,
+   "qs": [
+    {
+     "id": "frolicsome-engines-1",
+     "q": "The word “robot” first appeared in a 1920 play by which Czech writer?",
+     "opts": [
+      "Karel Čapek",
+      "Franz Kafka",
+      "Milan Kundera",
+      "Jaroslav Hašek"
+     ],
+     "a": 0
+    },
+    {
+     "id": "frolicsome-engines-2",
+     "q": "The 18th-century automaton known as “the Turk” seemed to play which game?",
+     "opts": [
+      "Backgammon",
+      "Draughts",
+      "Cards",
+      "Chess"
+     ],
+     "a": 3
+    },
+    {
+     "id": "frolicsome-engines-3",
+     "q": "Which tech company named its online service for small human-done tasks after an 18th-century chess-playing automaton?",
+     "opts": [
+      "Google",
+      "Amazon",
+      "Microsoft",
+      "IBM"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  "ravenser-odd": {
+   "topic": "Ravenser Odd",
+   "week": 2,
+   "qs": [
+    {
+     "id": "ravenser-odd-1",
+     "q": "The lost medieval port of Ravenser Odd stood at the mouth of which estuary?",
+     "opts": [
+      "The Thames",
+      "The Severn",
+      "The Humber",
+      "The Mersey"
+     ],
+     "a": 2
+    },
+    {
+     "id": "ravenser-odd-2",
+     "q": "Which long, thin spit of land in East Yorkshire lies close to the lost medieval port of Ravenser Odd?",
+     "opts": [
+      "Spurn Point",
+      "Chesil Beach",
+      "Orford Ness",
+      "Dungeness"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  "humphry-davy-nitrous-oxide": {
+   "topic": "Humphry Davy",
+   "week": 2,
+   "qs": [
+    {
+     "id": "humphry-davy-nitrous-oxide-1",
+     "q": "Humphry Davy’s lamp made work safer for which people?",
+     "opts": [
+      "Sailors",
+      "Coal miners",
+      "Lighthouse keepers",
+      "Railway workers"
+     ],
+     "a": 1
+    },
+    {
+     "id": "humphry-davy-nitrous-oxide-2",
+     "q": "Which poet, co-author of Lyrical Ballads, tried Davy’s laughing gas?",
+     "opts": [
+      "Lord Byron",
+      "John Keats",
+      "Samuel Taylor Coleridge",
+      "Percy Bysshe Shelley"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "memory-long-term-potentiation": {
+   "topic": "Memory",
+   "week": 2,
+   "qs": [
+    {
+     "id": "memory-long-term-potentiation-1",
+     "q": "The hippocampus, a brain region key to memory, is named after which animal because of its shape?",
+     "opts": [
+      "Seahorse",
+      "Octopus",
+      "Snail",
+      "Ram"
+     ],
+     "a": 0
+    },
+    {
+     "id": "memory-long-term-potentiation-2",
+     "q": "Which Russian scientist trained dogs to drool at the sound of a signal?",
+     "opts": [
+      "Dmitri Mendeleev",
+      "Ivan Pavlov",
+      "Ivan Sechenov",
+      "Ilya Mechnikov"
+     ],
+     "a": 1
+    }
+   ]
   }
  }
 }
