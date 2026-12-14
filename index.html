@@ -341,7 +341,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=21"></script>
+<script src="/assets/session.js?v=23"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js?v=2"></script>
 <script>
@@ -435,7 +435,9 @@ function withLights(items,lights){
   return out}
 
 /* ---- views ---- */
-const {stepHref,stepKicker,stepTitle}=SESSION;
+const {stepKicker,stepTitle}=SESSION;
+/* a session plays as one piece in /antifeed/play/ (Jacob, 14 Dec 2026); this list is where its wordmark comes back to */
+const PLAYER='/antifeed/play/';
 function render(){
   const s=session();
   if(!s){const last=get(SESSION.KEY),reload=(performance.getEntriesByType('navigation')[0]||{}).type==='reload';
@@ -452,7 +454,7 @@ function render(){
   s.items.forEach((it,i)=>{
     const li=document.createElement('li');li.className='step'+(it.done?' done':'')+(it.skipped?' skipped':'')+(i===next?' now':'');
     const icon=SESSION.stepIcon(it);
-    const a=document.createElement(i===next?'a':'div');a.className='card';if(i===next)a.href=stepHref(it);
+    const a=document.createElement(i===next?'a':'div');a.className='card';if(i===next)a.href=PLAYER;
     a.innerHTML='<img alt="" width="96" height="96"><span class="k"></span><span class="t"></span><span class="m"></span>'+(i===next?'<span class="gt">Start →</span>':'');
     a.querySelector('img').src=icon;a.querySelector('.k').textContent=stepKicker(it);a.querySelector('.t').textContent=stepTitle(it);if(SESSION.stepClued(it))a.querySelector('.t').classList.add('clue');
     a.querySelector('.m').textContent=it.done?'Done':it.skipped?'Skipped':'About '+it.est+' min';
@@ -463,22 +465,12 @@ function render(){
     ol.appendChild(li)})}
 var endHere=false;   /* this page has shown the end screen, so it keeps it */
 function finish(s,why){
-  if(!s.ended){s.ended=Date.now();s.why=why;put(SESSION.KEY,s);track('time-end-'+why+'-'+s.mins);
-    /* the session goes in the reading diary: what was picked, when, how much was used, and how each step went */
-    const d=new Date(s.start);
-    SESSION.note('session',{sess:s.start,mins:s.mins,hour:d.getHours(),dow:d.getDay(),used:Math.round(Math.min(s.mins,(s.ended-s.start)/6e4)*10)/10,why,
-      items:s.items.map(it=>({type:it.type,...(it.type==='quiz'?{n:it.qs.length,right:it.right}:it.slug?{slug:it.slug,cat:it.cat_slug}:{game:it.game,daily:!it.practice}),est:it.est,
-        secs:it.secs||0,state:it.done?'done':it.skipped?'skipped':it.opened?'opened':'not reached'}))});
-    s.items.forEach(it=>{if(it.skipped)track('af-skip-'+(it.type==='poem'?'poem':it.cat_slug||it.game))})}
+  SESSION.endSession(s,why);   /* assets/session.js: marks it ended and writes it to the reading diary */
   endHere=true;if(!s.shown){s.shown=1;put(SESSION.KEY,s)}
   $('pick').hidden=true;$('run').hidden=true;$('end').hidden=false;
-  const arts=s.items.filter(i=>i.done&&i.type==='article').length,puz=s.items.filter(i=>i.done&&i.type==='puzzle').length,qz=s.items.filter(i=>i.done&&i.type==='quiz'),pm=s.items.filter(i=>i.done&&i.type==='poem').length;
-  const bits=[];if(arts)bits.push(arts+(arts>1?' articles':' article')+' read');if(puz)bits.push(puz+(puz>1?' puzzles':' puzzle')+' solved');
-  if(qz.length)bits.push(qz.length>1?qz.length+' quizzes done':'a quiz'+(qz[0].right!=null?' ('+qz[0].right+' out of '+qz[0].qs.length+')':''));
-  if(pm)bits.push(pm>1?pm+' poems':'a poem');
-  $('endKick').textContent=why==='time'?'Time’s up':why==='stop'?'Stopped':'All done';
+  $('endKick').textContent=s.why==='time'?'Time’s up':s.why==='stop'?'Stopped':'All done';
   $('endTitle').textContent='That’s your '+s.mins+' minutes.';
-  $('endText').textContent=bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
+  $('endText').textContent=SESSION.endLine(s)}
 
 const partOfDay=()=>{const h=new Date().getHours();return h<5?'night':h<12?'morning':h<17?'afternoon':h<22?'evening':'night'};
 
@@ -501,7 +493,8 @@ document.querySelectorAll('#lvSeg button').forEach(b=>b.addEventListener('click'
 addEventListener('pageshow',e=>{if(e.persisted){LV=SESSION.level();showLv()}});  /* back from Settings */
 $('fill').addEventListener('click',async()=>{
   const mins=MINS[r.value];put('af-last-mins',mins);SESSION.setLevel(LV);track('af-level-'+LV);await listReady;const bank=await bankReady,poemData=await poemsReady;
-  const items=build(mins,LIST||[],bank,poemData);put(SESSION.KEY,{v:1,mins,over:overFor(mins),start:Date.now(),items});track('time-fill-'+mins);track('time-fill-'+mins+'-'+partOfDay());render();scrollTo(0,0)});
+  const items=build(mins,LIST||[],bank,poemData);put(SESSION.KEY,{v:1,mins,over:overFor(mins),start:Date.now(),items});track('time-fill-'+mins);track('time-fill-'+mins+'-'+partOfDay());
+  location.assign(PLAYER)});   /* straight into the session: one page from here to the end (Jacob, 14 Dec 2026) */
 $('stop').addEventListener('click',()=>{const s=session();if(s)finish(s,'stop')});
 $('again').addEventListener('click',()=>{try{localStorage.removeItem(SESSION.KEY)}catch(e){}render()});
 /* the view opens: the list or "How long have you got?" (a finished session's end screen shows once) */
