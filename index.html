@@ -256,8 +256,8 @@ button:active:not(:disabled){transform:scale(.96)}
     /* each icon is a still plus, once icon-motion.js has loaded, a small animation */
     function setIc(id,name,dir){const w=$(id);if(w.dataset.icon===name)return;w.dataset.icon=name;
       w.querySelector('img').src='/assets/icons/'+dir+'/'+name+'-512.webp';window.SIcon&&SIcon.mount(w)}
-    /* the card shows the article's clue until it's been read, then its title (Jacob, 13 Dec 2026: "blind date with a book") */
-    function readTitle(a,read){const t=$('readTitle'),c=!!a.clue&&!read;t.textContent=c?a.clue:a.title;t.classList.toggle('clue',c)}
+    /* the card shows the article's clue, not its title, even once read: opening it is the reveal (Jacob, 13 & 14 Dec 2026: "blind date with a book") */
+    function readTitle(a){const t=$('readTitle'),c=!!a.clue;t.textContent=c?a.clue:a.title;t.classList.toggle('clue',c)}
     function fillRead(a,read){const r=$('read');
       $('readCat').textContent=a.category;readTitle(a,read);
       $('readMeta').textContent=(a.author?a.author+' · ':'')+a.read_mins+' min read';
@@ -312,7 +312,7 @@ button:active:not(:disabled){transform:scale(.96)}
 
 <section id="run" hidden>
 <p class="kick" id="runKick">Your 10 minutes</p>
-<h1 id="runLeft">Step 1 of 4</h1>
+<h1 id="runLeft">Item 1 of 4</h1>
 <ol class="steps" id="steps"></ol>
 <div class="row"><button class="linkb" id="stop" type="button">End it here</button></div>
 </section>

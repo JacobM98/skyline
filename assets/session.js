@@ -123,9 +123,10 @@
     if(it.type==='poem')return 'Poem · '+it.poet;
     return (it.practice?'Puzzle':'Today’s puzzle')+' · '+NAMES[it.game]}
   /* "blind date with a book" (Jacob, 13 Dec 2026): an article's card shows a vague clue ("On ...") instead of its
-     title until it's been read; the article page itself always shows the real headline and credit */
-  function cardTitle(a,read){return a.clue&&!read?a.clue:a.title}
-  function stepClued(it){return it.type==='article'&&!!it.clue&&!(it.done||it.kind==='again'||answered(it))}
+     title; the article page itself always shows the real headline and credit. The clue stays on the card after
+     reading too – opening the article is the reveal (Jacob, 14 Dec 2026) */
+  function cardTitle(a){return a.clue||a.title}
+  function stepClued(it){return it.type==='article'&&!!it.clue}
   function stepTitle(it){
     if(it.type==='article')return stepClued(it)?it.clue:it.title;
     if(it.type==='quiz'||it.type==='poem')return it.title;
@@ -290,8 +291,8 @@
     el.append(k,t,g);if(!n)el.style.gridTemplateColumns='1fr';
     el.onclick=()=>leave(me,nextFrom(session(),me),0)}
 
-  /* where a session has got to, in steps rather than minutes: no countdown, it's not a race (Jacob, 12 Dec 2026) */
-  function stepOf(s,i){return 'Step '+(i+1)+' of '+s.items.length}
+  /* where a session has got to, in items rather than minutes ("Item", not "Step": they aren't steps, Jacob, 14 Dec 2026): no countdown, it's not a race (Jacob, 12 Dec 2026) */
+  function stepOf(s,i){return 'Item '+(i+1)+' of '+s.items.length}
   /* in a session, an article's header "Today's puzzle →" becomes the step it is, linking back to the list (Jacob, 11 Dec 2026;
      steps instead of "About N min left" since 12 Dec). The wordmark goes back to the list too (mountSessionStay). */
   function mountJourneyHeader(){
@@ -339,7 +340,7 @@
         if(btn){btn.href='/antifeed/';btn.textContent='Try AntiFeed →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
       }else{
         if(h)h.textContent='Now for today’s read';
-        if(p){p.textContent=cardTitle(a,false);p.style.fontWeight='700'}
+        if(p){p.textContent=cardTitle(a);p.style.fontWeight='700'}
         if(btn){btn.href='/articles/'+a.slug+'/';btn.textContent='Read →'}
       }}).catch(()=>{})}
 
