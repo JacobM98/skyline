@@ -13,6 +13,7 @@ original_date: 2019-02-07
 author: Alex Taylor
 author_url: https://theconversation.com/profiles/alex-taylor-106410
 author_role: Senior Lecturer, University of Auckland, Waipapa Taumata Rau
+byline_short: <a href="https://theconversation.com/profiles/alex-taylor-106410">Alex Taylor</a>, <span class="inst">University of Auckland</span>
 author_role_url: https://theconversation.com/institutions/university-of-auckland-waipapa-taumata-rau-1305
 corrections: Two typos fixed under The Conversation's editorial-style allowance – "New Caledonia crows" to "New Caledonian crows", "what is means" to "what it means". Nothing else changed.
 counter: https://counter.theconversation.com/content/110431/count.gif?distributor=republish-lightbox-basic

@@ -14,6 +14,7 @@ original_date: 2014-08-06
 author: Mike Jay
 author_url: https://publicdomainreview.org/contributors/#mike-jay
 byline_html: <a href="https://publicdomainreview.org/contributors/#mike-jay" rel="noopener">Mike Jay</a>
+notice_html: This essay was originally published on <a href="https://publicdomainreview.org/essay/o-excellent-air-bag-humphry-davy-and-nitrous-oxide/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. To reuse it, see <a href="https://publicdomainreview.org/reusing-material/" rel="noopener">their guidelines</a>.
 attribution_html: This essay was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/essay/o-excellent-air-bag-humphry-davy-and-nitrous-oxide/" rel="noopener">original essay</a>.
 photo_src: https://pdr-assets.b-cdn.net/essays/o-excellent-air-bag-humphry-davy-and-nitrous-oxide/14856839523_58bfe99e70_o.jpg
 photo_size_param: width

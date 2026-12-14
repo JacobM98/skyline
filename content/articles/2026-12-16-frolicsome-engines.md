@@ -14,6 +14,7 @@ original_date: 2016-05-04
 author: Jessica Riskin
 author_url: https://publicdomainreview.org/contributors/#jessica-riskin
 byline_html: <a href="https://publicdomainreview.org/contributors/#jessica-riskin" rel="noopener">Jessica Riskin</a>
+notice_html: This essay was originally published on <a href="https://publicdomainreview.org/essay/frolicsome-engines-the-long-prehistory-of-artificial-intelligence/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. To reuse it, see <a href="https://publicdomainreview.org/reusing-material/" rel="noopener">their guidelines</a>.
 attribution_html: This essay was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/essay/frolicsome-engines-the-long-prehistory-of-artificial-intelligence/" rel="noopener">original essay</a>.
 photo_src: https://pdr-assets.b-cdn.net/essays/frolicsome-engines-the-long-prehistory-of-artificial-intelligence/26204724833_c1d4974442_o.jpg
 photo_size_param: width
