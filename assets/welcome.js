@@ -19,7 +19,7 @@
   '.wl{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:12px;background:rgba(34,26,32,.5);font-family:Figtree,system-ui,sans-serif;animation:wlIn .25s ease-out}'+
   '.wl[hidden]{display:none}'+
   '@keyframes wlIn{from{opacity:0}to{opacity:1}}'+
-  '.wl-card{position:relative;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:28px;width:min(520px,100%);height:min(640px,calc(100vh - 24px));height:min(640px,calc(100dvh - 24px));display:flex;flex-direction:column;padding:22px 30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden}'+
+  '.wl-card{position:relative;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:28px;width:min(520px,100%);height:min(690px,calc(100vh - 24px));height:min(690px,calc(100dvh - 24px));display:flex;flex-direction:column;padding:22px 30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden}'+
   '.wl-top{display:flex;justify-content:flex-end;align-items:center;min-height:28px}'+
   '.wl-skip{background:none;border:0;padding:4px 0;min-height:0;font:600 15px Figtree,system-ui,sans-serif;color:var(--soft);cursor:pointer}'+
   '.wl-skip:hover{color:var(--ink)}.wl-card:focus{outline:none}'+
@@ -41,6 +41,11 @@
   '.wl-rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}'+
   '.wl-rings svg{width:120%;height:120%;color:var(--coral);opacity:.35}'+
   '.wl-wm{position:relative;z-index:1;width:min(300px,72vw);height:auto;color:var(--ink)}'+
+  '.wl-clue{display:flex;align-items:center;gap:16px;width:100%;padding:16px 18px;border-radius:22px;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 30px rgba(20,16,30,.08)}'+
+  '.wl-clue img{flex:none;width:96px;height:96px;filter:drop-shadow(0 6px 8px rgba(20,16,30,.14))}'+
+  '.wl-clue small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--soft);margin-bottom:4px}'+
+  '.wl-clue b{display:block;font-size:17px;line-height:1.3}'+
+  '.wl-clue span{display:block;margin-top:8px;font-weight:700;color:light-dark(#d93d1b,#ff7a5c)}'+
   '.wl-tests{display:grid;gap:12px;width:100%}'+
   '.wl-test{display:flex;align-items:center;gap:16px;padding:18px;border-radius:18px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:19px}'+
   '.wl-test span{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;font:800 22px "Big Shoulders Display",sans-serif}'+
@@ -53,9 +58,12 @@
   '.wl-way h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:19px}'+
   '.wl-way h3 svg{width:24px;height:24px;color:var(--coral)}'+
   '.wl-way p{font-size:15.5px;margin:0}'+
-  '.wl-chips{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}'+
-  '.wl-chips em{font-style:normal;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}'+
-  '.wl-chips em.on{background:var(--coral);border-color:var(--coral);color:#fff}'+
+  '.wl-dial{margin-top:12px}'+
+  '.wl-out{font-size:15px;color:var(--soft);margin-bottom:6px}.wl-out b{font:800 40px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink);margin-right:4px}'+
+  '.wl-track{--p:33.333%;position:relative;height:28px}'+
+  '.wl-track i{position:absolute;left:0;right:0;top:11px;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff5a36 calc(14px + (100% - 28px) * .33333),var(--line) 0)}'+
+  '.wl-track s{position:absolute;top:0;left:calc((100% - 28px) * .33333);width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid #ff5a36;box-shadow:0 2px 8px rgba(0,0,0,.15)}'+
+  '.wl-ticks{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--soft);padding:2px 4px 0}.wl-ticks span{width:2ch;text-align:center}'+
   '.wl-inbox{width:100%;max-width:380px;padding:16px 18px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 30px rgba(20,16,30,.08)}'+
   '.wl-mrow{display:flex;justify-content:space-between;font-size:16px}.wl-mrow span{color:var(--soft);font-size:14px}'+
   '.wl-msub{font-weight:700;margin:2px 0 12px}'+
@@ -69,14 +77,15 @@
     '.wl{padding:0;background:transparent;place-items:stretch}'+
     '.wl-card{width:100%;height:100%;border-radius:0;border:0;padding:calc(16px + env(safe-area-inset-top)) 24px calc(22px + env(safe-area-inset-bottom));box-shadow:none}'+
     '.wl h2{font-size:38px}.wl-icons img{width:72px;height:72px}.wl-icons{max-width:320px}'+
+    '.wl-rings svg{width:92%;height:92%}.wl-wm{width:min(220px,58vw)}.wl-ways{gap:10px}.wl-way{padding:14px 16px}.wl-way p{font-size:15px}'+
   '}'+
-  '@media(max-height:640px){.wl h2{font-size:32px}.wl p{font-size:15.5px}.wl-icons img{width:56px;height:56px}.wl-games img{width:64px;height:64px}.wl-test{padding:12px}}'+
+  '@media(max-height:760px){.wl h2{font-size:31px}.wl p{font-size:15px;line-height:1.45}.wl-vis{padding:8px 0 6px}.wl-icons img{width:54px;height:54px}.wl-icons{max-width:250px}.wl-games{margin-top:2px;padding-top:6px}.wl-games img{width:64px;height:64px}.wl-ways{gap:8px}.wl-way{padding:10px 14px}.wl-way h3{font-size:17px}.wl-way p{font-size:14px}.wl-dial{margin-top:6px}.wl-out b{font-size:30px}.wl-clue img{width:72px;height:72px}.wl-nav{margin-top:10px}}'+
   '@media(prefers-reduced-motion:reduce){.wl,.wl-body.go,.wl-body.back{animation:none}}';
 
   var sun='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="4.5"/><path d="M12 3v2.5M4.5 13H2.5M21.5 13h-2M6.3 7.3 5 6M17.7 7.3 19 6M3 20h18"/></svg>',
   glass='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg>';
   function blob(r,s){var d='';for(var a=0;a<=64;a++){var t=a/64*Math.PI*2,k=r*(1+.08*Math.sin(3*t+s)+.05*Math.cos(5*t-s*1.3));d+=(a?'L':'M')+(k*Math.cos(t)).toFixed(1)+' '+(k*.72*Math.sin(t)).toFixed(1)}return d+'Z'}
-  var rings='<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true">'+[18,30,42,54,66,78,90].map(function(r,i){return '<path d="'+blob(r,i)+'"/>'}).join('')+'</svg>';
+  var rings='<svg viewBox="-106 -106 212 212" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true">'+[18,30,42,54,66,78,90].map(function(r,i){return '<path d="'+blob(r,i)+'"/>'}).join('')+'</svg>';
   var wmEl=document.querySelector('.wordmark'),WM='';
   if(wmEl){var c=wmEl.cloneNode(true);c.setAttribute('class','wl-wm');c.setAttribute('role','img');c.setAttribute('aria-label','Strivium');c.removeAttribute('aria-hidden');WM=c.outerHTML}
   var cats=['nature','history','philosophy','places','people','science','culture'];
@@ -84,20 +93,20 @@
 
   var S=[
    {v:'<div class="wl-rings">'+rings+'</div>'+WM,
-    h:'An antidote to endless scrolling.',
-    p:'<p>No feed and no endless choice. Just things that feed your mind, for the moments you’d normally reach for your phone: first thing in the morning, or waiting for the train.</p>'},
-   {v:'<div class="wl-tests"><div class="wl-test"><span>1</span>Will you learn something?</div><div class="wl-test"><span>2</span>Will it make you think?</div></div>',
-    h:'Worth the effort.',
-    p:'<p>Feeds are built to be easy, so the good stuff gets buried. Everything on Strivium passes two tests instead. Some days that means reading something you wouldn’t have picked. That’s often where the best surprises are.</p>'},
+    h:'Trade the feed for something worth your time.',
+    p:'<p>Social media traps you with endless options and the illusion of endless time, steering you towards easy gratification. Strivium cuts the noise with finite, deliberate moments made for minds that want more.</p>'},
+   {v:'<div class="wl-clue" aria-hidden="true"><img src="/assets/icons/categories/nature-256.webp" alt="" width="96" height="96"><div><small>TODAY’S READ · NATURE</small><b>On a bent wire, a hungry thinker and three moves ahead</b><span>Read →</span></div></div>',
+    h:'A blind date with a better read.',
+    p:'<p>Every article starts as a clue, not a headline – a surprise until you open it. By taking away self-curation, Strivium nudges you past familiar picks and towards pieces genuinely worth your time.</p>'},
    {v:'<div><div class="wl-icons">'+cats.map(function(c){return '<img src="/assets/icons/categories/'+c+'-256.webp" alt="" width="80" height="80">'}).join('')+'</div><div class="wl-games"><img src="/assets/icons/games/skyline-256.webp" alt="" width="96" height="96"><img src="/assets/icons/games/lamplight-256.webp" alt="" width="96" height="96"></div></div>',
-    h:'Read widely. Think ahead.',
-    p:'<p>Hand-picked articles on nature, history, philosophy, places, people, science and culture. Logic puzzles scored in moves, not speed, so you think before you play.</p>'},
-   {v:'<div class="wl-ways"><div class="wl-way"><h3>'+sun+'Daily</h3><p>One article and one puzzle, every day.</p></div><div class="wl-way"><h3>'+glass+'AntiFeed</h3><p>Tell us how long you’ve got, and we’ll fill it with things worth your time.</p><div class="wl-chips" aria-hidden="true"><em>5 min</em><em class="on">15 min</em><em>30 min</em><em>1 hour</em></div></div></div>',
-    h:'Two ways in.',p:''},
+    h:'Seven subjects. Puzzles that reward thought.',
+    p:'<p>Read across nature, history, philosophy, places, people, science and culture. Pair it with rotating logic puzzles – starting with Skyline and Lamplight, with more ahead – designed for clean reasoning rather than lucky guesses.</p>'},
+   {v:'<div class="wl-ways"><div class="wl-way"><h3>'+sun+'Daily</h3><p>One surprise article and one puzzle a day.</p></div><div class="wl-way"><h3>'+glass+'AntiFeed</h3><p>Pick your minutes, and AntiFeed fills them.</p><div class="wl-dial" aria-hidden="true"><div class="wl-out"><b>15</b> minutes</div><div class="wl-track"><i></i><s></s></div><div class="wl-ticks"><span>5</span><span>10</span><span>15</span><span>20</span><span>30</span><span>45</span><span>60</span></div></div></div></div>',
+    h:'Daily ritual or custom AntiFeed.',p:'<p>Start with one surprise article and one daily puzzle, or pick how many minutes you have and let AntiFeed fill the slot – with filters to exclude any topics or formats you’d rather skip.</p>'},
    {v:'<div class="wl-inbox" aria-hidden="true"><div class="wl-mrow"><b>Strivium</b><span>7:30</span></div><div class="wl-msub">Strivium No. 16</div><div class="wl-mprev"><img src="/assets/icons/categories/nature-256.webp" alt=""><div><small>TODAY’S READ · NATURE</small>One hand-picked article, and today’s puzzle</div></div></div>',
-    h:'Ready?',
-    p:signed?'<p>Start with today’s article, or tell AntiFeed how long you’ve got.</p>'
-     :'<p>Start with today’s article, or tell AntiFeed how long you’ve got. Want it waiting for you each morning? Get it by email at 7:30am.</p>'+
+    h:'Your morning, on purpose.',
+    p:signed?'<p>Jump straight into today’s surprise article or set a timer with AntiFeed. No feed to chase – just a clean place to begin.</p>'
+     :'<p>Jump straight into today’s surprise article, set a timer with AntiFeed, or have it waiting in your inbox at 7:30am. No feed to chase – just a clean place to begin.</p>'+
       '<form class="wl-mail" id="wlForm" method="post" target="_blank" action="https://buttondown.com/api/emails/embed-subscribe/strivium"><label for="wlEmail" class="sr">Your email address</label><input type="email" name="email" id="wlEmail" required autocomplete="email" placeholder="you@example.com"><input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="skyline-site"><button type="submit">Sign up</button></form>',
     last:1}
   ];
