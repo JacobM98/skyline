@@ -297,7 +297,7 @@
   function mountJourneyHeader(){
     const s=session(),i=myStep(s);if(!s||!(art||quizPage||poemPage)||i<0)return;
     const top=document.querySelector('.bar .to-puzzle');if(!top)return;
-    top.href='/antifeed/';top.classList.add('af-left');
+    top.hidden=false;top.href='/antifeed/';top.classList.add('af-left');
     top.textContent=stepOf(s,i);top.setAttribute('aria-label',stepOf(s,i)+' – back to your list')}
 
   /* once a session is running, its pages keep you in it (Jacob, 13 Dec 2026, replacing the 11 Dec "wordmark always goes to

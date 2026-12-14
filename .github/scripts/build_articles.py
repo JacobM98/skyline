@@ -105,6 +105,33 @@ def parse(path):
     return meta, body, questions, src_items, credit
 
 
+def short_byline(meta):
+    """Names and institutions only, for the top of the page. The Conversation asks for both, "ideally in the byline";
+    job titles go in the credit at the end. byline_short in the front matter overrides this."""
+    if meta.get("byline_short"):
+        return meta["byline_short"]
+    full = meta.get("byline_html", "")
+    people = re.findall(r'(<a href="https://theconversation\.com/profiles/[^"]*"[^>]*>[^<]+</a>).*?<em><a [^>]*>([^<]+)</a></em>', full)
+    if not people:
+        return full or f'<a href="{html.escape(meta["author_url"])}" rel="noopener">{html.escape(meta["author"])}</a>'
+    groups = []  # authors next to each other at the same place share one institution
+    for name, inst in people:
+        if groups and groups[-1][1] == inst:
+            groups[-1][0].append(name)
+        else:
+            groups.append(([name], inst))
+    join = lambda xs, sep: xs[0] if len(xs) == 1 else sep.join(xs[:-1]) + " and " + xs[-1]
+    parts = [f'{join(names, ", ")}, <span class="inst">{inst}</span>' for names, inst in groups]
+    line = parts[0] if len(parts) == 1 else "; ".join(parts[:-1]) + "; and " + parts[-1]
+    if len(people) > 3:
+        # a long author list folds away behind its first name
+        first, inst = people[0]
+        return (f'<span class="few">{first}, <span class="inst">{inst}</span>, and '
+                f'<button type="button" class="more-authors" onclick="this.closest(\'.byline\').classList.add(\'all\')">{len(people) - 1} others</button></span>'
+                f'<span class="every">{line}</span>')
+    return line
+
+
 def render(meta, body, questions, src_items, credit):
     d = date.fromisoformat(meta["date"])
     words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"^#+ .*$", "", body, flags=re.M)))
@@ -141,19 +168,24 @@ def render(meta, body, questions, src_items, credit):
     if meta.get("source"):
         byline = (meta["byline_html"] if meta.get("byline_html") else
                   f'<a href="{e("author_url")}" rel="noopener">{e("author")}</a>, {e("author_role")}')
-        meta_html = (f'    <div class="byline">By {byline}</div>\n'
-                     f'    <div class="meta">First published in <a href="{e("original_url")}" rel="noopener">{e("source")}</a>'
-                     f' · {d_orig.day} {d_orig:%B %Y} · {read}</div>')
+        # the top of the page shows only names and institutions (Jacob, 14 Dec 2026: the old header was too busy);
+        # job titles, the source and the original date move to the credit at the end
+        meta_html = f'    <div class="byline">By {short_byline(meta)}</div>'
+        if meta.get("notice_html"):
+            # licences that want a notice before the text (PDR's CC BY-SA)
+            meta_html += f'\n    <p class="notice">{meta["notice_html"]}</p>'
+        first = f'First published on {d_orig.day} {d_orig:%B %Y}. ' if d_orig else ""
+        about = f'By {byline}. ' if short_byline(meta) != byline else ""
         if meta.get("attribution_html"):
             # publishers with their own licence wording (PDR's CC BY-SA, Knowable, public domain)
-            attribution = f'  <p class="attribution">{meta["attribution_html"]}</p>'
+            attribution = f'  <p class="attribution">{about}{meta["attribution_html"]}</p>'
         else:
-            attribution = (f'  <p class="attribution">This article is republished from <a href="{e("source_url")}" rel="noopener">{e("source")}</a> '
+            attribution = (f'  <p class="attribution">{about}{first}This article is republished from <a href="{e("source_url")}" rel="noopener">{e("source")}</a> '
                            f'under a Creative Commons license. Read the <a href="{e("original_url")}" rel="noopener">original article</a>.'
                            + (f'<img src="{e("counter")}" alt="{e("source")}" width="1" height="1" referrerpolicy="no-referrer-when-downgrade">' if meta.get("counter") else "")
                            + '</p>')
     else:
-        meta_html = f'    <div class="meta">{read}</div>'
+        meta_html = ""
         attribution = ""
 
     cat = meta["category"]

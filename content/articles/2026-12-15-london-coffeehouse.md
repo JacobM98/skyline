@@ -14,6 +14,7 @@ original_date: 2013-08-07
 author: Matthew Green
 author_url: https://publicdomainreview.org/contributors/#matthew-green
 byline_html: <a href="https://publicdomainreview.org/contributors/#matthew-green" rel="noopener">Matthew Green</a>
+notice_html: This essay was originally published on <a href="https://publicdomainreview.org/essay/the-lost-world-of-the-london-coffeehouse/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. To reuse it, see <a href="https://publicdomainreview.org/reusing-material/" rel="noopener">their guidelines</a>.
 attribution_html: This essay was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/essay/the-lost-world-of-the-london-coffeehouse/" rel="noopener">original essay</a>.
 photo_src: https://pdr-assets.b-cdn.net/essays/the-lost-world-of-the-london-coffeehouse/017294-edit.jpg
 photo_size_param: width
