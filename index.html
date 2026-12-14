@@ -451,7 +451,10 @@ function render(){
   /* progress counts steps, not minutes: no countdown once a session starts – it's not a race (Jacob, 12 Dec 2026) */
   $('runLeft').textContent=SESSION.stepOf(s,next);
   const ol=$('steps');ol.textContent='';
+  /* while a session runs, this tab is just the way back in: the step it's on, as one card (Jacob, 14 Dec 2026).
+     The whole list lives inside the player now (tap "Item N of M" there), so the session never has to be left to see it. */
   s.items.forEach((it,i)=>{
+    if(i!==next)return;
     const li=document.createElement('li');li.className='step'+(it.done?' done':'')+(it.skipped?' skipped':'')+(i===next?' now':'');
     const icon=SESSION.stepIcon(it);
     const a=document.createElement(i===next?'a':'div');a.className='card';if(i===next)a.href=PLAYER;
@@ -460,8 +463,6 @@ function render(){
     a.querySelector('.m').textContent=it.done?'Done':it.skipped?'Skipped':'About '+it.est+' min';
     if(i===next){it.opened&&(a.querySelector('.gt').textContent='Carry on →');a.addEventListener('click',()=>{const t=session();if(t){t.items[i].opened=true;put(SESSION.KEY,t)}track('time-start-'+(it.slug||it.game))})}
     li.appendChild(a);
-    if(i===next){const b=document.createElement('button');b.type='button';b.className='linkb skip';b.textContent=it.opened?'Finished it':'Skip';
-      b.addEventListener('click',()=>{const t=session();if(!t)return;if(it.opened)t.items[i].done=true;else t.items[i].skipped=true;put(SESSION.KEY,t);render()});li.appendChild(b)}
     ol.appendChild(li)})}
 var endHere=false;   /* this page has shown the end screen, so it keeps it */
 function finish(s,why){
