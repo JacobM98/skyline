@@ -191,7 +191,8 @@ $('quiz').addEventListener('change',e=>{S.setPref('quiz',e.target.checked?undefi
 /* ---- tabs ---- */
 const SESSION=S,get=S.get,put=S.put,toMin=m=>Math.max(1,Math.round(m)),readDone=S.answered,ratings=S.ratings,affinity=S.affinity;
 let LIST=null,POEMS=null;
-const ready=Promise.all([fetch('/articles/index.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(l=>LIST=l),
+/* Daily's articles plus AntiFeed's library (articles/library.json), so library reads show in the data view too */
+const ready=Promise.all([Promise.all(['index','library'].map(f=>fetch('/articles/'+f+'.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]))).then(([d,l])=>LIST=[...d,...l]),
   fetch('/poems/poems.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null).then(d=>POEMS=d)]);
 function tab(t,push){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
