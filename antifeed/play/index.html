@@ -279,8 +279,8 @@ function advance(soft){
   const br=add(n,prev,false);if(!soft)setTimeout(()=>glideTo(br),60);
   setTimeout(()=>{busy=false},600)}
 /* a finished puzzle gives up its 3D board once the page has moved past it: one line stays in its place */
-function retire(i){const st=steps.get(i);if(!st||!st.game)return;
-  setTimeout(()=>{if(!st.f)return;const it=st.it,h0=st.sec.getBoundingClientRect(),above=h0.bottom<FH();
+function retire(i){const st=steps.get(i);if(!st||!st.game)return;   /* done/skipped is read fresh: the puzzle page marks it in storage, not in st.it (a solved puzzle once said "Skipped") */
+  setTimeout(()=>{if(!st.f)return;const it=(session()||get(KEY)||{items:[]}).items[i]||st.it,h0=st.sec.getBoundingClientRect(),above=h0.bottom<FH();
     const line=document.createElement('div');line.className='solved';
     const img=document.createElement('img');img.alt='';img.src=SESSION.stepIcon(it);const tx=document.createElement('span');
     const b=document.createElement('b');b.textContent=it.done?(it.game==='lamplight'?'Street lit':'City built'):'Skipped';tx.append(NAMES[it.game]+' · ',b);
