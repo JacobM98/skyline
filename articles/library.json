@@ -1,1 +1,146 @@
-[]
+[
+ {
+  "library": true,
+  "slug": "chesterton-a-piece-of-chalk",
+  "title": "A Piece of Chalk",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "G. K. Chesterton",
+  "read_mins": 7,
+  "words": 1520,
+  "questions": 3,
+  "clue": "On brown paper, a missing colour and a very big hill"
+ },
+ {
+  "library": true,
+  "slug": "dickens-a-christmas-tree",
+  "title": "A Christmas Tree",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Charles Dickens",
+  "read_mins": 16,
+  "words": 3619,
+  "questions": 3,
+  "clue": "On a new German fashion, a frightening toy and ghosts by the fire"
+ },
+ {
+  "library": true,
+  "slug": "dickens-night-walks",
+  "title": "Night Walks",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Charles Dickens",
+  "read_mins": 12,
+  "words": 2621,
+  "questions": 3,
+  "clue": "On a sleepless writer and a city between midnight and dawn"
+ },
+ {
+  "library": true,
+  "slug": "faraday-chemical-history-of-a-candle",
+  "title": "The Chemical History of a Candle",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Michael Faraday",
+  "read_mins": 13,
+  "words": 2841,
+  "questions": 3,
+  "clue": "On one small flame and a room full of children"
+ },
+ {
+  "library": true,
+  "slug": "johnson-the-corruption-of-news-writers",
+  "title": "The Corruption of News-Writers",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Samuel Johnson",
+  "read_mins": 4,
+  "words": 881,
+  "questions": 3,
+  "clue": "On a sudden boom in newspapers and a war of words"
+ },
+ {
+  "library": true,
+  "slug": "mayhew-the-watercress-girl",
+  "title": "The Watercress Girl",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Henry Mayhew",
+  "read_mins": 9,
+  "words": 1921,
+  "questions": 3,
+  "clue": "On an eight-year-old, a London market and a penny a bunch"
+ },
+ {
+  "library": true,
+  "slug": "muir-a-wind-storm-in-the-forests",
+  "title": "A Wind-Storm in the Forests",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "John Muir",
+  "read_mins": 11,
+  "words": 2400,
+  "questions": 3,
+  "clue": "On a gale, a 100-foot tree and a man who climbed it on purpose"
+ },
+ {
+  "library": true,
+  "slug": "pepys-great-fire-of-london",
+  "title": "The Great Fire of London",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Samuel Pepys",
+  "read_mins": 15,
+  "words": 3247,
+  "questions": 3,
+  "clue": "On a burning city, a warning to the King and a buried cheese"
+ },
+ {
+  "library": true,
+  "slug": "pliny-letters-on-vesuvius",
+  "title": "Letters on the Eruption of Vesuvius",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Pliny the Younger",
+  "read_mins": 12,
+  "words": 2691,
+  "questions": 3,
+  "clue": "On a cloud shaped like a pine tree and an uncle who sailed towards it"
+ },
+ {
+  "library": true,
+  "slug": "poe-the-philosophy-of-composition",
+  "title": "The Philosophy of Composition",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Edgar Allan Poe",
+  "read_mins": 13,
+  "words": 2780,
+  "questions": 3,
+  "clue": "On a famous bird, a single word and a poem built backwards"
+ },
+ {
+  "library": true,
+  "slug": "twain-corn-pone-opinions",
+  "title": "Corn-pone Opinions",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Mark Twain",
+  "read_mins": 9,
+  "words": 1923,
+  "questions": 3,
+  "clue": "On a sermon from a woodpile and where our opinions really come from"
+ },
+ {
+  "library": true,
+  "slug": "twain-two-ways-of-seeing-a-river",
+  "title": "Two Ways of Seeing a River",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Mark Twain",
+  "read_mins": 5,
+  "words": 955,
+  "questions": 3,
+  "clue": "On a sunset, a steamboat and the cost of knowing too much"
+ }
+]
