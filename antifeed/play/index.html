@@ -260,7 +260,15 @@ function advance(soft){
   retire(cur);
   if(n<0){ending('done',soft);return}
   const br=add(n,prev,false);if(!soft)setTimeout(()=>glideTo(br),60);
+  /* a puzzle comes up by itself: the bridge line ("Something for your hands now.") holds the screen for 1.2s once the
+     glide to it has settled, then the puzzle is pulled up into place (Jacob, 15 Dec 2026). Not if the reader has
+     started scrolling or tapping in the meantime: then they're steering. */
+  if(!soft&&s.items[n].type==='puzzle'){const t0=Date.now();let done=false;
+    const pull=()=>{const st=steps.get(n);if(handsAt>t0+300||cur!==n||!st||sheet.classList.contains('on'))return;glideTo(st.sec)};
+    const settled=()=>{if(done)return;done=true;removeEventListener('scrollend',settled);setTimeout(pull,1200)};
+    setTimeout(()=>{if('onscrollend' in window)addEventListener('scrollend',settled);setTimeout(settled,reduced?100:2500)},120)}
   setTimeout(()=>{busy=false},600)}
+let handsAt=0;for(const ev of ['wheel','touchstart','pointerdown','keydown'])addEventListener(ev,()=>{handsAt=Date.now()},{passive:true,capture:true});
 /* a finished puzzle gives up its 3D board once the page has moved past it: one line stays in its place */
 function retire(i){const st=steps.get(i);if(!st||!st.game)return;
   setTimeout(()=>{if(!st.f)return;const it=st.it,h0=st.sec.getBoundingClientRect(),above=h0.bottom<FH();
