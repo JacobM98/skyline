@@ -32,8 +32,8 @@ body[data-tone=night]{--bg:var(--t-night);--ink:#f2ebdf;--soft:#9ea3bb;--line:#2
 body[data-tone=poem]{--bg:var(--t-poem)}
 body[data-tone=quiz]{--bg:var(--t-quiz)}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:var(--fh)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;transition:background-color .9s ease,color .9s ease}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:var(--fh);scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;transition:color .6s ease}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 button:active{transform:scale(.97)}
@@ -46,7 +46,7 @@ button:active{transform:scale(.97)}
 .dots canvas{width:100%;height:100%;display:block}
 
 /* the bar that stays put */
-.frame{position:fixed;top:0;left:0;right:0;height:var(--fh);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .9s ease,color .9s ease,transform .6s ease}
+.frame{position:fixed;top:0;left:0;right:0;height:var(--fh);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:color .6s ease,transform .6s ease}
 .frame .row{display:flex;align-items:center;gap:16px;height:calc(var(--fh) - 3px);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 .brand{display:block;line-height:0;color:inherit;text-decoration:none}
 .brand .wordmark{display:block;height:24px;width:auto}
@@ -64,6 +64,8 @@ body.over .frame{transform:translateY(-100%)}
 .step{position:relative}
 .step iframe{display:block;width:100%;border:0;background:transparent;height:70vh}
 .step.game iframe{height:calc(100svh - var(--fh))}
+/* a puzzle settles with its top just under the bar, so its title is never left half hidden (Jacob, 15 Dec 2026) */
+.step.game{scroll-snap-align:start;scroll-margin-top:var(--fh)}
 .step.wait iframe{opacity:0}
 .step.rise iframe{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
@@ -166,12 +168,26 @@ function drawBar(){
   if(cur>=0){$('where').textContent=stepOf(s,cur);$('where').setAttribute('aria-label',stepOf(s,cur)+' – see your list')}}
 
 /* ---- the colour follows whatever is in the middle of the screen ---- */
-const toneIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.body.dataset.tone=e.target.dataset.tone;
-  document.querySelector('meta[name=theme-color]').content=e.target.dataset.tone==='night'?'#0b0e1a':matchMedia('(prefers-color-scheme: dark)').matches?'#111318':'#ffffff'}},{rootMargin:'-45% 0px -45% 0px'});
+/* the colour moves with the scroll, not on a timer (Jacob, 15 Dec 2026: the fade into Lamplight wasn't smooth). Where a step of
+   another tone comes up – its bridge, or the ending – the page blends from the old tone to the new one while that bridge
+   rises: it starts as the bridge's top comes on screen and is done as its bottom does, so the next step's own page
+   (Lamplight's night street, say) always meets a page already in its colour, with no hard edge */
+let toneNow='';
+function paint(){
+  const els=[...stream.children],vh=innerHeight;if(!els.length)return;
+  let from=els[0].dataset.tone||'paper',to=from,t=1;
+  for(let i=1;i<els.length;i++){const e=els[i],a=els[i-1].dataset.tone||'paper',b=e.dataset.tone||'paper';if(a===b)continue;
+    const r=e.getBoundingClientRect(),tt=(vh*.85-r.top)/Math.max(1,Math.min(r.height,vh)-vh*.15);
+    if(tt>0){from=a;to=b;t=Math.min(1,tt)}}
+  const body=document.body;
+  body.style.setProperty('--bg',t>=1?'var(--t-'+to+')':'color-mix(in oklab,var(--t-'+to+') '+(t*100).toFixed(1)+'%,var(--t-'+from+'))');
+  const tone=t>.5?to:from;if(tone!==toneNow){toneNow=tone;body.dataset.tone=tone;
+    document.querySelector('meta[name=theme-color]').content=tone==='night'?'#0b0e1a':matchMedia('(prefers-color-scheme: dark)').matches?'#111318':'#ffffff'}}
+const toneIO={observe(){requestAnimationFrame(paint)}};   /* a new step or bridge joining the page repaints too */
 
 /* ---- the reading pages can't scroll themselves, so they're told which part of them is on screen ---- */
 let viewQ=0;
-function sendViews(){viewQ=0;drawBar();
+function sendViews(){viewQ=0;drawBar();paint();
   for(const [i,st] of steps){if(!st.f||!st.f.contentWindow||st.game)continue;const r=st.f.getBoundingClientRect();
     if(r.bottom<0||r.top>innerHeight)continue;
     try{st.f.contentWindow.postMessage({afView:{t:Math.max(0,FH()-r.top),b:Math.max(0,innerHeight-r.top)}},location.origin)}catch(e){}}}
