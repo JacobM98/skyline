@@ -149,23 +149,41 @@
   function tell(m){if(EMBED)try{window.parent.postMessage(Object.assign({af:1},m),location.origin)}catch(e){}}
   if(EMBED){
     window.goatcounter=Object.assign(window.goatcounter||{},{allow_frame:true});  /* GoatCounter skips pages in frames unless told */
-    const h=document.documentElement;h.classList.add('af-embed');if(poemPage)h.classList.add('af-poem');if(/^\/antifeed\/quiz\/?/.test(path))h.classList.add('af-quiz');
+    const h=document.documentElement;h.classList.add('af-embed');if(!game)h.classList.add('af-flow');
     const st=document.createElement('style');st.textContent=
       'html.af-embed header.bar,html.af-embed #backBtn,html.af-embed footer,html.af-embed .sitefoot,html.af-embed .suggest,html.af-embed #win,html.af-embed #reopenWin,html.af-embed #back{display:none!important}'+
-      /* a soft colour of their own for the breathers, so the page shifts a little as the session moves on */
-      'html.af-embed.af-poem{--bg:light-dark(#f2eff6,#17151f)}html.af-embed.af-quiz{--bg:light-dark(#fff3ee,#1c1514)}'+
+      /* reading pages (articles, poems, the quiz) sit in the player's one long scroll (Jacob, 14 Dec 2026: "all on one player",
+         like the preview): the frame is as tall as the page, so the page never scrolls itself, and it's see-through, so the
+         player's colour and contour lines show behind it */
+      'html.af-flow,html.af-flow body{overflow:hidden!important;background:transparent!important}'+
+      /* a puzzle fits its frame exactly; a swipe that reaches its edge carries on scrolling the player's page */
+      'html.af-embed:not(.af-flow),html.af-embed:not(.af-flow) body{overscroll-behavior:auto!important}'+
       'html.af-embed section.next{background:none;border:0;padding:0;margin-top:30px;text-align:center}'+
       '.afcarry{display:flex!important;align-items:center;justify-content:center;gap:8px;width:max-content;margin:34px auto 8px;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 16px/1 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}'+
+      '.afskip{display:block;width:max-content;margin:6px auto 0;color:var(--soft);font-size:14px;text-underline-offset:3px;min-height:40px;line-height:40px}'+
       '.afcarry:hover{border-color:var(--coral,#ff5a36)}.afcarry:focus-visible{outline:3px solid var(--coral,#ff5a36);outline-offset:2px}.afcarry span{color:var(--coral,#ff5a36)}';
     (document.head||h).appendChild(st);
     document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||'carry' in a.dataset)return;
       const href=a.getAttribute('href');if(!href||href[0]==='#'||/^(mailto|tel):/i.test(href))return;
       if(new URL(a.href,location.href).origin===location.origin)a.target='_top';else{a.target='_blank';a.rel='noopener'}},true);
-    const ready=()=>setTimeout(()=>tell({ready:1,bg:getComputedStyle(document.body).backgroundColor}),80);
+    const tall=()=>Math.ceil(document.body.getBoundingClientRect().height);
+    const ready=()=>setTimeout(()=>tell({ready:1,bg:getComputedStyle(document.body).backgroundColor,h:game?0:tall()}),80);
     if(document.readyState==='complete')ready();else addEventListener('load',ready,{once:true});
-    const scrolled=()=>{const d=document.documentElement,room=d.scrollHeight-innerHeight;tell({p:room>40?Math.min(1,Math.max(0,scrollY/room)):0})};
-    let st2=0;addEventListener('scroll',()=>{if(!st2)st2=setTimeout(()=>{st2=0;scrolled()},150)},{passive:true})}
+    if(!game){let last=0;const ro=new ResizeObserver(()=>{const t=tall();if(t!==last){last=t;tell({h:t})}});
+      const watch=()=>ro.observe(document.body);if(document.body)watch();else document.addEventListener('DOMContentLoaded',watch)}
+    /* the player tells a reading page which part of it is on screen (it can't scroll itself): that counts as the reader
+       scrolling, for the active clock, and it's what "how far down" and "reached the end" are measured against */
+    addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.afView)return;
+      VIEW=e.data.afView;lastInput=performance.now();viewers.forEach(f=>f())})}
   /* the quiet way on from a page in the player: this step counts as finished, and the player moves to the next */
+  /* the part of a reading page on screen, in page coordinates: the window's, or in the player the part it says is showing */
+  let VIEW=null;const viewers=[];
+  function view(){return EMBED&&!game&&VIEW?{top:VIEW.t,bottom:VIEW.b}:{top:scrollY,bottom:scrollY+innerHeight}}
+  /* call cb once el has come on screen (an article with no questions counts as read when its end is reached) */
+  function whenSeen(el,cb){if(!el)return;let fired=false;
+    const check=()=>{if(fired)return;const r=el.getBoundingClientRect(),top=r.top+scrollY;if(top<view().bottom){fired=true;cb()}};
+    if(EMBED&&!game){viewers.push(check);return}
+    if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fired=true;cb();io.disconnect()}});io.observe(el)}}
   function carry(el,me){
     el.textContent='';el.className='afcarry';el.hidden=false;el.href='#';el.dataset.carry='';el.removeAttribute('style');
     el.append('Carry on ');const ar=document.createElement('span');ar.setAttribute('aria-hidden','true');ar.textContent='↓';el.appendChild(ar);
@@ -194,9 +212,9 @@
   /* how far down the article they got (0–1), and whether they've reached the questions */
   function watchArticle(){
     const body=document.querySelector('.body'),recall=document.getElementById('recall');
-    const measure=()=>{if(body){const r=body.getBoundingClientRect();depth=Math.max(depth,clamp((innerHeight-r.top)/Math.max(1,r.height),0,1))}
-      if(recall&&recall.getBoundingClientRect().top<innerHeight*.6)inQs=true};
-    addEventListener('scroll',measure,{passive:true});measure();
+    const measure=()=>{const v=view();if(body){const r=body.getBoundingClientRect();depth=Math.max(depth,clamp((v.bottom-(r.top+scrollY))/Math.max(1,r.height),0,1))}
+      if(recall&&recall.getBoundingClientRect().top+scrollY<v.top+(v.bottom-v.top)*.6)inQs=true};
+    addEventListener('scroll',measure,{passive:true});viewers.push(measure);measure();
     const box=document.getElementById('rate');if(box)mountRating(box)}
 
   function finishStep(secs){
@@ -233,7 +251,9 @@
     if(secs>=20&&learning()){l.articles[art]={secs,est:est||0,at:Date.now()};put(L,l)}  /* skip accidental instant finishes */
     if(secs>=20){note('article',Object.assign(artInfo(),{readSecs:actRead,qSecs:act-actRead,depth:+depth.toFixed(2),end:'finished'},info));artNoted=true}
     if(info.est)trackAccuracy(info.est,secs);
-    finishStep(secs)}
+    const me=myStep(session());finishStep(secs);
+    /* in the player: the last answer opens the way on. An essay with no questions just lets the next step follow below. */
+    if(EMBED&&me>=0){const box=document.querySelector('section.next');if(box)box.textContent='';tell({next:1,wait:900,soft:!document.querySelectorAll('.q').length})}}
   /* a puzzle was solved (daily or practice); secs is the game's own play time */
   function puzzleDone(g,secs,o){
     o=o||{};const l=log();const act=o.act>0?Math.round(o.act):undefined;if(secs>0&&learning()){l.puzzles.push({game:g,secs:Math.round(secs),act,at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
@@ -278,7 +298,12 @@
   function mountArticleNext(){
     const s=session(),me=myStep(s);if(me<0)return;
     const box=document.querySelector('section.next');if(!box)return;
-    if(EMBED){box.textContent='';const a=document.createElement('a');box.appendChild(a);carry(a,me);return}
+    if(EMBED){box.textContent='';const a=document.createElement('a');box.appendChild(a);carry(a,me);
+      /* with questions still to answer, the way on is answering them ("once I've finished the questions it unlocks the next
+         stage", Jacob, 14 Dec 2026); a quiet link lets a reader skip them */
+      const qs=document.querySelectorAll('.q').length;
+      if(qs&&!s.items[me].done&&!(Object.keys(get('recall:'+art)||{}).length>=qs)){a.lastChild.textContent='';a.firstChild.textContent='Skip the questions';a.className='afskip'}
+      return}
     const n=nextFrom(s,me),h=box.querySelector('h2'),p=box.querySelector('.lede'),a=box.querySelector('a.btn');
     /* the box becomes whatever's next: its icon, its name, its button */
     if(h)h.textContent=n?stepName(n.it):'That’s your list';
@@ -435,7 +460,9 @@
     const secs=onScreen(),info=stepInfo();
     note('quiz',Object.assign({n,right,secs},info));track('af-quiz-'+right+'-of-'+n);
     if(info.est)trackAccuracy(info.est,secs);
-    const s=session(),me=myStep(s);if(me<0)return false;s.items[me].right=right;put(S,s);finishStep(secs);showGameNext(me);return true}
+    const s=session(),me=myStep(s);if(me<0)return false;s.items[me].right=right;put(S,s);finishStep(secs);
+    if(EMBED){tell({next:1,wait:1500});return true}
+    showGameNext(me);return true}
   function quizStep(){const s=session();if(!s)return null;let i=myStep(s);if(i<0)for(let j=s.items.length-1;j>=0;j--)if(mine(s.items[j])){i=j;break}
     return i<0?null:{s,i,it:s.items[i]}}
   function quizSave(ans){const s=session(),i=myStep(s);if(i<0)return;s.items[i].ans=ans;put(S,s)}
@@ -498,7 +525,7 @@
     if(pm)bits.push(pm>1?pm+' poems':'a poem');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={EMBED,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
