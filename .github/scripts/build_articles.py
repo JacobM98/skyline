@@ -133,7 +133,9 @@ def short_byline(meta):
 
 
 def render(meta, body, questions, src_items, credit):
-    d = date.fromisoformat(meta["date"])
+    # AntiFeed library pieces (content/library) have no Daily date: they're never in Daily, the email or the archive
+    library = not meta.get("date")
+    d = date.fromisoformat(meta.get("date") or meta["original_date"])
     words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"^#+ .*$", "", body, flags=re.M)))
     body_html = []
     if meta.get("body_format") == "html":
@@ -235,6 +237,21 @@ def render(meta, body, questions, src_items, credit):
         lead = '  <hr class="rule">'
         og = {"og_image": f'{SITE["url"]}assets/icons/categories/{cat.lower()}-512.png', "og_w": 512,
               "og_h": 512, "og_alt": f"{cat} icon", "twitter_card": "summary"}
+    if library:
+        next_section = """<section class="box next">
+  <h2>Got more time?</h2>
+  <p class="lede" style="margin:0">Tell AntiFeed how long you’ve got and it picks reads and puzzles to fit.</p>
+  <a class="btn" href="../../antifeed/">Open AntiFeed →</a>
+</section>"""
+    else:
+        p = PUZZLES["skyline" if d < ROTATION_FROM else ROTATION[(d - LAUNCH).days % len(ROTATION)]]
+        next_section = f"""<section class="box next">
+  <h2>Now for the puzzle</h2>
+  <p class="lede" style="margin:0">{p["puzzle_lede"]}</p>
+  <a class="btn" href="{p["puzzle_href"]}">{p["puzzle_go"]}</a>
+</section>"""
+    # a short note in our own words before an older text: who wrote it, when, and why it's worth reading now
+    intro = f'\n  <div class="intro">{meta["intro_html"]}</div>' if meta.get("intro_html") else ""
     light, dark = CAT_COLOURS[cat]
     values = {**og, "lead": lead, "meta": meta_html, "attribution": attribution,
         "sources_section": sources_section, "title_class": ' class="long"' if len(meta["title"]) > 60 else "",
@@ -242,8 +259,7 @@ def render(meta, body, questions, src_items, credit):
         "site_name": html.escape(SITE["name"]), "site_url": SITE["url"], "url": url,
         # some licences (Knowable's) ask that the canonical link points at the original
         "canonical": html.escape(meta.get("canonical", url)),
-        "root": "../../", "date": meta["date"],
-        **PUZZLES["skyline" if d < ROTATION_FROM else ROTATION[(d - LAUNCH).days % len(ROTATION)]], "date_long": f"{d:%A} {d.day} {d:%B %Y}",
+        "root": "../../", "date": d.isoformat(), "next_section": next_section, "intro": intro,
         "category": cat, "cat_slug": cat.lower(), "cat_colour": f"light-dark({light},{dark})",
         "read_mins": max(1, math.ceil(words / 230)), "words": words, "body": "\n".join(body_html),
         "questions": "\n".join(q_html),
@@ -264,11 +280,14 @@ def render(meta, body, questions, src_items, credit):
 
 
 if __name__ == "__main__":
+  # content/articles -> the Daily list (articles/index.json); content/library -> AntiFeed's library (articles/library.json),
+  # older pieces that are never in Daily but top up AntiFeed once a reader has read the Daily back issues (Jacob, 15 Dec 2026)
+  for folder, out in (("articles", "index.json"), ("library", "library.json")):
     manifest = []
-    for path in sorted((ROOT / "content/articles").glob("*.md")):
+    for path in sorted((ROOT / "content" / folder).glob("*.md")):
         meta, *parts = parse(path)
         page, words = render(meta, *parts)
-        manifest.append({"date": meta["date"], "slug": meta["slug"], "title": meta["title"],
+        manifest.append({**({"date": meta["date"]} if folder == "articles" else {"library": True}), "slug": meta["slug"], "title": meta["title"],
                          "category": meta["category"], "cat_slug": meta["category"].lower(),
                          "author": meta.get("author", ""), "read_mins": max(1, math.ceil(words / 230)),
                          "words": words,  # AntiFeed estimates reading time from each reader's own words-per-minute
@@ -281,6 +300,6 @@ if __name__ == "__main__":
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page)
         print(f"{dest.relative_to(ROOT)}  ({words} words, {len(parts[1])} questions)")
-    # read by the puzzle page to show "Today's read"
-    (ROOT / "articles" / "index.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
-    print(f"articles/index.json  ({len(manifest)} articles)")
+    # index.json is read by the home page, puzzles and email for "Today's read"; library.json only by AntiFeed and Settings
+    (ROOT / "articles" / out).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    print(f"articles/{out}  ({len(manifest)} articles)")

@@ -379,9 +379,14 @@ function build(mins,list,bank,poemData){
   /* topics switched off in Settings are left out of AntiFeed altogether – reads and the quick quiz (Daily still shows today's) */
   const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)),r=ratings();
   const daily=live.find(a=>a.date===key);
-  const unread=live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1));
+  /* AntiFeed's library (articles/library.json): older pieces that are never in Daily. They come after the Daily back
+     issues, so only readers who've read those reach them (Jacob, 15 Dec 2026); within the library, favourite topics
+     first, then a shuffle that changes each day so two sessions don't serve the same order */
+  const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
+  const unread=[...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
+    ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))];
   const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
-  const again=live.filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||(a.date>b.date?1:-1));
+  const again=[...live,...lib].filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||((a.date||'')>(b.date||'')?1:-1));
   /* the light steps – poems and a quick quiz – are picked first so their minutes are kept free, then slotted in
      between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about
      articles they've already read, from earlier weeks; none until they've read an older article. */
@@ -481,8 +486,9 @@ const r=$('mins');
 function dial(){const m=MINS[r.value];$('minsN').textContent=m;r.setAttribute('aria-valuetext',m+' minutes');r.style.setProperty('--p',(r.value/6*100)+'%')}
 r.addEventListener('input',dial);
 {const last=get('af-last-mins');if(last&&MINS.includes(last))r.value=MINS.indexOf(last)}dial();
-let LIST=null;
-const listReady=fetch('/articles/index.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(l=>LIST=l);
+let LIST=null,LIBRARY=null;
+const listReady=Promise.all([fetch('/articles/index.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(l=>LIST=l),
+  fetch('/articles/library.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(l=>LIBRARY=l)]);
 const bankReady=fetch('/quiz/bank.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null);
 let POEMS=null;
 const poemsReady=fetch('/poems/poems.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null).then(d=>POEMS=d);
