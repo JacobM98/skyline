@@ -159,6 +159,12 @@
       /* a puzzle fits its frame exactly, and a swipe that reaches its edge carries on scrolling the player's page. It's see-through too, so its night (or day) is the player's own colour fading in,
          not a navy box sliding up over a white page (Jacob, 15 Dec 2026) */
       'html.af-embed:not(.af-flow),html.af-embed:not(.af-flow) body{overscroll-behavior:auto!important;background:transparent!important}'+
+      /* on phones the games pin Stats, Level and How to play beside the Strivium wordmark; the player hides that wordmark,
+         so the buttons join the game's own title row instead of floating over the board (Jacob, 15 Dec 2026) */
+      '@media(max-width:860px){html.af-embed:not(.af-flow) .top{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;min-height:44px}'+
+      'html.af-embed:not(.af-flow) .topr{display:flex!important;align-items:center;flex:1;min-width:0;gap:6px}'+
+      'html.af-embed:not(.af-flow) .topr .sub{flex:1 1 auto!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+      'html.af-embed:not(.af-flow) .tbtns{position:static!important;margin-left:auto;flex:none}}'+
       'html.af-embed section.next{background:none;border:0;padding:0;margin-top:30px;text-align:center}'+
       '.afcarry{display:flex!important;align-items:center;justify-content:center;gap:8px;width:max-content;margin:34px auto 8px;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 16px/1 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}'+
       '.afskip{display:block;width:max-content;margin:6px auto 0;color:var(--soft);font-size:14px;text-underline-offset:3px;min-height:40px;line-height:40px}'+
@@ -526,7 +532,7 @@
     if(pm)bits.push(pm>1?pm+' poems':'a poem');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
