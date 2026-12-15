@@ -23,9 +23,14 @@
 (function(){
   const S='af-session',L='af-log';
   const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-  const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-  const MAX_AGE=3*36e5;  /* a session left open for more than three hours is over */
-  function session(){const s=get(S);if(!s||s.v!==1||s.ended||Date.now()-s.start>MAX_AGE)return null;return s}
+  const put=(k,v)=>{if(k===S&&v&&typeof v==='object'&&!v.ended)v.seen=Date.now();try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};   /* seen: the session's last activity */
+  /* a session is over once it's been left alone: three hours after its last activity, or the next day, whichever is later.
+     Counted from its last activity, not its start, so a list picked up again in the afternoon still carries on (Jacob,
+     15 Dec 2026: a puzzle solved after a few hours away left the player stuck). */
+  const MAX_AGE=3*36e5;
+  function stale(s){const last=Math.max(s.start||0,s.seen||0),now=Date.now();
+    return now-last>MAX_AGE&&new Date(last).toDateString()!==new Date(now).toDateString()}
+  function session(){const s=get(S);if(!s||s.v!==1||s.ended||stale(s))return null;return s}
   function log(){const l=get(L)||{};l.articles=l.articles||{};l.puzzles=l.puzzles||[];return l}
   function minsLeft(s){return Math.max(0,s.mins-(Date.now()-s.start)/6e4)}
   /* a list may run a little over the time picked (s.over minutes, set when it's built), so the session only
@@ -260,7 +265,7 @@
     if(info.est)trackAccuracy(info.est,secs);
     const me=myStep(session());finishStep(secs);
     /* in the player: the last answer opens the way on. An essay with no questions just lets the next step follow below. */
-    if(EMBED&&me>=0){const box=document.querySelector('section.next');if(box)box.textContent='';tell({next:1,wait:900,soft:!document.querySelectorAll('.q').length})}}
+    if(EMBED){const box=document.querySelector('section.next');if(box)box.textContent='';tell({next:1,wait:900,soft:!document.querySelectorAll('.q').length})}}
   /* a puzzle was solved (daily or practice); secs is the game's own play time */
   function puzzleDone(g,secs,o){
     o=o||{};const l=log();const act=o.act>0?Math.round(o.act):undefined;if(secs>0&&learning()){l.puzzles.push({game:g,secs:Math.round(secs),act,at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
@@ -268,7 +273,8 @@
     if(secs>0)note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved'},info));
     if(info.est)trackAccuracy(info.est,act||secs);
     leftSig='';
-    const s=session(),me=myStep(s);if(me<0)return false;finishStep(Math.round(secs));
+    const s=session(),me=myStep(s);if(me<0){if(EMBED)tell({next:1,wait:2200});return false}   /* the player still moves on (to its ending, if the list has gone stale) */
+    finishStep(Math.round(secs));
     if(EMBED){tell({next:1,wait:2200});return true}  /* the player moves on once the street or city has had its moment */
     showGameNext(me);return true}
   /* a puzzle left unsolved: the game page is closed, or a new puzzle started, with moves made. Games expose
