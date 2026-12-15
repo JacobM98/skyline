@@ -1,6 +1,30 @@
 [
  {
   "library": true,
+  "slug": "addison-the-royal-exchange",
+  "title": "The Royal Exchange",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Joseph Addison",
+  "read_mins": 6,
+  "words": 1231,
+  "questions": 3,
+  "clue": "On a crowded trading floor and where your breakfast comes from"
+ },
+ {
+  "library": true,
+  "slug": "bird-the-ascent-of-longs-peak",
+  "title": "The Ascent of Long's Peak",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Isabella L. Bird",
+  "read_mins": 15,
+  "words": 3242,
+  "questions": 3,
+  "clue": "On borrowed boots, a one-eyed guide and a terrible ridge"
+ },
+ {
+  "library": true,
   "slug": "chesterton-a-piece-of-chalk",
   "title": "A Piece of Chalk",
   "category": "Philosophy",
@@ -10,6 +34,18 @@
   "words": 1520,
   "questions": 3,
   "clue": "On brown paper, a missing colour and a very big hill"
+ },
+ {
+  "library": true,
+  "slug": "darwin-on-his-own-mind",
+  "title": "Darwin on His Own Mind",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Charles Darwin",
+  "read_mins": 7,
+  "words": 1526,
+  "questions": 3,
+  "clue": "On a beetle in the mouth and a mind that became a machine"
  },
  {
   "library": true,
@@ -109,6 +145,30 @@
  },
  {
   "library": true,
+  "slug": "franklin-an-economical-project",
+  "title": "An Economical Project",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Benjamin Franklin",
+  "read_mins": 8,
+  "words": 1679,
+  "questions": 3,
+  "clue": "On a noise at six in the morning and a very bright idea"
+ },
+ {
+  "library": true,
+  "slug": "franklin-arriving-at-moral-perfection",
+  "title": "Arriving at Moral Perfection",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Benjamin Franklin",
+  "read_mins": 12,
+  "words": 2546,
+  "questions": 3,
+  "clue": "On a little red-ruled book and a plan that half worked"
+ },
+ {
+  "library": true,
   "slug": "gilbert-white-a-letter-on-swifts",
   "title": "A Letter on Swifts",
   "category": "Nature",
@@ -157,6 +217,18 @@
  },
  {
   "library": true,
+  "slug": "jerome-on-being-idle",
+  "title": "On Being Idle",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jerome K. Jerome",
+  "read_mins": 9,
+  "words": 2042,
+  "questions": 3,
+  "clue": "On a month of doing nothing and five more minutes in bed"
+ },
+ {
+  "library": true,
   "slug": "johnson-the-corruption-of-news-writers",
   "title": "The Corruption of News-Writers",
   "category": "History",
@@ -178,6 +250,18 @@
   "words": 2611,
   "questions": 3,
   "clue": "On a burnt-down house and the invention of dinner"
+ },
+ {
+  "library": true,
+  "slug": "marcus-aurelius-begin-the-morning",
+  "title": "Begin the Morning",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Marcus Aurelius",
+  "read_mins": 9,
+  "words": 1858,
+  "questions": 3,
+  "clue": "On annoying people, a tent by a river and the present moment"
  },
  {
   "library": true,
@@ -241,6 +325,18 @@
  },
  {
   "library": true,
+  "slug": "pliny-a-letter-on-ghosts",
+  "title": "A Letter on Ghosts",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Pliny the Younger",
+  "read_mins": 6,
+  "words": 1286,
+  "questions": 3,
+  "clue": "On a cheap house, a rattling chain and a man who kept writing"
+ },
+ {
+  "library": true,
   "slug": "pliny-letters-on-vesuvius",
   "title": "Letters on the Eruption of Vesuvius",
   "category": "History",
@@ -298,6 +394,18 @@
   "words": 2757,
   "questions": 3,
   "clue": "On skipping class, waiting for a train and the trouble with being busy"
+ },
+ {
+  "library": true,
+  "slug": "stevenson-walking-tours",
+  "title": "Walking Tours",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Robert Louis Stevenson",
+  "read_mins": 12,
+  "words": 2704,
+  "questions": 3,
+  "clue": "On walking alone, a pipe at the inn and a mind left empty"
  },
  {
   "library": true,
@@ -370,6 +478,18 @@
   "words": 2490,
   "questions": 3,
   "clue": "On a dropped dinner, riderless horses and the flywheel of society"
+ },
+ {
+  "library": true,
+  "slug": "william-james-on-a-certain-blindness",
+  "title": "On a Certain Blindness in Human Beings",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "William James",
+  "read_mins": 11,
+  "words": 2486,
+  "questions": 3,
+  "clue": "On ugly clearings, boys with lanterns and other people's joy"
  },
  {
   "library": true,
