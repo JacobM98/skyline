@@ -200,11 +200,27 @@ addEventListener('scroll',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)}
 let settleT=0;
 function settle(){settleT=0;if(sheet.classList.contains('on'))return;
   const fh=FH(),vh=innerHeight;
-  for(const sec of document.querySelectorAll('.step.game')){if(!sec.querySelector('iframe'))continue;
+  const now=steps.get(cur),ln=now&&now.br&&(now.br.querySelector('.in2')||now.br).getBoundingClientRect();
+  const waiting=now&&now.game&&!now.pulled&&ln&&ln.top>=fh&&ln.bottom<=vh?now.sec:null;   /* its line is showing: dwellCheck brings it up */
+  for(const sec of document.querySelectorAll('.step.game')){if(!sec.querySelector('iframe')||sec===waiting)continue;
     const d=sec.getBoundingClientRect().top-fh;
     if(Math.abs(d)>2&&Math.abs(d)<vh*.4){glideTo(sec);return}}}
-if('onscrollend' in window)addEventListener('scrollend',()=>{clearTimeout(settleT);settleT=setTimeout(settle,60)});
-else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(settle,220)},{passive:true});
+/* a puzzle comes up by itself (Jacob, 15 Dec 2026): once the bridge line before it ("Something for your hands now.")
+   has sat fully on screen, with nothing moving, for 1.2s, the puzzle is pulled up into place. However the reader got
+   there: the page's own glide, their own scrolling, or the puzzle being first. Any scroll restarts the wait. Once per
+   puzzle, so scrolling back up to look at something isn't undone. */
+let dwellT=0;
+function dwellCheck(){clearTimeout(dwellT);if(sheet.classList.contains('on'))return;
+  const st=steps.get(cur);if(!st||!st.game||st.pulled||!st.br)return;
+  const fh=FH(),vh=innerHeight,line=(st.br.querySelector('.in2')||st.br).getBoundingClientRect();
+  if(line.top<fh||line.bottom>vh||Math.abs(st.sec.getBoundingClientRect().top-fh)<=2)return;
+  dwellT=setTimeout(()=>{const l=(st.br.querySelector('.in2')||st.br).getBoundingClientRect();
+    if(steps.get(cur)!==st||sheet.classList.contains('on')||l.top<fh||l.bottom>innerHeight)return;
+    st.pulled=true;glideTo(st.sec)},1200)}
+addEventListener('scroll',()=>clearTimeout(dwellT),{passive:true});
+const afterScroll=()=>{clearTimeout(settleT);settleT=setTimeout(()=>{settle();dwellCheck()},60)};
+if('onscrollend' in window)addEventListener('scrollend',afterScroll);
+else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(()=>{settle();dwellCheck()},220)},{passive:true});
 addEventListener('resize',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)});
 
 /* ---- the bridge's words: what just happened, what's next. Articles keep their clue (the reveal is the article itself) ---- */
@@ -249,6 +265,7 @@ function add(i,prev,resume){
   steps.set(i,{sec,f,it,game,br});
   track('af-play-'+(game?it.game:it.type));
   setTimeout(()=>{const st=steps.get(i);if(st&&st.sec.classList.contains('wait'))shown(i)},9000);  /* never stuck loading */
+  setTimeout(dwellCheck,1000);   /* the line may already be in view with nothing scrolling */
   drawBar();return br}
 function shown(i){const st=steps.get(i);if(!st||!st.sec.classList.contains('wait'))return;st.sec.classList.remove('wait');if(!reduced)st.sec.classList.add('rise');sendViews()}
 function glideTo(el){const y=el.getBoundingClientRect().top+scrollY-FH();scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
@@ -260,15 +277,7 @@ function advance(soft){
   retire(cur);
   if(n<0){ending('done',soft);return}
   const br=add(n,prev,false);if(!soft)setTimeout(()=>glideTo(br),60);
-  /* a puzzle comes up by itself: the bridge line ("Something for your hands now.") holds the screen for 1.2s once the
-     glide to it has settled, then the puzzle is pulled up into place (Jacob, 15 Dec 2026). Not if the reader has
-     started scrolling or tapping in the meantime: then they're steering. */
-  if(!soft&&s.items[n].type==='puzzle'){const t0=Date.now();let done=false;
-    const pull=()=>{const st=steps.get(n);if(handsAt>t0+300||cur!==n||!st||sheet.classList.contains('on'))return;glideTo(st.sec)};
-    const settled=()=>{if(done)return;done=true;removeEventListener('scrollend',settled);setTimeout(pull,1200)};
-    setTimeout(()=>{if('onscrollend' in window)addEventListener('scrollend',settled);setTimeout(settled,reduced?100:2500)},120)}
   setTimeout(()=>{busy=false},600)}
-let handsAt=0;for(const ev of ['wheel','touchstart','pointerdown','keydown'])addEventListener(ev,()=>{handsAt=Date.now()},{passive:true,capture:true});
 /* a finished puzzle gives up its 3D board once the page has moved past it: one line stays in its place */
 function retire(i){const st=steps.get(i);if(!st||!st.game)return;
   setTimeout(()=>{if(!st.f)return;const it=st.it,h0=st.sec.getBoundingClientRect(),above=h0.bottom<FH();
