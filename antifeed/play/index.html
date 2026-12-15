@@ -63,7 +63,7 @@ body.over .frame{transform:translateY(-100%)}
 #stream{position:relative;z-index:1;padding-top:var(--fh)}
 .step{position:relative}
 .step iframe{display:block;width:100%;border:0;background:transparent;height:70vh}
-.step.game iframe{height:calc(100svh - var(--fh))}
+.step.game iframe{height:calc(100svh - var(--fh));height:calc(100dvh - var(--fh))}  /* follows Chrome's address bar as it slides away and back, so the puzzle's tools stay on screen (Jacob, 15 Dec 2026) */
 .step[data-tone=night] iframe{color-scheme:dark}   /* must match Lamplight's own, or the browser paints an opaque black box behind the see-through page */
 /* a puzzle settles with its top just under the bar, so its title is never left half hidden (Jacob, 15 Dec 2026) */
 .step.game{scroll-snap-align:start;scroll-margin-top:var(--fh);opacity:var(--fade,1)}  /* a puzzle has no box of its own: it appears as the page turns to its colour (Jacob, 15 Dec 2026) */
@@ -195,6 +195,16 @@ function sendViews(){viewQ=0;drawBar();paint();
     if(r.bottom<0||r.top>innerHeight)continue;
     try{st.f.contentWindow.postMessage({afView:{t:Math.max(0,FH()-r.top),b:Math.max(0,innerHeight-r.top)}},location.origin)}catch(e){}}}
 addEventListener('scroll',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)},{passive:true});
+/* a puzzle left part-way under the bar (or with its tools cut off at the bottom) settles into place once scrolling stops,
+   when it's the thing on screen: within 40% of a screen of lining up. Further than that, the reader is moving on. */
+let settleT=0;
+function settle(){settleT=0;if(sheet.classList.contains('on'))return;
+  const fh=FH(),vh=innerHeight;
+  for(const sec of document.querySelectorAll('.step.game')){if(!sec.querySelector('iframe'))continue;
+    const d=sec.getBoundingClientRect().top-fh;
+    if(Math.abs(d)>2&&Math.abs(d)<vh*.4){glideTo(sec);return}}}
+if('onscrollend' in window)addEventListener('scrollend',()=>{clearTimeout(settleT);settleT=setTimeout(settle,60)});
+else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(settle,220)},{passive:true});
 addEventListener('resize',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)});
 
 /* ---- the bridge's words: what just happened, what's next. Articles keep their clue (the reveal is the article itself) ---- */
