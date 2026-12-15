@@ -341,7 +341,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=25"></script>
+<script src="/assets/session.js?v=26"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js?v=2"></script>
 <script>
@@ -361,7 +361,7 @@ function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.
 /* ---- what we know about this reader (all from localStorage) ---- */
 const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const readDone=SESSION.answered,ratings=SESSION.ratings,affinity=SESSION.affinity;   /* assets/session.js */
+const readDone=SESSION.wasRead,ratings=SESSION.ratings,affinity=SESSION.affinity;   /* assets/session.js */
 /* puzzle minutes: the player's own active solve times at the level they'll get, else the typical time for that game
    and level (assets/session.js puzzleMins). Today's puzzle may already have a level of its own; new puzzles use the one picked. */
 const puzzleMins=(g,daily)=>toMin(SESSION.puzzleMins(g,SESSION.puzzleLevel(g,daily)));
