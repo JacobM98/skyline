@@ -156,8 +156,9 @@
          like the preview): the frame is as tall as the page, so the page never scrolls itself, and it's see-through, so the
          player's colour and contour lines show behind it */
       'html.af-flow,html.af-flow body{overflow:hidden!important;background:transparent!important}'+
-      /* a puzzle fits its frame exactly; a swipe that reaches its edge carries on scrolling the player's page */
-      'html.af-embed:not(.af-flow),html.af-embed:not(.af-flow) body{overscroll-behavior:auto!important}'+
+      /* a puzzle fits its frame exactly, and a swipe that reaches its edge carries on scrolling the player's page. It's see-through too, so its night (or day) is the player's own colour fading in,
+         not a navy box sliding up over a white page (Jacob, 15 Dec 2026) */
+      'html.af-embed:not(.af-flow),html.af-embed:not(.af-flow) body{overscroll-behavior:auto!important;background:transparent!important}'+
       'html.af-embed section.next{background:none;border:0;padding:0;margin-top:30px;text-align:center}'+
       '.afcarry{display:flex!important;align-items:center;justify-content:center;gap:8px;width:max-content;margin:34px auto 8px;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 16px/1 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}'+
       '.afskip{display:block;width:max-content;margin:6px auto 0;color:var(--soft);font-size:14px;text-underline-offset:3px;min-height:40px;line-height:40px}'+
