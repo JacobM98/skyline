@@ -205,7 +205,7 @@
      Daily: today's article or puzzle opened from the Daily tab keeps Daily's own "what next" (Jacob, 12 Dec 2026). */
   const isPractice=()=>new URLSearchParams(location.search).get('mode')==='practice';
   function mine(it){return it.opened&&(art?it.type==='article'&&it.slug===art:game?it.type==='puzzle'&&it.game===game&&!!it.practice===isPractice():quizPage?it.type==='quiz':poemPage?it.type==='poem'&&it.slug===poemPage:false)}
-  function myStep(s){if(!s)return -1;return s.items.findIndex(it=>!it.done&&mine(it))}
+  function myStep(s){if(!s)return -1;return s.items.findIndex(it=>!it.done&&!it.skipped&&mine(it))}   /* a skipped step stays skipped, even if the same kind of puzzle is solved somewhere else */
   /* which session step this puzzle page is (the session's start + the step's place), or null outside a session. Once the
      step is done it's the last done step of this kind, so a refresh after solving still names the same step. The games
      keep a finished new puzzle with this tag, and bring it back only for the same step (Jacob, 13 Dec 2026). */

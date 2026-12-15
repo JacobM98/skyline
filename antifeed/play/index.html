@@ -144,7 +144,7 @@ body.over .frame{transform:translateY(-100%)}
   <ul class="recap" id="recap"></ul>
   <div class="row"><a class="go" href="/" id="toToday">Back to today</a><button class="linkb" id="again" type="button">Got more time?</button></div>
 </div></section></template>
-<script src="/assets/session.js?v=27"></script>
+<script src="/assets/session.js?v=28"></script>
 <script>
 {
 const GOAT='jacobm';
@@ -279,13 +279,13 @@ function advance(soft){
   const br=add(n,prev,false);if(!soft)setTimeout(()=>glideTo(br),60);
   setTimeout(()=>{busy=false},600)}
 /* a finished puzzle gives up its 3D board once the page has moved past it: one line stays in its place */
-function retire(i){const st=steps.get(i);if(!st||!st.game)return;   /* done/skipped is read fresh: the puzzle page marks it in storage, not in st.it (a solved puzzle once said "Skipped") */
+function retire(i,now){const st=steps.get(i);if(!st||!st.game)return;   /* done/skipped is read fresh: the puzzle page marks it in storage, not in st.it (a solved puzzle once said "Skipped") */
   setTimeout(()=>{if(!st.f)return;const it=(session()||get(KEY)||{items:[]}).items[i]||st.it,h0=st.sec.getBoundingClientRect(),above=h0.bottom<FH();
     const line=document.createElement('div');line.className='solved';
     const img=document.createElement('img');img.alt='';img.src=SESSION.stepIcon(it);const tx=document.createElement('span');
     const b=document.createElement('b');b.textContent=it.done?(it.game==='lamplight'?'Street lit':'City built'):'Skipped';tx.append(NAMES[it.game]+' · ',b);
     line.append(img,tx);const before=st.sec.offsetHeight;st.f.remove();st.f=null;st.sec.textContent='';st.sec.className='step';st.sec.appendChild(line);
-    if(above)scrollBy(0,-(before-st.sec.offsetHeight))},reduced?200:1800)}
+    if(above)scrollBy(0,-(before-st.sec.offsetHeight))},now?0:reduced?200:1800)}
 
 /* ---- what the step pages tell us (assets/session.js, EMBED) ---- */
 addEventListener('message',e=>{
@@ -335,7 +335,7 @@ function ending(why,soft){
   $('again').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.assign('/antifeed/')});
   document.body.classList.add('over');
   /* an unfinished step's frame is let go, so a puzzle doesn't keep running above the ending */
-  for(const [k,st] of steps)if(st.f&&st.game){st.f.remove();st.f=null}
+  for(const [k,st] of steps)if(st.f&&st.game)retire(k,true);   /* every puzzle, the last one too, leaves its one line, so scrolling back up shows what was done */
   if(!soft)setTimeout(()=>glideTo(fin),60)}
 
 /* ---- start: carry on where the session is, or show its ending if it has just ended ---- */
