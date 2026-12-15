@@ -13,6 +13,18 @@
  },
  {
   "library": true,
+  "slug": "de-quincey-knocking-at-the-gate-in-macbeth",
+  "title": "On the Knocking at the Gate in Macbeth",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Thomas De Quincey",
+  "read_mins": 9,
+  "words": 1844,
+  "questions": 3,
+  "clue": "On a murder, a castle door and why a small sound is so terrifying"
+ },
+ {
+  "library": true,
   "slug": "dickens-a-christmas-tree",
   "title": "A Christmas Tree",
   "category": "Culture",
@@ -22,6 +34,18 @@
   "words": 3619,
   "questions": 3,
   "clue": "On a new German fashion, a frightening toy and ghosts by the fire"
+ },
+ {
+  "library": true,
+  "slug": "dickens-dullborough-town",
+  "title": "Dullborough Town",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Charles Dickens",
+  "read_mins": 11,
+  "words": 2479,
+  "questions": 3,
+  "clue": "On a childhood town, a vanished field and a friend who doesn't know you"
  },
  {
   "library": true,
@@ -37,6 +61,18 @@
  },
  {
   "library": true,
+  "slug": "fabre-the-sacred-beetle",
+  "title": "The Sacred Beetle",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Jean-Henri Fabre",
+  "read_mins": 15,
+  "words": 3425,
+  "questions": 3,
+  "clue": "On an ancient symbol, a perfect ball and a gang of thieves"
+ },
+ {
+  "library": true,
   "slug": "faraday-chemical-history-of-a-candle",
   "title": "The Chemical History of a Candle",
   "category": "Science",
@@ -46,6 +82,30 @@
   "words": 2841,
   "questions": 3,
   "clue": "On one small flame and a room full of children"
+ },
+ {
+  "library": true,
+  "slug": "gilbert-white-a-letter-on-swifts",
+  "title": "A Letter on Swifts",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Gilbert White",
+  "read_mins": 11,
+  "words": 2473,
+  "questions": 3,
+  "clue": "On a village parson, a screaming bird and a life spent in the air"
+ },
+ {
+  "library": true,
+  "slug": "huxley-on-a-piece-of-chalk",
+  "title": "On a Piece of Chalk",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Thomas Henry Huxley",
+  "read_mins": 14,
+  "words": 3188,
+  "questions": 3,
+  "clue": "On a carpenter's pencil, an ancient sea and elephants in Norfolk"
  },
  {
   "library": true,
@@ -73,6 +133,18 @@
  },
  {
   "library": true,
+  "slug": "montaigne-of-cannibals",
+  "title": "Of Cannibals",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Michel de Montaigne",
+  "read_mins": 15,
+  "words": 3291,
+  "questions": 3,
+  "clue": "On a far-off people, a French king and who the real barbarians are"
+ },
+ {
+  "library": true,
   "slug": "muir-a-wind-storm-in-the-forests",
   "title": "A Wind-Storm in the Forests",
   "category": "Nature",
@@ -82,6 +154,18 @@
   "words": 2400,
   "questions": 3,
   "clue": "On a gale, a 100-foot tree and a man who climbed it on purpose"
+ },
+ {
+  "library": true,
+  "slug": "okakura-the-cup-of-humanity",
+  "title": "The Cup of Humanity",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Okakura Kakuzō",
+  "read_mins": 11,
+  "words": 2359,
+  "questions": 3,
+  "clue": "On a bowl of leaves, a world at war and what counts as civilised"
  },
  {
   "library": true,
@@ -121,6 +205,30 @@
  },
  {
   "library": true,
+  "slug": "shackleton-the-boat-journey",
+  "title": "The Boat Journey",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Ernest Shackleton",
+  "read_mins": 17,
+  "words": 3791,
+  "questions": 3,
+  "clue": "On a crushed ship, a tiny boat and 800 miles of the worst sea on Earth"
+ },
+ {
+  "library": true,
+  "slug": "stevenson-a-chapter-on-dreams",
+  "title": "A Chapter on Dreams",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Robert Louis Stevenson",
+  "read_mins": 16,
+  "words": 3476,
+  "questions": 3,
+  "clue": "On a theatre inside your head and a story written in your sleep"
+ },
+ {
+  "library": true,
   "slug": "twain-corn-pone-opinions",
   "title": "Corn-pone Opinions",
   "category": "Philosophy",
@@ -130,6 +238,18 @@
   "words": 1923,
   "questions": 3,
   "clue": "On a sermon from a woodpile and where our opinions really come from"
+ },
+ {
+  "library": true,
+  "slug": "twain-the-awful-german-language",
+  "title": "The Awful German Language",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mark Twain",
+  "read_mins": 17,
+  "words": 3784,
+  "questions": 3,
+  "clue": "On a turnip that's female, a girl that isn't and a verb that never comes"
  },
  {
   "library": true,
