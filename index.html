@@ -588,7 +588,7 @@ function updateToday(){
   else{const s=load('skyline-day-'+key);started=!pd&&s&&(s.moves>0||s.hints>0)}
   const lamp=todays==='lamplight';
   $('playMeta').textContent=pd?'Solved – a new puzzle arrives at midnight':started?'In progress – pick up where you left off':'No luck, just logic';
-  $('playGo').textContent=pd?(lamp?'See your street →':todays==='woodcut'?'See your print →':'See your city →'):started?'Carry on →':'Play →';
+  $('playGo').textContent=pd?(lamp?'See your street →':todays==='woodcut'?'See your block →':'See your city →'):started?'Carry on →':'Play →';
   const t=$('today'),total=todayArt?2:1,n=(todayArt&&rd?1:0)+(pd?1:0),all=n===total;
   t.classList.toggle('r-done',!!todayArt&&rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',all);
   $('shareDay').hidden=!n;if(n)prepareCard();

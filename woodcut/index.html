@@ -25,7 +25,7 @@
 /* VOICE: the same daily ritual as Skyline and Lamplight, in daylight at a printmaker's bench.
    IDEA: a letter Sudoku cut into a woodblock. Six letters, each once in every row, column and block; one row hides a word,
    and the six letters always make more than one word, so it has to be worked out, not guessed.
-   PICTURE: a flat block of type on hatched wood; at the finish it's inked and pressed, and the print shows the word.
+   PICTURE: a flat block of type on hatched wood; at the finish the hidden word inks in, left to right, like the letters you were given.
    COLOUR and TYPE: paper white and black ink only (Skyline is a sunset, Lamplight a night street); Strivium coral only for clashes.
    Letters in IM Fell English (an old woodcut face); Big Shoulders with Figtree, as across Strivium.
    LAYOUT: Lamplight's frame – title, board first, scorecard beside it on wide screens, a tray below on phones. */
@@ -232,18 +232,12 @@ button:active:not(:disabled){transform:scale(.96)}
 .tray .row{grid-template-columns:repeat(4,minmax(0,1fr))}
 .row{grid-template-columns:repeat(4,minmax(0,1fr))}
 .hidlab{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:12px;color:var(--soft);pointer-events:none}
-/* the finish: the block tips down onto paper, then the print is shown – black ground, white letters, the word left in relief */
-.block.press{transform:perspective(900px) rotateX(62deg) scale(.92)}
-.print{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s ease}
-.stage.printed .print{opacity:1}.stage.printed .block{opacity:0}
-.sheet{background:#fdfcf8;box-shadow:0 14px 34px rgba(0,0,0,.16);padding:5% 5% 4%;width:min(88%,calc(var(--bh,520px) - 40px),440px)}
-.pg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
-.pg span{aspect-ratio:1;display:grid;place-items:center;background:#141414;color:#fdfcf8;font:400 clamp(18px,5.4vw,32px)/1 'IM Fell English',Georgia,serif;text-transform:uppercase}
-.pg span.w{background:#fdfcf8;color:#141414;box-shadow:inset 0 0 0 2px #141414}
-.pw{margin:12px 0 0;text-align:center;font:italic 18px/1.3 'IM Fell English',Georgia,serif}
-.pw b{font-style:normal;letter-spacing:.12em;text-transform:uppercase}
+/* the finish: the hidden word's row inks in, square by square, so it looks carved like the given letters. The board keeps its look. */
+.c.ink{background:var(--ink);color:var(--paper);transition:background .35s ease,color .35s ease,transform .25s ease}
+.c.ink.in{transform:scale(.94)}
+.hidlab.word{font:italic 17px/1.2 'IM Fell English',Georgia,serif;color:var(--ink)}.hidlab.word b{font-style:normal;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:860px){.stage{padding:6px;border-radius:14px}.keys button{min-height:52px;font-size:28px}.hidlab{display:none}}
-@media(prefers-reduced-motion:reduce){.block,.print{transition:none}}
+@media(prefers-reduced-motion:reduce){.c.ink{transition:none}.c.ink.in{transform:none}}
 </style>
 </head>
 <body>
@@ -256,7 +250,6 @@ button:active:not(:disabled){transform:scale(.96)}
   <div class="wrap">
     <div class="stage" id="stage">
       <div class="block" id="block"><div class="grid" id="grid" role="grid" aria-label="Today’s block"></div></div>
-      <div class="print" aria-hidden="true"><div class="sheet"><div class="pg" id="pg"></div><p class="pw" id="pw"></p></div></div>
       <p class="hidlab" id="hidlab">The underlined row hides a word</p>
       <p class="tip" id="tip"></p>
       <button class="reopen" id="reopenWin" type="button" hidden>Your result</button>
@@ -269,7 +262,7 @@ button:active:not(:disabled){transform:scale(.96)}
           <div class="btns">
             <button class="go" id="copyBtn">Share result</button>
             <button id="winStats">Stats</button>
-            <button id="closeWin">See the print</button>
+            <button id="closeWin">See the block</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
           <a class="linkb" id="winNext" hidden href="/antifeed/"></a>
@@ -466,10 +459,10 @@ function startPuzzle(m,fresh,onLoad){
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'A new block';
   $('modeBtn').textContent=m==='daily'?'New Block':'Today’s Block';
   $('keys').innerHTML=P.letters.map((l,k)=>`<button data-v="${k+1}" aria-label="${l.toUpperCase()}">${l}</button>`).join('');
-  $('stage').classList.remove('printed');$('block').classList.remove('press');$('win').classList.remove('on');
-  drawPrint();sync();
+  $('win').classList.remove('on');
+  inkN=solved?N:0;sync();drawWord();
   status('');
-  if(solved){$('stage').classList.add('printed');showWin()}
+  if(solved)showWin()
   syncReopen()}
 /* levels: free to switch until today's block is carved; each level keeps its own progress. Locked inside an AntiFeed step. */
 const afLock=()=>document.body.classList.contains('af-step');
@@ -491,7 +484,7 @@ $('lvlRange').addEventListener('input',e=>{setLevel(+e.target.value);renderLevel
 const clashes=()=>g.map((v,i)=>!!v&&!givens()[i]&&PEERS[i].some(j=>g[j]===v));
 function sync(){
   const bad=clashes(),pe=sel>=0?new Set(PEERS[sel]):new Set(),sv=sel>=0?g[sel]:0,G=givens(),L=P.letters;
-  const cell=i=>{const v=g[i],cls=['c',G[i]?'gv':'',Math.floor(i/N)===P.row?'hr':'',i===sel?'sel':pe.has(i)?'pe':'',sv&&v===sv&&i!==sel?'same':'',bad[i]?'bad':''].join(' ');
+  const cell=i=>{const v=g[i],cls=['c',G[i]?'gv':'',Math.floor(i/N)===P.row?'hr':'',Math.floor(i/N)===P.row&&i%N<inkN?'ink':'',i===sel?'sel':pe.has(i)?'pe':'',sv&&v===sv&&i!==sel?'same':'',bad[i]?'bad':''].join(' ');
     const nt=!v&&notes[i].length?'<span class="nt">'+L.map((l,k)=>'<i>'+(notes[i].includes(k+1)?l:'')+'</i>').join('')+'</span>':'';
     return `<div class="${cls}" data-i="${i}" role="gridcell" aria-label="${where(i)}${Math.floor(i/N)===P.row?', the hidden word’s row':''}: ${v?L[v-1].toUpperCase()+(G[i]?', given':''):'empty'}">${v?L[v-1]:''}${nt}</div>`};
   $('grid').innerHTML=[0,1,2,3,4,5].map(b=>'<div class="bl">'+[...Array(N*N).keys()].filter(i=>box(i)===b).map(cell).join('')+'</div>').join('');
@@ -502,8 +495,9 @@ function sync(){
   [...$('keys').children].forEach(b=>b.disabled=solved);
   const rec={v:GEN,g,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level};
   if(mode==='daily')save(dKey(level),rec);else save(NEW_KEY,Object.assign(rec,{sess:stepTag(),word:P.word,seed:P.seed,at:Date.now()}))}
-function drawPrint(){$('pg').innerHTML=P.sol.map((v,i)=>`<span class="${Math.floor(i/N)===P.row?'w':''}">${P.letters[v-1]}</span>`).join('');
-  $('pw').innerHTML='Today’s word: <b>'+P.word+'</b>';if(mode!=='daily')$('pw').innerHTML='The word: <b>'+P.word+'</b>'}
+function drawWord(){const h=$('hidlab');h.classList.toggle('word',solved);
+  h.innerHTML=solved?(mode==='daily'?'Today’s word: ':'The word: ')+'<b>'+P.word+'</b>':'The underlined row hides a word'}
+let inkN=0;
 function fit(){const s=$('stage'),w=s.clientWidth,h=s.clientHeight;document.documentElement.style.setProperty('--bh',Math.max(220,Math.min(w,h))+'px')}
 new ResizeObserver(fit).observe($('stage'));
 
@@ -529,10 +523,13 @@ function checkWin(){
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('woodcut-solved',d.slice(-400))}save('woodcut-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,word:P.word});setTimeout(prepareCard,0);save('woodcut-lv-'+key,level);const r=load('woodcut-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('woodcut-results',r)}
   track('woodcut-solved-'+mode);
   if(window.SESSION)SESSION.puzzleDone('woodcut',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level});
-  sel=-1;sync();status('The block is carved. Inking it…');
-  /* the press: the block tips down onto the paper, then the print shows with the word left white */
-  const b=$('block');if(reduced){$('stage').classList.add('printed');showWin();status('');return}
-  b.classList.add('press');setTimeout(()=>{$('stage').classList.add('printed');status('')},650);setTimeout(()=>showWin(),1900)}
+  sel=-1;status('');
+  /* the finish: the hidden word inks in, left to right, then the result card comes up */
+  if(reduced){inkN=N;sync();drawWord();showWin();return}
+  inkN=0;sync();
+  for(let c=0;c<N;c++)setTimeout(()=>{inkN=c+1;const e=document.querySelector('#grid .c[data-i="'+(P.row*N+c)+'"]');
+    if(e){e.classList.add('ink','in');setTimeout(()=>e.classList.remove('in'),180)}},200+c*160);
+  setTimeout(drawWord,200+N*160+200);setTimeout(()=>showWin(),200+N*160+1000)}
 function showWin(){
   setWinRead();
   const rec=mode==='daily'?load('woodcut-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
