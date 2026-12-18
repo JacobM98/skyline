@@ -25,6 +25,18 @@
  },
  {
   "library": true,
+  "slug": "bly-ten-days-in-a-mad-house",
+  "title": "Ten Days in a Mad-House",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Nellie Bly",
+  "read_mins": 11,
+  "words": 2526,
+  "questions": 3,
+  "clue": "On a reporter who faked her way inside and an ice-cold bath"
+ },
+ {
+  "library": true,
   "slug": "chesterton-a-piece-of-chalk",
   "title": "A Piece of Chalk",
   "category": "Philosophy",
@@ -34,6 +46,18 @@
   "words": 1520,
   "questions": 3,
   "clue": "On brown paper, a missing colour and a very big hill"
+ },
+ {
+  "library": true,
+  "slug": "chesterton-on-running-after-ones-hat",
+  "title": "On Running After One's Hat",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "G. K. Chesterton",
+  "read_mins": 6,
+  "words": 1330,
+  "questions": 3,
+  "clue": "On a flooded city, a stuck drawer and a hat in the wind"
  },
  {
   "library": true,
@@ -118,6 +142,18 @@
   "words": 2621,
   "questions": 3,
   "clue": "On a sleepless writer and a city between midnight and dawn"
+ },
+ {
+  "library": true,
+  "slug": "douglass-learning-to-read",
+  "title": "Learning to Read",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Frederick Douglass",
+  "read_mins": 11,
+  "words": 2464,
+  "questions": 3,
+  "clue": "On bread for lessons and letters chalked on timber"
  },
  {
   "library": true,
@@ -349,6 +385,18 @@
  },
  {
   "library": true,
+  "slug": "poe-maelzels-chess-player",
+  "title": "Maelzel's Chess-Player",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Edgar Allan Poe",
+  "read_mins": 12,
+  "words": 2638,
+  "questions": 3,
+  "clue": "On a machine that played chess and the man who didn't believe it"
+ },
+ {
+  "library": true,
   "slug": "poe-the-philosophy-of-composition",
   "title": "The Philosophy of Composition",
   "category": "Culture",
@@ -358,6 +406,18 @@
   "words": 2780,
   "questions": 3,
   "clue": "On a famous bird, a single word and a poem built backwards"
+ },
+ {
+  "library": true,
+  "slug": "scott-the-last-entries",
+  "title": "The Last Entries",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Robert Falcon Scott",
+  "read_mins": 11,
+  "words": 2508,
+  "questions": 3,
+  "clue": "On a flag in the snow and a diary kept to the end"
  },
  {
   "library": true,
@@ -406,6 +466,18 @@
   "words": 2704,
   "questions": 3,
   "clue": "On walking alone, a pipe at the inn and a mind left empty"
+ },
+ {
+  "library": true,
+  "slug": "swift-a-modest-proposal",
+  "title": "A Modest Proposal",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Jonathan Swift",
+  "read_mins": 15,
+  "words": 3386,
+  "questions": 3,
+  "clue": "On a very reasonable plan that nobody should follow"
  },
  {
   "library": true,
