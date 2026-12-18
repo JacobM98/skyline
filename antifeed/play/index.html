@@ -205,19 +205,22 @@ function settle(){settleT=0;if(sheet.classList.contains('on'))return;
     const d=sec.getBoundingClientRect().top-fh;
     if(Math.abs(d)>2&&Math.abs(d)<vh*.4){glideTo(sec);return}}}
 /* the next step comes up by itself (Jacob, 15 Dec 2026 for puzzles; 18 Dec 2026 for every step – article, poem, quiz):
-   once the bridge line before it ("First, something to read.") has sat fully on screen, with nothing moving, for 1.2s,
    the step is pulled up so its top sits just under the bar and the bridge has gone off the top. However the reader got
-   there: the page's own glide, their own scrolling, or the step being first. Any scroll restarts the wait. A reading
-   step waits until its page has loaded (so it has its full height). Once per step, so scrolling back up to look at
-   something isn't undone. */
+   there: the page's own glide, their own scrolling, or the step being first. Every bridge holds for the same time
+   (Jacob, 18 Dec 2026: the same length for all items): the pull starts BRIDGE_MS after the bridge joined the page, as long
+   as its line is fully on screen and nothing has moved for a moment. A scroll by the reader pushes it back. A reading
+   step also waits until its page has loaded (so it has its full height). Once per step, so scrolling back up to look
+   at something isn't undone. */
+const BRIDGE_MS=2200,STILL_MS=400;
 let dwellT=0;
 function dwellCheck(){clearTimeout(dwellT);if(sheet.classList.contains('on'))return;
   const st=steps.get(cur);if(!st||st.pulled||!st.br||!st.f||(!st.game&&st.sec.classList.contains('wait')))return;
   const fh=FH(),vh=innerHeight,line=(st.br.querySelector('.in2')||st.br).getBoundingClientRect();
   if(line.top<fh||line.bottom>vh||Math.abs(st.sec.getBoundingClientRect().top-fh)<=2)return;
+  const now=Date.now();
   dwellT=setTimeout(()=>{const l=(st.br.querySelector('.in2')||st.br).getBoundingClientRect();
     if(steps.get(cur)!==st||sheet.classList.contains('on')||l.top<fh||l.bottom>innerHeight)return;
-    st.pulled=true;glideTo(st.sec)},1200)}
+    st.pulled=true;glideTo(st.sec)},Math.max(STILL_MS,st.at+BRIDGE_MS-now))}
 addEventListener('scroll',()=>clearTimeout(dwellT),{passive:true});
 const afterScroll=()=>{clearTimeout(settleT);settleT=setTimeout(()=>{settle();dwellCheck()},60)};
 if('onscrollend' in window)addEventListener('scrollend',afterScroll);
@@ -262,10 +265,10 @@ function add(i,prev,resume){
   f.setAttribute('scrolling',game?'auto':'no');f.setAttribute('allow','clipboard-write');f.src=stepHref(it);
   const ld=document.createElement('p');ld.className='load';ld.textContent='Loading…';
   sec.append(f,ld);stream.appendChild(sec);toneIO.observe(sec);
-  steps.set(i,{sec,f,it,game,br});
+  steps.set(i,{sec,f,it,game,br,at:Date.now()});
   track('af-play-'+(game?it.game:it.type));
   setTimeout(()=>{const st=steps.get(i);if(st&&st.sec.classList.contains('wait'))shown(i)},9000);  /* never stuck loading */
-  setTimeout(dwellCheck,1000);   /* the line may already be in view with nothing scrolling */
+  setTimeout(dwellCheck,STILL_MS);   /* the line may already be in view with nothing scrolling */
   drawBar();return br}
 function shown(i){const st=steps.get(i);if(!st||!st.sec.classList.contains('wait'))return;st.sec.classList.remove('wait');if(!reduced)st.sec.classList.add('rise');sendViews();dwellCheck()}
 function glideTo(el){const y=el.getBoundingClientRect().top+scrollY-FH();scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
