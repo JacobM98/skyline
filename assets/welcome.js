@@ -9,7 +9,7 @@
   function get(k){try{return store?store.getItem(k):null}catch(e){return null}}
   function set(k,v){try{if(store)store.setItem(k,v)}catch(e){}}
   function usedBefore(){if(!store)return true;
-    for(var i=0;i<store.length;i++){var k=store.key(i)||'';if(/^(recall|skyline-|lamplight-|af-)/.test(k))return true}return false}
+    for(var i=0;i<store.length;i++){var k=store.key(i)||'';if(/^(recall|skyline-|lamplight-|woodcut-|af-)/.test(k))return true}return false}
   if(!force){if(!store||get(KEY))return;if(usedBefore()){set(KEY,'1');return}}
   if(force){q.delete('welcome');var s=q.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash)}
 

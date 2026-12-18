@@ -7,7 +7,7 @@
 (function () {
   const GEO = window.STRIVIUM_ICON_GEO || {};
   const BASE = '/assets/icons/motion/';
-  const GAMES = { skyline: 1, lamplight: 1 };
+  const GAMES = { skyline: 1, lamplight: 1, woodcut: 1 };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const R = (a, b) => a + Math.random() * (b - a);
   const css = document.createElement('style');

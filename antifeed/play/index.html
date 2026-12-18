@@ -144,7 +144,7 @@ body.over .frame{transform:translateY(-100%)}
   <ul class="recap" id="recap"></ul>
   <div class="row"><a class="go" href="/" id="toToday">Back to today</a><button class="linkb" id="again" type="button">Got more time?</button></div>
 </div></section></template>
-<script src="/assets/session.js?v=29"></script>
+<script src="/assets/session.js?v=30"></script>
 <script>
 {
 const GOAT='jacobm';
@@ -152,7 +152,7 @@ if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goat
 const $=id=>document.getElementById(id);
 const {session,get,put,KEY,stepHref,stepOf,stepTitle,track}=SESSION;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NAMES={skyline:'Skyline',lamplight:'Lamplight'};
+const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'};
 const toneOf=it=>it.type==='puzzle'?(it.game==='lamplight'?'night':'paper'):it.type==='poem'?'poem':it.type==='quiz'?'quiz':'paper';
 const stream=$('stream');
 const FH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fh'))||52;
@@ -224,14 +224,14 @@ else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(()=
 addEventListener('resize',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)});
 
 /* ---- the bridge's words: what just happened, what's next. Articles keep their clue (the reveal is the article itself) ---- */
-function verb(it){const today=!it.practice;return it.game==='skyline'?(today?'build today’s city':'build a city'):(today?'light today’s street':'light a street')}
+function verb(it){const today=!it.practice;return it.game==='skyline'?(today?'build today’s city':'build a city'):it.game==='woodcut'?(today?'carve today’s block':'carve a block'):(today?'light today’s street':'light a street')}
 function words(prev,it,s,resume){
   let a='',b='',c=null;
   if(resume)a='Welcome back.';
   else if(!prev)a='Your '+s.mins+' minutes.';
   else if(it.type==='poem')a='Time for a breather.';
   else if(it.type==='quiz')a='A quick look back.';
-  else if(prev.type==='puzzle'&&prev.done)a=prev.game==='lamplight'?'Street lit.':'City built.';
+  else if(prev.type==='puzzle'&&prev.done)a=prev.game==='lamplight'?'Street lit.':prev.game==='woodcut'?'Block carved.':'City built.';
   else if(prev.type==='article'&&it.type==='puzzle')a='Put the reading down for a moment.';
   else if(prev.type==='article'&&it.type==='article')a='One more read.';
   else a=it.type==='article'?'Back to reading.':'Something for your hands now.';
@@ -283,7 +283,7 @@ function retire(i,now){const st=steps.get(i);if(!st||!st.game)return;   /* done/
   setTimeout(()=>{if(!st.f)return;const it=(session()||get(KEY)||{items:[]}).items[i]||st.it,h0=st.sec.getBoundingClientRect(),above=h0.bottom<FH();
     const line=document.createElement('div');line.className='solved';
     const img=document.createElement('img');img.alt='';img.src=SESSION.stepIcon(it);const tx=document.createElement('span');
-    const b=document.createElement('b');b.textContent=it.done?(it.game==='lamplight'?'Street lit':'City built'):'Skipped';tx.append(NAMES[it.game]+' · ',b);
+    const b=document.createElement('b');b.textContent=it.done?(it.game==='lamplight'?'Street lit':it.game==='woodcut'?'Block carved':'City built'):'Skipped';tx.append(NAMES[it.game]+' · ',b);
     line.append(img,tx);const before=st.sec.offsetHeight;st.f.remove();st.f=null;st.sec.textContent='';st.sec.className='step';st.sec.appendChild(line);
     if(above)scrollBy(0,-(before-st.sec.offsetHeight))},now?0:reduced?200:1800)}
 
@@ -328,7 +328,7 @@ function ending(why,soft){
   $('endTitle').textContent='That’s your '+s.mins+' minutes.';
   $('endText').textContent=SESSION.endLine(s);
   const label={article:'Read',puzzle:'Puzzle',poem:'Poem',quiz:'Quiz'};
-  const name=it=>it.type==='article'?it.title:it.type==='puzzle'?(it.game==='lamplight'?(it.practice?'A Lamplight street':'Today’s Lamplight street'):(it.practice?'A Skyline city':'Today’s Skyline city')):it.type==='poem'?it.title+', '+it.poet:'Quick quiz'+(it.right!=null?' · '+it.right+' of '+it.qs.length:'');
+  const name=it=>it.type==='article'?it.title:it.type==='puzzle'?(it.game==='lamplight'?(it.practice?'A Lamplight street':'Today’s Lamplight street'):it.game==='woodcut'?(it.practice?'A Woodcut block':'Today’s Woodcut block'):(it.practice?'A Skyline city':'Today’s Skyline city')):it.type==='poem'?it.title+', '+it.poet:'Quick quiz'+(it.right!=null?' · '+it.right+' of '+it.qs.length:'');
   const ul=$('recap');s.items.filter(it=>it.done).forEach(it=>{const li=document.createElement('li'),sp=document.createElement('span'),b=document.createElement('b');
     sp.textContent=label[it.type];b.textContent=name(it);b.style.fontWeight='500';li.append(sp,b);ul.appendChild(li)});
   ul.hidden=!ul.children.length;

@@ -40,6 +40,10 @@ SITE = "https://strivium.app/"
 LAUNCH = date(2026, 11, 29)  # Strivium No. 1
 # the daily puzzle alternates by number: odd Skyline, even Lamplight – keep in step with ROTATION in index.html
 ROTATION = ["skyline", "lamplight"]
+# from No. 23 (Mon 21 Dec 2026) Woodcut joins: Woodcut, Skyline, Lamplight, in turn – keep in step with index.html,
+# assets/session.js, woodcut/index.html and build_articles.py
+WOOD_FROM = 23
+ROTATION3 = ["woodcut", "skyline", "lamplight"]
 SEND_AT = time(7, 30)
 UK = ZoneInfo("Europe/London")
 DAYS_AHEAD = 7
@@ -80,7 +84,7 @@ IC = 88  # icon size in the email
 # where each icon's artwork starts and ends (share of its height) – as on the homepage
 EDGES = {"nature": (0.180, 0.890), "history": (0.113, 0.887), "philosophy": (0.073, 0.927), "places": (0.162, 0.837),
          "people": (0.060, 0.939), "science": (0.135, 0.895), "culture": (0.246, 0.749), "skyline": (.215, .857),
-         "lamplight": (.203, .861)}
+         "lamplight": (.203, .861), "woodcut": (.17, .78)}
 
 
 def step(icon, slug, first, kicker, title, meta, go, link) -> str:
@@ -109,7 +113,10 @@ def step(icon, slug, first, kicker, title, meta, go, link) -> str:
 
 
 def puzzle_for(day: date) -> str:
-    return ROTATION[(number_for(day) - 1) % len(ROTATION)]
+    n = number_for(day)
+    if n >= WOOD_FROM:
+        return ROTATION3[(n - WOOD_FROM) % 3]
+    return ROTATION[(n - 1) % len(ROTATION)]
 
 
 def body_for(day: date) -> str:
@@ -121,7 +128,11 @@ def body_for(day: date) -> str:
         meta = (authors(a["author"]) + " · " if a.get("author") else "") + f"{a['read_mins']} min read"
         rows.append(step(f"{SITE}assets/icons/categories/{a['cat_slug']}-256.png", a["cat_slug"], True,
                          f"Today’s read · {a['category']}", a["title"], meta, "Read →", read))
-    if puzzle == "lamplight":
+    if puzzle == "woodcut":
+        rows.append(step(f"{SITE}assets/icons/games/woodcut-256.png", "woodcut", not a,
+                         "Today’s puzzle · Woodcut", "Carve today’s block", "No luck, just logic", "Play →",
+                         f"{SITE}woodcut/?utm_source=email"))
+    elif puzzle == "lamplight":
         rows.append(step(f"{SITE}assets/icons/games/lamplight-256.png", "lamplight", not a,
                          "Today’s puzzle · Lamplight", "Light today’s street", "No luck, just logic", "Play →",
                          f"{SITE}lamplight/?utm_source=email"))

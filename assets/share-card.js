@@ -130,7 +130,7 @@ function today(o){
   const art=o.art,rc=art&&load('recall:'+art.slug);
   const s={no:o.no,read:!!rc&&Object.keys(rc).length>=(art.questions??3),solved:(load(o.game+'-solved')||[]).includes(o.key)};
   if(s.read)s.q=art.share_q||art.title;
-  if(s.solved){const rec=load(o.game+'-time-'+o.key)||{};s.game=o.game==='lamplight'?'Lamplight':'Skyline';s.moves=rec.moves;s.lv=rec.lv!=null?['Normal','Hard','Harder'][rec.lv]:null}
+  if(s.solved){const rec=load(o.game+'-time-'+o.key)||{};s.game=({lamplight:'Lamplight',woodcut:'Woodcut'})[o.game]||'Skyline';s.moves=rec.moves;s.lv=rec.lv!=null?['Normal','Hard','Harder'][rec.lv]:null}
   return s}
 window.StriviumCard={prepare,share,today};
 }

@@ -110,7 +110,7 @@ button.row:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
     <span class="ds" id="lvD"></span>
   </div>
 </div>
-<p class="note">For Skyline and Lamplight, in Daily and AntiFeed.</p>
+<p class="note">For Skyline, Lamplight and Woodcut, in Daily and AntiFeed.</p>
 </section>
 
 <section class="grp" aria-labelledby="tpH">
@@ -153,7 +153,7 @@ button.row:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 <div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=29"></script>
+<script src="/assets/session.js?v=30"></script>
 <script>
 {
 const $=id=>document.getElementById(id),S=window.SESSION;
@@ -163,7 +163,7 @@ function flash(){const e=$('saved');e.textContent='Saved';clearTimeout(flash.t);
 /* puzzle level */
 const LVD=['A good place to start.','Puzzles that need more careful thinking.','Puzzles that need the most careful thinking.'];
 function showLv(){const lv=S.level();document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.lv===lv)));$('lvD').textContent=LVD[lv]||LVD[0]}
-document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{const lv=+b.dataset.lv;if(lv===S.level()&&S.get('skyline-level')===S.get('lamplight-level'))return;S.setLevel(lv);showLv();flash();track('set-level-'+lv)}));
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{const lv=+b.dataset.lv;if(lv===S.level()&&S.get('skyline-level')===S.get('lamplight-level')&&S.get('woodcut-level')===S.get('skyline-level'))return;S.setLevel(lv);showLv();flash();track('set-level-'+lv)}));
 /* arrow keys move along the levels, like a radio group */
 $('seg').addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();
   const lv=Math.min(2,Math.max(0,S.level()+d));S.setLevel(lv);showLv();flash();document.querySelector('#seg [data-lv="'+lv+'"]').focus()});
@@ -212,8 +212,8 @@ function renderData(){
   const facts=[
     [m.wpm,'words a minute'+(m.reads?', from '+(m.reads>1?'your last '+m.reads+' reads':'1 read'):', typical, until you’ve finished an article')],
     [Math.round(m.qMins*10)/10+' min','on the three questions'],
-    ...['skyline','lamplight'].map(g=>{const n=L.filter(l=>l.kind==='puzzle'&&l.game===g&&l.end==='solved'&&l.act>=20).length,lv=on?SESSION.puzzleLevel(g,false):0;
-      return [toMin(on?SESSION.puzzleMins(g,lv):SESSION.PUZ_DEF[g][0])+' min',(g==='skyline'?'Skyline':'Lamplight')+' on '+['Normal','Hard','Harder'][lv]+(n?', from your '+(n>1?n+' timed solves':'1 timed solve'):', typical, until you’ve solved one')]}),
+    ...['skyline','lamplight','woodcut'].map(g=>{const n=L.filter(l=>l.kind==='puzzle'&&l.game===g&&l.end==='solved'&&l.act>=20).length,lv=on?SESSION.puzzleLevel(g,false):0;
+      return [toMin(on?SESSION.puzzleMins(g,lv):SESSION.PUZ_DEF[g][0])+' min',({skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'})[g]+' on '+['Normal','Hard','Harder'][lv]+(n?', from your '+(n>1?n+' timed solves':'1 timed solve'):', typical, until you’ve solved one')]}),
     [timed.length?Math.round(near/timed.length*100)+'%':'–',timed.length?'of '+timed.length+' timed steps came within the estimate, give or take 2 min':'estimates checked, once you’ve finished a step'],
     [L.filter(l=>l.kind==='session').length,'AntiFeed sessions']];
   $('facts').innerHTML='';for(const [b,t] of facts){const d=document.createElement('div');d.className='fact';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=b;d.querySelector('span').textContent=t;$('facts').appendChild(d)}
@@ -230,7 +230,7 @@ function renderData(){
   const title={};for(const a of list)title[a.slug]=a.title;
   const poemTitle={};for(const x of (POEMS&&POEMS.poems)||[])poemTitle[x.slug]=x.title;
   const say=l=>l.kind==='article'?[(l.end==='finished'?'Read ':l.end==='reread'?'Read again ':'Left part-way ('+Math.round(l.depth*100)+'%) '),title[l.slug]||l.slug,' · '+mm(l.readSecs)+' reading'+(l.qSecs?', '+mm(l.qSecs)+' questions':'')+(l.est?' · estimate '+l.est+' min':'')]
-    :l.kind==='puzzle'?[(l.end==='solved'?'Solved ':'Left unsolved ')+(l.daily?'today’s ':'a new ')+(l.game==='skyline'?'city':'street'),'',' · '+mm(l.act||l.secs)+(l.est?' · estimate '+l.est+' min':'')]
+    :l.kind==='puzzle'?[(l.end==='solved'?'Solved ':'Left unsolved ')+(l.daily?'today’s ':'a new ')+({skyline:'city',woodcut:'block'})[l.game]||'street','',' · '+mm(l.act||l.secs)+(l.est?' · estimate '+l.est+' min':'')]
     :l.kind==='quiz'?['Quick quiz: '+l.right+' out of '+l.n+' right','',' · '+mm(l.secs)+(l.est?' · estimate '+l.est+' min':'')]
     :l.kind==='poem'?['Read a poem: ',poemTitle[l.slug]||l.slug,' · '+mm(l.secs)+(l.est?' · estimate '+l.est+' min':'')]
     :l.kind==='rate'&&l.poem?[l.v>0?'Thumbs up for the poem ':l.v<0?'Thumbs down for the poem ':'Took back a rating for the poem ',poemTitle[l.poem]||l.poem,'']

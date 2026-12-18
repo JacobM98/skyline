@@ -18,11 +18,15 @@ TEMPLATE = (ROOT / "templates/article.html").read_text()
 LAUNCH = date(2026, 11, 29)  # Strivium No. 1
 ROTATION = ["skyline", "lamplight"]
 ROTATION_FROM = date(2026, 12, 4)  # Lamplight joined on No. 6; every day before it was Skyline
+WOOD_FROM = date(2026, 12, 21)  # Woodcut joined on No. 23: from then on Woodcut, Skyline, Lamplight, in turn
+ROTATION3 = ["woodcut", "skyline", "lamplight"]
 PUZZLES = {
     "skyline": {"puzzle_lede": "Today’s city is ready to build. No luck, just logic.",
                 "puzzle_href": "../../skyline/?utm_source=article", "puzzle_go": "Play Skyline →"},
     "lamplight": {"puzzle_lede": "Today’s street is waiting to be lit. No luck, just logic.",
                   "puzzle_href": "../../lamplight/?utm_source=article", "puzzle_go": "Play Lamplight →"},
+    "woodcut": {"puzzle_lede": "Today’s block is ready to carve. No luck, just logic.",
+                "puzzle_href": "../../woodcut/?utm_source=article", "puzzle_go": "Play Woodcut →"},
 }
 
 # category label colour: (light mode, dark mode), matched to each icon
@@ -244,7 +248,8 @@ def render(meta, body, questions, src_items, credit):
   <a class="btn" href="../../antifeed/">Open AntiFeed →</a>
 </section>"""
     else:
-        p = PUZZLES["skyline" if d < ROTATION_FROM else ROTATION[(d - LAUNCH).days % len(ROTATION)]]
+        p = PUZZLES["skyline" if d < ROTATION_FROM else ROTATION3[(d - WOOD_FROM).days % 3] if d >= WOOD_FROM
+                    else ROTATION[(d - LAUNCH).days % len(ROTATION)]]
         next_section = f"""<section class="box next">
   <h2>Now for the puzzle</h2>
   <p class="lede" style="margin:0">{p["puzzle_lede"]}</p>
