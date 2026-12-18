@@ -6,7 +6,7 @@
 <title>Woodcut – Strivium</title>
 <meta name="description" content="Can you carve today’s block? A letter puzzle with a hidden word. No luck, just logic.">
 <meta name="theme-color" content="#f4f1ea">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png?v=2" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
@@ -29,7 +29,11 @@
    COLOUR and TYPE: paper white and black ink only (Skyline is a sunset, Lamplight a night street); Strivium coral only for clashes.
    Letters in IM Fell English (an old woodcut face); Big Shoulders with Figtree, as across Strivium.
    LAYOUT: Lamplight's frame – title, board first, scorecard beside it on wide screens, a tray below on phones. */
-:root{color-scheme:light;--bg:#f4f1ea;--ink:#141414;--soft:#6b675f;--panel:#fbfaf6;--line:#d8d3c8;--key:#e9e5dc;--amber:#141414;--amber2:#141414;--coral:#e8401c;--paper:#fbfaf6;--hatch:rgba(20,20,20,.12)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#111318);--ink:light-dark(#141414,#f3eee8);--soft:light-dark(#6b675f,#a9a2a6);--panel:light-dark(#fbfaf6,#1a1c22);--line:light-dark(#d8d3c8,#2b2e36);--key:light-dark(#e9e5dc,#262931);
+  --amber:var(--ink);--amber2:var(--ink);--coral:#e8401c;--paper:light-dark(#fbfaf6,#1a1c22);--hatch:rgba(20,20,20,.12)}
+/* the window: like Skyline's sky and Lamplight's night, the block sits in its own pane of bench light, the same in light
+   and dark mode, so the page around it can follow the phone (and the AntiFeed player) while the board never changes */
+.stage,.tut{color-scheme:light;--bg:#f4f1ea;--ink:#141414;--soft:#6b675f;--panel:#fbfaf6;--line:#d8d3c8;--key:#e9e5dc;--amber:#141414;--amber2:#141414;--paper:#fbfaf6;color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 .band{padding:18px max(5vw,16px) clamp(20px,3.5vw,44px);max-width:1240px;margin:0 auto}  /* 18px top: the wordmark sits where it does on article pages */
@@ -45,7 +49,7 @@ h1 i{font-style:normal;color:var(--amber)}
 .topr .sub{margin-right:4px}
 .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;margin-top:16px}
 .stage{position:relative;min-height:clamp(380px,68vh,660px);border-radius:22px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-  background:var(--bg);display:grid;place-items:center;padding:14px}
+  background:linear-gradient(180deg,#d9d3c6 0%,#e8e3d9 42%,#f5f2eb 100%);display:grid;place-items:center;padding:14px}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tip{position:absolute;left:16px;bottom:12px;right:16px;margin:0;font-size:13px;color:#aab0cf;pointer-events:none;text-shadow:0 1px 2px #000}
 .panel{display:flex;flex-direction:column;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
