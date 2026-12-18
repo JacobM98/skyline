@@ -1,6 +1,6 @@
 /* Bump ?v=N on every <script src=".../session.js?v=N"> (index, lamplight, antifeed, templates/article.html) when this file changes: browsers cache it.
    Strivium AntiFeed sessions (strivium.app/antifeed/): a finite list of articles and puzzles that fits the time someone has.
-   This small script is shared by the time page, the articles, Skyline and Lamplight. Everything stays in this browser's
+   This small script is shared by the time page, the articles, Skyline, Lamplight and Woodcut. Everything stays in this browser's
    localStorage – nothing personal is sent anywhere (GoatCounter only gets anonymous, rounded counts):
      af-session  the running session: {v, mins, start, ended, items:[{type:'article'|'puzzle'|'quiz'|'poem', slug|game|qs, practice, est, done, secs}]}
      af-log      solved puzzles and how long they took: {articles:{slug:{secs,est,at}}, puzzles:[{game,secs,act,at}]}
@@ -61,8 +61,8 @@
   /* puzzle level: one saved level for both games, in Daily and AntiFeed (skyline-level and lamplight-level, plus af-level for
      the AntiFeed picker). The games can still change their own level on the board; if they differ, the one last picked
      in AntiFeed or Settings wins. A puzzle already begun keeps the level it started at. */
-  function level(){const s=get('skyline-level'),l=get('lamplight-level');return s!=null&&s===l?s:get('af-level')??s??l??0}
-  function setLevel(lv){put('af-level',lv);put('skyline-level',lv);put('lamplight-level',lv)}
+  function level(){const s=get('skyline-level'),l=get('lamplight-level'),w=get('woodcut-level');return s!=null&&s===l&&(w==null||w===s)?s:get('af-level')??s??l??w??0}
+  function setLevel(lv){put('af-level',lv);put('skyline-level',lv);put('lamplight-level',lv);put('woodcut-level',lv)}
   function diary(){const d=get(D);return d&&d.v===1&&Array.isArray(d.lines)?d:{v:1,device:uid(),lines:[]}}
   function lines(){return learning()?diary().lines:[]}
   function note(kind,data){if(!learning())return null;
@@ -100,7 +100,7 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('blur',pause);
     return {set(v){ms=v||0;last=0},tick,get ms(){return ms}}}
   /* typical minutes before we know this player: Normal, Hard, Harder (a first guess, replaced by their own times) */
-  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,5,7]};
+  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,5,7],woodcut:[6,9,12]};
   /* minutes a puzzle should take this player at a level: their recent active solve times there (the median of the
      last 10), weighed against the typical time as if it were two extra solves, so one odd day can't swing it.
      Solves at other levels count too, scaled by how much harder or easier that level usually is. Only solves with
@@ -115,17 +115,17 @@
   /* the level the player will get: today's own level once begun, otherwise the one they've picked */
   function puzzleLevel(g,daily){
     if(daily){const k=new Date(),ymd=k.getFullYear()+'-'+String(k.getMonth()+1).padStart(2,'0')+'-'+String(k.getDate()).padStart(2,'0');
-      const sv=g==='skyline'?get('skyline-day-'+ymd):get('lamplight-lv-'+ymd);
-      if(g==='skyline'&&sv&&sv.lv!=null&&(sv.moves||sv.hints||sv.solved))return sv.lv;if(g==='lamplight'&&sv!=null)return sv}
+      const sv=g==='skyline'?get('skyline-day-'+ymd):get(g+'-lv-'+ymd);
+      if(g==='skyline'&&sv&&sv.lv!=null&&(sv.moves||sv.hints||sv.solved))return sv.lv;if(g!=='skyline'&&sv!=null)return sv}
     return get(g+'-level')??0}
 
   /* how a step is shown and where it goes – shared with /antifeed/ */
-  const NAMES={skyline:'Skyline',lamplight:'Lamplight'};
+  const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'};
   function stepHref(it){
     if(it.type==='article')return '/articles/'+it.slug+'/';
     if(it.type==='quiz')return '/antifeed/quiz/';
     if(it.type==='poem')return '/antifeed/poem/?p='+it.slug;
-    if(it.game==='skyline')return it.practice?'/skyline/?mode=practice':'/skyline/';
+    if(it.game==='skyline'||it.game==='woodcut')return it.practice?'/'+it.game+'/?mode=practice':'/'+it.game+'/';
     return it.practice?'/lamplight/?mode=practice':'/lamplight/'}
   function stepKicker(it){
     if(it.type==='article')return ({today:'Today’s read',new:'Read',again:'Read again'})[it.kind]+' · '+it.cat;
@@ -140,12 +140,12 @@
   function stepTitle(it){
     if(it.type==='article')return stepClued(it)?it.clue:it.title;
     if(it.type==='quiz'||it.type==='poem')return it.title;
-    return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):(it.practice?'Light a new street':'Light today’s street')}
+    return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):it.game==='woodcut'?(it.practice?'Carve a new block':'Carve today’s block'):(it.practice?'Light a new street':'Light today’s street')}
 
   /* which page is this? */
   const path=location.pathname;
   const art=(path.match(/\/articles\/([^/]+)\/?$/)||[])[1]||null;
-  const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':null;
+  const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':/^\/woodcut\/?/.test(path)?'woodcut':null;
   const quizPage=/^\/antifeed\/quiz\/?/.test(path);
   const poemPage=/^\/antifeed\/poem\/?/.test(path)?new URLSearchParams(location.search).get('p'):null;
 
@@ -251,6 +251,7 @@
     if(it.type==='quiz')return it.qs.length+' questions on things you’ve read: '+it.title+'.';
     if(it.type==='poem')return it.title+', by '+it.poet;  /* just the title and poet (Jacob, 12 Dec 2026) */
     if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
+    if(it.game==='woodcut')return (it.practice?'A new block to carve.':'Today’s block is ready to carve.')+' No luck, just logic.';
     return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
   function goHref(n){return n?stepHref(n.it):'/antifeed/'}
   /* leaving for the next step: this one counts as finished, the next one as opened */
@@ -396,10 +397,11 @@
   /* Strivium Daily, outside a session (Jacob, 11 Dec 2026): the "what next" after an article or a puzzle points to the
      other Daily item until both are done, in either order, and then to AntiFeed instead.
      Today's game: keep ROTATION in step with the home page, the games, send_daily_email.py and build_articles.py. */
-  const ROTATION=['skyline','lamplight'];
+  const ROTATION=['skyline','lamplight'],WOOD_FROM=23;  /* from No. 23 (21 Dec 2026): Woodcut, Skyline, Lamplight, … */
   function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function gameFor(no){return no>=WOOD_FROM?['woodcut','skyline','lamplight'][(no-WOOD_FROM)%3]:ROTATION[((no-1)%2+2)%2]}
   function todaysGame(){const d=new Date(),n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,10,29))/864e5);
-    return ROTATION[(n%ROTATION.length+ROTATION.length)%ROTATION.length]}
+    return gameFor(n+1)}
   function puzzleSolvedToday(){return (get(todaysGame()+'-solved')||[]).includes(todayKey())}
   /* a = today's entry from /articles/index.json; read = all its questions answered */
   function articleRead(a){if(!a)return false;const r=get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions??3)}
@@ -543,7 +545,7 @@
     if(pm)bits.push(pm>1?pm+' poems':'a poem');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */

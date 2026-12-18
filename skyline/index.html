@@ -306,7 +306,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=29"></script>
+<script src="../assets/session.js?v=30"></script>
 <script>
 {
 const N=5;
@@ -367,7 +367,7 @@ const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getD
 /* the daily puzzle alternates: odd-numbered days Skyline, even-numbered days Lamplight (No. 6 = 4 Dec 2026 is Lamplight).
    Keep in step with ROTATION on the home page, in .github/scripts/send_daily_email.py and build_articles.py. */
 const ROTATION=['skyline','lamplight'];
-const todays=ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];
+const todays=dayNo>=23?['woodcut','skyline','lamplight'][(dayNo-23)%3]:ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];  /* Woodcut joins on No. 23 */
 let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
 const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(e){return null}};
 const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -468,7 +468,7 @@ if(window.SESSION)SESSION.gameState=()=>P?{daily:mode==='daily',moves,secs:total
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function solvedDays(){return load('skyline-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
-function puzzleDays(){return [...new Set(solvedDays().concat(load('lamplight-solved')||[]))]}
+function puzzleDays(){return [...new Set(solvedDays().concat(load('lamplight-solved')||[],load('woodcut-solved')||[]))]}
 function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
 /* a new city left part-way is kept (skyline-new), so coming back to it – from an AntiFeed list's "Carry on", or with
    "New City" – carries on where you were, like today's city does. Only a started, unsolved one from the last 12 hours. */
@@ -585,12 +585,12 @@ function showWin(fresh){
   if(fresh)setView(false);
 }
 /* seven daily puzzles in a row (either game) solved in the fewest possible moves with no hints: suggest the next level up, for both games */
-function perfectRun(){let n=0;const d=new Date(today);for(;n<400;n++){const k=ymd(d),r=load('skyline-time-'+k)||load('lamplight-time-'+k);if(!r||r.hints||r.moves==null||r.min==null||r.moves>r.min)break;d.setDate(d.getDate()-1)}return n}
+function perfectRun(){let n=0;const d=new Date(today);for(;n<400;n++){const k=ymd(d),r=load('skyline-time-'+k)||load('lamplight-time-'+k)||load('woodcut-time-'+k);if(!r||r.hints||r.moves==null||r.min==null||r.moves>r.min)break;d.setDate(d.getDate()-1)}return n}
 function levelUpOffer(lv){const el=$('winUp');el.hidden=true;if(mode!=='daily'||lv==null||lv>=2)return;
-  const next=lv+1,sk=load('skyline-level')??0,ll=load('lamplight-level')??0,n=perfectRun();
-  if(n<7||n%7||(sk>=next&&ll>=next))return;
+  const next=lv+1,sk=load('skyline-level')??0,ll=load('lamplight-level')??0,wl=load('woodcut-level')??0,n=perfectRun();
+  if(n<7||n%7||(sk>=next&&ll>=next&&wl>=next))return;
   el.innerHTML='<button class="linkb" id="upBtn">Move up to '+LV[next]+'</button>';el.hidden=false;
-  $('upBtn').onclick=()=>{save('skyline-level',Math.max(sk,next));save('lamplight-level',Math.max(ll,next));el.textContent='Done. Your next puzzle will be '+LV[next]+'.'}}
+  $('upBtn').onclick=()=>{save('skyline-level',Math.max(sk,next));save('lamplight-level',Math.max(ll,next));save('woodcut-level',Math.max(wl,next));el.textContent='Done. Your next puzzle will be '+LV[next]+'.'}}
 function hint(){
   if(solved)return;
   let i=grid.findIndex((v,k)=>v&&!isGiven(k)&&v!==P.sol[k]);
@@ -648,8 +648,8 @@ function dayText(){
   const lines=['Strivium No. '+dayNo];
   if(todayArt&&readDone()){const sc=load('recall-score:'+todayArt.slug);
     lines.push('📖 Read today’s '+todayArt.category.toLowerCase()+' piece'+(sc&&sc.of?' · '+sc.n+'/'+sc.of+' on the questions':''))}
-  if(puzzleDone()){const lamp=todays==='lamplight',rec=load((lamp?'lamplight':'skyline')+'-time-'+key)||{},st=streak();
-    lines.push((lamp?'🌃 Lamplight':'🏙️ Skyline')+(rec.lv!=null?' ('+['Normal','Hard','Harder'][rec.lv]+')':'')+(lamp?' · lit':' · built')+(rec.moves!=null?' in '+movesLine(rec.moves,rec.min||rec.moves):'')+(st>1?' · '+st+'-day streak':''))}
+  if(puzzleDone()){const rec=load(todays+'-time-'+key)||{},st=streak();
+    lines.push(({lamplight:'🌃 Lamplight',skyline:'🏙️ Skyline',woodcut:'🪵 Woodcut'})[todays]+(rec.lv!=null?' ('+['Normal','Hard','Harder'][rec.lv]+')':'')+({lamplight:' · lit',skyline:' · built',woodcut:' · carved'})[todays]+(rec.moves!=null?' in '+movesLine(rec.moves,rec.min||rec.moves):'')+(st>1?' · '+st+'-day streak':''))}
   return lines.join('\n')+'\n'+SITE}
 /* "Share today's Strivium" and the daily result share the picture card from assets/share-card.js */
 const cardToday=()=>window.StriviumCard?StriviumCard.today({no:dayNo,key,art:todayArt,game:todays}):null;
@@ -785,7 +785,7 @@ fontsReady.then(()=>{
 /* today's article, for the link on the finish card and the share picture (articles/index.json is written by build_articles.py) */
 var todayArt=null;
 function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions||3)}
-function puzzleDone(){return todays==='lamplight'?(load('lamplight-solved')||[]).includes(key):solvedDays().includes(key)}
+function puzzleDone(){return (load(todays+'-solved')||[]).includes(key)}
 var tutAsked=false;
 function maybeTut(){if(tutAsked||load('skyline-tutorial-seen'))return;tutAsked=true;openTut()}
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);if(!a)return;todayArt=a;prepareCard();

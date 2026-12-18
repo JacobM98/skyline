@@ -241,9 +241,10 @@ button:active:not(:disabled){transform:scale(.96)}
     const d=new Date(),ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'),key=ymd(d);
     const dayNo=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,10,29))/864e5)+1;
     /* the daily puzzle alternates: odd-numbered days Skyline, even-numbered days Lamplight (No. 6 = 4 Dec 2026 is Lamplight).
-       Keep in step with ROTATION in .github/scripts/send_daily_email.py and build_articles.py. */
-    const ROTATION=['skyline','lamplight'];
-    const todays=ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];
+       Keep in step with ROTATION in .github/scripts/send_daily_email.py, build_articles.py, assets/session.js and woodcut/. */
+    /* Woodcut joins on No. 23 (Mon 21 Dec 2026): from then on Woodcut, Skyline, Lamplight, in turn (Jacob, 18 Dec 2026) */
+    const ROTATION=['skyline','lamplight'],WOOD_FROM=23;
+    const todays=dayNo>=WOOD_FROM?['woodcut','skyline','lamplight'][(dayNo-WOOD_FROM)%3]:ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];
     /* old links: the Skyline puzzle used to live on this page (/#play, ?utm_source=email or article, ?mode=practice): send them on to today's puzzle page */
     {const q=new URLSearchParams(location.search),u=q.get('utm_source'),pr=q.get('mode')==='practice';
      if(location.hash==='#play'||u==='email'||u==='article'||pr)location.replace('/'+(pr?'skyline':todays)+'/'+location.search);
@@ -266,9 +267,11 @@ button:active:not(:disabled){transform:scale(.96)}
       r.href='articles/'+a.slug+'/'}
     if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.091);pl.style.setProperty('--ib',.909);
       setIc('playIc','lamplight','games');$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
+    if(todays==='woodcut'){const pl=$('play');pl.href='woodcut/';pl.style.setProperty('--it',.17);pl.style.setProperty('--ib',.78);
+      setIc('playIc','woodcut','games');$('playKicker').textContent='Today’s puzzle · Woodcut';$('playTitle').textContent='Carve today’s block'}
     const saved=get('strivium-index'),early=Array.isArray(saved)&&saved.find(x=>x.date===key)||null;
     if(early){const rc=get('recall:'+early.slug),rd=!!rc&&Object.keys(rc).length>=(early.questions??3);fillRead(early,rd);
-      const pd=(get(todays==='lamplight'?'lamplight-solved':'skyline-solved')||[]).includes(key);
+      const pd=(get(todays+'-solved')||[]).includes(key);
       $('read').classList.toggle('done',rd);$('play').classList.toggle('done',pd);$('readGo').textContent=rd?'Read again →':'Read →';
       const t=$('today');t.classList.toggle('r-done',rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',rd&&pd);t.hidden=false}
     const idx=fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
@@ -341,9 +344,9 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=29"></script>
+<script src="/assets/session.js?v=30"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
-<script src="/assets/icon-motion.js?v=2"></script>
+<script src="/assets/icon-motion.js?v=3"></script>
 <script>
 /* Strivium AntiFeed – the first version of the anti-feed idea (spec: Anti Feed v1, 9 Dec 2026).
    Builds a finite list of articles and puzzles that fits the time picked; state lives in assets/session.js's af-session.
@@ -403,11 +406,12 @@ function build(mins,list,bank,poemData){
   /* 2. then unread articles and new puzzles take turns. Readers aren't sent back to articles they've read (Jacob,
      12 Dec 2026): once the unread ones run out, puzzles fill the rest, and an old article only comes back if nothing
      else fits the time left. */
-  let g=todays==='skyline'?'lamplight':'skyline',wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
+  const GAMES=['woodcut','skyline','lamplight'],nextG=x=>GAMES[(GAMES.indexOf(x)+1)%3];  /* new puzzles take turns, after today's game */
+  let g=nextG(todays),wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
   while(mins-reserve-used>=2&&guard++<40){
     const a=unread.find(x=>room(artMins(x,p))),pm=puzzleMins(g);
     if(wantArt&&a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
-    else if(room(pm)){addPuz(g,false);g=g==='skyline'?'lamplight':'skyline'}
+    else if(room(pm)){addPuz(g,false);g=nextG(g)}
     else if(a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
     else if(again.find(x=>room(artMins(x,p)))){const b=again.find(x=>room(artMins(x,p)));addArt(b,'again');again.splice(again.indexOf(b),1)}
     else break;
@@ -527,8 +531,8 @@ const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(
 const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};
 const movesLine=(m,min)=>m==null?'':m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
 function solvedDays(){return load('skyline-solved')||[]}
-/* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
-function puzzleDays(){return [...new Set(solvedDays().concat(load('lamplight-solved')||[]))]}
+/* the streak counts days you solved that day's puzzle, whichever game it was (Skyline, Lamplight or Woodcut) */
+function puzzleDays(){return [...new Set(solvedDays().concat(load('lamplight-solved')||[],load('woodcut-solved')||[]))]}
 function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
 /* visitor counting (GoatCounter) – set GOAT to the site code to switch on */
 const GOAT='jacobm';
@@ -539,8 +543,8 @@ function dayText(){
   const lines=['Strivium No. '+dayNo];
   if(todayArt&&readDone()){const sc=load('recall-score:'+todayArt.slug);
     lines.push('📖 Read today’s '+todayArt.category.toLowerCase()+' piece'+(sc&&sc.of?' · '+sc.n+'/'+sc.of+' on the questions':''))}
-  if(puzzleDone()){const lamp=todays==='lamplight',rec=load((lamp?'lamplight':'skyline')+'-time-'+key)||{},st=streak();
-    lines.push((lamp?'🌃 Lamplight':'🏙️ Skyline')+(rec.lv!=null?' ('+['Normal','Hard','Harder'][rec.lv]+')':'')+(lamp?' · lit':' · built')+(rec.moves!=null?' in '+movesLine(rec.moves,rec.min||rec.moves):'')+(st>1?' · '+st+'-day streak':''))}
+  if(puzzleDone()){const rec=load(todays+'-time-'+key)||{},st=streak();
+    lines.push(({lamplight:'🌃 Lamplight',skyline:'🏙️ Skyline',woodcut:'🪵 Woodcut'})[todays]+(rec.lv!=null?' ('+['Normal','Hard','Harder'][rec.lv]+')':'')+({lamplight:' · lit',skyline:' · built',woodcut:' · carved'})[todays]+(rec.moves!=null?' in '+movesLine(rec.moves,rec.min||rec.moves):'')+(st>1?' · '+st+'-day streak':''))}
   return lines.join('\n')+'\n'+SITE}
 /* "Share today's Strivium" and the daily result share the picture card from assets/share-card.js */
 const cardToday=()=>window.StriviumCard?StriviumCard.today({no:dayNo,key,art:todayArt,game:todays}):null;
@@ -573,17 +577,18 @@ addEventListener('keydown',e=>{if(privOpen&&e.key==='Escape')closePriv()});
 var todayArt=null;
 function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;showSignup();updateToday()}
 function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions??3)}
-function puzzleDone(){return todays==='lamplight'?(load('lamplight-solved')||[]).includes(key):solvedDays().includes(key)}
+function puzzleDone(){return (load(todays+'-solved')||[]).includes(key)}
 function updateToday(){
   const rd=readDone(),pd=puzzleDone();
   if(todayArt){$('read').classList.toggle('done',rd);DAY.readTitle(todayArt,rd)}$('readGo').textContent=rd?'Read again →':'Read →';$('readSr').textContent=rd?' – completed':'';
   $('play').classList.toggle('done',pd);$('playSr').textContent=pd?' – completed':'';
   let started;
   if(todays==='lamplight'){const l=load('lamplight-lv-'+key),s=load('lamplight-day-'+key+(l?'-'+l:''));started=!pd&&s&&Array.isArray(s.st)&&s.st.some(Boolean)}
+  else if(todays==='woodcut'){const l=load('woodcut-lv-'+key),s=load('woodcut-day-'+key+(l?'-'+l:''));started=!pd&&s&&(s.moves>0||s.hints>0)}
   else{const s=load('skyline-day-'+key);started=!pd&&s&&(s.moves>0||s.hints>0)}
   const lamp=todays==='lamplight';
   $('playMeta').textContent=pd?'Solved – a new puzzle arrives at midnight':started?'In progress – pick up where you left off':'No luck, just logic';
-  $('playGo').textContent=pd?(lamp?'See your street →':'See your city →'):started?'Carry on →':'Play →';
+  $('playGo').textContent=pd?(lamp?'See your street →':todays==='woodcut'?'See your print →':'See your city →'):started?'Carry on →':'Play →';
   const t=$('today'),total=todayArt?2:1,n=(todayArt&&rd?1:0)+(pd?1:0),all=n===total;
   t.classList.toggle('r-done',!!todayArt&&rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',all);
   $('shareDay').hidden=!n;if(n)prepareCard();
@@ -623,6 +628,6 @@ addEventListener('pageshow',()=>{if(viewOf()==='daily')updateToday()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&viewOf()==='daily')updateToday()});
 }
 </script>
-<script src="/assets/welcome.js?v=7" defer></script>
+<script src="/assets/welcome.js?v=8" defer></script>
 </body>
 </html>
