@@ -13,6 +13,18 @@
  },
  {
   "library": true,
+  "slug": "darwin-the-galapagos-islands",
+  "title": "The Galapagos Archipelago",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Charles Darwin",
+  "read_mins": 15,
+  "words": 3361,
+  "questions": 3,
+  "clue": "On finches, giant tortoises and birds that won't fly away"
+ },
+ {
+  "library": true,
   "slug": "de-quincey-knocking-at-the-gate-in-macbeth",
   "title": "On the Knocking at the Gate in Macbeth",
   "category": "Culture",
@@ -34,6 +46,18 @@
   "words": 3619,
   "questions": 3,
   "clue": "On a new German fashion, a frightening toy and ghosts by the fire"
+ },
+ {
+  "library": true,
+  "slug": "dickens-a-walk-in-a-workhouse",
+  "title": "A Walk in a Workhouse",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Charles Dickens",
+  "read_mins": 11,
+  "words": 2451,
+  "questions": 3,
+  "clue": "On a Sunday visit, too little bread and an hour of fresh air"
  },
  {
   "library": true,
@@ -97,6 +121,18 @@
  },
  {
   "library": true,
+  "slug": "hearn-insect-musicians",
+  "title": "Insect-Musicians",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Lafcadio Hearn",
+  "read_mins": 13,
+  "words": 2989,
+  "questions": 3,
+  "clue": "On tiny cages, night songs and a thousand years of poems"
+ },
+ {
+  "library": true,
   "slug": "huxley-on-a-piece-of-chalk",
   "title": "On a Piece of Chalk",
   "category": "Science",
@@ -109,6 +145,18 @@
  },
  {
   "library": true,
+  "slug": "huxley-the-method-of-scientific-investigation",
+  "title": "The Method of Scientific Investigation",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Thomas Henry Huxley",
+  "read_mins": 14,
+  "words": 3085,
+  "questions": 3,
+  "clue": "On a sour apple, a stolen teapot and how you already think"
+ },
+ {
+  "library": true,
   "slug": "johnson-the-corruption-of-news-writers",
   "title": "The Corruption of News-Writers",
   "category": "History",
@@ -118,6 +166,18 @@
   "words": 881,
   "questions": 3,
   "clue": "On a sudden boom in newspapers and a war of words"
+ },
+ {
+  "library": true,
+  "slug": "lamb-a-dissertation-upon-roast-pig",
+  "title": "A Dissertation upon Roast Pig",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Charles Lamb",
+  "read_mins": 12,
+  "words": 2611,
+  "questions": 3,
+  "clue": "On a burnt-down house and the invention of dinner"
  },
  {
   "library": true,
@@ -229,6 +289,30 @@
  },
  {
   "library": true,
+  "slug": "stevenson-an-apology-for-idlers",
+  "title": "An Apology for Idlers",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Robert Louis Stevenson",
+  "read_mins": 12,
+  "words": 2757,
+  "questions": 3,
+  "clue": "On skipping class, waiting for a train and the trouble with being busy"
+ },
+ {
+  "library": true,
+  "slug": "thoreau-where-i-lived-and-what-i-lived-for",
+  "title": "Where I Lived, and What I Lived For",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Henry David Thoreau",
+  "read_mins": 14,
+  "words": 3001,
+  "questions": 3,
+  "clue": "On a cabin by a pond and why the news can wait"
+ },
+ {
+  "library": true,
   "slug": "twain-corn-pone-opinions",
   "title": "Corn-pone Opinions",
   "category": "Philosophy",
@@ -238,6 +322,18 @@
   "words": 1923,
   "questions": 3,
   "clue": "On a sermon from a woodpile and where our opinions really come from"
+ },
+ {
+  "library": true,
+  "slug": "twain-fenimore-coopers-literary-offences",
+  "title": "Fenimore Cooper's Literary Offences",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mark Twain",
+  "read_mins": 12,
+  "words": 2749,
+  "questions": 3,
+  "clue": "On a bestselling novelist, a painted nail and 18 rules for writing"
  },
  {
   "library": true,
@@ -262,5 +358,29 @@
   "words": 955,
   "questions": 3,
   "clue": "On a sunset, a steamboat and the cost of knowing too much"
+ },
+ {
+  "library": true,
+  "slug": "william-james-habit",
+  "title": "Habit",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "William James",
+  "read_mins": 11,
+  "words": 2490,
+  "questions": 3,
+  "clue": "On a dropped dinner, riderless horses and the flywheel of society"
+ },
+ {
+  "library": true,
+  "slug": "zitkala-sa-school-days-of-an-indian-girl",
+  "title": "The School Days of an Indian Girl",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Zitkala-Ša",
+  "read_mins": 15,
+  "words": 3268,
+  "questions": 3,
+  "clue": "On a land of red apples, a pair of scissors and a jar of turnips"
  }
 ]
