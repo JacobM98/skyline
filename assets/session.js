@@ -173,6 +173,8 @@
          so the buttons join the game's own title row instead of floating over the board (Jacob, 15 Dec 2026) */
       '@media(max-width:860px){html.af-embed:not(.af-flow) .top{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;min-height:44px}'+
       'html.af-embed:not(.af-flow) .topr{display:flex!important;align-items:center;flex:1;min-width:0;gap:6px}'+
+      /* in AntiFeed a new puzzle needs no "A new city/street/block" line, nor the dot after the game's name (Jacob, 18 Dec 2026) */
+      'html.af-embed .sub .dnew{display:none}html.af-embed .top:has(.dnew) h1::after{content:none!important}'+
       'html.af-embed:not(.af-flow) .topr .sub{flex:1 1 auto!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
       'html.af-embed:not(.af-flow) .tbtns{position:static!important;margin-left:auto;flex:none}}'+
       'html.af-embed section.next{background:none;border:0;padding:0;margin-top:30px;text-align:center}'+
