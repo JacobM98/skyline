@@ -90,6 +90,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #winText .wok{font-weight:700;font-size:17px;color:var(--amber)}
 #winText .wmeh{font-size:17px;color:#6b675f}
 #winText .wmeta{font-size:13px;color:var(--soft);margin-top:14px}
+#winText .wline{font-size:15px;color:#6b675f;margin-top:10px}
 .card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .go{background:var(--ink);color:var(--paper)}
 .card .linkb{display:inline-block;margin-top:10px;line-height:40px}
@@ -341,6 +342,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="../assets/share-card.js"></script>
 <script src="../assets/session.js?v=30"></script>
+<script src="../assets/score.js?v=1"></script>
 <script>
 {
 // Woodcut core: letter Sudoku (6x6, 2x3 blocks) with a hidden word in one row. Shared by the page and the Node tests.
@@ -426,7 +428,7 @@ const LV=['Normal','Hard','Harder'];
 /* ---------- game state ---------- */
 /* Moves: every letter placed, changed or rubbed out counts; each hint counts as one too; notes and undo don't.
    Fewest possible = one per empty square. Time is kept quietly for Stats; the panel and share text count moves. */
-let P=null,level=0,mode='daily',g=[],notes=[],undoStack=[],sel=-1,noteMode=false,moves=0,hints=0,solved=false,elapsed=0,runStart=0,kbd=false;
+let P=null,level=0,mode='daily',g=[],notes=[],undoStack=[],sel=-1,noteMode=false,moves=0,hints=0,solved=false,elapsed=0,runStart=0,kbd=false,scoreNow=null;  /* scoreNow: this solve's score (assets/score.js) */
 const givens=()=>P.lv[P.l];
 const minMoves=()=>P?givens().filter(v=>!v).length:0;
 const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
@@ -449,7 +451,7 @@ function makeP(seed,word,lv){const q=generate(seed,word);q.seed=seed;q.l=lv;retu
 function startPuzzle(m,fresh,onLoad){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();
   mode=m;const back=m==='practice'&&!fresh?resumable(onLoad):null;
-  g=null;notes=Array.from({length:N*N},()=>[]);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;
+  g=null;notes=Array.from({length:N*N},()=>[]);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;scoreNow=null;
   if(m==='daily'){level=load('woodcut-lv-'+key)??load('woodcut-level')??0;P=makeP('woodcut-'+key,wordFor(dayNo,today),level);
     const s=load(dKey(level));if(s&&s.v===GEN&&Array.isArray(s.g)&&s.g.length===N*N){g=s.g;notes=s.notes||notes;elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   else if(back){level=back.lv|0;P=makeP(back.seed,back.word,level);g=back.g;notes=back.notes||notes;elapsed=back.elapsed||0;PC.set(back.act);hints=back.hints||0;moves=back.moves||0;solved=!!back.solved}
@@ -520,7 +522,8 @@ function put(v){
 function checkWin(){
   if(g.some((v,i)=>v!==P.sol[i]))return;
   PC.tick();elapsed=total();runStart=0;solved=true;
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('woodcut-solved',d.slice(-400))}save('woodcut-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,word:P.word});setTimeout(prepareCard,0);save('woodcut-lv-'+key,level);const r=load('woodcut-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('woodcut-results',r)}
+  if(window.PSCORE)scoreNow=PSCORE.finish({game:'woodcut',lv:level,moves,par:minMoves(),ms:elapsed,hints});
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('woodcut-solved',d.slice(-400))}save('woodcut-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,word:P.word,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);save('woodcut-lv-'+key,level);const r=load('woodcut-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('woodcut-results',r)}
   track('woodcut-solved-'+mode);
   if(window.SESSION)SESSION.puzzleDone('woodcut',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level});
   sel=-1;status('');
@@ -535,7 +538,8 @@ function showWin(){
   const rec=mode==='daily'?load('woodcut-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Woodcut No. '+dayNo:'Woodcut')+' · '+LV[level];
   const mn=minMoves(),meta=['The word: '+P.word.toUpperCase(),h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextText()]:[]).join(' · ');
-  $('winText').innerHTML='<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn&&!h?'<span class="wok">✓ The fewest possible</span>':m<=mn?'':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>';
+  const o={game:'woodcut',lv:level,moves:m,par:mn,ms:rec?rec.t:elapsed,hints:h},sc=window.PSCORE&&m!=null?scoreNow||PSCORE.calc(o):null;
+  $('winText').innerHTML=sc?PSCORE.card(sc,'woodcut',o,meta):'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn&&!h?'<span class="wok">✓ The fewest possible</span>':m<=mn?'':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>';
   $('sMoves').textContent=m;levelUpOffer(rec&&rec.lv);$('win').classList.add('on')}
 /* seven daily puzzles in a row (any game) solved in the fewest possible moves with no hints: suggest the next level up, for all games */
 function perfectRun(){let n=0;const d=new Date(today);for(;n<400;n++){const k=ymd(d),r=load('skyline-time-'+k)||load('lamplight-time-'+k)||load('woodcut-time-'+k);if(!r||r.hints||r.moves==null||r.min==null||r.moves>r.min)break;d.setDate(d.getDate()-1)}return n}

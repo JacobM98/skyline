@@ -94,6 +94,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #winText .wok{font-weight:700;font-size:17px;color:var(--amber)}
 #winText .wmeh{font-size:17px;color:#b8bccf}
 #winText .wmeta{font-size:13px;color:var(--soft);margin-top:14px}
+#winText .wline{font-size:15px;color:#b8bccf;margin-top:10px}
 .card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .go{background:var(--amber);color:#1d1306}
 .card .linkb{display:inline-block;margin-top:10px;line-height:40px}
@@ -318,6 +319,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
 <script src="../assets/session.js?v=30"></script>
+<script src="../assets/score.js?v=1"></script>
 <script>
 {
 // Lamplight core: Light Up (Akari) generator + logic solver. Shared by the page and the Node tests.
@@ -534,7 +536,7 @@ let dirty=true;new ResizeObserver(resize).observe(stage);
    Time is still kept quietly for Stats, but the panel and share text count moves – the point is thinking, not speed. */
 const minMoves=()=>P?P.sol.reduce((a,b)=>a+b,0):0;
 const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
-let moves=0;
+let moves=0,scoreNow=null;  /* scoreNow: this solve's score, set when it's solved here (assets/score.js) */
 let level=0,waiting=-1,mode='daily',P=null,geo=null,st=[],undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,cur=0,tool='lamp',kbd=false,cascadeAt=0;
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
 /* active play time for AntiFeed's estimates (assets/session.js playClock): idle gaps and hidden time don't count */
@@ -589,7 +591,7 @@ function startPuzzle(m,fresh,onLoad){
     P.lv=waiting>=0?0:want}
   else if(!(nextPractice&&nextPractice.lv===level)&&level&&practiceWorker){waiting=level;P=genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),0);P.lv=0;prepPractice()}  /* a Normal street stands in, locked, until it's ready */
   else{P=(nextPractice&&nextPractice.lv===level?nextPractice:null)||genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),level);P.lv=level;prepPractice()}geo=geometry(P.board);
-  st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;cascadeAt=0;$('win').classList.remove('on');
+  st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;scoreNow=null;cascadeAt=0;$('win').classList.remove('on');
   if(back){st=back.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=back.elapsed||0;PC.set(back.act);hints=back.hints||0;moves=back.moves||0;solved=!!back.solved}
   if(m==='daily'){const s=load(dKey(P.lv));if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   cur=P.board.findIndex(isStreet);
@@ -683,7 +685,8 @@ function checkWin(){
   if(A.dark||A.bad.some(Boolean))return;
   for(const k in A.nums)if(!A.nums[k].done){if(!A.dark)status('Every street is lit – but the <strong>'+P.board[k]+'</strong> at '+where(+k)+' needs '+(A.nums[k].c<P.board[k]?'more':'fewer')+' lamps beside it.');return}
   PC.tick();elapsed=total();runStart=0;solved=true;
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv,a:Math.round(PC.ms)};save('lamplight-results',r)}
+  if(window.PSCORE)scoreNow=PSCORE.finish({game:'lamplight',lv:P.lv||0,moves,par:minMoves(),ms:elapsed,hints,rating:P.look});
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv,a:Math.round(PC.ms)};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
   if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level:(P&&P.lv)||0});  /* a step of an AntiFeed session: assets/session.js */
   /* every window in the district lights up, one after another */
@@ -695,7 +698,8 @@ function showWin(){
   const rec=mode==='daily'?load('lamplight-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Lamplight No. '+dayNo:'Lamplight')+' · '+LV[P.lv];
   {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextText()]:[]).join(' · ');
-   $('winText').innerHTML=m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn&&!h?'<span class="wok">✓ The fewest possible</span>':m<=mn?'':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Lit.<span class="wmeta">'+meta+'</span>'}
+   const o={game:'lamplight',lv:P.lv||0,moves:m,par:mn,ms:rec?rec.t:elapsed,hints:h,rating:P.look},sc=window.PSCORE&&m!=null?scoreNow||PSCORE.calc(o):null;
+   $('winText').innerHTML=sc?PSCORE.card(sc,'lamplight',o,meta):m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn&&!h?'<span class="wok">✓ The fewest possible</span>':m<=mn?'':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Lit.<span class="wmeta">'+meta+'</span>'}
   if(m!=null)$('sMoves').textContent=m;levelUpOffer(rec&&rec.lv);$('win').classList.add('on')}
 /* seven daily puzzles in a row (either game) solved in the fewest possible moves with no hints: suggest the next level up, for both games */
 function perfectRun(){let n=0;const d=new Date(today);for(;n<400;n++){const k=ymd(d),r=load('skyline-time-'+k)||load('lamplight-time-'+k)||load('woodcut-time-'+k);if(!r||r.hints||r.moves==null||r.min==null||r.moves>r.min)break;d.setDate(d.getDate()-1)}return n}
