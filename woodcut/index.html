@@ -483,8 +483,8 @@ $('lvlRange').addEventListener('input',e=>{setLevel(+e.target.value);renderLevel
 /* ---------- drawing ---------- */
 const clashes=()=>g.map((v,i)=>!!v&&!givens()[i]&&PEERS[i].some(j=>g[j]===v));
 function sync(){
-  const bad=clashes(),pe=sel>=0?new Set(PEERS[sel]):new Set(),sv=sel>=0?g[sel]:0,G=givens(),L=P.letters;
-  const cell=i=>{const v=g[i],cls=['c',G[i]?'gv':'',Math.floor(i/N)===P.row?'hr':'',Math.floor(i/N)===P.row&&i%N<inkN?'ink':'',i===sel?'sel':pe.has(i)?'pe':'',sv&&v===sv&&i!==sel?'same':'',bad[i]?'bad':''].join(' ');
+  const bad=clashes(),hit=new Set(bad.flatMap((b,i)=>b?PEERS[i].filter(j=>g[j]===g[i]):[])),pe=sel>=0?new Set(PEERS[sel]):new Set(),sv=sel>=0?g[sel]:0,G=givens(),L=P.letters;
+  const cell=i=>{const v=g[i],cls=['c',G[i]?'gv':'',Math.floor(i/N)===P.row?'hr':'',Math.floor(i/N)===P.row&&i%N<inkN?'ink':'',i===sel?'sel':pe.has(i)?'pe':'',sv&&v===sv&&i!==sel?'same':'',bad[i]?'bad':'',hit.has(i)?'bad':''].join(' ');
     const nt=!v&&notes[i].length?'<span class="nt">'+L.map((l,k)=>'<i>'+(notes[i].includes(k+1)?l:'')+'</i>').join('')+'</span>':'';
     return `<div class="${cls}" data-i="${i}" role="gridcell" aria-label="${where(i)}${Math.floor(i/N)===P.row?', the hidden word’s row':''}: ${v?L[v-1].toUpperCase()+(G[i]?', given':''):'empty'}">${v?L[v-1]:''}${nt}</div>`};
   $('grid').innerHTML=[0,1,2,3,4,5].map(b=>'<div class="bl">'+[...Array(N*N).keys()].filter(i=>box(i)===b).map(cell).join('')+'</div>').join('');
@@ -514,7 +514,7 @@ function put(v){
   if(nv)for(const j of PEERS[sel])notes[j]=notes[j].filter(x=>x!==nv);
   sync();
   if(nv&&clashes()[sel]){const j=PEERS[sel].find(k=>g[k]===nv),same=Math.floor(j/N)===Math.floor(sel/N)?'row':j%N===sel%N?'column':'block';
-    status('<em>There’s already an '+P.letters[nv-1].toUpperCase()+' in that '+same+'.</em> Each letter goes once in every row, column and block.')}
+    const U=P.letters[nv-1].toUpperCase();status('<em>There’s already '+('AEFHILMNORSX'.includes(U)?'an ':'a ')+U+' in that '+same+'.</em> Each letter goes once in every row, column and block.')}
   else status('');
   checkWin()}
 function checkWin(){
