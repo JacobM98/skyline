@@ -62,6 +62,7 @@ body.over .frame{transform:translateY(-100%)}
 /* the stream: bridges and steps, one after another */
 #stream{position:relative;z-index:1;padding-top:var(--fh)}
 .step{position:relative}
+.step:last-child{min-height:calc(100svh - var(--fh))}   /* the newest step can always be brought up to just under the bar, even a short poem */
 .step iframe{display:block;width:100%;border:0;background:transparent;height:70vh}
 .step.game iframe{height:calc(100svh - var(--fh));height:calc(100dvh - var(--fh))}  /* follows Chrome's address bar as it slides away and back, so the puzzle's tools stay on screen (Jacob, 15 Dec 2026) */
 .step[data-tone=night] iframe{color-scheme:dark}   /* must match Lamplight's own, or the browser paints an opaque black box behind the see-through page */
@@ -81,8 +82,6 @@ body.over .frame{transform:translateY(-100%)}
 .bridge{min-height:58svh;display:grid;place-items:center;text-align:center;padding:40px 24px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .bridge .in2{max-width:600px}
 .bridge .a,.bridge .b{font:italic 400 clamp(25px,4.8vw,34px)/1.28 var(--serif);margin:0;text-wrap:balance}
-.bridge .clue{margin:22px 0 0;font-size:15px;color:var(--soft);text-wrap:balance}
-.bridge .clue b{display:block;margin-top:4px;font-size:18px;color:var(--ink)}
 .bridge .arrow{display:block;width:22px;height:22px;margin:26px auto 0;color:var(--coral);animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 
@@ -205,13 +204,15 @@ function settle(){settleT=0;if(sheet.classList.contains('on'))return;
   for(const sec of document.querySelectorAll('.step.game')){if(!sec.querySelector('iframe')||sec===waiting)continue;
     const d=sec.getBoundingClientRect().top-fh;
     if(Math.abs(d)>2&&Math.abs(d)<vh*.4){glideTo(sec);return}}}
-/* a puzzle comes up by itself (Jacob, 15 Dec 2026): once the bridge line before it ("Something for your hands now.")
-   has sat fully on screen, with nothing moving, for 1.2s, the puzzle is pulled up into place. However the reader got
-   there: the page's own glide, their own scrolling, or the puzzle being first. Any scroll restarts the wait. Once per
-   puzzle, so scrolling back up to look at something isn't undone. */
+/* the next step comes up by itself (Jacob, 15 Dec 2026 for puzzles; 18 Dec 2026 for every step – article, poem, quiz):
+   once the bridge line before it ("First, something to read.") has sat fully on screen, with nothing moving, for 1.2s,
+   the step is pulled up so its top sits just under the bar and the bridge has gone off the top. However the reader got
+   there: the page's own glide, their own scrolling, or the step being first. Any scroll restarts the wait. A reading
+   step waits until its page has loaded (so it has its full height). Once per step, so scrolling back up to look at
+   something isn't undone. */
 let dwellT=0;
 function dwellCheck(){clearTimeout(dwellT);if(sheet.classList.contains('on'))return;
-  const st=steps.get(cur);if(!st||!st.game||st.pulled||!st.br)return;
+  const st=steps.get(cur);if(!st||st.pulled||!st.br||!st.f||(!st.game&&st.sec.classList.contains('wait')))return;
   const fh=FH(),vh=innerHeight,line=(st.br.querySelector('.in2')||st.br).getBoundingClientRect();
   if(line.top<fh||line.bottom>vh||Math.abs(st.sec.getBoundingClientRect().top-fh)<=2)return;
   dwellT=setTimeout(()=>{const l=(st.br.querySelector('.in2')||st.br).getBoundingClientRect();
@@ -223,10 +224,11 @@ if('onscrollend' in window)addEventListener('scrollend',afterScroll);
 else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(()=>{settle();dwellCheck()},220)},{passive:true});
 addEventListener('resize',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)});
 
-/* ---- the bridge's words: what just happened, what's next. Articles keep their clue (the reveal is the article itself) ---- */
+/* ---- the bridge's words: what just happened, what's next. No article name or clue here (Jacob, 18 Dec 2026: clue titles are
+   for Daily; in AntiFeed the bridge just says "First, something to read." and the article itself follows) ---- */
 function verb(it){const today=!it.practice;return it.game==='skyline'?(today?'build today’s city':'build a city'):it.game==='woodcut'?(today?'carve today’s block':'carve a block'):(today?'light today’s street':'light a street')}
 function words(prev,it,s,resume){
-  let a='',b='',c=null;
+  let a='',b='';
   if(resume)a='Welcome back.';
   else if(!prev)a='Your '+s.mins+' minutes.';
   else if(it.type==='poem')a='Time for a breather.';
@@ -236,18 +238,16 @@ function words(prev,it,s,resume){
   else if(prev.type==='article'&&it.type==='article')a='One more read.';
   else a=it.type==='article'?'Back to reading.':'Something for your hands now.';
   if(it.type==='article'){
-    b=!prev||resume?(resume?'Next, something to read.':'First, something to read.'):prev.type==='puzzle'?'Now, something to read.':'';
-    c=[it.kind==='today'?'Today’s read':it.kind==='again'?'Worth reading again':'Next read',stepTitle(it)]}
+    b=!prev||resume?(resume?'Next, something to read.':'First, something to read.'):prev.type==='puzzle'?'Now, something to read.':''}
   else if(it.type==='puzzle')b=(!prev||resume?'First, ':prev.type==='puzzle'?'Now another: ':prev.type==='article'?'Now ':'')+verb(it)+'.';
   else if(it.type==='poem')b='A short poem by '+it.poet+'.';
   else b=it.qs.length+' questions on things you’ve read before.';
-  return {a,b:b.replace(/^./,x=>x.toUpperCase()),c}}
+  return {a,b:b.replace(/^./,x=>x.toUpperCase())}}
 function bridgeEl(w,t){
   const d=document.createElement('section');d.className='bridge';d.dataset.tone=t;d.setAttribute('aria-live','polite');
   const in2=document.createElement('div');in2.className='in2';d.appendChild(in2);
   const pa=document.createElement('p');pa.className='a';pa.textContent=w.a;in2.appendChild(pa);
   if(w.b){const pb=document.createElement('p');pb.className='b';pb.textContent=w.b;in2.appendChild(pb)}
-  if(w.c){const pc=document.createElement('p');pc.className='clue';pc.textContent=w.c[0];const bb=document.createElement('b');bb.textContent=w.c[1];pc.appendChild(bb);in2.appendChild(pc)}
   in2.insertAdjacentHTML('beforeend','<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>');
   return d}
 
@@ -267,7 +267,7 @@ function add(i,prev,resume){
   setTimeout(()=>{const st=steps.get(i);if(st&&st.sec.classList.contains('wait'))shown(i)},9000);  /* never stuck loading */
   setTimeout(dwellCheck,1000);   /* the line may already be in view with nothing scrolling */
   drawBar();return br}
-function shown(i){const st=steps.get(i);if(!st||!st.sec.classList.contains('wait'))return;st.sec.classList.remove('wait');if(!reduced)st.sec.classList.add('rise');sendViews()}
+function shown(i){const st=steps.get(i);if(!st||!st.sec.classList.contains('wait'))return;st.sec.classList.remove('wait');if(!reduced)st.sec.classList.add('rise');sendViews();dwellCheck()}
 function glideTo(el){const y=el.getBoundingClientRect().top+scrollY-FH();scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
 
 /* the next step that isn't done or skipped, or the end */
