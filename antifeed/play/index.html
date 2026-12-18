@@ -222,9 +222,9 @@ function dwellCheck(){clearTimeout(dwellT);if(sheet.classList.contains('on'))ret
     if(steps.get(cur)!==st||sheet.classList.contains('on')||l.top<fh||l.bottom>innerHeight)return;
     st.pulled=true;glideTo(st.sec)},Math.max(STILL_MS,st.at+BRIDGE_MS-now))}
 addEventListener('scroll',()=>clearTimeout(dwellT),{passive:true});
-const afterScroll=()=>{clearTimeout(settleT);settleT=setTimeout(()=>{settle();dwellCheck()},60)};
+const afterScroll=()=>{clearTimeout(settleT);settleT=setTimeout(()=>{checkAim();settle();dwellCheck()},60)};
 if('onscrollend' in window)addEventListener('scrollend',afterScroll);
-else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(()=>{settle();dwellCheck()},220)},{passive:true});
+else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(()=>{checkAim();settle();dwellCheck()},220)},{passive:true});
 addEventListener('resize',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)});
 
 /* ---- the bridge's words: what just happened, what's next. No article name or clue here (Jacob, 18 Dec 2026: clue titles are
@@ -271,7 +271,16 @@ function add(i,prev,resume){
   setTimeout(dwellCheck,STILL_MS);   /* the line may already be in view with nothing scrolling */
   drawBar();return br}
 function shown(i){const st=steps.get(i);if(!st||!st.sec.classList.contains('wait'))return;st.sec.classList.remove('wait');if(!reduced)st.sec.classList.add('rise');sendViews();dwellCheck()}
-function glideTo(el){const y=el.getBoundingClientRect().top+scrollY-FH();scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
+/* the page glides to a bridge or step and makes sure it gets there (Jacob, 18 Dec 2026: Skip on an article sometimes stopped
+   short of the next bridge). The page above can still grow during the glide – a skipped article's photos loading as it
+   passes – which moves the target after the glide has set off. So when the glide ends, if the target isn't in place,
+   it goes again (a few times at most). Any touch, wheel or key from the reader drops it: they've taken over. */
+let aim=null;
+function glideTo(el,tries){aim={el,left:tries==null?3:tries};const y=el.getBoundingClientRect().top+scrollY-FH();scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
+function checkAim(){if(!aim)return;const a=aim;aim=null;if(!a.el.isConnected||sheet.classList.contains('on'))return;
+  const d=a.el.getBoundingClientRect().top-FH(),max=document.documentElement.scrollHeight-innerHeight;
+  if(Math.abs(d)>2&&a.left>0&&!(d>0&&scrollY>=max-1))glideTo(a.el,a.left-1)}
+for(const ev of ['touchstart','wheel','keydown'])addEventListener(ev,()=>{aim=null},{passive:true});
 
 /* the next step that isn't done or skipped, or the end */
 function advance(soft){
