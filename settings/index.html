@@ -123,7 +123,6 @@ button.row:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 <h2 id="pmH">AntiFeed extras</h2>
 <div class="box">
   <label class="row"><span class="txt"><span class="nm">Poems</span><span class="ds">A short poem between steps, in sessions of 10 minutes or more</span></span><span class="sw"><input type="checkbox" id="poems"><i></i></span></label>
-  <label class="row"><span class="txt"><span class="nm">Quick quizzes</span><span class="ds">A few questions on articles you read in earlier weeks</span></span><span class="sw"><input type="checkbox" id="quiz"><i></i></span></label>
 </div>
 </section>
 </div>
@@ -154,7 +153,7 @@ button.row:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 <div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=28"></script>
+<script src="/assets/session.js?v=29"></script>
 <script>
 {
 const $=id=>document.getElementById(id),S=window.SESSION;
@@ -186,7 +185,6 @@ function showTopics(){
 /* poems */
 $('poems').addEventListener('change',e=>{S.setPref('poems',e.target.checked?undefined:false);track('set-poems-'+(e.target.checked?'on':'off'));flash()});
 
-$('quiz').addEventListener('change',e=>{S.setPref('quiz',e.target.checked?undefined:false);track('set-quiz-'+(e.target.checked?'on':'off'));flash()});
 
 /* ---- tabs ---- */
 const SESSION=S,get=S.get,put=S.put,toMin=m=>Math.max(1,Math.round(m)),readDone=S.answered,ratings=S.ratings,affinity=S.affinity;
@@ -255,7 +253,7 @@ $('clearBtn').addEventListener('click',()=>{const b=$('clearBtn');
   for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.LOG,SESSION.KEY,'af-last-mins','af-left-last','af-poems'])try{localStorage.removeItem(k)}catch(e){}
   clearArmed=0;b.querySelector('.nm').textContent='Cleared';renderData()});
 
-function show(){showLv();showTopics();$('poems').checked=S.poemsOn();$('quiz').checked=S.quizOn();tab(tabNow())}
+function show(){showLv();showTopics();$('poems').checked=S.poemsOn();tab(tabNow())}
 show();addEventListener('pageshow',e=>{if(e.persisted)show()});
 
 /* Done goes back to where you came from on Strivium (Daily or AntiFeed), else to Daily */
