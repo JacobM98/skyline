@@ -341,7 +341,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=28"></script>
+<script src="/assets/session.js?v=29"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js?v=2"></script>
 <script>
@@ -390,7 +390,7 @@ function build(mins,list,bank,poemData){
   /* the light steps – poems and a quick quiz – are picked first so their minutes are kept free, then slotted in
      between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about
      articles they've already read, from earlier weeks; none until they've read an older article. */
-  const poems=SESSION.pickPoems(poemData,SESSION.poemsWanted(mins),Date.now()),quiz=SESSION.quizOn()?SESSION.pickQuiz(live,bank,Date.now()):null;  /* quick quizzes can be switched off in Settings */
+  const poems=SESSION.pickPoems(poemData,SESSION.poemsWanted(mins),Date.now()),quiz=SESSION.quizOn()?SESSION.pickQuiz(live,bank,Date.now()):null;  /* quizOn is always false now: no quizzes in AntiFeed (Jacob, 18 Dec 2026) */
   const lights=[...poems];if(quiz)lights.splice(Math.min(1,lights.length),0,quiz);  /* poem, quiz, poem, … */
   const reserve=lights.reduce((t,x)=>t+x.est,0);
   const items=[];let used=0;const room=m=>used+m+reserve<=mins+overFor(mins);

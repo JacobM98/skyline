@@ -106,7 +106,7 @@ main{max-width:620px;margin:0 auto;padding:8px 22px 64px}
   </section>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a></footer>
-<script src="/assets/session.js?v=28"></script>
+<script src="/assets/session.js?v=29"></script>
 <script>
 {
 const GOAT="jacobm";
@@ -120,9 +120,9 @@ Promise.all([fetch('/quiz/bank.json',{cache:'no-cache'}).then(r=>r.json()),fetch
   let it=step&&step.it;const byQ={};
   for(const a of list){const b=bank.articles[a.slug];if(b)for(const q of b.qs)byQ[q.id]={q,a,topic:b.topic}}
   let Q=it?it.qs.map(id=>byQ[id]).filter(Boolean):[];
-  /* opened when it isn't a live step of a session (the session has ended or run out of time, or it's an old link or tab):
-     ask a fresh set from the articles they've read instead. "Nothing to ask yet" only when there really is nothing. */
-  if(!Q.length){it=SESSION.pickQuiz(list,bank,Date.now());if(!it){none();return}it.loose=true;Q=it.qs.map(id=>byQ[id]).filter(Boolean);if(!Q.length){none();return}}
+  /* opened when it isn't a live step of a session (an old link or tab): quick quizzes are no longer part of AntiFeed
+     (Jacob, 18 Dec 2026), so go back to AntiFeed */
+  if(!Q.length){location.replace('/antifeed/');return}
   const ans=Object.assign({},it.ans||{});
   const right=()=>Q.filter(x=>ans[x.q.id]===x.q.a).length;
   function progress(cur){$('prog').textContent='';Q.forEach((x,i)=>{const d=document.createElement('i');

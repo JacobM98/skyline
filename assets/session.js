@@ -30,7 +30,11 @@
   const MAX_AGE=3*36e5;
   function stale(s){const last=Math.max(s.start||0,s.seen||0),now=Date.now();
     return now-last>MAX_AGE&&new Date(last).toDateString()!==new Date(now).toDateString()}
-  function session(){const s=get(S);if(!s||s.v!==1||s.ended||stale(s))return null;return s}
+  /* quick quizzes are gone from AntiFeed (Jacob, 18 Dec 2026): a session built before then drops any quiz step it hasn't opened yet */
+  function session(){const s=get(S);if(!s||s.v!==1||s.ended||stale(s))return null;
+    if(s.items&&s.items.some(it=>it.type==='quiz'&&!it.opened&&!it.done)){s.items=s.items.filter(it=>!(it.type==='quiz'&&!it.opened&&!it.done));
+      try{localStorage.setItem(S,JSON.stringify(s))}catch(e){}}
+    return s}
   function log(){const l=get(L)||{};l.articles=l.articles||{};l.puzzles=l.puzzles||[];return l}
   function minsLeft(s){return Math.max(0,s.mins-(Date.now()-s.start)/6e4)}
   /* a list may run a little over the time picked (s.over minutes, set when it's built), so the session only
@@ -46,13 +50,14 @@
   /* settings (/settings/, Jacob 13 Dec 2026) live in af-prefs beside the learning switch, so they're never cleared with the data:
        hide    topic slugs left out of AntiFeed (Daily always shows today's article)
        poems   false when poems are switched off in AntiFeed
-       quiz    false when quick quizzes are switched off in AntiFeed
      Change one key at a time with setPref, which keeps the others. */
   const prefs=()=>get(PR)||{};
   function setPref(k,v){const p=prefs();if(v===undefined)delete p[k];else p[k]=v;put(PR,p)}
   const topicOn=slug=>!(prefs().hide||[]).includes(slug);
   const poemsOn=()=>prefs().poems!==false;
-  const quizOn=()=>prefs().quiz!==false;
+  /* Jacob, 18 Dec 2026: no general-knowledge quizzes in AntiFeed at all, so this is always off (the Settings switch is gone).
+     The Saturday weekly quiz at /quiz/ is separate and stays. */
+  const quizOn=()=>false;
   /* puzzle level: one saved level for both games, in Daily and AntiFeed (skyline-level and lamplight-level, plus af-level for
      the AntiFeed picker). The games can still change their own level on the board; if they differ, the one last picked
      in AntiFeed or Settings wins. A puzzle already begun keeps the level it started at. */
