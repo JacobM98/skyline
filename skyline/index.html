@@ -83,6 +83,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #winText .wok{font-weight:700;font-size:17px;color:#c8401f}
 #winText .wmeh{font-size:17px;color:#5d4f56}
 #winText .wmeta{font-size:13px;color:#8a7b82;margin-top:14px}
+#winText .wline{font-size:15px;color:#5d4f56;margin-top:10px}
 .card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .card button{background:#f1e6dc;color:#221a20}
 .card .go{background:var(--coral);color:#fff}
@@ -307,6 +308,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
 <script src="../assets/session.js?v=30"></script>
+<script src="../assets/score.js?v=1"></script>
 <script>
 {
 const N=5;
@@ -456,7 +458,7 @@ function setView(top){$('cityView').setAttribute('aria-pressed',!top);$('topView
   camAnim={t0:performance.now(),from:{theta:to.theta+dt,phi,fov},to}}
 
 /* ---------- game state ---------- */
-let level=0,mode='daily',P=null,grid=[],notes=[],sel=12,notesMode=false,undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,moves=0;
+let level=0,mode='daily',P=null,grid=[],notes=[],sel=12,notesMode=false,undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,moves=0,scoreNow=null;  /* scoreNow: this solve's score, set when it's solved here (assets/score.js) */
 /* Moves: every tower built, changed or cleared counts; each hint counts as one move too; notes and undo don't. Fewest possible = one per empty plot.
    Time is still kept quietly for Stats, but the panel and share text count moves – the point is thinking, not speed. */
 const minMoves=()=>P?N*N-Object.keys(P.givens).length:0;
@@ -492,7 +494,7 @@ function startPuzzle(m,onLoad){
   const begun=saved&&(saved.solved||saved.moves||saved.hints||(saved.notes||[]).some(Boolean));
   level=begun&&saved.lv!=null?saved.lv:(load('skyline-level')??0);P.givens=giftsFor(level);
   grid=new Array(N*N).fill(0);notes=new Array(N*N).fill(0);for(const k in P.givens)grid[+k]=P.givens[k];
-  undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;sel=12;$('win').classList.remove('on');
+  undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;scoreNow=null;sel=12;$('win').classList.remove('on');
   for(let i=0;i<N*N;i++)setTower(i,0);
   if(begun){const s=saved;if(Array.isArray(s.grid)&&s.grid.length===N*N){grid=s.grid;notes=s.notes||notes;elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'A new city';
@@ -570,7 +572,8 @@ function checkWin(){
   if(grid.some(v=>!v))return;const cl=clashes();if(cl.some(Boolean))return;
   if(clueSprites.some(sp=>clueState(sp.userData.s)!=='ok'))return;
   PC.tick();elapsed=total();runStart=0;solved=true;
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level});setTimeout(prepareCard,0);const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('skyline-results',r)}track('solved-'+mode);
+  if(window.PSCORE)scoreNow=PSCORE.finish({game:'skyline',lv:level,moves,par:minMoves(),ms:elapsed,hints,rating:P.rounds});
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('skyline-results',r)}track('solved-'+mode);
   if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level:level});  /* a step of an AntiFeed session: assets/session.js */
   sync();showWin(true);
 }
@@ -579,7 +582,8 @@ function showWin(fresh){
   const rec=mode==='daily'?load('skyline-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Skyline No. '+dayNo:'Skyline')+' · '+LV[level];
   {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextCityText()]:[]).join(' · ');
-   $('winText').innerHTML=m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn&&!h?'<span class="wok">✓ The fewest possible</span>':m<=mn?'':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Built.<span class="wmeta">'+meta+'</span>'}
+   const o={game:'skyline',lv:rec&&rec.lv!=null?rec.lv:level,moves:m,par:mn,ms:rec?rec.t:elapsed,hints:h,rating:P.rounds},sc=window.PSCORE&&m!=null?scoreNow||PSCORE.calc(o):null;
+   $('winText').innerHTML=sc?PSCORE.card(sc,'skyline',o,meta):m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn&&!h?'<span class="wok">✓ The fewest possible</span>':m<=mn?'':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Built.<span class="wmeta">'+meta+'</span>'}
   if(m!=null)$('sMoves').textContent=m;$('win').classList.add('on');
   levelUpOffer(rec&&rec.lv);
   if(fresh)setView(false);
