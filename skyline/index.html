@@ -218,6 +218,7 @@ button:active:not(:disabled){transform:scale(.96)}
 .sitefoot{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--soft);padding:8px 22px 40px}
 .sitefoot a{color:inherit;text-decoration:none}
 .sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.dshort{display:none}@media(max-width:860px){.dlong{display:none}.dshort{display:inline}}
 </style>
 </head>
 <body>
@@ -307,7 +308,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=30"></script>
+<script src="../assets/session.js?v=31"></script>
 <script src="../assets/score.js?v=1"></script>
 <script>
 {
@@ -497,7 +498,8 @@ function startPuzzle(m,onLoad){
   undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;scoreNow=null;sel=12;$('win').classList.remove('on');
   for(let i=0;i<N*N;i++)setTower(i,0);
   if(begun){const s=saved;if(Array.isArray(s.grid)&&s.grid.length===N*N){grid=s.grid;notes=s.notes||notes;elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
-  $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'A new city';
+  /* the long date on computers, a short one on phones (Jacob, 18 Dec 2026: “Fri 18 Dec”) */
+  $('sub').innerHTML=m==='daily'?'No. '+dayNo+' · <span class="dlong">'+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</span><span class="dshort">'+today.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'</span>':'<span class="dnew">A new city</span>';
   $('modeBtn').textContent=m==='daily'?'New City':'Today’s City';
   buildClues();
   sync(true);

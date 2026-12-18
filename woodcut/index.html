@@ -243,6 +243,7 @@ button:active:not(:disabled){transform:scale(.96)}
 .hidlab.word{font:italic 17px/1.2 'IM Fell English',Georgia,serif;color:var(--ink)}.hidlab.word b{font-style:normal;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:860px){.stage{padding:6px;border-radius:14px}.keys button{min-height:52px;font-size:28px}.hidlab{display:none}}
 @media(prefers-reduced-motion:reduce){.c.ink{transition:none}.c.ink.in{transform:none}}
+.dshort{display:none}@media(max-width:860px){.dlong{display:none}.dshort{display:inline}}
 </style>
 </head>
 <body>
@@ -345,7 +346,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=30"></script>
+<script src="../assets/session.js?v=31"></script>
 <script src="../assets/score.js?v=1"></script>
 <script>
 {
@@ -462,7 +463,8 @@ function startPuzzle(m,fresh,onLoad){
   else{level=load('woodcut-level')??0;const w=ORDER[Math.floor(Math.random()*ORDER.length)];P=makeP('woodcut-new-'+Math.random().toString(36).slice(2),w,level)}
   if(!g)g=givens().slice();
   sel=g.findIndex(v=>!v);
-  $('sub').textContent=m==='daily'?'No. '+dayNo+' · '+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'A new block';
+  /* the long date on computers, a short one on phones (Jacob, 18 Dec 2026: “Fri 18 Dec”) */
+  $('sub').innerHTML=m==='daily'?'No. '+dayNo+' · <span class="dlong">'+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</span><span class="dshort">'+today.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'</span>':'<span class="dnew">A new block</span>';
   $('modeBtn').textContent=m==='daily'?'New Block':'Today’s Block';
   $('keys').innerHTML=P.letters.map((l,k)=>`<button data-v="${k+1}" aria-label="${l.toUpperCase()}">${l}</button>`).join('');
   $('win').classList.remove('on');
