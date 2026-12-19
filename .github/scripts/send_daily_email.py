@@ -42,8 +42,8 @@ LAUNCH = date(2026, 11, 29)  # Strivium No. 1
 ROTATION = ["skyline", "lamplight"]
 # from No. 23 (Mon 21 Dec 2026) Woodcut joins: Woodcut, Skyline, Lamplight, in turn – keep in step with index.html,
 # assets/session.js, woodcut/index.html and build_articles.py
-WOOD_FROM = 23
-ROTATION3 = ["woodcut", "skyline", "lamplight"]
+WOOD_FROM = 22  # Sun 20 Dec 2026 (Jacob, 19 Dec): Woodcut, Lamplight, Skyline, in turn
+ROTATION3 = ["woodcut", "lamplight", "skyline"]
 SEND_AT = time(7, 30)
 UK = ZoneInfo("Europe/London")
 DAYS_AHEAD = 7
