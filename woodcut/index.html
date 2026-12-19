@@ -25,7 +25,8 @@
 /* VOICE: the same daily ritual as Skyline and Lamplight, in daylight at a printmaker's bench.
    IDEA: a letter Sudoku cut into a woodblock. Six letters, each once in every row, column and block; one row hides a word,
    and the six letters always make more than one word, so it has to be worked out, not guessed.
-   PICTURE: a flat block of type on hatched wood; at the finish the hidden word inks in, left to right, like the letters you were given.
+   PICTURE: a block of pale limewood seen from above, its edge showing: given letters stand proud and inked, yours are carved in;
+   at the finish the hidden word rises out of the wood and inks, left to right, like the letters you were given.
    COLOUR and TYPE: paper white and black ink only (Skyline is a sunset, Lamplight a night street); Strivium coral only for clashes.
    Letters in IM Fell English (an old woodcut face); Big Shoulders with Figtree, as across Strivium.
    LAYOUT: Lamplight's frame – title, board first, scorecard beside it on wide screens, a tray below on phones. */
@@ -215,19 +216,26 @@ button:active:not(:disabled){transform:scale(.96)}
 .sitefoot a{color:inherit;text-decoration:none}
 .sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* ---------- the block ---------- */
-.block{position:relative;width:min(100%,calc(var(--bh,520px) - 28px),470px);aspect-ratio:1;padding:3.2%;border:2px solid var(--ink);border-radius:8px;
-  background:repeating-linear-gradient(100deg,transparent 0 9px,var(--hatch) 9px 10px),var(--paper);transform-origin:50% 0;transition:transform .5s ease}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;height:100%}
-.bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:5%}
-.c{position:relative;display:grid;place-items:center;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;cursor:pointer;
-  font:400 clamp(22px,6.6vw,40px)/1 'IM Fell English',Georgia,serif;color:var(--ink);text-transform:uppercase;-webkit-user-select:none;user-select:none}
-.c.gv{background:var(--ink);color:var(--paper);cursor:default}
-.c.pe{background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 6px),var(--paper)}
-.c.gv.pe{background:var(--ink)}
-.c.same{box-shadow:inset 0 0 0 2px var(--ink)}
-.c.gv.same{box-shadow:inset 0 0 0 3px var(--paper),0 0 0 2px var(--ink)}
-.c.sel{outline:3px solid var(--ink);outline-offset:2px;z-index:1}
-.c.bad{color:var(--coral)}
+.block{position:relative;width:min(100%,calc(var(--bh,520px) - 34px),470px);aspect-ratio:1;padding:4.2%;border-radius:10px;
+  background:url(grain.jpg) 30% 50%/cover,#ecdcbf;transform-origin:50% 0;
+  /* the block's edge: a few px of darker side and a soft shadow, so it sits on the bench like a real block (Jacob, 19 Dec 2026) */
+  box-shadow:1px 1px 0 #c9b28b,2px 2px 0 #c3ab83,3px 3px 0 #bca37a,4px 4px 0 #b59b72,5px 5px 0 #ad936a,6px 6px 0 #a68b62,8px 14px 22px rgba(60,40,20,.35)}
+/* six 2x3 blocks, with clearly wider gaps between blocks than between squares */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%;height:100%}
+.bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4.5%}
+/* empty squares are cut into the wood; the letters you add are carved in; the given letters stand proud, inked black */
+.c{position:relative;display:grid;place-items:center;border-radius:4px;cursor:pointer;background:rgba(80,55,30,.07);
+  box-shadow:inset 2px 3px 5px rgba(70,45,20,.42),inset -1px -1px 0 rgba(255,255,255,.55);
+  font:400 clamp(22px,6.6vw,40px)/1 'IM Fell English',Georgia,serif;color:#3d2a18;text-shadow:0 1px 0 rgba(255,255,255,.6),0 -1px 0 rgba(0,0,0,.35);
+  text-transform:uppercase;-webkit-user-select:none;user-select:none}
+.c.gv,.c.ink{background:#141414;color:#f1e6cf;text-shadow:none;cursor:default;transform:translate(-2px,-3px);
+  box-shadow:1px 1px 0 #b8a07a,2px 2px 0 #b0976f,3px 3px 0 #a68c64,3px 6px 7px rgba(50,30,10,.35)}
+.c.pe{background:rgba(80,55,30,.17)}
+.c.gv.pe{background:#141414}
+.c.same{box-shadow:inset 2px 3px 5px rgba(70,45,20,.42),inset 0 0 0 2px #141414}
+.c.gv.same{box-shadow:1px 1px 0 #b8a07a,2px 2px 0 #b0976f,3px 3px 0 #a68c64,3px 6px 7px rgba(50,30,10,.35),inset 0 0 0 3px #f1e6cf}
+.c.sel{outline:2.5px solid #141414;outline-offset:2px;z-index:1}
+.c.bad{color:var(--coral);text-shadow:none}
 .c.hr::after{content:"";position:absolute;left:14%;right:14%;bottom:9%;height:3px;border-radius:2px;background:currentColor;opacity:.85}
 .c .nt{position:absolute;inset:6%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);place-items:center;
   font:600 clamp(8px,2.1vw,12px)/1 Figtree,system-ui,sans-serif;color:var(--soft)}
@@ -238,8 +246,8 @@ button:active:not(:disabled){transform:scale(.96)}
 .row{grid-template-columns:repeat(4,minmax(0,1fr))}
 .hidlab{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:12px;color:var(--soft);pointer-events:none}
 /* the finish: the hidden word's row inks in, square by square, so it looks carved like the given letters. The board keeps its look. */
-.c.ink{background:var(--ink);color:var(--paper);transition:background .35s ease,color .35s ease,transform .25s ease}
-.c.ink.in{transform:scale(.94)}
+.c.ink{transition:transform .28s cubic-bezier(.3,1.6,.5,1),box-shadow .28s ease,background .2s ease,color .2s ease}
+.c.ink.in{transform:none;box-shadow:inset 2px 3px 5px rgba(70,45,20,.42)}  /* the word's square starts flat, then rises out of the wood */
 .hidlab.word{font:italic 17px/1.2 'IM Fell English',Georgia,serif;color:var(--ink)}.hidlab.word b{font-style:normal;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:860px){.stage{padding:6px;border-radius:14px}.keys button{min-height:52px;font-size:28px}.hidlab{display:none}}
 @media(prefers-reduced-motion:reduce){.c.ink{transition:none}.c.ink.in{transform:none}}
