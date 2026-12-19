@@ -25,7 +25,7 @@
   box-shadow:0 16px 44px rgba(0,0,0,.32);font:15px/1.5 Figtree,system-ui,sans-serif;transition:top .3s,left .3s,opacity .25s}
 .tour-bub h2{margin:0 0 4px;font:800 24px/1.1 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.01em}
 .tour-bub p{margin:0 0 6px}
-.tour-bub .tour-do{font-weight:700}
+.tour-bub .tour-do{font-weight:700;color:#ff5a36}  /* your-turn instructions in coral (Jacob, 19 Dec 2026) */
 .tour-bub .tour-nudge{color:#d23d1c;font-weight:700;font-size:14px}
 .tour-bub .tour-nudge:empty{display:none}
 .tour-nav{display:flex;align-items:center;gap:6px;margin-top:8px}
