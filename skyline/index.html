@@ -889,7 +889,7 @@ function maybeTut(){if(tutAsked||load('skyline-tutorial-seen')||load('skyline-to
   /* new players are asked whether they'd like the guided tour, in AntiFeed too (Jacob, 19 Dec 2026); anyone who saw the old cards isn't asked */
   if(!window.TOUR){openTut();return}
   track('tour-skyline-offer');
-  TOUR.offer({body:'New to Skyline? Try a one-minute tour on a small sample city. Reopen it anytime from **How to play**.',
+  TOUR.offer({title:'New to Skyline?',body:'Try a one-minute tour on a small sample city. Reopen it anytime from **How to play**.',
     onYes:()=>startTour(true),onNo:()=>{save('skyline-tour-seen',1);save('skyline-tutorial-seen',1);track('tour-skyline-declined')}})}
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);if(!a)return;todayArt=a;prepareCard();
   dailyLink=a;setWinRead()}).catch(()=>{});
