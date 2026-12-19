@@ -324,7 +324,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <script src="../assets/share-card.js"></script>
 <script src="../assets/session.js?v=34"></script>
 <script src="../assets/score.js?v=2"></script>
-<script src="../assets/tour.js?v=1"></script>
+<script src="../assets/tour.js?v=2"></script>
 <script>
 {
 // Lamplight core: one lamp per row, column and block (Star Battle) generator + step-by-step logic solver.
@@ -953,7 +953,7 @@ const tTools=()=>$('toolLamp').parentElement.parentElement.getBoundingClientRect
 function tourSteps(){const act=(tap,click)=>({tap,click});return[
   {title:'Intro',body:'Let’s light a sample street together – about one minute.',hi:tStage,enter:()=>tourTintSet()},
   {title:'One of each',body:'Every row, column and block gets **one lamp**. The shaded row, column and block all share the lamp where they cross. A block glows once its lamp is in.',
-    hi:tStage,enter:()=>tourTintSet([...tRow(3),...tCol(5),...tBlock(3)])},
+    hi:tStage,enter:()=>tourTintSet([...tRow(3),...tCol(5),...tBlock(3)]),phonePlace:'bottom'},
   {title:'Lamps never touch',body:'No two lamps may touch – not even at a corner. A lamp that touches another, or doubles up a row, column or block, turns red.',
     hi:tCells(()=>[29,...ctx.nb[29]]),enter:()=>tourTintSet()},
   {title:'Ruling out',body:'A lamp rules out its whole row, column and block, plus every square touching it. We’ve marked those with an **×** for you.',
