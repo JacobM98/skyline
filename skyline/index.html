@@ -798,7 +798,7 @@ function tourSteps(){
     {title:'Sightlines',body:'Edge numbers count how many towers you see from there. Taller towers hide shorter ones behind them.',
       hi:()=>[clueRect(11),...tourRow(1).map(plotRect)],enter:()=>tourEnter('top')},
     {title:'Reading a 3',body:'Look along this row from the **3**: **3, 2, 4, 5, 1**. You see the **3**, **4** and **5** (3 towers total). The **2** hides behind the **3**, and the **1** behind the **5**.',
-      hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('kerb'),wait:reduced?0:1100},
+      hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('kerb'),wait:reduced?0:1100,phonePlace:'bottom'},
     {title:'The 1 clue',body:'A **1** only sees one tower, so **5** must sit right next to it.',act:act('Tap **5**.','Press **5**.'),
       targets:[0],nudge:'Not quite – only **5** can’t be hidden.',hi:()=>[clueRect(0),plotRect(0)],keys:pad,enter:()=>tourEnter('top',[0]),wait:reduced?0:900},
     {title:'The 5 clue',body:'A **5** sees every tower, so this column climbs **1, 2, 3, 4, 5** away from it. Fill both gaps.',act:act('',''),

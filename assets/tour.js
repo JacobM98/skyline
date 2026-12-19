@@ -64,7 +64,8 @@
     if(!spot){b.style.left=(W-bw)/2+'px';b.style.top=Math.max(m,H*.25)+'px';return}
     const cx=Math.min(W-bw-m,Math.max(m,(spot.l+spot.r)/2-bw/2)),cy=Math.min(H-bh-m,Math.max(m,(spot.t+spot.b)/2-bh/2));
     const c={below:[cx,spot.b+g],above:[cx,spot.t-g-bh],right:[spot.r+g,cy],left:[spot.l-g-bw,cy],top:[cx,m],bottom:[cx,H-bh-m]};
-    const order=W>860?['right','left','below','above','top','bottom']:['below','above','right','left','top','bottom'];
+    let order=W>860?['right','left','below','above','top','bottom']:['below','above','right','left','top','bottom'];
+    const pp=st.steps[st.i].phonePlace;if(W<=860&&pp)order=[pp].concat(order.filter(k=>k!==pp));  /* e.g. keep the street view clear on phones */
     const hit=(x,y,r)=>r&&x<r.r&&x+bw>r.l&&y<r.b&&y+bh>r.t;
     /* never over the coral box or the keys; failing that, never over the keys (they're needed on your-turn steps) */
     for(const strict of[true,false])for(const k of order){const[x,y]=c[k];if(x>=m&&y>=m&&x+bw<=W-m&&y+bh<=H-m&&!hit(x,y,keys)&&!(strict&&hit(x,y,spot))){b.style.left=x+'px';b.style.top=y+'px';return}}
