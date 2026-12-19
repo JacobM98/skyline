@@ -1037,6 +1037,193 @@
     el._raf = requestAnimationFrame(tick);
   }
 
+  /* Science: the two inner gimbal rings of the armillary turn in 3D around the arrow, at different speeds,
+     while the meridian ring, the horizon ring, the arrow, the stand and the plain brass orb stay put.
+     Jacob's armillary script (19 Dec 2026, second version, from Gemini), fitted in here: it cuts the fixed parts
+     out of the still, rebuilds the horizon ring where the old inner rings crossed it, and draws the moving rings
+     as shaded brass in a canvas. The orb is the unlit one, with no glow (Jacob). All the numbers are positions in
+     the 512px still. */
+  const ARM = { CX: 255.8, CY: 204.2, MX: 254.96, MY: 206.35, AXIS: (-53.32 * Math.PI) / 180, OX: 255.16, OY: 203.79, OR: 38.75,
+    ICX: 255.26, ICY: 204.79, IRX: 113.29, IRY: 115.46, FOCAL: 680, SEG: 108 };
+  function armillary(el, s) {
+    const token = el._token = {};
+    // the still is the unlit armillary; the fixed rings and arrow are cut from the lit copy, as Jacob's script expects
+    Promise.all([loadImg(BASE + 'science-lit.webp'), loadImg(BASE + 'science-unlit.webp').catch(() => null)]).then(([lit, unlit]) => {
+      if (el._token !== token || !el.isConnected) return;
+      armRun(el, s, armLayers(lit, unlit));
+    }).catch(() => {});
+  }
+  const aNorm = v => { const l = Math.hypot(v.x, v.y, v.z) || 1; return { x: v.x / l, y: v.y / l, z: v.z / l }; };
+  const aDot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
+  const aCross = (a, b) => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
+  const aRotX = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return { x: v.x, y: v.y * c - v.z * s, z: v.y * s + v.z * c }; };
+  const aRotZ = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return { x: v.x * c - v.y * s, y: v.x * s + v.y * c, z: v.z }; };
+  const aProj = v => { const k = ARM.FOCAL / (ARM.FOCAL - v.z); return { x: ARM.MX + v.x * k, y: ARM.MY + v.y * k, s: k }; };
+  const A_KEY = aNorm({ x: -0.46, y: -0.72, z: 0.52 }), A_FILL = aNorm({ x: 0.58, y: 0.32, z: 0.74 }), A_HALF = aNorm({ x: A_KEY.x, y: A_KEY.y, z: A_KEY.z + 1 });
+  function armBrass(n, z, kind) {
+    n = aNorm(n);
+    const ndl = Math.max(0, aDot(n, A_KEY)), fill = Math.max(0, aDot(n, A_FILL)), spec = Math.pow(Math.max(0, aDot(n, A_HALF)), 22) * 0.8;
+    let r = 86 + ndl * 72 + fill * 28, g = 58 + ndl * 54 + fill * 21, b = 30 + ndl * 30 + fill * 13;
+    if (kind === 1) { r *= 0.85; g *= 0.83; b *= 0.80; } else if (kind === 2) { r *= 0.88; g *= 0.86; b *= 0.81; }
+    r += spec * 86; g += spec * 74; b += spec * 52;
+    const fade = z < 0 ? Math.max(0.76, 1 + z / 380) : 1;
+    return 'rgb(' + cb(r * fade) + ',' + cb(g * fade) + ',' + cb(b * fade) + ')';
+  }
+  function armLayers(litImg, unlitImg) {
+    const S = 512, { CX, CY, MX, MY, AXIS, OX, OY, OR, ICX, ICY, IRX, IRY } = ARM;
+    const ux = Math.cos(AXIS), uy = Math.sin(AXIS), nx = -uy, ny = ux;
+    const pixels = im => { const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'); x.drawImage(im, 0, 0, S, S); return x.getImageData(0, 0, S, S).data; };
+    const sp = pixels(litImg), up = unlitImg ? pixels(unlitImg) : sp;
+    const ellR = (x, y) => Math.hypot((x - ICX) / IRX, (y - ICY) / IRY);   // 1 on the inside edge of the meridian ring
+    const frontY = x => { const q = (x - 255.5) / 156; return 204.5 + 34 * Math.sqrt(Math.max(0, 1 - q * q)); };              // front of the horizon ring
+    const backY = x => { const q = (x - 255.5) / 156; return 203.4 - 20.5 * Math.sqrt(Math.max(0, 1 - q * q)); };             // back of the horizon ring
+    function bilin(fx, fy) {
+      const x0 = Math.max(0, Math.min(S - 2, Math.floor(fx))), y0 = Math.max(0, Math.min(S - 2, Math.floor(fy))), tx = fx - x0, ty = fy - y0;
+      const i00 = (y0 * S + x0) * 4, i10 = i00 + 4, i01 = i00 + S * 4, i11 = i01 + 4;
+      const w00 = (1 - tx) * (1 - ty), w10 = tx * (1 - ty), w01 = (1 - tx) * ty, w11 = tx * ty, o = [];
+      for (let c = 0; c < 4; c++) o.push(sp[i00 + c] * w00 + sp[i10 + c] * w10 + sp[i01 + c] * w01 + sp[i11 + c] * w11);
+      return o;
+    }
+    function over(d, i, r, g, b, a) {
+      const aS = a / 255; if (aS <= 0.001) return;
+      const aD = d[i + 3] / 255, out = aS + aD * (1 - aS); if (out <= 0.001) return;
+      d[i] = Math.round((r * aS + d[i] * aD * (1 - aS)) / out); d[i + 1] = Math.round((g * aS + d[i + 1] * aD * (1 - aS)) / out);
+      d[i + 2] = Math.round((b * aS + d[i + 2] * aD * (1 - aS)) / out); d[i + 3] = Math.round(out * 255);
+    }
+    // a clean cross-section of the arrow shaft, and of the back of the horizon ring at each side, to rebuild them from
+    const HALF = 4.2, shaftCols = [];
+    for (let d = -HALF; d <= HALF; d += 0.25) shaftCols.push(bilin(MX + 82 * ux + d * nx, MY + 82 * uy + d * ny));
+    const backCol = (x0, x1) => { const col = []; for (let dy = -10; dy <= 10; dy += 0.5) { const t = [0, 0, 0, 0]; for (let x = x0; x <= x1; x++) bilin(x, backY(x) + dy).forEach((v, c) => t[c] += v); col.push(t.map(v => v / (x1 - x0 + 1))); } return col; };
+    const leftCol = backCol(158, 165), rightCol = backCol(345, 352);
+    const frontCol = (x0, x1) => { const col = []; for (let dy = -12; dy <= -2; dy += 0.5) { const t = [0, 0, 0, 0]; for (let x = x0; x <= x1; x++) bilin(x, frontY(x) + dy).forEach((v, c) => t[c] += v); col.push(t.map(v => v / (x1 - x0 + 1))); } return col; };
+    const leftFront = frontCol(160, 170), rightFront = frontCol(344, 354);
+    const mk = () => { const c = document.createElement('canvas'); c.width = c.height = S; const ctx = c.getContext('2d'); return { c, ctx, d: ctx.createImageData(S, S) }; };
+    const frame = mk(), shaft = mk(), front = mk(), orb = mk();
+    const fp = frame.d.data, shp = shaft.d.data, hp = front.d.data, op = orb.d.data;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const i = (y * S + x) * 4, r0 = sp[i], g0 = sp[i + 1], b0 = sp[i + 2], a = sp[i + 3];
+      const dx = x - CX, dy = y - CY, fD = y - frontY(x), bD = y - backY(x), oD = Math.hypot(x - OX, y - OY);
+      // the front of the horizon ring, drawn over everything; its top edge is healed from clean samples at the sides,
+      // where the old inner rings used to sit on it
+      const top = -10 - 1.4 * sstep(82, 108, Math.abs(dx));
+      if (Math.abs(dx) <= 118 && fD >= top - 0.8 && fD <= 10.2 && a > 4) {
+        const m = sstep(top - 0.5, top + 0.7, fD) * (1 - sstep(8.9, 9.9, fD)) * (1 - sstep(109, 117, Math.abs(dx)));
+        if (m > 0.01) {
+          let hr = r0, hg = g0, hb = b0;
+          const heal = 1 - sstep(-3.6, -2.3, fD);
+          if (heal > 0.01) {
+            const mix = sstep(-95, 95, dx), si = Math.max(0, Math.min(leftFront.length - 1, Math.round((fD + 12) * 2))), L = leftFront[si], Rc = rightFront[si];
+            hr += (L[0] * (1 - mix) + Rc[0] * mix - hr) * heal; hg += (L[1] * (1 - mix) + Rc[1] * mix - hg) * heal; hb += (L[2] * (1 - mix) + Rc[2] * mix - hb) * heal;
+          }
+          hp[i] = cb(hr); hp[i + 1] = cb(hg); hp[i + 2] = cb(hb); hp[i + 3] = Math.round(a * m);
+        }
+      }
+      // the orb, unlit brass
+      if (oD <= OR + 0.8 && fD < -9 && up[i + 3] > 4) {
+        const k = (1 - sstep(OR - 0.7, OR + 0.4, oD)) * (1 - sstep(-10.8, -9.2, fD));
+        if (k > 0.01) { op[i] = up[i]; op[i + 1] = up[i + 1]; op[i + 2] = up[i + 2]; op[i + 3] = Math.round(up[i + 3] * k); }
+      }
+      // the back of the horizon ring, rebuilt where the old inner rings crossed it
+      if (Math.abs(dx) <= 116 && Math.abs(bD) <= 10) {
+        const vAA = sstep(-9.2, -7.6, bD) * (1 - sstep(7.4, 9.1, bD)), cut = sstep(OR - 1.2, OR + 0.8, oD);
+        if (vAA > 0.01 && cut > 0.01) {
+          const mix = sstep(-95, 95, dx), si = Math.max(0, Math.min(leftCol.length - 1, Math.round((bD + 10) * 2))), L = leftCol[si], Rc = rightCol[si];
+          const fa = Math.round((L[3] * (1 - mix) + Rc[3] * mix) * vAA * cut);
+          if (fa > 2) over(fp, i, L[0] * (1 - mix) + Rc[0] * mix, L[1] * (1 - mix) + Rc[1] * mix, L[2] * (1 - mix) + Rc[2] * mix, fa);
+        }
+      }
+      // everything outside the meridian ring (with the ring itself, the horizon ring's flanges and the cap the
+      // stand meets) stays as it is
+      const inFl = Math.abs(dx) >= 111 && y >= 180 && y <= 242;
+      const fAA = inFl ? sstep(111, 114.5, Math.abs(dx)) * sstep(180, 184, y) * (1 - sstep(238, 242, y)) : 0;
+      const capAA = y >= 316 && y <= 323 ? sstep(316.3, 317.3, y) * (1 - sstep(11.5, 13.5, Math.abs(x - ICX))) : 0;
+      const mAA = Math.max(sstep(0.999, 1.009, ellR(x, y)), fAA, capAA);
+      if (mAA > 0.01 && a > 4) over(fp, i, r0, g0, b0, a * mAA);
+      // the arrow shaft through the middle, rebuilt clean from one cross-section
+      const ax = x - MX, ay = y - MY, along = ax * ux + ay * uy, perp = ax * nx + ay * ny;
+      if (Math.abs(perp) <= HALF + 0.8 && Math.abs(along) <= 116) {
+        const m = (1 - sstep(HALF - 0.9, HALF + 0.45, Math.abs(perp))) * sstep(OR - 1.0, OR + 0.6, oD) * (1 - sstep(111, 116, Math.abs(along)));
+        if (m > 0.01) {
+          const pos = ((perp + HALF) / (HALF * 2)) * (shaftCols.length - 1), s0 = Math.max(0, Math.min(shaftCols.length - 1, Math.floor(pos))), s1 = Math.min(shaftCols.length - 1, s0 + 1), f = pos - s0;
+          const c0 = shaftCols[s0], c1 = shaftCols[s1], sa = (c0[3] * (1 - f) + c1[3] * f) * m;
+          if (sa > 3) { for (let c = 0; c < 3; c++) shp[i + c] = cb(c0[c] * (1 - f) + c1[c] * f); shp[i + 3] = Math.round(sa); }
+        }
+      }
+    }
+    [frame, shaft, front, orb].forEach(L => L.ctx.putImageData(L.d, 0, 0));
+    return { frame: frame.c, shaft: shaft.c, front: front.c, orb: orb.c };
+  }
+  function armRing(rIn, rOut, h, xf, bQ, fQ, bR, fR) {
+    const view = { x: 0, y: 0, z: 1 }, SEG = ARM.SEG;
+    const push = (v0, v1, v2, v3, n, kind) => {
+      if (aDot(n, view) <= -0.08) return;
+      const p0 = aProj(v0), p1 = aProj(v1), p2 = aProj(v2), p3 = aProj(v3), z = (v0.z + v1.z + v2.z + v3.z) / 4;
+      (z < -0.5 ? bQ : fQ).push({ pts: [p0.x, p0.y, p1.x, p1.y, p2.x, p2.y, p3.x, p3.y], z, fill: armBrass(n, z, kind) });
+    };
+    for (let i = 0; i < SEG; i++) {
+      const a0 = (i / SEG) * Math.PI * 2, a1 = ((i + 1) / SEG) * Math.PI * 2, am = (a0 + a1) / 2;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      const fi0 = xf({ x: rIn * c0, y: rIn * s0, z: h }), fo0 = xf({ x: rOut * c0, y: rOut * s0, z: h }), fo1 = xf({ x: rOut * c1, y: rOut * s1, z: h }), fi1 = xf({ x: rIn * c1, y: rIn * s1, z: h });
+      const bi0 = xf({ x: rIn * c0, y: rIn * s0, z: -h }), bo0 = xf({ x: rOut * c0, y: rOut * s0, z: -h }), bo1 = xf({ x: rOut * c1, y: rOut * s1, z: -h }), bi1 = xf({ x: rIn * c1, y: rIn * s1, z: -h });
+      const mid = xf({ x: (rIn + rOut) / 2 * Math.cos(am), y: (rIn + rOut) / 2 * Math.sin(am), z: 0 });
+      const sub = (p, q) => ({ x: p.x - q.x, y: p.y - q.y, z: p.z - q.z }), neg = v => ({ x: -v.x, y: -v.y, z: -v.z });
+      const rimN = aNorm(aCross(sub(fo1, fo0), sub(fo0, bo0))), faceN = aNorm(aCross(sub(fo0, fi0), sub(fi1, fi0)));
+      if (aDot(faceN, view) >= 0) push(fi0, fo0, fo1, fi1, faceN, 0); else push(bi1, bo1, bo0, bi0, neg(faceN), 0);
+      const outN = aDot(rimN, sub(fo0, mid)) >= 0 ? rimN : neg(rimN);
+      push(fo0, bo0, bo1, fo1, outN, 1);
+      push(bi0, fi0, fi1, bi1, neg(outN), 2);
+    }
+    const rM = (rIn + rOut) / 2;
+    [0.25, 0.75, 1.25, 1.75].forEach(t => {   // four rivets on each ring
+      const ang = Math.PI * t, c = Math.cos(ang) * rM, sn = Math.sin(ang) * rM;
+      const base = xf({ x: c, y: sn, z: 0 }), fP = xf({ x: c, y: sn, z: h + 0.65 }), kP = xf({ x: c, y: sn, z: -(h + 0.65) });
+      const fn = aNorm({ x: fP.x - base.x, y: fP.y - base.y, z: fP.z - base.z }), P = fn.z >= 0 ? fP : kP, N = fn.z >= 0 ? fn : { x: -fn.x, y: -fn.y, z: -fn.z };
+      if (N.z > 0.14) { const pr = aProj(P); (P.z < -0.5 ? bR : fR).push({ x: pr.x, y: pr.y, z: P.z, s: pr.s, sh: Math.max(0.22, aDot(N, A_KEY)) }); }
+    });
+  }
+  function armDraw(ctx, quads, rivs) {
+    quads.sort((a, b) => a.z - b.z);
+    ctx.lineJoin = 'round'; ctx.lineWidth = 0.55;
+    for (const q of quads) {
+      const p = q.pts; ctx.fillStyle = ctx.strokeStyle = q.fill;
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[2], p[3]); ctx.lineTo(p[4], p[5]); ctx.lineTo(p[6], p[7]); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    rivs.sort((a, b) => a.z - b.z);
+    for (const rv of rivs) {
+      const rad = 2.6 * rv.s, hi = cb(205 + rv.sh * 48), g = ctx.createRadialGradient(rv.x - rad * 0.35, rv.y - rad * 0.35, 0.2, rv.x, rv.y, rad);
+      g.addColorStop(0, 'rgb(' + hi + ',' + cb(hi * 0.85) + ',' + cb(hi * 0.58) + ')'); g.addColorStop(0.7, 'rgb(138,97,54)'); g.addColorStop(1, 'rgb(74,46,20)');
+      ctx.beginPath(); ctx.arc(rv.x, rv.y, rad, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(58,34,14,0.55)'; ctx.lineWidth = 0.6; ctx.stroke();
+    }
+  }
+  function armRun(el, s, L) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = el.getBoundingClientRect().width || 180;
+    const S = Math.min(512, Math.max(256, Math.round(w * dpr))), scale = S / 512;
+    const cv = document.createElement('canvas'); cv.width = cv.height = S; cv.className = 'lay';
+    el.appendChild(cv); s.style.opacity = '0';
+    const ctx = cv.getContext('2d'), CYCLE = 14;   // the rings come round every 14s
+    let last = 0, t = 0;
+    function draw() {
+      const p = ((t % CYCLE) / CYCLE) * Math.PI * 2;
+      const spin1 = 0.78 + p + 0.14 * Math.sin(p), spin2 = -0.52 - p * 2 + 0.22 * Math.cos(p * 2 + 0.9);
+      const bQ = [], fQ = [], bR = [], fR = [];
+      armRing(81.5, 95.0, 4.2, v => aRotZ(aRotX(v, spin1), ARM.AXIS), bQ, fQ, bR, fR);
+      armRing(66.5, 78.8, 3.8, v => aRotZ(aRotX(v, spin2), ARM.AXIS), bQ, fQ, bR, fR);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.clearRect(0, 0, 512, 512);
+      ctx.drawImage(L.frame, 0, 0); armDraw(ctx, bQ, bR); ctx.drawImage(L.shaft, 0, 0);
+      ctx.drawImage(L.orb, 0, 0);
+      armDraw(ctx, fQ, fR); ctx.drawImage(L.front, 0, 0);
+    }
+    function tick(now) {
+      el._raf = requestAnimationFrame(tick);
+      if (!live(el) || now - last < 33) return;
+      t += Math.min(0.06, last ? (now - last) / 1000 : 0.033); last = now;
+      draw();
+    }
+    draw();
+    el._raf = requestAnimationFrame(tick);
+  }
+
   const KINDS = {
     /* the lantern flickers now and then: the lit lantern sits over an unlit copy and dips */
     lamplight(el, s) {
@@ -1102,11 +1289,8 @@
     places(el, s) { blizzard(el, s); },
     /* a soft band of light passes slowly over the bust */
     people(el, s) { relight(el, s); },
-    /* the light at the centre slowly brightens and dims */
-    science(el, s) {
-      s.src = BASE + 'science-unlit.webp';
-      el.appendChild(img(BASE + 'science-glow.webp', 'lay glow'));
-    },
+    /* the two inner rings turn around the arrow; the orb stays plain brass */
+    science(el, s) { armillary(el, s); },
     /* the top page and the ribbon lift and settle, as if in a faint breeze */
     culture(el, s) {
       const g = GEO.culture; if (!g || !g.page) return;
