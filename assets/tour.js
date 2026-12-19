@@ -46,6 +46,8 @@
 @keyframes tourIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.tour-bub.shake{animation:none}.tour-bub{transition:none}}`;
   let st=null;
+  /* buttons are focused for keyboard users only: focusing one after a tap or on first load drew a focus ring round it (Jacob, 19 Dec 2026) */
+  let kbd=false;addEventListener('keydown',e=>{if(e.key!=='Shift')kbd=true},true);addEventListener('pointerdown',()=>{kbd=false},true);
   const el=(c,tag='div')=>{const e=document.createElement(tag);e.className=c;return e};
   /* step text may mark **bold** words; everything else stays plain text */
   const rich=(e,t)=>{e.textContent='';String(t||'').split('**').forEach((x,k)=>{if(!x)return;const n=k%2?document.createElement('b'):document.createTextNode(x);if(k%2)n.textContent=x;e.appendChild(n)});return e};
@@ -64,7 +66,8 @@
     if(!spot){b.style.left=(W-bw)/2+'px';b.style.top=Math.max(m,H*.25)+'px';return}
     const cx=Math.min(W-bw-m,Math.max(m,(spot.l+spot.r)/2-bw/2)),cy=Math.min(H-bh-m,Math.max(m,(spot.t+spot.b)/2-bh/2));
     const c={below:[cx,spot.b+g],above:[cx,spot.t-g-bh],right:[spot.r+g,cy],left:[spot.l-g-bw,cy],top:[cx,m],bottom:[cx,H-bh-m]};
-    const order=W>860?['right','left','below','above','top','bottom']:['below','above','right','left','top','bottom'];
+    let order=W>860?['right','left','below','above','top','bottom']:['below','above','right','left','top','bottom'];
+    const pp=st.steps[st.i].phonePlace;if(W<=860&&pp)order=[pp].concat(order.filter(k=>k!==pp));  /* e.g. keep the street view clear on phones */
     const hit=(x,y,r)=>r&&x<r.r&&x+bw>r.l&&y<r.b&&y+bh>r.t;
     /* never over the coral box or the keys; failing that, never over the keys (they're needed on your-turn steps) */
     for(const strict of[true,false])for(const k of order){const[x,y]=c[k];if(x>=m&&y>=m&&x+bw<=W-m&&y+bh<=H-m&&!hit(x,y,keys)&&!(strict&&hit(x,y,spot))){b.style.left=x+'px';b.style.top=y+'px';return}}
@@ -100,7 +103,7 @@
     /* the extra link (e.g. All controls) sits on every step and opens above the tour without ending it */
     if(st.extra){const x=el('tour-extra','button');x.type='button';x.textContent=st.extra.label;x.onclick=()=>st.extra.run();b.appendChild(x)}
     const st0=st;
-    if(!s.act&&st.goBtn)setTimeout(()=>{if(st===st0&&st.goBtn&&st.goBtn.isConnected)st.goBtn.focus({preventScroll:true})},(s.wait||0)+30);
+    if(!s.act&&st.goBtn&&kbd)setTimeout(()=>{if(st===st0&&st.goBtn&&st.goBtn.isConnected)st.goBtn.focus({preventScroll:true})},(s.wait||0)+30);
   }
   function go(d){if(!st)return;const n=st.i+d;if(n<0||n>=st.steps.length)return;st.i=n;st.goBtn=null;render()}
   function end(how){if(!st)return;const s=st;cancelAnimationFrame(s.raf);[s.dim,s.block,s.spot,s.keys,s.bub].forEach(e=>e.remove());st=null;s.onEnd&&s.onEnd(how,s.i)}
@@ -122,10 +125,10 @@
     const h2=b.querySelector('h2');if(o.title)h2.textContent=o.title;else h2.remove();rich(b.querySelector('p'),o.body);const sm=b.querySelector('small');if(o.note)sm.textContent=o.note;else sm.remove();b.setAttribute('aria-label',o.body.replace(/\*\*/g,''));
     const[no,yes]=b.querySelectorAll('button');no.textContent=o.no||'No thanks';yes.textContent=o.yes||'Show me how';
     const close=f=>{if(!offerEl)return;offerEl.remove();offerEl=null;removeEventListener('keydown',key,true);f&&f()};
-    const key=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close(o.onNo)}else if(e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' '){e.stopPropagation()}};
+    const key=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close(o.onNo)}else if(e.key==='Enter'&&!b.contains(document.activeElement)){e.stopPropagation();e.preventDefault();close(o.onYes)}else if(e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' '){e.stopPropagation()}};
     no.onclick=()=>close(o.onNo);yes.onclick=()=>close(o.onYes);
-    w.appendChild(b);document.body.appendChild(w);offerEl=w;addEventListener('keydown',key,true);yes.focus({preventScroll:true})}
-  window.TOUR={start,end,nudge,offer,get offering(){return !!offerEl},
+    w.appendChild(b);document.body.appendChild(w);offerEl=w;addEventListener('keydown',key,true);if(kbd)yes.focus({preventScroll:true})}
+  window.TOUR={start,end,nudge,offer,get offering(){return !!offerEl},get kbd(){return kbd},
     advance(){if(st){st.goBtn=null;if(st.i<st.steps.length-1){st.i++;render()}}},
     next(){if(st&&!st.steps[st.i].act){if(st.i===st.steps.length-1)end('done');else go(1)}},
     back(){if(st&&!st.steps[st.i].act&&!(st.i>0&&st.steps[st.i-1].act))go(-1)},
