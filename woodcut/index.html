@@ -357,7 +357,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=33"></script>
+<script src="../assets/session.js?v=34"></script>
 <script src="../assets/score.js?v=2"></script>
 <script>
 {
@@ -418,9 +418,9 @@ if(typeof module!=='undefined')module.exports={N,generate,count,singles,PEERS,bo
 const WORDS=['united','source','friend','piston','replay','rustle','design','stifle','region','direct','fresco','despot','arches','wonder','stream','lament','marine','afield','silver','spread','dynamo','garden','seldom','forest','escort','worsen','lights','ideals','beings','denial','nebula','sacred','wander','detail','kindle','steady','reigns','caring','barley','fringe','strove','brakes','hearts','thread','flower','struck','towels','castor','phased','darken','sprite','duties','trails','burden','aspire','paltry','divers','stoker','optics','strain','margin','hostel','pastel','routes','presto','strode','layers','cinema','panels','retina','starch','solver','portal','scream','pilots','hornet','salted','sprint','bustle','outlay','skater','maiden','ascent','saline','wolves','timber','covert','slower','unreal','damsel','ramble','brainy','rustic','amidst','debris','ransom','farmed','bedlam','plains','crates','misled','repaid','debuts','insect','squeal','shrine','sleuth','timers','depart','briefs','oyster','rumble','hoarse','nectar','blower','ordeal','chaste','stride','lemons','hurdle','detour','scrape','mashed','earthy','umpire','binder','carton','bistro','dangle','rewind','pedals','joiner','cavern','garnet','livery','glider','impart','damper','docile','signet','pathos','lather'];
 const XMAS=['tinsel','manger','angels','stable','trifle','parcel','sprout','antler'];
 const ORDER=shuffle(WORDS.slice(),mulberry(hashStr('woodcut-words-1')));
-/* Woodcut joins the rotation on WOOD_FROM (Strivium No. 23, Mon 21 Dec 2026) – keep in step with the home page,
-   assets/session.js, send_daily_email.py and build_articles.py. From then on: Woodcut, Skyline, Lamplight, Woodcut… */
-const WOOD_FROM=23;
+/* Woodcut joins the rotation on WOOD_FROM (Strivium No. 22, Sun 20 Dec 2026) – keep in step with the home page,
+   assets/session.js, send_daily_email.py and build_articles.py. From then on: Woodcut, Lamplight, Skyline, Woodcut… (Jacob, 19 Dec) */
+const WOOD_FROM=22;
 function wordFor(no,d){const wood=no>=WOOD_FROM&&(no-WOOD_FROM)%3===0,k=wood?(no-WOOD_FROM)/3:1000+no;
   const m=d.getMonth(),dd=d.getDate();if(m===11&&dd>=18||m===0&&dd<=1)return XMAS[(k%XMAS.length+XMAS.length)%XMAS.length];
   return ORDER[(k%ORDER.length+ORDER.length)%ORDER.length]}
