@@ -313,6 +313,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <script src="../assets/share-card.js"></script>
 <script src="../assets/session.js?v=32"></script>
 <script src="../assets/score.js?v=1"></script>
+<script src="../assets/tour.js?v=1"></script>
 <script>
 {
 const N=5;
@@ -451,11 +452,11 @@ function buildClues(){for(const sp of clueSprites)scene.remove(sp);clueSprites=[
 
 /* camera */
 let theta=0,phi=0.02,radius=14,fov=14,camAnim=null;
-const target=new THREE.Vector3(0,0.7,0);
-function placeCam(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target)}
+const target=new THREE.Vector3(0,0.7,0),camLook=new THREE.Vector3(0,0.7,0);
+function placeCam(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target);camLook.copy(target)}
 function frameCam(){camera.fov=fov;const tn=Math.tan(THREE.MathUtils.degToRad(fov/2));radius=Math.max(4.9/tn,5.4/(tn*Math.max(camera.aspect,0.5)));camera.updateProjectionMatrix();placeCam()}
 let wakeAt=performance.now(),lastDraw=0,shownMoves=-1;const wake=()=>{wakeAt=performance.now()};
-function resize(){wakeAt=performance.now();const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;frameCam()}
+function resize(){wakeAt=performance.now();const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;if(kerbOn)kerbPose();else frameCam()}
 const ro=new ResizeObserver(resize);ro.observe(stage);
 function setView(top){$('cityView').setAttribute('aria-pressed',!top);$('topView').setAttribute('aria-pressed',top);
   const to={theta:top?0:0.55,phi:top?0.02:0.98,fov:top?14:34};let dt=theta-to.theta;dt=Math.atan2(Math.sin(dt),Math.cos(dt));
@@ -470,7 +471,7 @@ const movesLine=(m,min)=>m==null?'':m+' move'+(m===1?'':'s')+(m<=min?' – the f
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
 /* active play time for AntiFeed's estimates (assets/session.js playClock): idle gaps and hidden time don't count */
 const PC=window.SESSION&&SESSION.playClock?SESSION.playClock(()=>!!runStart):{set(){},tick(){},ms:0};
-if(window.SESSION)SESSION.gameState=()=>P?{daily:mode==='daily',moves,secs:total()/1000,act:PC.ms/1000,hints,level:level,solved}:null;  /* read by assets/session.js when a puzzle is left */
+if(window.SESSION)SESSION.gameState=()=>P&&mode!=='tour'?{daily:mode==='daily',moves,secs:total()/1000,act:PC.ms/1000,hints,level:level,solved}:null;  /* read by assets/session.js when a puzzle is left */
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function solvedDays(){return load('skyline-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
@@ -548,10 +549,11 @@ function sync(fresh){
   const cl=clashes();
   for(let i=0;i<N*N;i++){setTower(i,grid[i],isGiven(i)?2:cl[i]?1:0);if(fresh&&towers[i])towers[i].scale.y=1,towers[i].userData.born=0;drawPlot(i)}
   for(const sp of clueSprites){const s=sp.userData.s;sp.material.map=badge(P.clues[s],clueState(s))}
-  const h=grid[sel]?grid[sel]*STOREY:0;frame.position.set(sel%N-2,0.08+h,Math.floor(sel/N)-2);frame.visible=!solved;
+  const h=grid[sel]?grid[sel]*STOREY:0;frame.position.set(sel%N-2,0.08+h,Math.floor(sel/N)-2);frame.visible=!solved&&sel>=0;
   $('sHints').textContent=hints;$('sStreak').textContent=streak();
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]);$('hintBtn').disabled=solved;
   $('lvlBtnL').textContent=LV[level];
+  if(mode==='tour')return cl;  /* the guided tour's sample city is never saved */
   if(mode==='daily'){save('skyline-day-'+key,{grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level});}
   else save(NEW_KEY,{sess:stepTag(),seed:seedNow,grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level,at:Date.now()});
   return cl;
@@ -561,6 +563,7 @@ function startClock(){if(!runStart&&!solved){runStart=performance.now();PC.tick(
 /* notes: bit v = "could be v"; bit v+X = "can't be v" (crossed out, from holding a height in Notes) */
 const X=8;
 function place(v,asNote,cross){
+  if(mode==='tour'){tourPlace(v);return}
   if(solved)return;const i=sel;
   if(isGiven(i)){status('That tower came with the plot – it can’t be changed.');return}
   if((notesMode||asNote)&&v){if(grid[i]){status('Clear the tower first to add notes here.');return}snapshot();
@@ -701,6 +704,7 @@ window.addEventListener('keydown',e=>{
   if(privOpen){if(e.key==='Escape')closePriv();return}
   if(statsOpen){if(e.key==='Escape')closeStats();return}
   if(lvlOpen){if(e.key==='Escape'||e.key==='Enter')closeLevel();return}
+  if(window.TOUR&&TOUR.active){if(e.key==='Escape')TOUR.end('skip');else if(TOUR.step.act){if(/^[1-5]$/.test(e.key))place(+e.key)}else if(e.key==='ArrowRight')TOUR.next();else if(e.key==='ArrowLeft')TOUR.back();return}
   if(tutOpen){if(e.key==='Escape')closeTut();else if(e.key==='ArrowRight')tutGo(1);else if(e.key==='ArrowLeft')tutGo(-1);return}
   if($('game').hidden)return;
   if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
@@ -716,13 +720,13 @@ window.addEventListener('keydown',e=>{
 /* drag to orbit, tap to select */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let drag=null;
 renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag||mode==='tour')return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;
   camAnim=null;if(fov<34){fov=Math.min(34,fov+2);frameCam()}theta-=dx*0.008;phi=Math.min(1.35,Math.max(0.04,phi-dy*0.008));drag.x=e.clientX;drag.y=e.clientY;placeCam();
   const top=phi<0.2;$('cityView').setAttribute('aria-pressed',!top);$('topView').setAttribute('aria-pressed',top)});
 renderer.domElement.addEventListener('pointerup',e=>{
   if(drag&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6){const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
     const objs=plots.concat(towers.filter(Boolean).map(g=>g.children[0]));const hit=ray.intersectObjects(objs,false)[0];
-    if(hit&&hit.object.userData.i!=null){sel=hit.object.userData.i;sync()}}
+    if(hit&&hit.object.userData.i!=null){const i=hit.object.userData.i;if(mode==='tour')tourTap(i);else{sel=i;sync()}}}
   drag=null});
 renderer.domElement.addEventListener('pointercancel',()=>{drag=null});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&runStart){elapsed=total();runStart=0;sync()}});
@@ -767,6 +771,87 @@ function tutGo(d){const n=tutStep+d;if(n<0)return;if(n>=TUT.length){closeTut();r
 $('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip').onclick=closeTut;$('helpBtn').onclick=openTut;
 $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 
+/* ---------- guided tour (Jacob, 19 Dec 2026) ----------
+   A one-minute walk through a small sample city (assets/tour.js draws the coral box and the notes). The real puzzle is put
+   aside while it runs and comes back exactly as it was: the tour's moves never count, and nothing of it is saved.
+   It opens by itself on a first visit (not for anyone who saw the old How to play cards), and How to play replays it. */
+const TOUR_SOL=[5,1,2,3,4, 3,4,5,1,2, 1,2,3,4,5, 2,3,4,5,1, 4,5,1,2,3],TOUR_GAPS=[0,11,13,22];
+let touring=null,tourCam=null,kerbOn=false,tourView='top',tourDone=false;
+const pv=new THREE.Vector3();
+function screenRect(pts){const r=renderer.domElement.getBoundingClientRect();let l=1e9,t=1e9,R=-1e9,B=-1e9;
+  for(const[x,y,z]of pts){pv.set(x,y,z).project(camera);const sx=r.left+(pv.x+1)/2*r.width,sy=r.top+(1-pv.y)/2*r.height;l=Math.min(l,sx);R=Math.max(R,sx);t=Math.min(t,sy);B=Math.max(B,sy)}
+  return{left:l,top:t,right:R,bottom:B}}
+function plotRect(i){const x=i%N-2,z=Math.floor(i/N)-2,h=0.05+(grid[i]||0)*STOREY,pts=[];for(const dx of[-.47,.47])for(const dz of[-.47,.47])for(const y of[0.05,h])pts.push([x+dx,y,z+dz]);return screenRect(pts)}
+function clueRect(s){const[x,z]=slotPos(s);return screenRect([[x-.31,.42,z-.31],[x+.31,.42,z+.31],[x-.31,.42,z+.31],[x+.31,.42,z-.31]])}
+const tourRow=r=>[0,1,2,3,4].map(c=>r*N+c);
+const poseNow=()=>({p:camera.position.clone(),l:camLook.clone(),fov:camera.fov});
+/* standing at row 2's left kerb (its clue is a 3), eye level, looking along the row */
+const KERB={p:new THREE.Vector3(-10,1,-1),l:new THREE.Vector3(2,1.5,-1),fov:22};
+function kerbPose(){camera.position.copy(KERB.p);camLook.copy(KERB.l);camera.fov=KERB.fov;camera.updateProjectionMatrix();camera.lookAt(camLook)}
+function tourShow(kind){  /* the kerb view shows only that row and its clue, so nothing else gets in the way */
+  const k=kind==='kerb';towers.forEach((g,i)=>{if(g)g.visible=!k||Math.floor(i/N)===1});clueSprites.forEach(sp=>{sp.visible=!k||sp.userData.s===11})}
+function tourCamTo(kind){
+  if(kind===tourView)return;const from=poseNow();tourView=kind;camAnim=null;
+  if(kind==='city'){kerbOn=false;tourCam=null;tourShow('top');setView(false);return}
+  let to;if(kind==='kerb'){kerbOn=true;to={p:KERB.p.clone(),l:KERB.l.clone(),fov:KERB.fov}}
+  else{kerbOn=false;theta=0;phi=0.02;fov=14;frameCam();to=poseNow();$('cityView').setAttribute('aria-pressed',false);$('topView').setAttribute('aria-pressed',true)}
+  camera.position.copy(from.p);camLook.copy(from.l);camera.fov=from.fov;camera.updateProjectionMatrix();camera.lookAt(camLook);
+  tourCam={t0:performance.now(),from,to,ms:reduced?1:1000};tourShow(kind)}
+function tourEnter(kind,targets){sel=targets?targets.find(k=>!grid[k])??-1:-1;sync();tourCamTo(kind)}
+function tourTap(i){const s=window.TOUR&&TOUR.step;if(s&&s.targets&&s.targets.includes(i)&&!grid[i]){sel=i;sync()}}
+function tourPlace(v){const s=window.TOUR&&TOUR.step;if(!s||!s.targets||!v||tourDone||!s.targets.includes(sel)||grid[sel])return;
+  const i=sel;
+  if(P.sol[i]!==v){setTower(i,v,1);setTimeout(()=>{if(mode==='tour'&&!grid[i])setTower(i,0)},650);TOUR.nudge(s.nudge);return}  /* a wrong height shows red for a moment, then goes */
+  grid[i]=v;const left=s.targets.filter(k=>!grid[k]);sel=left.length?left[0]:-1;sync();
+  if(!left.length){tourDone=true;setTimeout(()=>{tourDone=false;if(window.TOUR&&TOUR.step===s)TOUR.advance()},700)}}
+function tourSteps(){
+  const pad=()=>$('pad').getBoundingClientRect(),all=()=>[...[...Array(N*N).keys()].map(plotRect),...clueSprites.map(sp=>clueRect(sp.userData.s))];
+  const act=(tap,click)=>({tap,click}),back=touring.moves||touring.solved||touring.mode!=='daily';
+  return[
+    {title:'Let’s build a city',body:'Here’s a small sample city with a few plots left to fill. We’ll finish it together. It takes about a minute.',
+      hi:all,enter:()=>tourEnter('top')},
+    {title:'One of each height',body:'Every plot gets a tower of 1 to 5 storeys. Each row and each column has exactly one of each height, with no repeats.',
+      hi:()=>tourRow(3).map(plotRect),enter:()=>tourEnter('top')},
+    {title:'Count what you can see',body:'The numbers on the kerb count how many towers you can see from there. Taller towers hide shorter ones behind them.',body2:'Let’s stand at this 3 and look along its row.',
+      hi:()=>[clueRect(11),...tourRow(1).map(plotRect)],enter:()=>tourEnter('top')},
+    {title:'From the kerb',body:'From the 3 you see the 3 in front, with the 4 and the 5 rising behind it.',body2:'The 1 and 2 are hidden behind the 5, so you can see three towers.',
+      hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('kerb'),wait:reduced?0:1100},
+    {title:'A 1 is a gift',body:'A 1 means you can see only one tower, so the tallest, the 5, must be right next to it.',act:act('Tap the coral plot, then 5.','Click the coral plot, then press 5.'),
+      targets:[0],nudge:'Not quite. Only a 5 hides everything behind it.',hi:()=>[clueRect(0),plotRect(0)],keys:pad,enter:()=>tourEnter('top',[0]),wait:reduced?0:900},
+    {title:'A 5 climbs',body:'A 5 means you can see every tower, so this row climbs 1, 2, 3, 4, 5 going away from it.',act:act('Fill in the two gaps.','Fill in the two gaps.'),
+      targets:[11,13],nudge:'Count up from the 5: 1, 2, 3, 4, 5.',hi:()=>[clueRect(12),...tourRow(2).map(plotRect)],keys:pad,enter:()=>tourEnter('top',[11,13])},
+    {title:'The last gap',body:'This row already has four different heights. Only one is missing.',act:act('Which one? Fill it in.','Which one? Fill it in.'),
+      targets:[22],nudge:'That height is already in this row. Which one isn’t?',hi:()=>tourRow(4).map(plotRect),keys:pad,enter:()=>tourEnter('top',[22])},
+    {title:'When you’re stuck',body:'Notes lets you pencil in options. Hint fills in a plot you could have worked out, and Undo takes back a move.',
+      hi:()=>[$('undoBtn').parentElement.getBoundingClientRect()],enter:()=>tourEnter('top')},
+    {title:'That’s Skyline',body:'Every city has one answer, and you can always reach it by logic alone. The fewer moves you make, the better your score.',
+      hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('city'),primary:back?'Back to your city':'Build today’s city'}
+  ]}
+function startTour(auto){
+  if(!window.TOUR||TOUR.active||!P)return;
+  if(tutOpen){tutOpen=false;$('tut').hidden=true}
+  if(runStart){elapsed=total();runStart=0}
+  touring={P,grid,notes,undoStack,elapsed,hints,moves,solved,scoreNow,sel,mode,level,win:$('win').classList.contains('on'),sub:$('sub').innerHTML};
+  $('win').classList.remove('on');setNotes(false);status('');
+  mode='tour';P={sol:TOUR_SOL,clues:computeClues(TOUR_SOL),givens:{},base:{},order:[],rounds:3};
+  grid=TOUR_SOL.map((v,i)=>TOUR_GAPS.includes(i)?0:v);notes=new Array(N*N).fill(0);undoStack=[];hints=0;moves=0;solved=false;scoreNow=null;sel=-1;
+  for(let i=0;i<N*N;i++)setTower(i,0);buildClues();sync(true);
+  $('sub').textContent='A sample city';tourView='';tourCamTo('top');
+  track('tour-skyline-start'+(auto?'-offered':''));
+  TOUR.start({steps:tourSteps(),onEnd:endTour,extra:{label:'All controls',run:()=>{openTut();tutStep=TUT.length-1;renderTut()}}});
+}
+function endTour(how,i){
+  save('skyline-tour-seen',1);save('skyline-tutorial-seen',1);
+  track('tour-skyline-'+(how==='done'?'done':'skip-'+(i+1)));
+  const s=touring;if(!s)return;touring=null;kerbOn=false;tourCam=null;tourView='top';
+  ({P,grid,notes,undoStack,elapsed,hints,moves,solved,scoreNow,sel,mode,level}=s);
+  for(let k=0;k<N*N;k++)setTower(k,0);buildClues();sync(true);tourShow('top');
+  $('sub').innerHTML=s.sub;camAnim=null;setView(true);
+  if(s.win)$('win').classList.add('on');syncReopen();
+  if(!tutOpen)$('helpBtn').focus({preventScroll:true});
+}
+$('helpBtn').onclick=()=>window.TOUR?startTour(false):openTut();
+
 let privOpen=false;   /* no privacy sheet on this page; kept for the key handler */
 function closePriv(){}
 /* ---------- loop ---------- */
@@ -778,7 +863,9 @@ const calmDraw=matchMedia('(hover:hover) and (pointer:fine)').matches;
 ['pointerdown','pointermove','pointerup','wheel','keydown','click','touchstart'].forEach(e=>addEventListener(e,wake,{capture:true,passive:true}));
 addEventListener('resize',wake);document.addEventListener('visibilitychange',wake);
 function frameLoop(){const now=performance.now();requestAnimationFrame(frameLoop);
-  if(camAnim||towers.some(g=>g&&g.userData.born))wakeAt=now;
+  if(camAnim||tourCam||towers.some(g=>g&&g.userData.born))wakeAt=now;
+  if(tourCam){const t=Math.min(1,(now-tourCam.t0)/tourCam.ms),k=t<.5?4*t*t*t:1-(-2*t+2)**3/2,a=tourCam.from,b=tourCam.to;
+    camera.position.lerpVectors(a.p,b.p,k);camLook.lerpVectors(a.l,b.l,k);camera.fov=a.fov+(b.fov-a.fov)*k;camera.updateProjectionMatrix();camera.lookAt(camLook);if(t>=1)tourCam=null}
   if(camAnim){const t=Math.max(0,Math.min(1,(now-camAnim.t0)/550)),k=1-(1-t)**3;theta=camAnim.from.theta+(camAnim.to.theta-camAnim.from.theta)*k;phi=camAnim.from.phi+(camAnim.to.phi-camAnim.from.phi)*k;fov=camAnim.from.fov+(camAnim.to.fov-camAnim.from.fov)*k;frameCam();if(t>=1)camAnim=null}
   for(const g of towers)if(g&&g.userData.born){const t=Math.max(0,Math.min(1,(now-g.userData.born)/260));g.scale.y=0.05+0.95*(1-(1-t)**3);if(t>=1)g.userData.born=0}
   if(moves!==shownMoves){shownMoves=moves;$('sMoves').textContent=moves}
@@ -796,7 +883,12 @@ var todayArt=null;
 function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions||3)}
 function puzzleDone(){return (load(todays+'-solved')||[]).includes(key)}
 var tutAsked=false;
-function maybeTut(){if(tutAsked||load('skyline-tutorial-seen'))return;tutAsked=true;openTut()}
+function maybeTut(){if(tutAsked||load('skyline-tutorial-seen')||load('skyline-tour-seen'))return;tutAsked=true;
+  /* new players are asked whether they'd like the guided tour, in AntiFeed too (Jacob, 19 Dec 2026); anyone who saw the old cards isn't asked */
+  if(!window.TOUR){openTut();return}
+  track('tour-skyline-offer');
+  TOUR.offer({title:'New to Skyline?',body:'Take a one-minute tour of how to play, on a small sample city.',note:'You can find it any time under How to play.',
+    onYes:()=>startTour(true),onNo:()=>{save('skyline-tour-seen',1);save('skyline-tutorial-seen',1);track('tour-skyline-declined')}})}
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);if(!a)return;todayArt=a;prepareCard();
   dailyLink=a;setWinRead()}).catch(()=>{});
 /* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, AntiFeed (assets/session.js) */
