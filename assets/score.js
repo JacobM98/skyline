@@ -20,7 +20,7 @@
   /* target time in seconds for one puzzle, from its par and difficulty rating; first guesses, to tune with real solves */
   const TARGET={
     skyline:(lv,par,r)=>par*[5,8,11][lv]+(r||6)*6,           /* r = solving rounds; Normal ~2:10, Hard ~3:30, Harder ~5:10 */
-    lamplight:(lv,par,r)=>par*6+(r||[5,14,20][lv])*[20,18,16][lv], /* r = "what if" steps; Normal ~3:00, Hard ~5:30, Harder ~6:30 */
+    lamplight:(lv,par,r)=>[130,300,540][lv]+(r||[5,15,20][lv])*[4,3,3][lv], /* r = weighted hard steps; one lamp per block from 19 Dec 2026: Normal ~2:30, Hard ~5:45, Harder (10×10) ~10:00 */
     woodcut:(lv,par)=>par*[6,9,12][lv]                        /* Normal ~2:05, Hard ~3:45, Harder ~5:10 */
   };
   let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}

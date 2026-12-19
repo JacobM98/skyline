@@ -23,9 +23,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: the same calm daily ritual as Skyline, after dark – quiet, warm, a little old-London.
-   IDEA: a lamplighter's round. A small district at night; you set the lamps so every street is lit.
-   PICTURE: a fixed, tilted view over cobbled streets; light runs down each street as a lamp is placed,
-   and the windows of a numbered building glow as lamps arrive beside it.
+   IDEA: a lamplighter's round. A small district at night, split into city blocks by low stone kerbs, each block
+   paved its own way; one lamp goes in every row, column and block (two on Harder), and no two lamps touch.
+   PICTURE: a fixed, tilted view over the paved blocks; a block glows warm once its lamps are in.
    COLOUR and TYPE: indigo night, slate roofs, gaslight amber; Strivium coral only for mistakes.
    Big Shoulders (signage) with Figtree, as across Strivium.
    LAYOUT: Skyline's frame – title, stage first, scorecard beside it on wide screens, below on narrow. */
@@ -255,7 +255,7 @@ button:active:not(:disabled){transform:scale(.96)}
         <div class="stat"><b id="sHints">0</b><span>Hints</span></div>
       </div>
       <div class="meter" aria-live="off">
-        <div class="mtop"><span>Streets lit</span><b id="litCount">0 / 0</b></div>
+        <div class="mtop"><span>Blocks lit</span><b id="litCount">0 / 0</b></div>
         <div class="bar"><i id="litBar"></i></div>
       </div>
       <div class="tray" id="tray">
@@ -322,109 +322,182 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=32"></script>
-<script src="../assets/score.js?v=1"></script>
+<script src="../assets/session.js?v=33"></script>
+<script src="../assets/score.js?v=2"></script>
 <script>
 {
-// Lamplight core: Light Up (Akari) generator + logic solver. Shared by the page and the Node tests.
-const N=8;
+// Lamplight core: one lamp per row, column and block (Star Battle) generator + step-by-step logic solver.
+// Rebuilt 19 Dec 2026 (Jacob): Light Up let one deduction cascade through the whole street, so it played as trial and
+// error or a quick unravel. Now Normal and Hard are 8×8 streets with one lamp in every row, column and block; Harder is
+// the classic Nikoli 10×10 with two. Every street is checked by a solver that only knows moves a person would make,
+// so none needs guessing, and Hint explains the move it makes. Shared by the page and its worker.
 function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^=h>>>16)>>>0}
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,rnd){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-// board: array of N*N; -1 = street (white), -2 = building without number, 0..4 = building with number
-const isStreet=v=>v===-1;
-function geometry(board){
-  const sees=[],adj=[];
-  for(let i=0;i<N*N;i++){sees.push([]);adj.push([]);
-    const r=Math.floor(i/N),c=i%N;
-    for(const[dr,dc]of[[-1,0],[1,0],[0,-1],[0,1]]){
-      const rr=r+dr,cc=c+dc;if(rr>=0&&rr<N&&cc>=0&&cc<N)adj[i].push(rr*N+cc);
-      if(!isStreet(board[i]))continue;
-      let y=r+dr,x=c+dc;while(y>=0&&y<N&&x>=0&&x<N&&isStreet(board[y*N+x])){sees[i].push(y*N+x);y+=dr;x+=dc}}}
-  return{sees,adj}}
-// state: 0 unknown, 1 lamp, 2 no lamp. Basic deductions only. Returns {ok, state, steps}.
-function propagate(board,geo,st,maxRounds=999){
-  st=st.slice();let rounds=0,changed=true;
-  const set=(i,v)=>{if(st[i]===v)return true;if(st[i]!==0)return false;st[i]=v;changed=true;return true};
-  while(changed&&rounds<maxRounds){changed=false;rounds++;
-    for(let i=0;i<N*N;i++){if(st[i]!==1)continue;for(const j of geo.sees[i])if(!set(j,2))return{ok:false,st,rounds}}
-    for(let i=0;i<N*N;i++){const n=board[i];if(n<0)continue;let l=0,u=0;
-      for(const j of geo.adj[i]){if(!isStreet(board[j]))continue;if(st[j]===1)l++;else if(st[j]===0)u++}
-      if(l>n||l+u<n)return{ok:false,st,rounds};
-      if(u&&l===n){for(const j of geo.adj[i])if(isStreet(board[j])&&st[j]===0)set(j,2)}
-      else if(u&&l+u===n){for(const j of geo.adj[i])if(isStreet(board[j])&&st[j]===0)set(j,1)}}
-    for(let i=0;i<N*N;i++){if(!isStreet(board[i]))continue;
-      if(st[i]===1||geo.sees[i].some(j=>st[j]===1))continue;
-      const cand=[];if(st[i]===0)cand.push(i);for(const j of geo.sees[i])if(st[j]===0)cand.push(j);
-      if(!cand.length)return{ok:false,st,rounds};
-      if(cand.length===1)if(!set(cand[0],1))return{ok:false,st,rounds}}}
-  return{ok:true,st,rounds}}
-const done=(board,st)=>st.every((v,i)=>!isStreet(board[i])||v!==0);
-// Full logical solve. Basic rules, then "what if" checks of limited depth when stuck.
-// Returns {solved, st, look} where look = number of what-if deductions used.
-function solve(board,geo,st0,depth=3,maxLook=99){
-  let pr=propagate(board,geo,st0);if(!pr.ok)return{solved:false,bad:true,st:pr.st,look:0};
-  let st=pr.st,look=0;
-  while(!done(board,st)){
-    let progress=false;
-    for(let i=0;i<N*N&&!progress;i++){if(!isStreet(board[i])||st[i]!==0)continue;
-      for(const v of[1,2]){const t=st.slice();t[i]=v;const r=propagate(board,geo,t,depth);
-        if(!r.ok){t[i]=3-v;const r2=propagate(board,geo,st.map((x,k)=>k===i?3-v:x));if(!r2.ok)return{solved:false,bad:true,st,look};st=r2.st;look++;progress=true;break}}}
-    if(!progress||look>maxLook)return{solved:false,st,look}}
-  return{solved:true,st,look}}
-function lightsAll(board,geo,lamps){
-  for(let i=0;i<N*N;i++){if(!isStreet(board[i]))continue;if(lamps[i])continue;if(!geo.sees[i].some(j=>lamps[j]))return false}return true}
-function makeLayout(rnd,bmin=12,bmax=16){
-  for(let tries=0;tries<200;tries++){
-    const board=new Array(N*N).fill(-1);const want=bmin+Math.floor(rnd()*(bmax-bmin+1));let n=0;
-    while(n<want){const i=Math.floor(rnd()*N*N),j=N*N-1-i;if(board[i]!==-1)continue;board[i]=-2;n++;if(j!==i){board[j]=-2;n++}}
-    let bad=false;for(let r=0;r<N-1&&!bad;r++)for(let c=0;c<N-1;c++){if(board[r*N+c]!==-1&&board[r*N+c+1]!==-1&&board[(r+1)*N+c]!==-1&&board[(r+1)*N+c+1]!==-1){bad=true;break}}
-    if(bad)continue;
-    const geo=geometry(board);let lone=0;for(let i=0;i<N*N;i++)if(isStreet(board[i])&&!geo.sees[i].length)lone++;
-    if(lone>0)continue;
-    return board}
-  return null}
-function placeLamps(board,geo,rnd){
-  const lamps=new Array(N*N).fill(0),lit=new Array(N*N).fill(0);
-  for(const i of shuffle([...Array(N*N).keys()],rnd)){if(!isStreet(board[i])||lit[i])continue;lamps[i]=1;lit[i]=1;for(const j of geo.sees[i])lit[j]=1}
-  return lamps}
-// Difficulty. look = "what if" deductions needed (each a short chain, at most 3 rounds deep – something a person can see);
-// first = share of streets the simplest rules settle on an empty board. Hard = more what-ifs, less given away up front.
-function firstPass(board){const geo=geometry(board);const pr=propagate(board,geo,new Array(N*N).fill(0));let s=0,d=0;board.forEach((v,i)=>{if(isStreet(v)){s++;if(pr.st[i])d++}});return d/s}
-function generate(seedStr,opt={}){
-  const rnd=mulberry(hashStr(seedStr));const lo=opt.lo??5,hi=opt.hi??9,tries=opt.tries??14;
-  let best=null,bestScore=-1e9;
-  for(let attempt=0;attempt<tries*3&&attempt<120;attempt++){
-    const board=makeLayout(rnd,opt.bmin??11,opt.bmax??15);if(!board)continue;let geo=geometry(board);
-    const lamps=placeLamps(board,geo,rnd);
-    const full=board.map((v,i)=>v===-1?-1:geo.adj[i].filter(j=>lamps[j]).length);
-    const empty=new Array(N*N).fill(0);
-    /* openers (Normal, Jacob 13 Dec 2026): numbers whose lamps are forced at a glance – a 4, a 3 against the edge or a
-       building, a 2 in a corner – so there's always an obvious place to start. opt.open of them are kept, at least one a 3 or 4. */
-    let keep=new Set();
-    if(opt.open){const op=shuffle(full.map((v,i)=>v>0&&geo.adj[i].filter(j=>isStreet(board[j])).length===v?i:-1).filter(i=>i>=0),rnd).sort((x,y)=>full[y]-full[x]);
-      if(op.length<opt.open||full[op[0]]<3)continue;keep=new Set(op.slice(0,opt.open))}
-    const order=shuffle(full.map((v,i)=>v>=0&&!keep.has(i)?i:-1).filter(i=>i>=0),rnd);
-    let cur=full.slice();
-    let nums=order.length+keep.size;
-    for(const i of order){if(opt.nums&&nums<=opt.nums)break;  /* Normal keeps at least opt.nums numbers, so the street isn't bare */
-      const keep=cur[i];cur[i]=-2;const s=solve(cur,geometry(cur),empty,3,hi);if(!s.solved||s.look>hi)cur[i]=keep;else nums--}
-    const s=solve(cur,geometry(cur),empty,3,hi);
-    if(!s.solved)continue;
-    const sol=s.st.map(v=>v===1?1:0),fp=firstPass(cur);
-    const cand={board:cur,sol,look:s.look,first:fp,nums:cur.filter(v=>v>=0).length,blacks:cur.filter(v=>v!==-1).length,lamps:sol.reduce((a,b)=>a+b,0)};
-    const score=Math.min(s.look,hi)*10-fp*40;
-    if(score>bestScore){bestScore=score;best=cand}
-    if(s.look>=lo&&attempt>=tries-1)break}
-  return best}
-// Levels. Hard and Harder are separate streets that need more "what if" steps: Normal ~3–6, Hard 11+, Harder 16+.
-// A street that falls short is re-rolled from a derived seed (up to 6 times). Normal was made easier on 13 Dec 2026 (Jacob):
-// fewer what-ifs (it was ~5–9), a 3 or 4 opener so there's an obvious first move, and at least 8 numbers so it isn't bare.
-const NORMAL_OPTS={lo:3,hi:6,open:1,tries:40,nums:8};
-const LEVEL_OPTS=[NORMAL_OPTS,{lo:11,hi:15,tries:24,min:11},{lo:16,hi:24,tries:40,min:16}];
-function genLevel(seed,lv){const o=LEVEL_OPTS[lv];if(!lv)return generate(seed,o);let best=null;
-  for(let r=0;r<6;r++){const P=generate(seed+(r?'#'+r:''),o);if(P&&(!best||P.look>best.look))best=P;if(best&&best.look>=o.min)break}return best}
-if(typeof module!=='undefined')module.exports={N,generate,genLevel,firstPass,solve,propagate,geometry,lightsAll,hashStr,mulberry,isStreet};
+
+/* ================= B. One lamp per block (Star Battle, 1 star) ================= */
+const SB={N:8};
+SB.MOVES=['Too close / same row','Last place left','Block inside a row','Blocks sharing rows','Look one lamp ahead'];
+SB.units=function(reg,N){const U=[];for(let r=0;r<N;r++)U.push({k:'row',n:r,c:[...Array(N).keys()].map(c=>r*N+c)});
+  for(let c=0;c<N;c++)U.push({k:'column',n:c,c:[...Array(N).keys()].map(r=>r*N+c)});
+  for(let b=0;b<N;b++)U.push({k:'block',n:b,c:reg.map((v,i)=>v===b?i:-1).filter(i=>i>=0)});return U};
+SB.near=(a,b,N)=>a!==b&&Math.abs(Math.floor(a/N)-Math.floor(b/N))<=1&&Math.abs(a%N-b%N)<=1;
+SB.kills=function(c,reg,N){const k=[];const r=Math.floor(c/N),cc=c%N;for(let i=0;i<N*N;i++){if(i===c)continue;
+    if(Math.floor(i/N)===r||i%N===cc||reg[i]===reg[c]||SB.near(i,c,N))k.push(i)}return k};
+SB.ctx=(reg)=>{const N=SB.N;return{U:SB.units(reg,N),K:[...Array(N*N).keys()].map(c=>SB.kills(c,reg,N))}};
+SB.step=function(reg,st,maxLv=4,ctx){const N=SB.N,NN=N*N;ctx=ctx||SB.ctx(reg);const U=ctx.U,KL=ctx.K;
+  // 0 cells ruled out by a lamp
+  for(let i=0;i<NN;i++)if(st[i]===1)for(const j of KL[i])if(st[j]===0)return{lv:0,set:KL[i].filter(j=>st[j]===0).map(j=>[j,2]),show:[i],why:'A lamp rules out its row, its column, its block and the eight squares round it.'};
+  // 1 last place in a unit
+  for(const u of U){if(u.c.some(i=>st[i]===1))continue;const f=u.c.filter(i=>st[i]===0);
+    if(f.length===1)return{lv:1,set:[[f[0],1]],show:u.c,why:`Only one square is left in this ${u.k}, so its lamp goes there.`}}
+  if(maxLv<2)return null;
+  const open=u=>u.c.filter(i=>st[i]===0);
+  const rowsOf=cs=>[...new Set(cs.map(i=>Math.floor(i/N)))],colsOf=cs=>[...new Set(cs.map(i=>i%N))];
+  // 2 a block whose spaces all sit in one row/column (or a row/column whose spaces all sit in one block)
+  //   + a lamp placed anywhere would rule out a whole unit
+  for(let lvl=2;lvl<=3&&lvl<=maxLv;lvl++){const K=lvl===2?1:[2,3];const ks=Array.isArray(K)?K:[K];
+    for(const k of ks){
+      // k blocks confined to k rows (or columns): other cells in those rows are out
+      const blocks=U.filter(u=>u.k==='block'&&!u.c.some(i=>st[i]===1));
+      const lines=U.filter(u=>u.k!=='block'&&!u.c.some(i=>st[i]===1));
+      const combos=(arr,k)=>{const out=[];const rec=(s,acc)=>{if(acc.length===k){out.push(acc.slice());return}for(let i=s;i<arr.length;i++){acc.push(arr[i]);rec(i+1,acc);acc.pop()}};rec(0,[]);return out};
+      for(const dir of['row','column']){const f=dir==='row'?rowsOf:colsOf;
+        for(const set of combos(blocks,k)){const cells=set.flatMap(open);const ls=f(cells);if(ls.length!==k)continue;
+          const inB=new Set(set.map(u=>u.n));const kill=[];for(let i=0;i<NN;i++){const li=dir==='row'?Math.floor(i/N):i%N;if(st[i]===0&&ls.includes(li)&&!inB.has(reg[i]))kill.push(i)}
+          if(kill.length)return{lv:lvl,set:kill.map(j=>[j,2]),show:set.flatMap(u=>u.c),why:k===1?`Every space left in this block is in the same ${dir}, so that ${dir}'s lamp must be in this block. The rest of the ${dir} is out.`:`These ${k} blocks fit only in ${k} ${dir}s between them, so those ${dir}s' lamps are all used up by these blocks. The rest of those ${dir}s is out.`}}
+        for(const set of combos(lines.filter(u=>u.k===dir),k)){const cells=set.flatMap(open);const bs=[...new Set(cells.map(i=>reg[i]))];if(bs.length!==k)continue;
+          const inL=new Set(set.map(u=>u.n));const kill=[];for(let i=0;i<NN;i++){const li=dir==='row'?Math.floor(i/N):i%N;if(st[i]===0&&bs.includes(reg[i])&&!inL.has(li))kill.push(i)}
+          if(kill.length)return{lv:lvl,set:kill.map(j=>[j,2]),show:set.flatMap(u=>u.c),why:k===1?`Every space left in this ${dir} is in one block, so that block's lamp must be in this ${dir}. The rest of the block is out.`:`These ${k} ${dir}s fit only in ${k} blocks, so those blocks' lamps are used up here. The rest of those blocks is out.`}}}}}
+  if(maxLv<4)return null;
+  // 4 look one lamp ahead
+  for(let c=0;c<NN;c++){if(st[c]!==0)continue;const k=new Set(KL[c]);
+    for(const u of U){if(u.c.includes(c)||u.c.some(i=>st[i]===1))continue;if(open(u).every(i=>k.has(i)))return{lv:4,set:[[c,2]],show:[c,...u.c],why:`A lamp in the coral-shaded square would rule out every space left in this ${u.k}, so it can't go there.`}}}
+  return null};
+SB.solve=function(reg,maxLv=4){const N=SB.N;let st=new Array(N*N).fill(0);const used=[0,0,0,0,0];let steps=0;const ctx=SB.ctx(reg);
+  for(;;){if(ctx.U.every(u=>u.c.some(i=>st[i]===1)))break;const s=SB.step(reg,st,maxLv,ctx);if(!s)return{solved:false,used,st};
+    used[s.lv]++;steps++;for(const[c,v]of s.set){if(st[c]&&st[c]!==v)return{solved:false,bad:true,used,st};st[c]=v}}
+  return{solved:true,used,st,steps}};
+SB.regions=function(rnd,N,lamps){const reg=new Array(N*N).fill(-1);const front=[];lamps.forEach((c,b)=>{reg[c]=b;front.push(c)});
+  let left=N*N-N;while(left>0){const i=Math.floor(rnd()*front.length);const c=front[i];const r=Math.floor(c/N),cc=c%N;
+    const nb=[[r-1,cc],[r+1,cc],[r,cc-1],[r,cc+1]].filter(([y,x])=>y>=0&&y<N&&x>=0&&x<N&&reg[y*N+x]<0).map(([y,x])=>y*N+x);
+    if(!nb.length){front.splice(i,1);continue}const n=nb[Math.floor(rnd()*nb.length)];reg[n]=reg[c];front.push(n);left--}
+  return reg};
+SB.LEVELS=[{max:2,need:2,minNeed:1},{max:3,need:3,minNeed:1},{max:4,need:4,minNeed:1}];
+SB.connected=function(reg,N,b,skip){const cs=[];for(let i=0;i<N*N;i++)if(reg[i]===b&&i!==skip)cs.push(i);if(!cs.length)return false;
+  const seen=new Set([cs[0]]),q=[cs[0]];while(q.length){const c=q.pop();const r=Math.floor(c/N),x=c%N;
+    for(const[y,z]of[[r-1,x],[r+1,x],[r,x-1],[r,x+1]]){if(y<0||y>=N||z<0||z>=N)continue;const j=y*N+z;if(j!==skip&&reg[j]===b&&!seen.has(j)){seen.add(j);q.push(j)}}}
+  return seen.size===cs.length};
+SB.decided=s=>s.st.filter(v=>v).length;
+/* Random blocks are rarely fair, so the blocks are reshaped a square at a time, keeping any change that lets the
+   human moves get further, until the whole street solves without guessing. */
+SB.generate=function(seed,lv){const rnd=mulberry(hashStr('sb|'+seed+'|'+lv)),N=SB.N,o=SB.LEVELS[lv];let best=null,bs=-1;
+  for(let a=0;a<12;a++){
+    let p=null;for(let t=0;t<500&&!p;t++){const q=shuffle([...Array(N).keys()],rnd);if(q.every((v,r)=>r===0||Math.abs(v-q[r-1])>1))p=q}
+    const lamps=p.map((c,r)=>r*N+c),isLamp=new Set(lamps);let reg=SB.regions(rnd,N,lamps);
+    let s=SB.solve(reg,o.max),sc=SB.decided(s);
+    for(let it=0;it<400&&!s.solved;it++){const c=Math.floor(rnd()*N*N);if(isLamp.has(c))continue;const r=Math.floor(c/N),x=c%N;
+      const nb=[[r-1,x],[r+1,x],[r,x-1],[r,x+1]].filter(([y,z])=>y>=0&&y<N&&z>=0&&z<N).map(([y,z])=>reg[y*N+z]).filter(b=>b!==reg[c]);
+      if(!nb.length||reg.filter(v=>v===reg[c]).length<=3||!SB.connected(reg,N,reg[c],c))continue;const r2=reg.slice();r2[c]=nb[Math.floor(rnd()*nb.length)];
+      const s2=SB.solve(r2,o.max),sc2=SB.decided(s2);if(s2.bad)continue;if(sc2>=sc){reg=r2;s=s2;sc=sc2}}
+    if(!s.solved||[...Array(N).keys()].some(b=>reg.filter(v=>v===b).length<3))continue;const top=s.used.slice(o.need).reduce((x,y)=>x+y,0);if(top<o.minNeed)continue;
+    const score=top*10+s.used[2];if(score>bs){bs=score;best={reg,sol:s.st.map(v=>v===1?1:0),used:s.used,steps:s.steps}}
+    if(best)break}
+  return best};
+/* ================= C. Two lamps per row, column and block (10×10 Star Battle, the classic Nikoli size) ================= */
+const SB2={N:10,K:2};
+SB2.MOVES=['Ruled out','Every space needed','Only a few ways to fit','Blocks sharing rows','Look one lamp ahead'];
+SB2.ctx=function(reg){const N=SB2.N,NN=N*N,U=[];
+  for(let r=0;r<N;r++)U.push({k:'row',c:[...Array(N).keys()].map(c=>r*N+c)});
+  for(let c=0;c<N;c++)U.push({k:'column',c:[...Array(N).keys()].map(r=>r*N+c)});
+  for(let b=0;b<N;b++)U.push({k:'block',n:b,c:reg.map((v,i)=>v===b?i:-1).filter(i=>i>=0)});
+  const nb=[...Array(NN).keys()].map(i=>{const r=Math.floor(i/N),c=i%N,o=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const y=r+dr,x=c+dc;if(y>=0&&y<N&&x>=0&&x<N)o.push(y*N+x)}return o});
+  const of=[...Array(NN).keys()].map(i=>U.filter(u=>u.c.includes(i)));
+  return{U,nb,of}};
+const adjN=(a,b,N)=>Math.abs(Math.floor(a/N)-Math.floor(b/N))<=1&&Math.abs(a%N-b%N)<=1;
+SB2.step=function(reg,st,maxLv,ctx){const N=SB2.N,K=SB2.K,NN=N*N,{U,nb}=ctx;
+  const need=u=>K-u.c.filter(i=>st[i]===1).length,open=u=>u.c.filter(i=>st[i]===0);
+  // 0 neighbours of a lamp, and units that already have both lamps
+  for(let i=0;i<NN;i++)if(st[i]===1){const k=nb[i].filter(j=>st[j]===0);if(k.length)return{lv:0,set:k.map(j=>[j,2]),show:[i],why:'Lamps never touch, so the squares round a lamp are out.'}}
+  for(const u of U)if(need(u)===0){const o=open(u);if(o.length)return{lv:0,set:o.map(j=>[j,2]),show:u.c,why:`This ${u.k} has both its lamps, so the rest of it is out.`}}
+  // 1 exactly enough spaces
+  for(const u of U){const n=need(u),o=open(u);if(n>0&&o.length===n)return{lv:1,set:o.map(j=>[j,1]),show:u.c,why:`This ${u.k} needs ${n===1?'one more lamp':'two lamps'} and has only ${n===1?'one space':'two spaces'} left.`}}
+  if(maxLv<2)return null;
+  // 2 enumerate the ways a small unit can hold its lamps (no two touching): squares in every way are lamps,
+  //   squares in no way are out, and squares touched by every way are out
+  for(const u of U){const n=need(u),o=open(u);if(n<=0||o.length>9)continue;const W=[];
+    if(n===1)o.forEach(a=>W.push([a]));else for(let a=0;a<o.length;a++)for(let b=a+1;b<o.length;b++)if(!adjN(o[a],o[b],N))W.push([o[a],o[b]]);
+    if(!W.length)continue;const set=[];
+    for(const c of o){if(W.every(w=>w.includes(c)))set.push([c,1]);else if(!W.some(w=>w.includes(c)))set.push([c,2])}
+    if(!set.length){for(let x=0;x<NN;x++){if(st[x]!==0||u.c.includes(x))continue;if(W.every(w=>w.some(a=>adjN(a,x,N))))set.push([x,2])}}
+    if(set.length)return{lv:2,set,show:u.c,why:set.some(s=>s[1]===1)?`There are only a few ways to fit this ${u.k}'s lamps without them touching, and they all use the coral-shaded square.`:set.every(s=>u.c.includes(s[0]))?`Every way to fit this ${u.k}'s lamps without them touching leaves the coral-shaded squares empty.`:`Every way to fit this ${u.k}'s lamps touches the coral-shaded squares, so they're out.`}}
+  if(maxLv<3)return null;
+  // 3 n blocks that fit inside n rows (or columns): those rows' lamps are used up by the blocks
+  const blocks=U.filter(u=>u.k==='block'&&need(u)>0),lines={row:U.filter(u=>u.k==='row'&&need(u)>0),column:U.filter(u=>u.k==='column'&&need(u)>0)};
+  const combos=(arr,k)=>{const out=[];const rec=(s,acc)=>{if(acc.length===k){out.push(acc.slice());return}for(let i=s;i<arr.length;i++){acc.push(arr[i]);rec(i+1,acc);acc.pop()}};rec(0,[]);return out};
+  for(const k of[1,2,3])for(const dir of['row','column']){const li=i=>dir==='row'?Math.floor(i/N):i%N;
+    for(const set of combos(blocks,k)){const ls=[...new Set(set.flatMap(open).map(li))];const L=lines[dir].filter(u=>ls.includes(li(u.c[0])));
+      if(ls.length>k||L.length!==ls.length)continue;const nb_=set.reduce((a,u)=>a+need(u),0),nl=L.reduce((a,u)=>a+need(u),0);if(nb_!==nl)continue;
+      const inB=new Set(set.map(u=>u.n));const kill=[];for(const u of L)for(const i of open(u))if(!inB.has(reg[i]))kill.push(i);
+      if(kill.length)return{lv:3,set:kill.map(j=>[j,2]),show:set.flatMap(u=>u.c),why:`${k===1?'This block':'These '+k+' blocks'} fit${k===1?'s':''} only in ${ls.length===1?'one '+dir:ls.length+' '+dir+'s'}, and need${k===1?'s':''} every lamp left there. The rest of ${ls.length===1?'that '+dir:'those '+dir+'s'} is out.`}}
+    for(const set of combos(lines[dir],k)){const bs=[...new Set(set.flatMap(open).map(i=>reg[i]))];const B=blocks.filter(u=>bs.includes(u.n));
+      if(bs.length>k||B.length!==bs.length)continue;const nl=set.reduce((a,u)=>a+need(u),0),nb_=B.reduce((a,u)=>a+need(u),0);if(nb_!==nl)continue;
+      const inL=new Set(set.map(u=>li(u.c[0])));const kill=[];for(const u of B)for(const i of open(u))if(!inL.has(li(i)))kill.push(i);
+      if(kill.length)return{lv:3,set:kill.map(j=>[j,2]),show:set.flatMap(u=>u.c),why:`${k===1?'This '+dir+' fits':'These '+k+' '+dir+'s fit'} only in ${bs.length===1?'one block':bs.length+' blocks'}, which use${bs.length===1?'s':''} up those lamps. The rest of ${bs.length===1?'that block':'those blocks'} is out.`}}}
+  if(maxLv<4)return null;
+  // 4 a lamp here would leave some unit unable to fit its lamps
+  for(let c=0;c<NN;c++){if(st[c]!==0)continue;const t=st.slice();t[c]=1;const out=new Set(nb[c]);
+    for(const u of U){if(!u.c.includes(c))continue;if(need(u)===1)for(const i of open(u))if(i!==c)out.add(i)}
+    for(const u of U){let n=K-u.c.filter(i=>t[i]===1).length;if(n<=0)continue;const o=u.c.filter(i=>t[i]===0&&!out.has(i));
+      let ok=o.length>=n;if(ok&&n===2){ok=false;for(let a=0;a<o.length&&!ok;a++)for(let b=a+1;b<o.length;b++)if(!adjN(o[a],o[b],N)){ok=true;break}}
+      if(!ok)return{lv:4,set:[[c,2]],show:[c,...u.c],why:`A lamp in the coral-shaded square would leave this ${u.k} with no room for its lamps, so it can't go there.`}}}
+  return null};
+SB2.solve=function(reg,maxLv=4){const N=SB2.N,K=SB2.K;let st=new Array(N*N).fill(0);const used=[0,0,0,0,0];let steps=0;const ctx=SB2.ctx(reg);
+  for(;;){if(ctx.U.every(u=>u.c.filter(i=>st[i]===1).length===K))break;const s=SB2.step(reg,st,maxLv,ctx);if(!s)return{solved:false,used,st};
+    used[s.lv]++;steps++;for(const[c,v]of s.set){if(st[c]&&st[c]!==v)return{solved:false,bad:true,used,st};st[c]=v}
+    for(const u of ctx.U){const l=u.c.filter(i=>st[i]===1).length;if(l>K||l+u.c.filter(i=>st[i]===0).length<K)return{solved:false,bad:true,used,st}}}
+  return{solved:true,used,st,steps}};
+SB2.plant=function(rnd){const N=SB2.N,K=SB2.K;// two lamps per row and column, none touching
+  for(let t=0;t<2000;t++){const cols=new Array(N).fill(0),rows=[];let ok=true;
+    for(let r=0;r<N&&ok;r++){const prev=rows[r-1]||[];const cand=shuffle([...Array(N).keys()],rnd).filter(c=>cols[c]<K&&!prev.some(p=>Math.abs(p-c)<=1));
+      let pick=null;for(let a=0;a<cand.length&&!pick;a++)for(let b=a+1;b<cand.length;b++)if(Math.abs(cand[a]-cand[b])>1){pick=[cand[a],cand[b]];break}
+      if(!pick){ok=false;break}rows.push(pick);pick.forEach(c=>cols[c]++)}
+    if(ok&&cols.every(v=>v===K))return rows.flatMap((p,r)=>p.map(c=>r*N+c))}return null};
+SB2.regions=function(rnd,lamps){const N=SB2.N,NN=N*N;const reg=new Array(NN).fill(-1);const isL=new Set(lamps);
+  // pair each lamp with a nearby one and join them with a path, then grow
+  const left=shuffle(lamps.slice(),rnd);let b=0;const d=(a,c)=>Math.abs(Math.floor(a/N)-Math.floor(c/N))+Math.abs(a%N-c%N);
+  while(left.length){const a=left.shift();let bi=0;left.forEach((c,i)=>{if(d(a,c)<d(a,left[bi]))bi=i});const c=left.splice(bi,1)[0];
+    // BFS path a->c over unclaimed, non-lamp cells
+    const prev=new Map([[a,-1]]),q=[a];while(q.length&&!prev.has(c)){const x=q.shift();const r=Math.floor(x/N),cc=x%N;
+      for(const[y,z]of shuffle([[r-1,cc],[r+1,cc],[r,cc-1],[r,cc+1]],rnd)){if(y<0||y>=N||z<0||z>=N)continue;const j=y*N+z;if(prev.has(j)||reg[j]>=0||(isL.has(j)&&j!==c))continue;prev.set(j,x);q.push(j)}}
+    if(!prev.has(c))return null;let x=c;while(x!==-1){reg[x]=b;x=prev.get(x)}b++}
+  const front=[...Array(NN).keys()].filter(i=>reg[i]>=0);let rest=reg.filter(v=>v<0).length;
+  while(rest>0){if(!front.length)return null;const i=Math.floor(rnd()*front.length);const c=front[i];const r=Math.floor(c/N),cc=c%N;
+    const nb=[[r-1,cc],[r+1,cc],[r,cc-1],[r,cc+1]].filter(([y,x])=>y>=0&&y<N&&x>=0&&x<N&&reg[y*N+x]<0).map(([y,x])=>y*N+x);
+    if(!nb.length){front.splice(i,1);continue}const n=nb[Math.floor(rnd()*nb.length)];reg[n]=reg[c];front.push(n);rest--}
+  return reg};
+SB2.connected=function(reg,b,skip){const N=SB2.N;const cs=[];for(let i=0;i<N*N;i++)if(reg[i]===b&&i!==skip)cs.push(i);
+  const seen=new Set([cs[0]]),q=[cs[0]];while(q.length){const c=q.pop();const r=Math.floor(c/N),x=c%N;
+    for(const[y,z]of[[r-1,x],[r+1,x],[r,x-1],[r,x+1]]){if(y<0||y>=N||z<0||z>=N)continue;const j=y*N+z;if(j!==skip&&reg[j]===b&&!seen.has(j)){seen.add(j);q.push(j)}}}
+  return seen.size===cs.length};
+SB2.generate=function(seed,lv){const rnd=mulberry(hashStr('sb2|'+seed+'|'+lv)),N=SB2.N;let best=null,bs=-1;
+  for(let a=0;a<8;a++){const lamps=SB2.plant(rnd);if(!lamps)continue;const isL=new Set(lamps);let reg=SB2.regions(rnd,lamps);if(!reg)continue;
+    let s=SB2.solve(reg),sc=s.st.filter(v=>v).length;
+    for(let it=0;it<500&&!s.solved;it++){const c=Math.floor(rnd()*N*N);if(isL.has(c))continue;const r=Math.floor(c/N),x=c%N;
+      const nb=[[r-1,x],[r+1,x],[r,x-1],[r,x+1]].filter(([y,z])=>y>=0&&y<N&&z>=0&&z<N).map(([y,z])=>reg[y*N+z]).filter(v=>v!==reg[c]);
+      if(!nb.length||reg.filter(v=>v===reg[c]).length<=4||!SB2.connected(reg,reg[c],c))continue;const r2=reg.slice();r2[c]=nb[Math.floor(rnd()*nb.length)];
+      const s2=SB2.solve(r2);if(s2.bad)continue;const sc2=s2.st.filter(v=>v).length;if(sc2>=sc){reg=r2;s=s2;sc=sc2}}
+    if(!s.solved)continue;const score=s.used[3]*3+s.used[4]*4+s.used[2];
+    if(score>bs){bs=score;best={reg,sol:s.st.map(v=>v===1?1:0),used:s.used,steps:s.steps,n:N,k:2}}
+    if(best&&(s.used[4]+s.used[3]>=4||a>=1))break}
+  return best};
+/* levels: Normal = 8×8 one lamp (needs blocks read against rows), Hard = 8×8 one lamp that needs looking a lamp ahead,
+   Harder = 10×10 two lamps. A level that can't be made from a seed tries derived seeds. */
+function genLevel(seed,lv){const G=lv===2?SB2:SB,sub=lv===2?0:lv+1;
+  for(let r=0;r<8;r++){const p=G.generate(seed+(r?'#'+r:''),sub);if(p)return Object.assign(p,{lv,n:G.N,k:lv===2?2:1,rate:p.used.slice(2).reduce((a,b,i)=>a+b*(i+1),0)})}
+  return lv?genLevel(seed,lv-1):null}
+if(typeof module!=='undefined')module.exports={SB,SB2,genLevel,hashStr,mulberry};
+let N=8,K=1;  /* this street's size and lamps per row/column/block: 8 and 1, or 10 and 2 on Harder */
 
 const $=id=>document.getElementById(id);
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -440,7 +513,7 @@ let statusT=0;const phoneTray=matchMedia('(max-width:860px)');
 const status=h=>{$('status').innerHTML=h;clearTimeout(statusT);if(h&&phoneTray.matches)statusT=setTimeout(()=>{$('status').innerHTML=''},4500)};  /* on phones messages fade after a few seconds */
 const where=i=>'row '+(Math.floor(i/N)+1)+', column '+(i%N+1);
 const SITE='https://strivium.app/lamplight/';
-const GEN=4;// generator version – bump when puzzle generation changes
+const GEN=5;// generator version – bump when puzzle generation changes (5: one lamp per block, 19 Dec 2026)
 const cellHash=(i,s)=>((i*2654435761)^(s*40503))>>>0;
 
 /* ---------- three.js scene ---------- */
@@ -457,56 +530,52 @@ scene.add(new THREE.HemisphereLight(0x8d9cff,0x1a1430,0.5));
 const moonL=new THREE.DirectionalLight(0xbac6ff,0.42);moonL.position.set(-5,10,-4);moonL.castShadow=true;
 moonL.shadow.mapSize.set(1024,1024);Object.assign(moonL.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:1,far:30});moonL.shadow.bias=-0.0009;scene.add(moonL);
 const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t};
-const slab=new THREE.Mesh(new THREE.BoxGeometry(N+0.9,0.4,N+0.9),new THREE.MeshStandardMaterial({color:lin('#181c30'),roughness:0.95}));slab.position.y=-0.2;slab.receiveShadow=true;scene.add(slab);
-const kerb=new THREE.Mesh(new THREE.BoxGeometry(N+0.24,0.05,N+0.24),new THREE.MeshStandardMaterial({color:lin('#262b45'),roughness:0.9}));kerb.position.y=-0.02;kerb.receiveShadow=true;scene.add(kerb);
-/* cobbles: one shared light-grey texture, tinted per cell */
-const cobble=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#6d6f80';g.fillRect(0,0,w,h);let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
-  const rows=8,rh=h/rows;for(let r=0;r<rows;r++){let x=-(r%2)*16;while(x<w){const cw=26+rnd()*14,sh=200+rnd()*40|0;g.fillStyle=`rgb(${sh},${sh},${sh+8})`;
-    const y=r*rh+2.5,hh=rh-5,ww=Math.min(cw,w-x)-4;if(ww>4){g.beginPath();g.roundRect?g.roundRect(x+2,y,ww,hh,7):g.rect(x+2,y,ww,hh);g.fill()}x+=cw}}
-  g.strokeStyle='rgba(20,20,40,.5)';g.lineWidth=6;g.strokeRect(0,0,w,h)});
+const slab=new THREE.Mesh(new THREE.BoxGeometry(1,0.4,1),new THREE.MeshStandardMaterial({color:lin('#181c30'),roughness:0.95}));slab.position.y=-0.2;slab.receiveShadow=true;scene.add(slab);
+const kerb=new THREE.Mesh(new THREE.BoxGeometry(1,0.05,1),new THREE.MeshStandardMaterial({color:lin('#262b45'),roughness:0.9}));kerb.position.y=-0.02;kerb.receiveShadow=true;scene.add(kerb);
+/* pavings: each block is paved its own way (Gemini textures in lamplight/paving/, drawn stand-ins until they load).
+   Light grey stone, tinted per cell at night; one texture spans two squares, so a block's paving runs on unbroken. */
+const PAVE=['cobbles','flagstones','herringbone','setts','fan'],PAVE_W=[1,1,2,1,1],TILE=2;  /* herringbone is twice as wide as it is tall */
+function drawPave(g,w,h,k){g.fillStyle='#6d6f80';g.fillRect(0,0,w,h);let s=7+k*13;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  const sh=()=>{const v=196+rnd()*44|0;return`rgb(${v},${v},${v+8})`},rr=(x,y,ww,hh,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,ww,hh,r):g.rect(x,y,ww,hh);g.fill()};
+  if(k===1){for(let r=0;r<3;r++){let x=-(r%2)*40;while(x<w){const cw=70+rnd()*50;g.fillStyle=sh();rr(x+3,r*h/3+3,Math.min(cw,w-x)-6,h/3-6,3);x+=cw}}}
+  else if(k===2){const b=16;for(let y=-64;y<h+64;y+=b)for(let x=-64;x<w+64;x+=b*2){const o=((y/b)|0)%2;g.fillStyle=sh();rr(x+o*b,y,b*2-3,b-3,2)}}
+  else if(k===3){const q=w/10;for(let r=0;r<10;r++)for(let c=-1;c<11;c++){g.fillStyle=sh();rr(c*q+(r%2)*q/2+2,r*q+2,q-4,q-4,4)}}
+  else if(k===4){g.fillStyle='#6d6f80';for(let y=-32;y<h+32;y+=32)for(let x=-64;x<w+64;x+=64){for(let a=0;a<6;a++){g.strokeStyle=sh();g.lineWidth=9;g.beginPath();g.arc(x+((y/32)%2?32:0),y+32,26-a*4.3,Math.PI,2*Math.PI);g.stroke()}}}
+  else{const rows=8,rh=h/rows;for(let r=0;r<rows;r++){let x=-(r%2)*16;while(x<w){const cw=26+rnd()*14;g.fillStyle=sh();const ww=Math.min(cw,w-x)-4;if(ww>4)rr(x+2,r*rh+2.5,ww,rh-5,7);x+=cw}}}}
+const paveTex=PAVE.map((name,k)=>{const t=canvasTex(256,256,(g,w,h)=>drawPave(g,w,h,k));t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  const img=new Image();img.onload=()=>{t.image=img;t.needsUpdate=true;dirty=true};img.src='paving/'+name+'.webp?v=1';return t});
+const kerbTex=canvasTex(128,32,(g,w,h)=>{g.fillStyle='#c9cbd8';g.fillRect(0,0,w,h);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,h-6,w,6);g.fillRect(w-2,0,2,h)});kerbTex.wrapS=THREE.RepeatWrapping;
+{const img=new Image();img.onload=()=>{kerbTex.image=img;kerbTex.needsUpdate=true;dirty=true};img.src='paving/kerb.webp?v=1'}
+const kerbMat=new THREE.MeshStandardMaterial({map:kerbTex,color:lin('#7d84a8'),roughness:0.85});
 const glowTex=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,240,200,1)');gr.addColorStop(.18,'rgba(255,200,120,.75)');gr.addColorStop(.5,'rgba(255,160,70,.18)');gr.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)});
 const markTex=canvasTex(128,128,(g)=>{g.lineCap='round';const x=()=>{g.beginPath();g.moveTo(32,32);g.lineTo(96,96);g.moveTo(96,32);g.lineTo(32,96);g.stroke()};g.strokeStyle='rgba(12,14,32,.85)';g.lineWidth=26;x();g.strokeStyle='#e4e8ff';g.lineWidth=13;x()});
 const UNLIT=lin('#4a5277'),LIT=lin('#ffd49a'),EM_LIT=lin('#b8641c'),BADLIT=lin('#ff8f73');
 const world=new THREE.Group();scene.add(world);
-let cells=[],buildings={},lampObjs={},markObjs={};
-const sideMat=new THREE.MeshStandardMaterial({color:lin('#272842'),roughness:0.9});
-const BRICK=['#2a2945','#30294a','#252c47','#322e4e'];
-function drawFront(b){const{g,w,h}=b.front;const n=b.n;
-  g.fillStyle=BRICK[b.v%4];g.fillRect(0,0,w,h);
-  g.fillStyle='rgba(0,0,0,.16)';for(let y=10;y<h;y+=10)g.fillRect(0,y,w,2);
-  g.fillStyle='rgba(255,255,255,.07)';g.fillRect(0,0,w,7);
-  const count=n>0?n:(n===0?0:1+b.v%2),ww=count>3?20:24,wh=Math.round(h*0.56),gap=(w-count*ww)/(count+1),wy=Math.round((h-wh)/2)+3;
-  for(let k=0;k<count;k++){const x=gap+k*(ww+gap);
-    const on=b.cascade||k<b.lit,bad=b.state==='bad';
-    g.fillStyle='#3d3a5e';g.fillRect(x-2,wy-2,ww+4,wh+4);
-    if(on){const gr=g.createLinearGradient(0,wy,0,wy+wh);gr.addColorStop(0,bad?'#ffb29d':'#fff2c8');gr.addColorStop(1,bad?'#ff5a36':'#ffb54d');g.fillStyle=gr}else g.fillStyle='#0f1330';
-    g.fillRect(x,wy,ww,wh);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+ww/2-1,wy,2,wh);g.fillRect(x,wy+wh*0.45,ww,2)}
-  if(n===0){g.fillStyle='#16152b';g.fillRect(w/2-12,h*0.3,24,h*0.7);g.fillStyle='#3d3a5e';g.fillRect(w/2-15,h*0.3-4,30,4)}
-  b.front.tex.needsUpdate=true}
-function drawRoof(b){const{g}=b.roof;const n=b.n;
-  g.fillStyle='#1c2034';g.fillRect(0,0,128,128);g.strokeStyle='#323857';g.lineWidth=10;g.strokeRect(5,5,118,118);
-  if(n>=0){g.fillStyle=b.state==='bad'?'#ff5a36':b.state==='ok'?'#ffc45e':'#f2ebdf';g.font='800 88px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText(String(n),64,70)}
-  else{g.fillStyle='#262b44';g.fillRect(30+(b.v%3)*14,28,26,22);g.fillStyle='#14172a';g.fillRect(34+(b.v%3)*14,32,18,6);g.strokeStyle='rgba(255,255,255,.04)';g.lineWidth=3;for(let y=64;y<118;y+=12){g.beginPath();g.moveTo(14,y);g.lineTo(114,y);g.stroke()}}
-  b.roof.tex.needsUpdate=true}
+let cells=[],lampObjs={},markObjs={},kerbs=null,ctx=null;
+/* the blocks next to each other get different pavings */
+function paveFor(reg){const n=Math.max(...reg)+1,nb=[...Array(n)].map(()=>new Set());
+  for(let i=0;i<N*N;i++){const r=Math.floor(i/N),c=i%N;if(c<N-1&&reg[i+1]!==reg[i]){nb[reg[i]].add(reg[i+1]);nb[reg[i+1]].add(reg[i])}if(r<N-1&&reg[i+N]!==reg[i]){nb[reg[i]].add(reg[i+N]);nb[reg[i+N]].add(reg[i])}}
+  const pick=[];const h=hashStr(reg.join(''));for(let b=0;b<n;b++){const used=new Set([...nb[b]].filter(x=>x<b).map(x=>pick[x]));let k=(h+b*3)%PAVE.length;for(let t=0;t<PAVE.length&&used.has(k);t++)k=(k+1)%PAVE.length;pick.push(k)}
+  return pick}
 function buildWorld(){
   while(world.children.length)world.remove(world.children[0]);
-  cells=[];buildings={};lampObjs={};markObjs={};pool.forEach(p=>{p.light.intensity=0;p.owner=-1});
-  for(let i=0;i<N*N;i++){const x=i%N-(N-1)/2,z=Math.floor(i/N)-(N-1)/2,v=P.board[i];
-    if(isStreet(v)){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.98,0.98),new THREE.MeshStandardMaterial({map:cobble,color:UNLIT.clone(),emissive:new THREE.Color(0),roughness:0.88}));
-      m.rotation.x=-Math.PI/2;m.rotation.z=(cellHash(i,3)%4)*Math.PI/2;m.position.set(x,0.03,z);  /* well clear of the kerb top (0.005): at 0.006 phones' coarser depth buffers made cells and kerb fight, so cobbles looked patchy and flickered */m.receiveShadow=true;world.add(m);cells[i]={mesh:m,L:0,T:0,at:0,bad:0};continue}
-    const hv=cellHash(i,P.board.length+dayNo),h=0.42+(hv%1000)/1000*0.26;
-    const fc=document.createElement('canvas');fc.width=128;fc.height=Math.max(40,Math.round(128*h/0.94));const ft=new THREE.CanvasTexture(fc);ft.encoding=THREE.sRGBEncoding;ft.anisotropy=4;
-    const rc=document.createElement('canvas');rc.width=rc.height=128;const rt=new THREE.CanvasTexture(rc);rt.encoding=THREE.sRGBEncoding;rt.anisotropy=4;
-    const front=new THREE.MeshStandardMaterial({map:ft,emissive:0xffffff,emissiveMap:ft,emissiveIntensity:0.55,roughness:0.8});
-    const roof=new THREE.MeshStandardMaterial({map:rt,emissive:0xffffff,emissiveMap:rt,emissiveIntensity:0.5,roughness:0.85});
-    const mesh=new THREE.Mesh(new THREE.BoxGeometry(0.94,h,0.94),[sideMat,sideMat,roof,sideMat,front,sideMat]);
-    mesh.position.set(x,h/2,z);mesh.castShadow=mesh.receiveShadow=true;mesh.userData.i=i;world.add(mesh);
-    const b={mesh,h,n:v,v:hv,lit:0,state:'open',cascade:false,key:'',front:{g:fc.getContext('2d'),w:fc.width,h:fc.height,tex:ft},roof:{g:rc.getContext('2d'),tex:rt}};
-    buildings[i]=b;drawFront(b);drawRoof(b)}
+  cells=[];lampObjs={};markObjs={};
+  slab.scale.set(N+0.9,1,N+0.9);kerb.scale.set(N+0.24,1,N+0.24);moonL.shadow.camera.left=moonL.shadow.camera.bottom=-(N/2+1.5);moonL.shadow.camera.right=moonL.shadow.camera.top=N/2+1.5;moonL.shadow.camera.updateProjectionMatrix();
+  const pv=paveFor(P.reg);
+  for(let i=0;i<N*N;i++){const r=Math.floor(i/N),c=i%N,x=c-(N-1)/2,z=r-(N-1)/2;
+    const geo=new THREE.PlaneGeometry(0.98,0.98),uv=geo.attributes.uv;for(let k=0;k<uv.count;k++)uv.setXY(k,(c+0.01+uv.getX(k)*0.98)/(TILE*PAVE_W[pv[P.reg[i]]]),(N-1-r+0.01+uv.getY(k)*0.98)/TILE);
+    const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:paveTex[pv[P.reg[i]]],color:UNLIT.clone(),emissive:new THREE.Color(0),roughness:0.88}));
+    m.rotation.x=-Math.PI/2;m.position.set(x,0.03,z);  /* well clear of the slab below: phones' coarser depth buffers made close surfaces fight */
+    m.receiveShadow=true;m.userData.i=i;world.add(m);cells[i]={mesh:m,L:0,T:0,at:0}}
+  /* low stone kerbs along every block edge (and round the outside) */
+  const segs=[];for(let r=0;r<=N;r++)for(let c=0;c<N;c++){const a=r>0?P.reg[(r-1)*N+c]:-1,b=r<N?P.reg[r*N+c]:-1;if(a!==b)segs.push([c-(N-1)/2,r-N/2,0])}
+  for(let r=0;r<N;r++)for(let c=0;c<=N;c++){const a=c>0?P.reg[r*N+c-1]:-1,b=c<N?P.reg[r*N+c]:-1;if(a!==b)segs.push([c-N/2,r-(N-1)/2,1])}
+  kerbs=new THREE.InstancedMesh(new THREE.BoxGeometry(1.08,0.085,0.085),kerbMat,segs.length);const d=new THREE.Object3D();
+  segs.forEach(([x,z,v],k)=>{d.position.set(x,0.045,z);d.rotation.set(0,v?Math.PI/2:0,0);d.updateMatrix();kerbs.setMatrixAt(k,d.matrix)});
+  kerbs.castShadow=kerbs.receiveShadow=true;world.add(kerbs);
   world.add(cursor);
 }
-/* lamp-light pool: fixed number of point lights so shaders never recompile */
-const pool=[];for(let k=0;k<14;k++){const l=new THREE.PointLight(0xffa04a,0,2.9,2);l.position.y=0.78;scene.add(l);pool.push({light:l,owner:-1,target:0})}
+/* no point lights (Harder has 20 lamps): each lamp carries its own glow and ground pool, and a block glows once its lamps are in */
 const lampGeo={base:new THREE.CylinderGeometry(0.07,0.085,0.05,12),post:new THREE.CylinderGeometry(0.03,0.04,0.58,8),head:new THREE.BoxGeometry(0.17,0.2,0.17),cap:new THREE.ConeGeometry(0.15,0.11,4),hit:new THREE.CylinderGeometry(0.26,0.26,1,8)};
 const ironMat=new THREE.MeshStandardMaterial({color:lin('#1d1b28'),roughness:0.5,metalness:0.4});
 const hitMat=new THREE.MeshBasicMaterial({visible:false});
@@ -541,7 +610,7 @@ let dirty=true;new ResizeObserver(resize).observe(stage);
 const minMoves=()=>P?P.sol.reduce((a,b)=>a+b,0):0;
 const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
 let moves=0,scoreNow=null;  /* scoreNow: this solve's score, set when it's solved here (assets/score.js) */
-let level=0,waiting=-1,mode='daily',P=null,geo=null,st=[],undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,cur=0,tool='lamp',kbd=false,cascadeAt=0;
+let level=0,waiting=-1,mode='daily',P=null,st=[],undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,cur=0,tool='lamp',kbd=false;
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
 /* active play time for AntiFeed's estimates (assets/session.js playClock): idle gaps and hidden time don't count */
 const PC=window.SESSION&&SESSION.playClock?SESSION.playClock(()=>!!runStart):{set(){},tick(){},ms:0};
@@ -551,12 +620,11 @@ function solvedDays(){return load('lamplight-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
 function puzzleDays(){return [...new Set(solvedDays().concat(load('skyline-solved')||[],load('woodcut-solved')||[]))]}
 function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
-const streets=()=>P.board.reduce((a,v)=>a+(isStreet(v)?1:0),0);
 /* streets are generated ahead of time in a background worker: the next practice street, and tonight's Hard and Harder
    streets (which take a few seconds), so switching is instant. Each level has its own street and its own saved progress. */
 const LV=['Normal','Hard','Harder'];
 const sfx=lv=>lv?'-'+lv:'',pKey=lv=>'lamplight-puzzle-'+key+sfx(lv),dKey=lv=>'lamplight-day-'+key+sfx(lv);
-const cachedDaily=lv=>{const c=load(pKey(lv));return c&&c.v===GEN&&Array.isArray(c.board)&&c.board.length===N*N?c:null};
+const cachedDaily=lv=>{const c=load(pKey(lv));return c&&c.v===GEN&&Array.isArray(c.reg)&&c.reg.length===c.n*c.n?c:null};
 let nextPractice=null,practiceWorker=null;
 try{const src=document.currentScript.textContent,a=src.indexOf('// Lamplight core'),b=src.indexOf('if(typeof module');
   if(a>=0&&b>a){practiceWorker=new Worker(URL.createObjectURL(new Blob([src.slice(a,b)+'\nonmessage=e=>postMessage({tag:e.data.tag,lv:e.data.lv,P:genLevel(e.data.seed,e.data.lv)});'],{type:'text/javascript'})));
@@ -579,7 +647,7 @@ const NEW_KEY='lamplight-new';
    a new AntiFeed step gets a new one (Jacob, 13 Dec 2026) */
 const stepTag=()=>window.SESSION&&SESSION.stepTag?SESSION.stepTag():null;
 const reloaded=()=>{const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];return !!n&&(n.type==='reload'||n.type==='back_forward')};
-function resumable(onLoad){const r=load(NEW_KEY);return r&&r.v===GEN&&r.P&&Array.isArray(r.st)&&r.st.length===N*N&&(!r.solved||onLoad&&(reloaded()||(r.sess??null)===stepTag()))&&(r.lv|0)===(load('lamplight-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
+function resumable(onLoad){const r=load(NEW_KEY);return r&&r.v===GEN&&r.P&&Array.isArray(r.st)&&r.st.length===r.P.n*r.P.n&&(!r.solved||onLoad&&(reloaded()||(r.sess??null)===stepTag()))&&(r.lv|0)===(load('lamplight-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
 function startPuzzle(m,fresh,onLoad){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   mode=m;waiting=-1;
@@ -594,16 +662,15 @@ function startPuzzle(m,fresh,onLoad){
     if(!P){P=genLevel('lamplight-'+key,0);P.v=GEN;save(pKey(0),P)}
     P.lv=waiting>=0?0:want}
   else if(!(nextPractice&&nextPractice.lv===level)&&level&&practiceWorker){waiting=level;P=genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),0);P.lv=0;prepPractice()}  /* a Normal street stands in, locked, until it's ready */
-  else{P=(nextPractice&&nextPractice.lv===level?nextPractice:null)||genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),level);P.lv=level;prepPractice()}geo=geometry(P.board);
-  st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;scoreNow=null;cascadeAt=0;$('win').classList.remove('on');
-  if(back){st=back.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=back.elapsed||0;PC.set(back.act);hints=back.hints||0;moves=back.moves||0;solved=!!back.solved}
-  if(m==='daily'){const s=load(dKey(P.lv));if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.map((v,i)=>isStreet(P.board[i])?v:0);elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
-  cur=P.board.findIndex(isStreet);
+  else{P=(nextPractice&&nextPractice.lv===level?nextPractice:null)||genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),level);P.lv=level;prepPractice()}N=P.n||8;K=P.k||1;ctx=unitsFor(P.reg);
+  st=new Array(N*N).fill(0);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;scoreNow=null;$('win').classList.remove('on');
+  if(back){st=back.st.slice();elapsed=back.elapsed||0;PC.set(back.act);hints=back.hints||0;moves=back.moves||0;solved=!!back.solved}
+  if(m==='daily'){const s=load(dKey(P.lv));if(s&&s.v===GEN&&Array.isArray(s.st)&&s.st.length===N*N){st=s.st.slice();elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
+  cur=0;
   /* the long date on computers, a short one on phones (Jacob, 18 Dec 2026: “Fri 18 Dec”) */
   $('sub').innerHTML=m==='daily'?'No. '+dayNo+' · <span class="dlong">'+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</span><span class="dshort">'+today.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'</span>':'<span class="dnew">A new street</span>';
   $('modeBtn').textContent=m==='daily'?'New Street':'Tonight’s Street';
-  buildWorld();
-  if(solved)for(const k in buildings)buildings[k].cascade=true;
+  buildWorld();resize();
   sync(true);
   status(waiting>=0?'Laying out '+(mode==='daily'?'tonight’s ':'a ')+LV[waiting]+' street…':'');  /* otherwise no opening message: it changed the tray's height, nudging the board */
   if(solved)showWin(false);
@@ -619,30 +686,37 @@ let lvlOpen=false;
 function renderLevel(){const r=$('lvlRange'),af=afLock(),lock=af||mode==='daily'&&todaySolved();r.value=level;r.disabled=lock;r.setAttribute('aria-valuetext',LV[level]);
   [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
   const what=mode==='daily'?'Tonight’s street':'A new street';
-  $('lvlNote').innerHTML=[what+' as it comes.','A street that needs more careful thinking.','A street that needs the most careful thinking.'][level]+
+  $('lvlNote').innerHTML=[what+' as it comes: one lamp in every row, column and block.','A street that needs more careful thinking: one lamp in every row, column and block.','The big street: 10 × 10, with <b>two</b> lamps in every row, column and block.'][level]+
     (af?'<small>Set for your AntiFeed list.</small>':lock?'<small>Tonight’s street is lit.</small>':waiting>=0?'<small>Laying it out – a moment…</small>':'');
   $('lvlBtnL').textContent=LV[level]}
 function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
 function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}
 $('lvlRange').addEventListener('input',e=>{setLevel(+e.target.value);renderLevel()});
-function analyse(){
-  const lit=new Array(N*N).fill(0),bad=new Array(N*N).fill(false),from=new Array(N*N).fill(-1),dist=new Array(N*N).fill(99);
-  const md=(a,b)=>Math.abs(a%N-b%N)+Math.abs(Math.floor(a/N)-Math.floor(b/N));
-  for(let i=0;i<N*N;i++){if(st[i]!==1)continue;lit[i]=1;from[i]=i;dist[i]=0;for(const j of geo.sees[i]){lit[j]=1;const d=md(i,j);if(d<dist[j]){dist[j]=d;from[j]=i}if(st[j]===1)bad[i]=true}}
-  const nums={};for(const k in buildings){const n=buildings[k].n;if(n<0)continue;const c=geo.adj[k].filter(j=>st[j]===1).length;nums[k]={c,state:c>n?'bad':c===n&&n>0?'ok':'open',done:c===n}}
-  let dark=0;for(let i=0;i<N*N;i++)if(isStreet(P.board[i])&&!lit[i])dark++;
-  return{lit,bad,from,dist,nums,dark}}
+/* rows, columns and blocks, and each square's eight neighbours */
+function unitsFor(reg){const U=[];
+  for(let r=0;r<N;r++)U.push({k:'row',n:r,c:[...Array(N).keys()].map(c=>r*N+c)});
+  for(let c=0;c<N;c++)U.push({k:'column',n:c,c:[...Array(N).keys()].map(r=>r*N+c)});
+  for(let b=0;b<N;b++)U.push({k:'block',n:b,c:reg.map((v,i)=>v===b?i:-1).filter(i=>i>=0)});
+  const nb=[...Array(N*N).keys()].map(i=>{const r=Math.floor(i/N),c=i%N,o=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const y=r+dr,x=c+dc;if(y>=0&&y<N&&x>=0&&x<N)o.push(y*N+x)}return o});
+  return{U,nb}}
+/* lamps that touch, or that crowd a row, column or block, are red; a block glows once it has its lamps (faintly with some) */
+function analyse(){const bad=new Array(N*N).fill(false),over=[],touch=new Array(N*N).fill(false);
+  for(const u of ctx.U){const l=u.c.filter(i=>st[i]===1);if(l.length>K){over.push(u);l.forEach(i=>bad[i]=true)}}
+  for(let i=0;i<N*N;i++)if(st[i]===1)for(const j of ctx.nb[i])if(st[j]===1){bad[i]=bad[j]=touch[i]=true}
+  const blk=new Array(N).fill(0),blkBad=new Array(N).fill(false);for(let i=0;i<N*N;i++)if(st[i]===1){blk[P.reg[i]]++;if(bad[i])blkBad[P.reg[i]]=true}
+  const full=ctx.U.every(u=>u.c.filter(i=>st[i]===1).length===K);
+  return{bad,over,touch,blk,blkBad,lit:blk.filter(v=>v===K).length,full}}
 let A=null;
 function sync(fresh,origin){
   A=analyse();const now=performance.now();
-  for(let i=0;i<N*N;i++){const c=cells[i];if(!c)continue;
-    const T=A.lit[i]?1-Math.min(0.4,A.dist[i]*0.075):0;
+  for(let i=0;i<N*N;i++){const c=cells[i];if(!c)continue;const b=P.reg[i],n=A.blk[b];
+    const T=solved?1:n>=K?1:n?0.38:0;
     if(T!==c.T){const was=c.T;c.T=T;
       if(fresh||reduced){c.at=0;c.L=c.T;paintCell(i)}
-      else if(was>0)c.at=now;
-      else if(c.T){const o=origin!=null&&A.from[i]>=0?origin:A.from[i],d=o>=0?Math.abs(o%N-i%N)+Math.abs(Math.floor(o/N)-Math.floor(i/N)):0;c.at=now+d*55}
+      else if(solved&&winAt)c.at=winAt+((cellHash(b,9)%1000)/1000)*900+(i%N)*25;
+      else if(T>was&&origin!=null){const d=Math.max(Math.abs(origin%N-i%N),Math.abs(Math.floor(origin/N)-Math.floor(i/N)));c.at=now+d*55}
       else c.at=now}
-    else if(c.L===c.T&&c.L>0)paintCell(i)}
+    else if(c.L===c.T)paintCell(i)}
   /* lamps */
   for(let i=0;i<N*N;i++){const want=st[i]===1,has=lampObjs[i];
     if(want&&!has){const o=makeLamp(i);if(fresh)o.userData.born=0;world.add(o);lampObjs[i]=o}
@@ -651,59 +725,51 @@ function sync(fresh,origin){
     const wm=st[i]===2,hm=markObjs[i];
     if(wm&&!hm){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.42),new THREE.MeshBasicMaterial({map:markTex,transparent:true,opacity:0.95,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(i%N-(N-1)/2,0.045,Math.floor(i/N)-(N-1)/2);world.add(m);markObjs[i]=m}
     else if(!wm&&hm){world.remove(hm);delete markObjs[i]}}
-  assignLights();
-  /* buildings */
-  for(const k in buildings){const b=buildings[k],r=A.nums[k];const lit=r?Math.min(r.c,b.n):0,state=r?r.state:'open';const kk=lit+state+b.cascade;
-    if(kk!==b.key){b.key=kk;b.lit=r&&r.state==='bad'?b.n:lit;b.state=state;drawFront(b);drawRoof(b)}}
   /* cursor + panel */
   cursor.visible=kbd&&!solved;cursor.position.set(cur%N-(N-1)/2,0,Math.floor(cur/N)-(N-1)/2);
-  const tot=streets(),lt=tot-A.dark;$('litCount').textContent=lt+' / '+tot;$('litBar').style.width=(lt/tot*100)+'%';
+  $('litCount').textContent=A.lit+' / '+N;$('litBar').style.width=(A.lit/N*100)+'%';
   $('sHints').textContent=hints;$('sMoves').textContent=moves;$('sStreak').textContent=streak();
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!st.some(Boolean);$('hintBtn').disabled=solved;
   $('lvlBtnL').textContent=LV[level];
   if(mode==='daily'&&waiting<0)save(dKey(P.lv),{v:GEN,st,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:P.lv});
   if(mode==='practice'&&waiting<0)save(NEW_KEY,{sess:stepTag(),v:GEN,P,st,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:P.lv,at:Date.now()});
   dirty=true}
-function assignLights(){const lamps=Object.keys(lampObjs).map(Number);
-  for(const p of pool)if(p.owner>=0&&!lampObjs[p.owner]){p.owner=-1}
-  for(const i of lamps){if(pool.some(p=>p.owner===i))continue;const p=pool.find(p=>p.owner<0);if(!p)break;p.owner=i;p.light.position.x=i%N-(N-1)/2;p.light.position.z=Math.floor(i/N)-(N-1)/2;if(!reduced)p.light.intensity=0}
-  for(const p of pool){p.target=p.owner>=0?(A.bad[p.owner]?0.9:1.25):0;p.light.color.set(p.owner>=0&&A.bad[p.owner]?0xff5a3a:0xffa04a);if(reduced)p.light.intensity=p.target}}
-function paintCell(i){const c=cells[i];const L=c.L,bad=c.T&&A&&A.from[i]>=0&&A.bad[A.from[i]];
-  const m=c.mesh.material;m.color.copy(UNLIT).lerp(LIT,L);if(bad)m.color.lerp(BADLIT,0.5*L);m.emissive.copy(EM_LIT).multiplyScalar(L*0.5)}
+let winAt=0;
+function paintCell(i){const c=cells[i];const L=Math.min(1,c.L),bad=c.T&&A&&A.blkBad[P.reg[i]];
+  const m=c.mesh.material;m.color.copy(UNLIT).lerp(LIT,L);if(bad)m.color.lerp(BADLIT,0.55*L);m.emissive.copy(EM_LIT).multiplyScalar(L*0.7)}
 function snapshot(){undoStack.push(st.slice());if(undoStack.length>300)undoStack.shift()}
 function startClock(){if(!runStart&&!solved){runStart=performance.now();PC.tick()}}
+const unitName=u=>u.k==='block'?'This block':(u.k==='row'?'Row ':'Column ')+(u.n+1);
 function act(i,how){
   if(solved||i<0)return;if(waiting>=0){status('Laying out '+(mode==='daily'?'tonight’s ':'a ')+LV[waiting]+' street…');return}
-  if(!isStreet(P.board[i])){const n=P.board[i];status(n>=0?'That building’s number says <strong>'+n+'</strong> lamp'+(n===1?'':'s')+' stand right beside it. Lamps go on the streets.':'That’s a building – lamps go on the streets.');return}
   const was=st[i];let v;
   if(how==='lamp')v=was===1?0:1;else if(how==='mark')v=was===2?0:2;else if(how==='clear')v=0;else v=(was+1)%3;
   if(v===was)return;snapshot();startClock();if((was===1)!==(v===1))moves++;st[i]=v;sync(false,i);
   if(v===1){
-    if(A.bad[i])status('<em>Two lamps are shining on each other</em> – they’re shown in red. Only one can stay.');
-    else{const over=geo.adj[i].find(j=>A.nums[j]&&A.nums[j].state==='bad');
-      if(over!=null)status('<em>The '+P.board[over]+' at '+where(over)+' has too many lamps beside it.</em>');
+    if(A.touch[i])status('<em>Two lamps are touching</em> – they’re shown in red. Lamps can’t touch, not even at a corner.');
+    else{const u=A.over.find(u=>u.c.includes(i));
+      if(u)status('<em>'+unitName(u)+' has too many lamps</em> – it takes '+(K===1?'just one':'exactly two')+'.');
       else status('')}}
   else if(v===2)status('');
   else status('Cleared '+where(i)+'.');
   checkWin()}
 function checkWin(){
-  if(A.dark||A.bad.some(Boolean))return;
-  for(const k in A.nums)if(!A.nums[k].done){if(!A.dark)status('Every street is lit – but the <strong>'+P.board[k]+'</strong> at '+where(+k)+' needs '+(A.nums[k].c<P.board[k]?'more':'fewer')+' lamps beside it.');return}
+  if(!A.full||A.bad.some(Boolean))return;
   PC.tick();elapsed=total();runStart=0;solved=true;
-  if(window.PSCORE)scoreNow=PSCORE.finish({game:'lamplight',lv:P.lv||0,moves,par:minMoves(),ms:elapsed,hints,rating:P.look});
+  if(window.PSCORE)scoreNow=PSCORE.finish({game:'lamplight',lv:P.lv||0,moves,par:minMoves(),ms:elapsed,hints,rating:P.rate});
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv,a:Math.round(PC.ms)};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
   if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level:(P&&P.lv)||0});  /* a step of an AntiFeed session: assets/session.js */
-  /* every window in the district lights up, one after another */
-  const ks=Object.keys(buildings);const now=performance.now();ks.forEach((k,j)=>{buildings[k].casAt=reduced?0:now+250+((cellHash(+k,9)%1000)/1000)*1100});cascadeAt=now;
-  sync();status('Every street is lit. Well done, lamplighter.');
+  /* every block lights up fully, one after another */
+  winAt=reduced?0:performance.now()+200;
+  sync();winAt=0;status('Every block is lit. Well done, lamplighter.');
   setTimeout(()=>showWin(true),reduced?0:1700)}
 function showWin(){
   setWinRead();
   const rec=mode==='daily'?load('lamplight-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Lamplight No. '+dayNo:'Lamplight')+' · '+LV[P.lv];
   {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextText()]:[]).join(' · ');
-   const o={game:'lamplight',lv:P.lv||0,moves:m,par:mn,ms:rec?rec.t:elapsed,hints:h,rating:P.look},sc=window.PSCORE&&m!=null?scoreNow||PSCORE.calc(o):null;
+   const o={game:'lamplight',lv:P.lv||0,moves:m,par:mn,ms:rec?rec.t:elapsed,hints:h,rating:P.rate},sc=window.PSCORE&&m!=null?scoreNow||PSCORE.calc(o):null;
    $('winText').innerHTML=sc?PSCORE.card(sc,'lamplight',o,meta):m!=null?'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn&&!h?'<span class="wok">✓ The fewest possible</span>':m<=mn?'':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>':'Lit.<span class="wmeta">'+meta+'</span>'}
   if(m!=null)$('sMoves').textContent=m;levelUpOffer(rec&&rec.lv);$('win').classList.add('on')}
 /* seven daily puzzles in a row (either game) solved in the fewest possible moves with no hints: suggest the next level up, for both games */
@@ -713,17 +779,21 @@ function levelUpOffer(lv){const el=$('winUp');el.hidden=true;if(mode!=='daily'||
   if(n<7||n%7||(sk>=next&&ll>=next&&wl>=next))return;
   el.innerHTML='<button class="linkb" id="upBtn">Move up to '+LV[next]+'</button>';el.hidden=false;
   $('upBtn').onclick=()=>{save('skyline-level',Math.max(sk,next));save('lamplight-level',Math.max(ll,next));save('woodcut-level',Math.max(wl,next));el.textContent='Done. Your next puzzle will be '+LV[next]+'.'}}
+/* Hint makes the next move a person could have worked out, and says why: a wrong lamp or mark is put right first; then the
+   solver's next step from your own board (the squares any lamp already rules out are skipped as obvious) */
 function hint(){
   if(solved||waiting>=0)return;let i,msg;
   i=st.findIndex((v,k)=>v===1&&!P.sol[k]);
   if(i>=0){snapshot();st[i]=0;msg='The lamp at '+where(i)+' doesn’t belong there – I’ve taken it away.'}
-  else{i=st.findIndex((v,k)=>v===2&&P.sol[k]);
-    if(i>=0)msg='You marked '+where(i)+' as dark, but it needs a <strong>lamp</strong>.';
-    else{const s0=st.map(v=>v===1?1:v===2?2:0);const pr=propagate(P.board,geo,s0);let pool2=[];
-      if(pr.ok)pool2=pr.st.map((v,k)=>v===1&&st[k]!==1?k:-1).filter(k=>k>=0);
-      if(!pool2.length)pool2=P.sol.map((v,k)=>v&&st[k]!==1?k:-1).filter(k=>k>=0);
-      i=pool2[Math.floor(Math.random()*pool2.length)];if(i==null)return;msg='Look at '+where(i)+': it has to hold a <strong>lamp</strong>.'}
-    snapshot();st[i]=1}
+  else if((i=st.findIndex((v,k)=>v===2&&P.sol[k]))>=0){snapshot();st[i]=0;msg='You marked '+where(i)+' dark, but it needs a <strong>lamp</strong>. I’ve cleared the mark.'}
+  else{let t=st.slice(),s=null;const two=K===2,cx=two?SB2.ctx(P.reg):null;
+    for(let n=0;n<300;n++){s=two?SB2.step(P.reg,t,4,cx):SB.step(P.reg,t,4);if(!s||s.lv>0)break;for(const[c,v]of s.set)t[c]=v}
+    snapshot();
+    if(s){const set=s.set.filter(([c,v])=>st[c]!==v),lamps=set.filter(x=>x[1]===1);
+      for(const[c,v]of lamps.length?lamps.slice(0,1):set)st[c]=v;
+      i=(lamps.length?lamps[0]:set[0]||s.set[0])[0];
+      msg=s.why.replace(/the coral-shaded squares?/g,lamps.length?'that square':'those squares').replace(/coral-shaded/g,'marked')+(lamps.length?' I’ve placed the lamp at '+where(i)+'.':' I’ve marked '+(set.length>1?set.length+' squares':where(i))+' dark.')}
+    else{i=P.sol.findIndex((v,k)=>v&&st[k]!==1);if(i<0){undoStack.pop();return}st[i]=1;msg='Look at '+where(i)+': it has to hold a <strong>lamp</strong>.'}}
   startClock();hints++;moves++;cur=i;sync(false,i);status(msg);checkWin()}
 function undo(){if(!undoStack.length||solved)return;st=undoStack.pop();sync();status('')}
 
@@ -735,9 +805,6 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(64,t-last);last=t
   for(const k in lampObjs){const o=lampObjs[k],b=o.userData.born;if(!b)continue;const a=(t-b)/420;
     if(a>=1){o.scale.set(1,1,1);o.userData.headMat.emissiveIntensity=1.4;o.userData.glow.material.opacity=1;o.userData.born=0}
     else{const e=1-Math.pow(1-Math.min(1,a*1.6),3);o.scale.set(1,e,1);const fl=a<0.5?0.2:(a<0.62?1.9:a<0.72?0.9:1.4);o.userData.headMat.emissiveIntensity=fl;o.userData.glow.material.opacity=Math.min(1,a*1.4);anim=true}}
-  for(const p of pool){if(Math.abs(p.light.intensity-p.target)>0.005){p.light.intensity+=(p.target-p.light.intensity)*Math.min(1,dt/120);anim=true}}
-  if(cascadeAt){let pending=false;for(const k in buildings){const b=buildings[k];if(b.cascade)continue;if(t>=b.casAt){b.cascade=true;b.key='';pending=true}else pending=true}
-    if(pending){for(const k in buildings){const b=buildings[k];const kk=b.lit+b.state+b.cascade;if(kk!==b.key){b.key=kk;drawFront(b)}}anim=true}else cascadeAt=0}
   if(anim||dirty)wakeAt=t;
   /* phones draw every frame, like Skyline: on some phones a canvas that only draws when something changes showed stale or
      flickering frames (patchy, half-lit cobbles). On computers (mouse or trackpad) a still street is only redrawn once a
@@ -749,10 +816,10 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(64,t-last);last=t
 let lastTick=0;
 
 /* ---------- controls ---------- */
-const TIP=matchMedia('(pointer: coarse)').matches?'Tap a street to place or remove a lamp · long-press to mark it dark':'Click a street to place or remove a lamp · Shift-click to mark it dark';
+const TIP=matchMedia('(pointer: coarse)').matches?'Tap a square to place or remove a lamp · long-press to mark it dark':'Click a square to place or remove a lamp · Shift-click to mark it dark';
 $('tip').textContent=TIP;
 const setTool=t=>{tool=t;$('toolLamp').setAttribute('aria-pressed',t==='lamp');$('toolMark').setAttribute('aria-pressed',t==='mark');
-  $('tip').textContent=t==='lamp'?TIP:'Tap a street to mark it dark · tap again to clear it'};
+  $('tip').textContent=t==='lamp'?TIP:'Tap a square to mark it dark · tap again to clear it'};
 $('toolLamp').onclick=()=>setTool('lamp');$('toolMark').onclick=()=>setTool('mark');
 $('undoBtn').onclick=undo;$('hintBtn').onclick=hint;
 $('resetBtn').onclick=()=>{if(solved||!st.some(Boolean))return;snapshot();st=st.map(()=>0);sync();status('Every lamp taken down – press <strong>Undo</strong> if you want them back.')};
@@ -765,7 +832,7 @@ $('modeBtn').onclick=()=>startPuzzle(mode==='daily'?'practice':'daily');
 /* tap, long-press and right-click on the stage */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0),hitP=new THREE.Vector3();
 function cellAt(e){const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
-  const objs=Object.values(lampObjs).map(o=>o.userData.hit).concat(Object.values(buildings).map(b=>b.mesh));
+  const objs=Object.values(lampObjs).map(o=>o.userData.hit);
   const hit=ray.intersectObjects(objs,false)[0];if(hit)return hit.object.userData.i;
   if(!ray.ray.intersectPlane(ground,hitP))return -1;const c=Math.floor(hitP.x+N/2),rr=Math.floor(hitP.z+N/2);if(c<0||c>=N||rr<0||rr>=N)return -1;return rr*N+c}
 let press=null;
@@ -841,31 +908,31 @@ if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goat
 function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 
 /* ---------- how to play ---------- */
-// mini street plans for the guide: . street, L lamp, R red lamp, # building, 0-4 numbered building (o = number satisfied)
+// mini plans for the guide: one letter per square, the same letter = the same block; a capital holds a lamp; o.bad lists "r,c" of red lamps
 function plan(rows,o={}){
-  const R=rows.length,C=rows[0].length,s=34,W=C*s+20,H=R*s+(o.cap?34:16);let out=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label||''}">`;
-  const at=(r,c)=>rows[r][c],street=ch=>'.LRx'.includes(ch);const lit=rows.map(r=>[...r].map(()=>0));
-  for(let r=0;r<R;r++)for(let c=0;c<C;c++)if('LR'.includes(at(r,c))){lit[r][c]=1;for(const[dr,dc]of[[0,1],[0,-1],[1,0],[-1,0]]){let y=r+dr,x=c+dc;while(y>=0&&y<R&&x>=0&&x<C&&street(at(y,x))){lit[y][x]=at(r,c)==='R'?2:Math.max(1,lit[y][x]);y+=dr;x+=dc}}}
-  const y0=o.cap?24:8;if(o.cap)out+=`<text x="${W/2}" y="16" text-anchor="middle" class="cap">${o.cap}</text>`;
-  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const ch=at(r,c),x=10+c*s,y=y0+r*s;
-    if(street(ch)){out+=`<rect x="${x+1}" y="${y+1}" width="${s-2}" height="${s-2}" rx="5" fill="${lit[r][c]===2?'#e8775d':lit[r][c]?'#e9a95a':'#2c3354'}"/>`;
-      if(ch==='x')out+=`<path d="M${x+12} ${y+12}l10 10M${x+22} ${y+12}l-10 10" stroke="#d6dbf5" stroke-width="2.6" stroke-linecap="round"/>`;
-      if('LR'.includes(ch))out+=`<circle cx="${x+s/2}" cy="${y+s/2}" r="12" fill="${ch==='R'?'#ff5a36':'#fff1c4'}" opacity=".35"/><circle cx="${x+s/2}" cy="${y+s/2}" r="7" fill="${ch==='R'?'#ff5a36':'#fff1c4'}" stroke="#1d1b28" stroke-width="2"/>`}
-    else{out+=`<rect x="${x+1}" y="${y+1}" width="${s-2}" height="${s-2}" rx="3" fill="#1c2034" stroke="#3a4062" stroke-width="2"/>`;
-      if(/[0-4]/.test(ch)||ch==='o'){const n=o.num||ch;out+=`<text x="${x+s/2}" y="${y+s/2+8}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="23" fill="${ch==='o'?'#ffc45e':'#f2ebdf'}">${ch==='o'?o.num:ch}</text>`}}}
+  const R=rows.length,C=rows[0].length,s=34,W=C*s+20,H=R*s+(o.cap?34:16),y0=o.cap?24:8,bad=new Set(o.bad||[]);let out=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label||''}">`;
+  const at=(r,c)=>rows[r][c].toLowerCase(),lamp=(r,c)=>rows[r][c]!==rows[r][c].toLowerCase();
+  const lit=new Set();for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(lamp(r,c))lit.add(at(r,c));
+  if(o.cap)out+=`<text x="${W/2}" y="16" text-anchor="middle" class="cap">${o.cap}</text>`;
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=10+c*s,y=y0+r*s,b=at(r,c);
+    out+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${lit.has(b)?(o.redBlock===b?'#e8775d':'#e9a95a'):['#2c3354','#323a5e','#283050','#363d63','#2f3658'][b.charCodeAt(0)%5]}"/>`}
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=10+c*s,y=y0+r*s,b=at(r,c);
+    if(r===0||at(r-1,c)!==b)out+=`<path d="M${x} ${y}h${s}" stroke="#aab0d0" stroke-width="3"/>`;if(r===R-1)out+=`<path d="M${x} ${y+s}h${s}" stroke="#aab0d0" stroke-width="3"/>`;
+    if(c===0||at(r,c-1)!==b)out+=`<path d="M${x} ${y}v${s}" stroke="#aab0d0" stroke-width="3"/>`;if(c===C-1)out+=`<path d="M${x+s} ${y}v${s}" stroke="#aab0d0" stroke-width="3"/>`;
+    if(lamp(r,c)){const red=bad.has(r+','+c),f=red?'#ff5a36':'#fff1c4';out+=`<circle cx="${x+s/2}" cy="${y+s/2}" r="12" fill="${f}" opacity=".35"/><circle cx="${x+s/2}" cy="${y+s/2}" r="7" fill="${f}" stroke="#1d1b28" stroke-width="2"/>`}}
   return out+'</svg>'}
 const TUT=[
-  {t:'Light every street',b:'<p>Tonight’s district has gone dark. Place <b>lamps</b> on the streets until <b>every street is lit</b>.</p><p>A lamp shines all the way along its row and column – until a building gets in the way.</p>',f:()=>plan(['...#...','.L...#.','.......'],{cap:'The light stops at the building',label:'A lamp lighting its row and column, stopped by a building'})},
-  {t:'Lamps can’t see each other',b:'<p>No lamp may shine on another lamp. Two lamps on the same stretch of street, with no building between them, turn <b>red</b> – one of them has to go.</p><p>A building between them keeps them apart.</p>',f:()=>plan(['R...R.#','.......','..L#.L.'],{cap:'Top: too close · Bottom: fine – a building between',label:'Two red lamps that see each other, and two lamps separated by a building'})},
-  {t:'Count the lamps',b:'<p>A number on a roof says <b>exactly how many lamps</b> stand right beside that building – above, below, left or right, never diagonally.</p><p>Its windows light up as lamps arrive. A <b>0</b> means no lamp may touch it. Buildings without numbers can have any.</p>',f:()=>plan(['...L...','..LoL.#','.......'],{num:'3',cap:'A 3 with three lamps beside it',label:'A building numbered 3 with three lamps beside it'})},
-  {t:'Controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a street to place a lamp; tap again to remove it</li><li><b>Shift</b>-click, right-click or long-press to mark a street <b>dark</b> – a note that no lamp goes there</li></ul></div>
-    <div><h3>Keyboard</h3><dl><dt><kbd>Arrow keys</kbd></dt><dd>Move around the streets</dd><dt><kbd>Space</kbd></dt><dd>Place or remove a lamp</dd><dt><kbd>X</kbd></dt><dd>Mark a street dark</dd><dt><kbd>Backspace</kbd></dt><dd>Clear a street</dd><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd></dl></div></div>
-    <p>Every puzzle has exactly one answer, reachable by logic alone. Stuck? <b>Hint</b> places a lamp you could have worked out.</p>`,f:null}];
+  {t:'One lamp per block',b:'<p>Tonight’s district is split into <b>blocks</b> by low stone kerbs. Place <b>lamps</b> so that every <b>row</b>, every <b>column</b> and every <b>block</b> has exactly one.</p><p>A block glows once its lamp is in.</p>',f:()=>plan(['aAabb','aabBb','Cccbe','ccDde','cdddE'],{cap:'One in every row, column and block',label:'A finished five by five street: one lamp in each row, column and block'})},
+  {t:'Lamps never touch',b:'<p>No two lamps may touch – <b>not even at a corner</b>. Lamps that touch, or that crowd a row, column or block, turn <b>red</b>.</p><p>Every street has exactly one answer, and you can always reason your way to it: a block squeezed into one row, for instance, must hold that row’s lamp.</p>',f:()=>plan(['aaabb','aAbbb','aaBbb'],{bad:['1,1','2,2'],cap:'Touching at a corner: not allowed',label:'Two red lamps touching diagonally'})},
+  {t:'Harder: two of each',b:'<p>On <b>Harder</b> the street is 10 × 10, and every row, column and block needs <b>two</b> lamps instead of one – still never touching.</p><p>Choose the level with the button at the top.</p>',f:null},
+  {t:'Controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a square to place a lamp; tap again to remove it</li><li><b>Shift</b>-click, right-click or long-press to mark a square <b>dark</b> – a note that no lamp goes there</li></ul></div>
+    <div><h3>Keyboard</h3><dl><dt><kbd>Arrow keys</kbd></dt><dd>Move around the street</dd><dt><kbd>Space</kbd></dt><dd>Place or remove a lamp</dd><dt><kbd>X</kbd></dt><dd>Mark a square dark</dd><dt><kbd>Backspace</kbd></dt><dd>Clear a square</dd><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd></dl></div></div>
+    <p>Stuck? <b>Hint</b> makes the next move you could have worked out, and tells you why. Marks never count as moves.</p>`,f:null}];
 let tutOpen=false,tutI=0;
 function tutRender(){const s=TUT[tutI];$('tutTitle').textContent=s.t;$('tutBody').innerHTML=s.b;const f=$('tutFig');if(s.f){f.hidden=false;f.innerHTML=s.f()}else{f.hidden=true;f.innerHTML=''}
   $('tutDots').innerHTML=TUT.map((_,k)=>`<i class="${k===tutI?'on':''}"></i>`).join('');$('tutBack').hidden=tutI===0;$('tutSkip').hidden=tutI===TUT.length-1;$('tutNext').textContent=tutI===TUT.length-1?'Start':'Next'}
 function openTut(){tutOpen=true;tutI=0;tutRender();$('tut').hidden=false;$('tutNext').focus()}
-function closeTut(){tutOpen=false;$('tut').hidden=true;save('lamplight-tutorial-seen',1)}
+function closeTut(){tutOpen=false;$('tut').hidden=true;save('lamplight-tutorial-seen-2',1)}
 function tutGo(d){const n=tutI+d;if(n<0)return;if(n>=TUT.length){closeTut();return}tutI=n;tutRender()}
 $('helpBtn').onclick=openTut;$('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip').onclick=closeTut;
 $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
@@ -880,8 +947,7 @@ function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(
   w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 /* ---------- go ---------- */
 startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily',false,true);prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const k in buildings){drawFront(buildings[k]);drawRoof(buildings[k])}dirty=true});
-if(!load('lamplight-tutorial-seen'))openTut();
+if(!load('lamplight-tutorial-seen-2'))openTut();  /* new rules on 19 Dec 2026, so everyone sees the guide once more */
 window.__lamplight={get P(){return P},act,get st(){return st},hint};
 }
 </script>
