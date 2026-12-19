@@ -68,6 +68,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft)}
 .foot button{font-size:14px;min-height:40px}
 .fbtns{display:flex;gap:8px;flex-wrap:wrap}
+/* computers: the "New …" button sits under the board, at its bottom left, outside the side panel (Jacob, 19 Dec 2026).
+   Phones keep it in the tray. In AntiFeed the button is hidden, so no room is kept for it. */
+@media(min-width:861px){.wrap{position:relative;margin-bottom:56px}.panel .foot{position:absolute;left:0;top:calc(100% + 12px)}body.af-step .wrap{margin-bottom:0}}
 .reopen{position:absolute;right:12px;bottom:12px;z-index:2;min-height:0;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;background:var(--key);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18)}.reopen[hidden]{display:none}  /* brings the finish card back after "See the city/street" (Jacob, 13 Dec 2026) */
 .win{position:absolute;inset:0;display:none;place-items:center;z-index:3;background:rgba(255,236,220,.55);backdrop-filter:blur(2px)}
 .win.on{display:grid}
