@@ -703,7 +703,7 @@ function tourSteps(){const act=(tap,click)=>({tap,click}),L=i=>P.letters[TOUR_SO
   {title:'Intro',body:'Let’s carve a sample block together – about one minute. A few squares are filled in already.',hi:tBlock,enter:()=>{tourTintSet();tourSel(-1)}},
   {title:'Six letters, once each',body:'Every row, column and boxed block of six squares uses each of the six letters **once**. The black letters are cut in and can’t change.',
     hi:tBlock,enter:()=>tourTintSet([...tRow(4),...tCol(4),...tBox(4)])},
-  {title:'The hidden word',body:'The **underlined** row hides a word. Its letters always make more than one word – GARDEN, DANGER, RANGED – so you have to work it out.',
+  {title:'The hidden word',body:'The **underlined** row hides a word. Its letters always make more than one word – GARDEN, DANGER, RANGED.',
     hi:tCells(()=>tRow(3)),enter:()=>{tourTintSet();tourSel(-1)}},
   {title:'The missing letter',body:'This row has five letters already. Only one is missing.',act:act('Tap **'+L(9)+'**.','Press **'+L(9)+'**.'),
     avoid:tBlock,targets:[9],nudge:'That letter’s already in this row. Which one is missing?',hi:tCells(()=>tRow(1)),keys:tKeys,enter:()=>tourSel(9)},
