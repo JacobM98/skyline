@@ -54,8 +54,11 @@
     return{l:Math.min(...rs.map(r=>r.left))-p,t:Math.min(...rs.map(r=>r.top))-p,r:Math.max(...rs.map(r=>r.right))+p,b:Math.max(...rs.map(r=>r.bottom))+p}}
   const box=(e,r)=>{if(!r){e.style.display='none';return}e.style.display='';Object.assign(e.style,{left:r.l+'px',top:r.t+'px',width:(r.r-r.l)+'px',height:(r.b-r.t)+'px'})};
   /* a full-screen path with rectangular holes: clip-path cuts them out of the dimming and out of the tap blocker */
+  /* each hole is a rounded rectangle just inside its coral line, so no light shows outside the ring (Jacob, 19 Dec 2026) */
   function holes(rs){const W=innerWidth,H=innerHeight;let d=`M0 0H${W}V${H}H0Z`;
-    for(const r of rs)if(r)d+=`M${r.l} ${r.t}V${r.b}H${r.r}V${r.t}Z`;return`path(evenodd,'${d}')`}
+    for(const[r,k,rad]of rs)if(r){const l=r.l+k,t=r.t+k,R=r.r-k,B=r.b-k,q=Math.max(0,Math.min(rad,(R-l)/2,(B-t)/2));
+      d+=`M${l+q} ${t}H${R-q}A${q} ${q} 0 0 1 ${R} ${t+q}V${B-q}A${q} ${q} 0 0 1 ${R-q} ${B}H${l+q}A${q} ${q} 0 0 1 ${l} ${B-q}V${t+q}A${q} ${q} 0 0 1 ${l+q} ${t}Z`}
+    return`path(evenodd,'${d}')`}
   function place(spot,keys){
     const b=st.bub,W=innerWidth,H=innerHeight,m=12,bw=b.offsetWidth,bh=b.offsetHeight,g=14;
     if(!spot){b.style.left=(W-bw)/2+'px';b.style.top=Math.max(m,H*.25)+'px';return}
@@ -72,8 +75,9 @@
     const sig=JSON.stringify([spot,keys,innerWidth,innerHeight,st.bub.offsetHeight]);if(sig===st.sig)return;st.sig=sig;
     [st.dim,st.spot,st.bub].forEach(e=>e.classList.remove('tour-hidden'));
     box(st.spot,spot);box(st.keys,keys);st.spot.classList.toggle('act',!!s.act);
-    st.dim.style.clipPath=holes([spot,keys]);
-    st.block.style.clipPath=s.act?holes([spot,keys]):'none';
+    const hs=[[spot,4,8],[keys,3,11]];  /* inset by each line's width; radius = its border radius minus that */
+    st.dim.style.clipPath=holes(hs);
+    st.block.style.clipPath=s.act?holes(hs):'none';
     place(spot,keys)}
   function render(){
     const s=st.steps[st.i],n=st.steps.length,last=st.i===n-1,prevAct=st.i>0&&st.steps[st.i-1].act;
