@@ -103,7 +103,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .go{background:var(--ink);color:var(--paper)}
 .card .linkb{display:inline-block;margin-top:10px;line-height:40px}
 .card .lamp{display:block;width:44px;height:44px;margin:0 auto 8px}
-.tut{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(20,20,20,.45);padding:12px}
+.tut{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,20,20,.45);padding:12px}
 .tut[hidden]{display:none}
 .tcard{background:var(--panel);color:var(--ink);border:1.5px solid var(--ink);border-radius:20px;width:min(500px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
 .tcard h2{font:800 32px/1.05 'Big Shoulders Display',Impact,sans-serif;margin:14px 0 8px}
@@ -238,6 +238,7 @@ button:active:not(:disabled){transform:scale(.96)}
 .c.same{box-shadow:inset 2px 3px 5px rgba(70,45,20,.42),inset 0 0 0 2px #141414}
 .c.gv.same{box-shadow:1px 1px 0 #b8a07a,2px 2px 0 #b0976f,3px 3px 0 #a68c64,3px 6px 7px rgba(50,30,10,.35),inset 0 0 0 3px #f1e6cf}
 .c.sel{outline:2.5px solid #141414;outline-offset:2px;z-index:1}
+.c.tt{background:rgba(232,64,28,.2)}.c.gv.tt{background:#6e2414}  /* the guided tour shades what a step is about */
 .c.bad{color:var(--coral);text-shadow:none}
 .c.hr::after{content:"";position:absolute;left:14%;right:14%;bottom:9%;height:3px;border-radius:2px;background:currentColor;opacity:.85}
 .c .nt{position:absolute;inset:6%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);place-items:center;
@@ -359,6 +360,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <script src="../assets/share-card.js"></script>
 <script src="../assets/session.js?v=34"></script>
 <script src="../assets/score.js?v=2"></script>
+<script src="../assets/tour.js?v=4"></script>
 <script>
 {
 // Woodcut core: letter Sudoku (6x6, 2x3 blocks) with a hidden word in one row. Shared by the page and the Node tests.
@@ -450,7 +452,7 @@ const minMoves=()=>P?givens().filter(v=>!v).length:0;
 const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
 const PC=window.SESSION&&SESSION.playClock?SESSION.playClock(()=>!!runStart):{set(){},tick(){},ms:0};
-if(window.SESSION)SESSION.gameState=()=>P?{daily:mode==='daily',moves,secs:total()/1000,act:PC.ms/1000,hints,level:P.l||0,solved}:null;
+if(window.SESSION)SESSION.gameState=()=>P&&mode!=='tour'?{daily:mode==='daily',moves,secs:total()/1000,act:PC.ms/1000,hints,level:P.l||0,solved}:null;
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function solvedDays(){return load('woodcut-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was */
@@ -503,7 +505,7 @@ $('lvlRange').addEventListener('input',e=>{setLevel(+e.target.value);renderLevel
 const clashes=()=>g.map((v,i)=>!!v&&!givens()[i]&&PEERS[i].some(j=>g[j]===v));
 function sync(){
   const bad=clashes(),hit=new Set(bad.flatMap((b,i)=>b?PEERS[i].filter(j=>g[j]===g[i]):[])),pe=sel>=0?new Set(PEERS[sel]):new Set(),sv=sel>=0?g[sel]:0,G=givens(),L=P.letters;
-  const cell=i=>{const v=g[i],cls=['c',G[i]?'gv':'',Math.floor(i/N)===P.row?'hr':'',Math.floor(i/N)===P.row&&i%N<inkN?'ink':'',i===sel?'sel':pe.has(i)?'pe':'',sv&&v===sv&&i!==sel?'same':'',bad[i]?'bad':'',hit.has(i)?'bad':''].join(' ');
+  const cell=i=>{const v=g[i],cls=['c',G[i]?'gv':'',Math.floor(i/N)===P.row?'hr':'',Math.floor(i/N)===P.row&&i%N<inkN?'ink':'',i===sel?'sel':pe.has(i)?'pe':'',sv&&v===sv&&i!==sel?'same':'',bad[i]?'bad':'',hit.has(i)?'bad':'',tourTint.has(i)?'tt':''].join(' ');
     const nt=!v&&notes[i].length?'<span class="nt">'+L.map((l,k)=>'<i>'+(notes[i].includes(k+1)?l:'')+'</i>').join('')+'</span>':'';
     return `<div class="${cls}" data-i="${i}" role="gridcell" aria-label="${where(i)}${Math.floor(i/N)===P.row?', the hidden word’s row':''}: ${v?L[v-1].toUpperCase()+(G[i]?', given':''):'empty'}">${v?L[v-1]:''}${nt}</div>`};
   $('grid').innerHTML=[0,1,2,3,4,5].map(b=>'<div class="bl">'+[...Array(N*N).keys()].filter(i=>box(i)===b).map(cell).join('')+'</div>').join('');
@@ -512,11 +514,12 @@ function sync(){
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!g.some((v,i)=>v&&!G[i])&&!notes.some(n=>n.length);$('hintBtn').disabled=solved;
   $('notesBtn').setAttribute('aria-pressed',noteMode);$('lvlBtnL').textContent=LV[level];
   [...$('keys').children].forEach(b=>b.disabled=solved);
+  if(mode==='tour')return;  /* the guided tour's sample block is never saved */
   const rec={v:GEN,g,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level};
   if(mode==='daily')save(dKey(level),rec);else save(NEW_KEY,Object.assign(rec,{sess:stepTag(),word:P.word,seed:P.seed,at:Date.now()}))}
 function drawWord(){const h=$('hidlab');h.classList.toggle('word',solved);
   h.innerHTML=solved?(mode==='daily'?'Today’s word: ':'The word: ')+'<b>'+P.word+'</b>':'The underlined row hides a word'}
-let inkN=0;
+let inkN=0,tourTint=new Set();
 function fit(){const s=$('stage'),w=s.clientWidth,h=s.clientHeight;document.documentElement.style.setProperty('--bh',Math.max(220,Math.min(w,h))+'px')}
 new ResizeObserver(fit).observe($('stage'));
 
@@ -524,6 +527,7 @@ new ResizeObserver(fit).observe($('stage'));
 function snapshot(){undoStack.push({g:g.slice(),notes:notes.map(n=>n.slice())});if(undoStack.length>300)undoStack.shift()}
 function startClock(){if(!runStart&&!solved){runStart=performance.now();PC.tick()}}
 function put(v){
+  if(mode==='tour'){tourPut(v);return}
   if(solved||sel<0)return;if(givens()[sel]){status('That letter is cut into the block – it can’t change.');return}
   if(noteMode&&v){if(g[sel])return;snapshot();const n=notes[sel];notes[sel]=n.includes(v)?n.filter(x=>x!==v):n.concat(v).sort();sync();return}
   const was=g[sel];if(!v&&!was){if(notes[sel].length){snapshot();notes[sel]=[];sync()}return}
@@ -582,7 +586,7 @@ function hint(){
 function undo(){if(!undoStack.length||solved)return;const u=undoStack.pop();g=u.g;notes=u.notes;sync();status('')}
 
 /* ---------- controls ---------- */
-$('grid').addEventListener('click',e=>{const c=e.target.closest('.c');if(!c||solved)return;kbd=false;sel=+c.dataset.i;sync()});
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.c');if(!c||solved)return;kbd=false;if(mode==='tour'){tourTap(+c.dataset.i);return}sel=+c.dataset.i;sync()});
 $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)put(+b.dataset.v)});
 $('undoBtn').onclick=undo;$('hintBtn').onclick=hint;
 $('notesBtn').onclick=()=>{noteMode=!noteMode;sync();status(noteMode?'Notes on: letters go in small, as reminders. Tap <strong>Notes</strong> again to write for real.':'')};
@@ -597,7 +601,12 @@ window.addEventListener('keydown',e=>{
   if(privOpen){if(e.key==='Escape')closePriv();return}
   if(statsOpen){if(e.key==='Escape')closeStats();return}
   if(lvlOpen){if(e.key==='Escape'||e.key==='Enter')closeLevel();return}
-  if(tutOpen){if(e.key==='Escape')closeTut();else if(e.key==='ArrowRight')tutGo(1);else if(e.key==='ArrowLeft')tutGo(-1);return}
+  if(tutOpen){if(e.key==='Escape'||e.key==='Enter')closeTut();return}
+  if(window.TOUR&&TOUR.offering)return;
+  if(window.TOUR&&TOUR.active){const s=TOUR.step;
+    if(e.key==='Escape'){e.preventDefault();TOUR.end('skip');return}
+    if(!s.act){if(e.target.tagName==='BUTTON')return;if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();TOUR.next()}else if(e.key==='ArrowLeft'){e.preventDefault();TOUR.back()}return}
+    const v=P.letters.indexOf(e.key.toLowerCase())+1;if(v>0){e.preventDefault();put(v)}return}
   if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
   if(e.altKey||solved)return;const k=e.key;
   const mv={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[k];
@@ -661,30 +670,95 @@ function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)w
 
 
 /* ---------- how to play ---------- */
-// mini blocks for the guide: rows of letters, . empty, lower case = a letter you write, * = clash
-function mini(rows,o={}){const R=rows.length,C=rows[0].length,s=36,W=C*s+20,y0=o.cap?26:8,H=R*s+y0+10;
-  let out=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label||''}">`;if(o.cap)out+=`<text x="${W/2}" y="16" text-anchor="middle" class="cap">${o.cap}</text>`;
-  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const ch=rows[r][c],x=10+c*s+(o.split&&c>=o.split?6:0),y=y0+r*s,gv=/[A-Z]/.test(ch),bad=ch==='*';
-    out+=`<rect x="${x+2}" y="${y+2}" width="${s-4}" height="${s-4}" rx="4" fill="${gv?'#141414':'#fbfaf6'}" stroke="#141414" stroke-width="1.6"/>`;
-    const t=bad?(o.bad||'E'):ch==='.'?'':ch.toUpperCase();
-    if(t)out+=`<text x="${x+s/2}" y="${y+s/2+8}" text-anchor="middle" font-family="'IM Fell English',Georgia,serif" font-size="23" fill="${gv?'#fbfaf6':bad?'#e8401c':'#141414'}">${t}</text>`;
-    if(o.hr===r)out+=`<rect x="${x+9}" y="${y+s-9}" width="${s-18}" height="2.5" fill="#141414"/>`}
-  return out+'</svg>'}
 const TUT=[
-  {t:'Six letters, once each',b:'<p>Today’s block uses six letters. Fill every empty square so each letter appears <b>once in every row, every column and every boxed block</b> of six squares.</p><p>The black squares are cut in already.</p>',f:()=>mini(['GAR','DEN','ar.','.en'].map(r=>r),{cap:'Each 2 × 3 block holds all six letters',label:'A block of six squares holding G A R D E N'})},
-  {t:'No letter twice',b:'<p>Two of the same letter in a row, column or block show in <b>red</b> – one of them is wrong.</p>',f:()=>mini(['Ga*.e.'],{bad:'G',split:3,cap:'Two Gs in one row',label:'A row with two Gs, the second in red'})},
-  {t:'Find the hidden word',b:'<p>One row is <b>underlined</b>. When the block is done, it spells a word.</p><p>The six letters always make more than one word – GARDEN, DANGER, RANGED – so you can’t guess it. The grid tells you which.</p>',f:()=>mini(['garden'],{hr:0,split:3,cap:'The underlined row: a word',label:'An underlined row spelling GARDEN'})},
-  {t:'Controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a square, then a letter</li><li>Tap the same letter again to rub it out</li><li><b>Notes</b> writes letters small, as reminders</li></ul></div>
+  {t:'All controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a square, then a letter</li><li>Tap the same letter again to rub it out</li><li><b>Notes</b> writes letters small, as reminders</li></ul></div>
     <div><h3>Keyboard</h3><dl><dt><kbd>Arrow keys</kbd></dt><dd>Move around the block</dd><dt><kbd>A</kbd>–<kbd>Z</kbd></dt><dd>Write one of today’s letters</dd><dt><kbd>Backspace</kbd></dt><dd>Rub a letter out</dd><dt><kbd>.</kbd></dt><dd>Notes on or off</dd><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd></dl></div></div>
-    <p>Every block has exactly one answer, reachable by logic alone. Stuck? <b>Hint</b> fills a square you could have worked out.</p>`,f:null}];
+    <p>Every block has exactly one answer, reachable by logic alone. Stuck? <b>Hint</b> shows a next move and why.</p>`,f:null}];
 let tutOpen=false,tutI=0;
-function tutRender(){const s=TUT[tutI];$('tutTitle').textContent=s.t;$('tutBody').innerHTML=s.b;const f=$('tutFig');if(s.f){f.hidden=false;f.innerHTML=s.f()}else{f.hidden=true;f.innerHTML=''}
-  $('tutDots').innerHTML=TUT.map((_,k)=>`<i class="${k===tutI?'on':''}"></i>`).join('');$('tutBack').hidden=tutI===0;$('tutSkip').hidden=tutI===TUT.length-1;$('tutNext').textContent=tutI===TUT.length-1?'Start':'Next'}
-function openTut(){tutOpen=true;tutI=0;tutRender();$('tut').hidden=false;$('tutNext').focus()}
-function closeTut(){tutOpen=false;$('tut').hidden=true;save('woodcut-tutorial-seen',1)}
+/* the old How to play cards are gone (the guided tour teaches the rules); this dialog is only All controls, opened from any tour step */
+function tutRender(){const s=TUT[tutI],f=$('tutFig');$('tutTitle').textContent=s.t;$('tutBody').innerHTML=s.b;f.hidden=true;f.innerHTML='';
+  $('tutDots').innerHTML='';$('tutBack').hidden=true;$('tutSkip').hidden=true;$('tutNext').textContent='Close'}
+function openTut(){tutOpen=true;tutI=0;tutRender();$('tut').hidden=false;if(!window.TOUR||TOUR.kbd)$('tutNext').focus()}
+function closeTut(){tutOpen=false;$('tut').hidden=true;save('woodcut-tutorial-seen',1);if(!(window.TOUR&&TOUR.active)&&(!window.TOUR||TOUR.kbd))$('helpBtn').focus({preventScroll:true})}
 function tutGo(d){const n=tutI+d;if(n<0)return;if(n>=TUT.length){closeTut();return}tutI=n;tutRender()}
-$('helpBtn').onclick=openTut;$('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip').onclick=closeTut;
+$('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip').onclick=closeTut;
 $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
+
+/* ---------- guided tour ----------
+   A one-minute walk through a sample GARDEN block (assets/tour.js draws the coral ring and the notes). Today's block is put
+   aside and comes back exactly as it was; nothing in the tour is saved or scored. New players are asked first, in AntiFeed
+   too (Jacob, 19 Dec 2026); How to play replays it. The sample was checked so each step's reasoning holds: a row missing one
+   letter; then a block whose last N can only go in one place (its other spaces sit in the underlined row, which has an N);
+   then three squares where only one letter fits, ending with the word. */
+const TOUR_SOL=[5,6,1,4,2,3,3,4,2,1,5,6,2,3,5,6,4,1,4,1,6,2,3,5,6,5,4,3,1,2,1,2,3,5,6,4],TOUR_GAPS=[9,14,15,19,20];
+const TOUR_GIVEN=[0,4,5,7,10,12,13,16,17,18,27,29,30,31,32];
+let touring=null,tourBusy=false;
+const tRow=r=>[...Array(N).keys()].map(c=>r*N+c),tCol=c=>[...Array(N).keys()].map(r=>r*N+c),tBox=b=>[...Array(N*N).keys()].filter(i=>box(i)===b);
+const cRect=i=>{const e=document.querySelector('#grid .c[data-i="'+i+'"]');return e?e.getBoundingClientRect():null};
+const tCells=f=>()=>f().map(cRect),tBlock=()=>[$('block').getBoundingClientRect()];
+const tKeys=()=>$('keys').getBoundingClientRect();
+function tourTintSet(a){tourTint=new Set(a||[]);sync()}
+function tourSel(i){sel=i;sync()}
+function tourSteps(){const act=(tap,click)=>({tap,click}),L=i=>P.letters[TOUR_SOL[i]-1].toUpperCase();return[
+  {title:'Intro',body:'Let’s carve a sample block together – about one minute. A few squares are filled in already.',hi:tBlock,enter:()=>{tourTintSet();tourSel(-1)}},
+  {title:'Six letters, once each',body:'Every row, column and boxed block of six squares uses each of the six letters **once**. The black letters are cut in and can’t change.',
+    hi:tBlock,enter:()=>tourTintSet([...tRow(4),...tCol(4),...tBox(4)])},
+  {title:'The hidden word',body:'The **underlined** row hides a word. Its letters always make more than one word – GARDEN, DANGER, RANGED.',
+    hi:tCells(()=>tRow(3)),enter:()=>{tourTintSet();tourSel(-1)}},
+  {title:'The missing letter',body:'This row has five letters already. Only one is missing.',act:act('Tap **'+L(9)+'**.','Press **'+L(9)+'**.'),
+    avoid:tBlock,targets:[9],nudge:'That letter’s already in this row. Which one is missing?',hi:tCells(()=>tRow(1)),keys:tKeys,enter:()=>tourSel(9)},
+  {title:'Only one place',body:'This block still needs an **N**. Its other two spaces are in the underlined row, which already has an N – so the N goes here.',act:act('Tap **N**.','Press **N**.'),
+    avoid:tBlock,phonePlace:'top',targets:[14],nudge:'Not quite – this block is missing an **N**.',hi:tCells(()=>tBox(2)),keys:tKeys,enter:()=>{tourTintSet([23]);tourSel(14)}},
+  {title:'Finish the block',body:'Three squares left, and only one letter fits each. Fill them in – then read the word.',act:act('',''),
+    avoid:tBlock,targets:[15,19,20],nudge:'That letter’s already in this row, column or block.',hi:tCells(()=>{const t=[15,19,20].find(x=>!g[x]);return t==null||t===20?tRow(3):t===15?tRow(2):tCol(1)}),keys:tKeys,
+    enter:()=>{tourTintSet();tourSel(15)}},
+  {title:'Tools',body:'**Notes** writes letters small, as reminders. **Hint** shows a next move and why. **Undo** steps back.',
+    hi:()=>[$('notesBtn').parentElement.getBoundingClientRect()],enter:()=>tourSel(-1)},
+  {title:'Wrap-up',body:'Every block has one solution. On **Harder**, fewer letters are cut in to start with. Your score is based on your moves and speed. Good luck!',
+    hi:tBlock,primary:'Finish'}]}
+/* on a your-turn step only the squares it asks for can be picked */
+function tourTap(i){const s=window.TOUR&&TOUR.step;if(s&&s.targets&&s.targets.includes(i)&&!g[i]){sel=i;sync()}}
+function tourPut(v){const s=window.TOUR&&TOUR.step;if(!s||!s.targets||!v||tourBusy||sel<0||!s.targets.includes(sel)||g[sel])return;
+  const i=sel;
+  if(TOUR_SOL[i]!==v){g[i]=v;sync();TOUR.nudge(s.nudge);tourBusy=true;  /* a wrong letter shows red for a moment, then goes */
+    setTimeout(()=>{tourBusy=false;if(mode==='tour'&&g[i]===v){g[i]=0;sync()}},700);return}
+  g[i]=v;TOUR.nudge('');const next=s.targets.find(x=>!g[x]);
+  if(next!=null){sel=next;sync();return}
+  sel=-1;sync();tourBusy=true;
+  if(i===20||s.targets.includes(20)){  /* the word inks in, left to right, as at a real finish */
+    for(let c=0;c<N;c++)setTimeout(()=>{inkN=c+1;const e=document.querySelector('#grid .c[data-i="'+(P.row*N+c)+'"]');if(e){e.classList.add('ink','in');setTimeout(()=>e.classList.remove('in'),180)}},reduced?0:200+c*160);
+    setTimeout(()=>{$('hidlab').classList.add('word');$('hidlab').innerHTML='The word: <b>'+P.word+'</b>';tourBusy=false;TOUR.advance()},reduced?50:200+N*160+500)}
+  else setTimeout(()=>{tourBusy=false;TOUR.advance()},700)}
+function startTour(auto){
+  if(!window.TOUR||TOUR.active||!P)return;
+  if(tutOpen){tutOpen=false;$('tut').hidden=true}
+  if(lvlOpen)closeLevel();if(statsOpen)closeStats();
+  if(runStart){elapsed=total();runStart=0}
+  touring={P,g,notes,undoStack,elapsed,hints,moves,solved,scoreNow,mode,level,sel,noteMode,inkN,win:$('win').classList.contains('on'),sub:$('sub').innerHTML,keys:$('keys').innerHTML};
+  $('win').classList.remove('on');status('');
+  const letters=[...'garden'].sort(),giv=TOUR_SOL.map((v,i)=>TOUR_GIVEN.includes(i)?v:0);
+  mode='tour';P={letters,word:'garden',row:3,sol:TOUR_SOL,lv:[giv,giv,giv],l:0};
+  g=TOUR_SOL.map((v,i)=>TOUR_GAPS.includes(i)?0:v);notes=Array.from({length:N*N},()=>[]);undoStack=[];hints=0;moves=0;solved=false;scoreNow=null;sel=-1;noteMode=false;inkN=0;tourTint=new Set();
+  $('keys').innerHTML=P.letters.map((l,k)=>`<button data-v="${k+1}" aria-label="${l.toUpperCase()}">${l}</button>`).join('');
+  $('sub').textContent='A sample block';sync();drawWord();syncReopen();
+  track('tour-woodcut-start'+(auto?'-offered':''));
+  TOUR.start({steps:tourSteps(),onEnd:endTour,extra:{label:'All controls',run:openTut}})}
+function endTour(how,i){
+  save('woodcut-tour-seen',1);save('woodcut-tutorial-seen',1);
+  track('tour-woodcut-'+(how==='done'?'done':'skip-'+(i+1)));
+  const s=touring;if(!s)return;touring=null;tourBusy=false;tourTint=new Set();
+  ({P,g,notes,undoStack,elapsed,hints,moves,solved,scoreNow,mode,level,sel,noteMode,inkN}=s);
+  $('keys').innerHTML=s.keys;$('sub').innerHTML=s.sub;sync();drawWord();
+  if(s.win)$('win').classList.add('on');syncReopen();
+  if(!tutOpen&&TOUR.kbd)$('helpBtn').focus({preventScroll:true})}
+$('helpBtn').onclick=()=>window.TOUR?startTour(false):openTut();
+let tutAsked=false;
+function maybeTut(){if(tutAsked||load('woodcut-tutorial-seen')||load('woodcut-tour-seen'))return;tutAsked=true;
+  /* new players are asked whether they'd like the guided tour, in AntiFeed too (Jacob, 19 Dec 2026) */
+  if(!window.TOUR){openTut();return}
+  track('tour-woodcut-offer');
+  TOUR.offer({title:'New to Woodcut?',body:'Try a one-minute tour on a small sample block. Reopen it anytime from **How to play**.',
+    onYes:()=>startTour(true),onNo:()=>{save('woodcut-tour-seen',1);save('woodcut-tutorial-seen',1);track('tour-woodcut-declined')}})}
 
 /* today's article, for the link on the finish card (articles/index.json is written by build_articles.py) */
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;blockArt=a;prepareCard();
@@ -697,8 +771,8 @@ function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(
 
 /* ---------- go ---------- */
 startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily',false,true);fit();
-if(!load('woodcut-tutorial-seen'))openTut();
-window.__woodcut={get P(){return P},put,get g(){return g},hint,set sel(v){sel=v}};
+maybeTut();
+window.__woodcut={get P(){return P},put,get g(){return g},hint,set sel(v){sel=v},get mode(){return mode},rect:i=>cRect(i)};
 
 }
 </script>

@@ -61,7 +61,7 @@
     for(const[r,k,rad]of rs)if(r){const l=r.l+k,t=r.t+k,R=r.r-k,B=r.b-k,q=Math.max(0,Math.min(rad,(R-l)/2,(B-t)/2));
       d+=`M${l+q} ${t}H${R-q}A${q} ${q} 0 0 1 ${R} ${t+q}V${B-q}A${q} ${q} 0 0 1 ${R-q} ${B}H${l+q}A${q} ${q} 0 0 1 ${l} ${B-q}V${t+q}A${q} ${q} 0 0 1 ${l+q} ${t}Z`}
     return`path(evenodd,'${d}')`}
-  function place(spot,keys){
+  function place(spot,keys,avoid){
     const b=st.bub,W=innerWidth,H=innerHeight,m=12,bw=b.offsetWidth,bh=b.offsetHeight,g=14;
     if(!spot){b.style.left=(W-bw)/2+'px';b.style.top=Math.max(m,H*.25)+'px';return}
     const cx=Math.min(W-bw-m,Math.max(m,(spot.l+spot.r)/2-bw/2)),cy=Math.min(H-bh-m,Math.max(m,(spot.t+spot.b)/2-bh/2));
@@ -70,18 +70,20 @@
     const pp=st.steps[st.i].phonePlace;if(W<=860&&pp)order=[pp].concat(order.filter(k=>k!==pp));  /* e.g. keep the street view clear on phones */
     const hit=(x,y,r)=>r&&x<r.r&&x+bw>r.l&&y<r.b&&y+bh>r.t;
     /* never over the coral box or the keys; failing that, never over the keys (they're needed on your-turn steps) */
-    for(const strict of[true,false])for(const k of order){const[x,y]=c[k];if(x>=m&&y>=m&&x+bw<=W-m&&y+bh<=H-m&&!hit(x,y,keys)&&!(strict&&hit(x,y,spot))){b.style.left=x+'px';b.style.top=y+'px';return}}
+    /* a step's avoid (e.g. the whole board) is kept clear too when there's room */
+    if(avoid){const ay=Math.min(H-bh-m,Math.max(m,cy));Object.assign(c,{avR:[avoid.r+g,ay],avRb:[avoid.r+g,avoid.b-bh],avRt:[avoid.r+g,avoid.t],avB:[cx,avoid.b+g],avL:[avoid.l-g-bw,ay]})}
+    for(const pass of[2,1,0])for(const k of(pass>1&&avoid?['avR','avRb','avRt','avB','avL'].concat(order):order)){const[x,y]=c[k];if(x>=m&&y>=m&&x+bw<=W-m&&y+bh<=H-m&&!hit(x,y,keys)&&!(pass&&hit(x,y,spot))&&!(pass>1&&hit(x,y,avoid))){b.style.left=x+'px';b.style.top=y+'px';return}}
     b.style.left=cx+'px';b.style.top=((spot.t+spot.b)/2>H/2?m:Math.max(m,H-bh-m))+'px'}
   function frame(){if(!st)return;st.raf=requestAnimationFrame(frame);
     const s=st.steps[st.i];if(performance.now()<st.showAt)return;
-    const spot=union(s.hi?s.hi():[]),keys=s.act&&s.keys?union([s.keys()]):null;
-    const sig=JSON.stringify([spot,keys,innerWidth,innerHeight,st.bub.offsetHeight]);if(sig===st.sig)return;st.sig=sig;
+    const spot=union(s.hi?s.hi():[]),keys=s.act&&s.keys?union([s.keys()]):null,avoid=s.avoid?union([].concat(s.avoid())):null;
+    const sig=JSON.stringify([spot,keys,avoid,innerWidth,innerHeight,st.bub.offsetHeight]);if(sig===st.sig)return;st.sig=sig;
     [st.dim,st.spot,st.bub].forEach(e=>e.classList.remove('tour-hidden'));
     box(st.spot,spot);box(st.keys,keys);st.spot.classList.toggle('act',!!s.act);
     const hs=[[spot,4,8],[keys,3,11]];  /* inset by each line's width; radius = its border radius minus that */
     st.dim.style.clipPath=holes(hs);
     st.block.style.clipPath=s.act?holes(hs):'none';
-    place(spot,keys)}
+    place(spot,keys,avoid)}
   function render(){
     const s=st.steps[st.i],n=st.steps.length,last=st.i===n-1,prevAct=st.i>0&&st.steps[st.i-1].act;
     if(s.enter)s.enter();
