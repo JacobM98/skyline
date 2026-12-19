@@ -102,7 +102,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .go{background:var(--amber);color:#1d1306}
 .card .linkb{display:inline-block;margin-top:10px;line-height:40px}
 .card .lamp{display:block;width:44px;height:44px;margin:0 auto 8px}
-.tut{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(4,6,16,.7);padding:12px}
+.tut{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(4,6,16,.7);padding:12px}
 .tut[hidden]{display:none}
 .tcard{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(500px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .tcard h2{font:800 32px/1.05 'Big Shoulders Display',Impact,sans-serif;margin:14px 0 8px}
@@ -324,6 +324,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <script src="../assets/share-card.js"></script>
 <script src="../assets/session.js?v=34"></script>
 <script src="../assets/score.js?v=2"></script>
+<script src="../assets/tour.js?v=1"></script>
 <script>
 {
 // Lamplight core: one lamp per row, column and block (Star Battle) generator + step-by-step logic solver.
@@ -549,6 +550,7 @@ const kerbTex=canvasTex(128,32,(g,w,h)=>{g.fillStyle='#c9cbd8';g.fillRect(0,0,w,
 const kerbMat=new THREE.MeshStandardMaterial({map:kerbTex,color:lin('#7d84a8'),roughness:0.85});
 const glowTex=canvasTex(128,128,(g)=>{const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,240,200,1)');gr.addColorStop(.18,'rgba(255,200,120,.75)');gr.addColorStop(.5,'rgba(255,160,70,.18)');gr.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)});
 const markTex=canvasTex(128,128,(g)=>{g.lineCap='round';const x=()=>{g.beginPath();g.moveTo(32,32);g.lineTo(96,96);g.moveTo(96,32);g.lineTo(32,96);g.stroke()};g.strokeStyle='rgba(12,14,32,.85)';g.lineWidth=26;x();g.strokeStyle='#e4e8ff';g.lineWidth=13;x()});
+const TINT=lin('#ff8a6a'),TINT_EM=lin('#7a2414');let tourTint=new Set();
 const UNLIT=lin('#4a5277'),LIT=lin('#ffd49a'),EM_LIT=lin('#b8641c'),BADLIT=lin('#ff8f73');
 const world=new THREE.Group();scene.add(world);
 let cells=[],lampObjs={},markObjs={},kerbs=null,ctx=null;
@@ -614,7 +616,7 @@ let level=0,waiting=-1,mode='daily',P=null,st=[],undoStack=[],elapsed=0,runStart
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
 /* active play time for AntiFeed's estimates (assets/session.js playClock): idle gaps and hidden time don't count */
 const PC=window.SESSION&&SESSION.playClock?SESSION.playClock(()=>!!runStart):{set(){},tick(){},ms:0};
-if(window.SESSION)SESSION.gameState=()=>P?{daily:mode==='daily',moves,secs:total()/1000,act:PC.ms/1000,hints,level:(P&&P.lv)||0,solved}:null;  /* read by assets/session.js when a puzzle is left */
+if(window.SESSION)SESSION.gameState=()=>P&&mode!=='tour'?{daily:mode==='daily',moves,secs:total()/1000,act:PC.ms/1000,hints,level:(P&&P.lv)||0,solved}:null;  /* read by assets/session.js when a puzzle is left */
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function solvedDays(){return load('lamplight-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
@@ -736,11 +738,13 @@ function sync(fresh,origin){
   dirty=true}
 let winAt=0;
 function paintCell(i){const c=cells[i];const L=Math.min(1,c.L),bad=c.T&&A&&A.blkBad[P.reg[i]];
-  const m=c.mesh.material;m.color.copy(UNLIT).lerp(LIT,L);if(bad)m.color.lerp(BADLIT,0.55*L);m.emissive.copy(EM_LIT).multiplyScalar(L*0.7)}
+  const m=c.mesh.material;m.color.copy(UNLIT).lerp(LIT,L);if(bad)m.color.lerp(BADLIT,0.55*L);m.emissive.copy(EM_LIT).multiplyScalar(L*0.7);
+  if(tourTint.has(i)){m.color.lerp(TINT,0.55);m.emissive.lerp(TINT_EM,0.6)}}  /* the tour shades the row, column or block it's talking about */
 function snapshot(){undoStack.push(st.slice());if(undoStack.length>300)undoStack.shift()}
 function startClock(){if(!runStart&&!solved){runStart=performance.now();PC.tick()}}
 const unitName=u=>u.k==='block'?'This block':(u.k==='row'?'Row ':'Column ')+(u.n+1);
 function act(i,how){
+  if(mode==='tour'){tourAct(i,how);return}
   if(solved||i<0)return;if(waiting>=0){status('Laying out '+(mode==='daily'?'tonight’s ':'a ')+LV[waiting]+' street…');return}
   const was=st[i];let v;
   if(how==='lamp')v=was===1?0:1;else if(how==='mark')v=was===2?0:2;else if(how==='clear')v=0;else v=(was+1)%3;
@@ -848,7 +852,12 @@ window.addEventListener('keydown',e=>{
   if(privOpen){if(e.key==='Escape')closePriv();return}
   if(statsOpen){if(e.key==='Escape')closeStats();return}
   if(lvlOpen){if(e.key==='Escape'||e.key==='Enter')closeLevel();return}
-  if(tutOpen){if(e.key==='Escape')closeTut();else if(e.key==='ArrowRight')tutGo(1);else if(e.key==='ArrowLeft')tutGo(-1);return}
+  if(tutOpen){if(e.key==='Escape'||e.key==='Enter')closeTut();return}
+  if(window.TOUR&&TOUR.offering)return;
+  if(window.TOUR&&TOUR.active){const s=TOUR.step;
+    if(e.key==='Escape'){e.preventDefault();TOUR.end('skip');return}
+    if(!s.act){if(e.target.tagName==='BUTTON')return;if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();TOUR.next()}else if(e.key==='ArrowLeft'){e.preventDefault();TOUR.back()}return}
+    if(e.ctrlKey||e.metaKey)return}
   if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
   if(e.altKey)return;const k=e.key;
   const mv={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[k];
@@ -908,34 +917,100 @@ if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goat
 function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 
 /* ---------- how to play ---------- */
-// mini plans for the guide: one letter per square, the same letter = the same block; a capital holds a lamp; o.bad lists "r,c" of red lamps
-function plan(rows,o={}){
-  const R=rows.length,C=rows[0].length,s=34,W=C*s+20,H=R*s+(o.cap?34:16),y0=o.cap?24:8,bad=new Set(o.bad||[]);let out=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label||''}">`;
-  const at=(r,c)=>rows[r][c].toLowerCase(),lamp=(r,c)=>rows[r][c]!==rows[r][c].toLowerCase();
-  const lit=new Set();for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(lamp(r,c))lit.add(at(r,c));
-  if(o.cap)out+=`<text x="${W/2}" y="16" text-anchor="middle" class="cap">${o.cap}</text>`;
-  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=10+c*s,y=y0+r*s,b=at(r,c);
-    out+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${lit.has(b)?(o.redBlock===b?'#e8775d':'#e9a95a'):['#2c3354','#323a5e','#283050','#363d63','#2f3658'][b.charCodeAt(0)%5]}"/>`}
-  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x=10+c*s,y=y0+r*s,b=at(r,c);
-    if(r===0||at(r-1,c)!==b)out+=`<path d="M${x} ${y}h${s}" stroke="#aab0d0" stroke-width="3"/>`;if(r===R-1)out+=`<path d="M${x} ${y+s}h${s}" stroke="#aab0d0" stroke-width="3"/>`;
-    if(c===0||at(r,c-1)!==b)out+=`<path d="M${x} ${y}v${s}" stroke="#aab0d0" stroke-width="3"/>`;if(c===C-1)out+=`<path d="M${x+s} ${y}v${s}" stroke="#aab0d0" stroke-width="3"/>`;
-    if(lamp(r,c)){const red=bad.has(r+','+c),f=red?'#ff5a36':'#fff1c4';out+=`<circle cx="${x+s/2}" cy="${y+s/2}" r="12" fill="${f}" opacity=".35"/><circle cx="${x+s/2}" cy="${y+s/2}" r="7" fill="${f}" stroke="#1d1b28" stroke-width="2"/>`}}
-  return out+'</svg>'}
 const TUT=[
-  {t:'One lamp per block',b:'<p>Tonight’s district is split into <b>blocks</b> by low stone kerbs. Place <b>lamps</b> so that every <b>row</b>, every <b>column</b> and every <b>block</b> has exactly one.</p><p>A block glows once its lamp is in.</p>',f:()=>plan(['aAabb','aabBb','Cccbe','ccDde','cdddE'],{cap:'One in every row, column and block',label:'A finished five by five street: one lamp in each row, column and block'})},
-  {t:'Lamps never touch',b:'<p>No two lamps may touch – <b>not even at a corner</b>. Lamps that touch, or that crowd a row, column or block, turn <b>red</b>.</p><p>Every street has exactly one answer, and you can always reason your way to it: a block squeezed into one row, for instance, must hold that row’s lamp.</p>',f:()=>plan(['aaabb','aAbbb','aaBbb'],{bad:['1,1','2,2'],cap:'Touching at a corner: not allowed',label:'Two red lamps touching diagonally'})},
-  {t:'Harder: two of each',b:'<p>On <b>Harder</b> the street is 10 × 10, and every row, column and block needs <b>two</b> lamps instead of one – still never touching.</p><p>Choose the level with the button at the top.</p>',f:null},
-  {t:'Controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a square to place a lamp; tap again to remove it</li><li><b>Shift</b>-click, right-click or long-press to mark a square <b>dark</b> – a note that no lamp goes there</li></ul></div>
+  {t:'All controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a square to place a lamp; tap again to remove it</li><li><b>Shift</b>-click, right-click or long-press to mark a square <b>dark</b> – a note that no lamp goes there</li></ul></div>
     <div><h3>Keyboard</h3><dl><dt><kbd>Arrow keys</kbd></dt><dd>Move around the street</dd><dt><kbd>Space</kbd></dt><dd>Place or remove a lamp</dd><dt><kbd>X</kbd></dt><dd>Mark a square dark</dd><dt><kbd>Backspace</kbd></dt><dd>Clear a square</dd><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd></dl></div></div>
-    <p>Stuck? <b>Hint</b> makes the next move you could have worked out, and tells you why. Marks never count as moves.</p>`,f:null}];
+    <p>Stuck? <b>Hint</b> shows a next move and why. Marks never count as moves.</p>`,f:null}];
 let tutOpen=false,tutI=0;
-function tutRender(){const s=TUT[tutI];$('tutTitle').textContent=s.t;$('tutBody').innerHTML=s.b;const f=$('tutFig');if(s.f){f.hidden=false;f.innerHTML=s.f()}else{f.hidden=true;f.innerHTML=''}
-  $('tutDots').innerHTML=TUT.map((_,k)=>`<i class="${k===tutI?'on':''}"></i>`).join('');$('tutBack').hidden=tutI===0;$('tutSkip').hidden=tutI===TUT.length-1;$('tutNext').textContent=tutI===TUT.length-1?'Start':'Next'}
+/* the old How to play cards are gone (the guided tour teaches the rules); this dialog is only All controls, opened from any tour step */
+function tutRender(){const s=TUT[tutI],f=$('tutFig');$('tutTitle').textContent=s.t;$('tutBody').innerHTML=s.b;f.hidden=true;f.innerHTML='';
+  $('tutDots').innerHTML='';$('tutBack').hidden=true;$('tutSkip').hidden=true;$('tutNext').textContent='Close'}
 function openTut(){tutOpen=true;tutI=0;tutRender();$('tut').hidden=false;$('tutNext').focus()}
-function closeTut(){tutOpen=false;$('tut').hidden=true;save('lamplight-tutorial-seen-2',1)}
+function closeTut(){tutOpen=false;$('tut').hidden=true;save('lamplight-tutorial-seen-2',1);if(!(window.TOUR&&TOUR.active))$('helpBtn').focus({preventScroll:true})}
 function tutGo(d){const n=tutI+d;if(n<0)return;if(n>=TUT.length){closeTut();return}tutI=n;tutRender()}
-$('helpBtn').onclick=openTut;$('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip').onclick=closeTut;
+$('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip').onclick=closeTut;
 $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
+
+/* ---------- guided tour ----------
+   A one-minute walk through a sample street (assets/tour.js draws the coral ring and the notes). The real street is put
+   aside and comes back exactly as it was; nothing in the tour is saved or scored. New players are asked first, in AntiFeed
+   too (Jacob, 19 Dec 2026); How to play replays it. The sample street was checked so each step's reasoning holds: after the
+   four lamps already in, one block has a single space; then a block squeezed into one row; then a column with one space. */
+const TOUR_REG=[0,0,2,2,3,1,1,1,0,0,2,2,3,3,3,1,4,2,2,2,3,3,3,1,4,4,2,2,2,3,3,3,4,4,2,2,3,3,5,5,4,4,6,7,7,5,5,5,6,6,6,6,7,5,5,5,6,6,7,7,7,7,7,5];
+const TOUR_COL=[0,7,3,5,1,6,2,4],TOUR_PRE=[15,0,46,29];
+let touring=null,tourX=false;
+const tRow=r=>[...Array(N).keys()].map(c=>r*N+c),tCol=c=>[...Array(N).keys()].map(r=>r*N+c),tBlock=b=>[...Array(N*N).keys()].filter(i=>P.reg[i]===b);
+function tourTintSet(a){tourTint=new Set(a||[]);for(let i=0;i<cells.length;i++)paintCell(i);dirty=true}
+/* every empty square a lamp rules out (its row, column, block and the eight squares round it) gets a dark mark */
+function tourMarks(){if(!tourX)return;for(let i=0;i<N*N;i++)if(st[i]===1){for(const u of ctx.U)if(u.c.includes(i))for(const j of u.c)if(!st[j])st[j]=2;for(const j of ctx.nb[i])if(!st[j])st[j]=2}}
+const tv=new THREE.Vector3();
+function cellRect(i){const r=renderer.domElement.getBoundingClientRect(),x=i%N-(N-1)/2,z=Math.floor(i/N)-(N-1)/2;let l=1e9,t=1e9,R=-1e9,B=-1e9;
+  for(const[dx,dy,dz]of[[-.5,0,-.5],[.5,0,-.5],[-.5,0,.5],[.5,0,.5],[0,st[i]===1?0.95:0,0]]){tv.set(x+dx,0.03+dy,z+dz).project(camera);
+    const px=r.left+(tv.x+1)/2*r.width,py=r.top+(1-tv.y)/2*r.height;l=Math.min(l,px);R=Math.max(R,px);t=Math.min(t,py);B=Math.max(B,py)}
+  return{left:l,top:t,right:R,bottom:B}}
+const tCells=a=>()=>a().map(cellRect),tStage=()=>[stage.getBoundingClientRect()];
+const tTools=()=>$('toolLamp').parentElement.parentElement.getBoundingClientRect();
+function tourSteps(){const act=(tap,click)=>({tap,click});return[
+  {title:'Intro',body:'Let’s light a sample street together – about one minute.',hi:tStage,enter:()=>tourTintSet()},
+  {title:'One of each',body:'Every row, column and block gets **one lamp**. The shaded row, column and block all share the lamp where they cross. A block glows once its lamp is in.',
+    hi:tStage,enter:()=>tourTintSet([...tRow(3),...tCol(5),...tBlock(3)])},
+  {title:'Lamps never touch',body:'No two lamps may touch – not even at a corner. A lamp that touches another, or doubles up a row, column or block, turns red.',
+    hi:tCells(()=>[29,...ctx.nb[29]]),enter:()=>tourTintSet()},
+  {title:'Ruling out',body:'A lamp rules out its whole row, column and block, plus every square touching it. We’ve marked those with an **×** for you.',
+    hi:tStage,enter:()=>{tourX=true;tourMarks();sync()}},
+  {title:'The last space',body:'This block has only one space left that isn’t ruled out, so its lamp goes there.',act:act('Tap it.','Click it.'),
+    targets:[33],nudge:'That square’s ruled out – look for the one without an ×.',hi:tCells(()=>tBlock(4))},
+  {title:'Squeezed into a row',body:'The shaded block only has two spaces left, both in this row. That means the row’s lamp must sit in the shaded block – so any other space in the row is out.',
+    act:act('Tap **Mark**, then mark that other space.','Click **Mark**, then mark that other space.'),markAt:52,
+    hi:tCells(()=>tRow(6)),keys:tTools,enter:()=>tourTintSet(tBlock(6))},
+  {title:'The last lamps',body:'One column now has a single space left. Light it – then the last two lamps each have only one place to go.',act:act('',''),
+    targets:[60,50,19],nudge:'Not that one. Look inside the ring.',hi:tCells(()=>st[60]!==1?tCol(4):st[50]!==1?tBlock(6):tBlock(2)),enter:()=>tourTintSet()},
+  {title:'Tools',body:'**Mark** rules a square out and never counts as a move. **Hint** shows a next move and why. **Undo** steps back.',
+    hi:()=>[tTools(),$('undoBtn').parentElement.getBoundingClientRect()]},
+  {title:'Wrap-up',body:'Every street has one solution. On **Harder**, the street is 10 × 10 with **two lamps** per row, column and block. Your score is based on your moves and speed. Good luck!',
+    hi:tStage,primary:'Finish',enter:()=>{st=st.map(v=>v===1?1:0);sync()}}]}  /* the finished street, without the marks */
+let tourBusy=false;
+function tourAct(i,how){const s=window.TOUR&&TOUR.step;if(!s||!s.act||i<0||tourBusy)return;
+  if(s.markAt!=null){
+    if(how!=='mark'){if(st[i]===2||st[i]===1)return;TOUR.nudge('Tap **Mark** first, then the square.');return}
+    if(i===s.markAt){st[i]=2;sync();tourBusy=true;setTimeout(()=>{tourBusy=false;setTool('lamp');TOUR.advance()},500);return}
+    if(st[i])return;TOUR.nudge('Mark the space outside the shaded block.');return}
+  if(how==='mark'||st[i]===1)return;
+  const want=s.targets.find(x=>st[x]!==1);
+  if(i===want){st[i]=1;tourMarks();sync(false,i);if(s.targets.every(x=>st[x]===1)){tourBusy=true;setTimeout(()=>{tourBusy=false;TOUR.advance()},800)}else TOUR.nudge('');return}
+  const was=st[i];st[i]=1;sync(false,i);TOUR.nudge(s.nudge);tourBusy=true;  /* a wrong lamp shows red for a moment, then goes */
+  setTimeout(()=>{tourBusy=false;if(mode==='tour'){st[i]=was;sync()}},650)}
+function startTour(auto){
+  if(!window.TOUR||TOUR.active||!P)return;
+  if(tutOpen){tutOpen=false;$('tut').hidden=true}
+  if(lvlOpen)closeLevel();if(statsOpen)closeStats();
+  if(runStart){elapsed=total();runStart=0}
+  touring={P,st,undoStack,elapsed,hints,moves,solved,scoreNow,mode,level,waiting,N,K,ctx,cur,tool,win:$('win').classList.contains('on'),sub:$('sub').innerHTML};
+  $('win').classList.remove('on');status('');setTool('lamp');
+  mode='tour';waiting=-1;N=8;K=1;P={n:8,k:1,reg:TOUR_REG,sol:TOUR_REG.map((_,i)=>TOUR_COL[Math.floor(i/8)]===i%8?1:0),lv:0};ctx=unitsFor(P.reg);
+  st=new Array(N*N).fill(0);TOUR_PRE.forEach(i=>st[i]=1);undoStack=[];hints=0;moves=0;solved=false;scoreNow=null;cur=0;kbd=false;tourX=false;tourTint=new Set();
+  buildWorld();resize();sync(true);syncReopen();
+  $('sub').textContent='A sample street';
+  track('tour-lamplight-start'+(auto?'-offered':''));
+  TOUR.start({steps:tourSteps(),onEnd:endTour,extra:{label:'All controls',run:openTut}})}
+function endTour(how,i){
+  save('lamplight-tour-seen',1);save('lamplight-tutorial-seen-2',1);
+  track('tour-lamplight-'+(how==='done'?'done':'skip-'+(i+1)));
+  const s=touring;if(!s)return;touring=null;tourX=false;tourTint=new Set();tourBusy=false;
+  ({P,st,undoStack,elapsed,hints,moves,solved,scoreNow,mode,level,waiting,N,K,ctx,cur}=s);setTool(s.tool);
+  buildWorld();resize();sync(true);
+  $('sub').innerHTML=s.sub;if(s.win)$('win').classList.add('on');syncReopen();
+  /* a harder street that finished laying out during the tour is opened now */
+  if(waiting>=0){if(mode==='daily'&&cachedDaily(waiting)){waiting=-1;startPuzzle('daily')}else if(mode==='practice'&&nextPractice&&nextPractice.lv===waiting)startPuzzle('practice',true)}
+  if(!tutOpen)$('helpBtn').focus({preventScroll:true})}
+$('helpBtn').onclick=()=>window.TOUR?startTour(false):openTut();
+let tutAsked=false;
+function maybeTut(){if(tutAsked||load('lamplight-tutorial-seen-2')||load('lamplight-tour-seen'))return;tutAsked=true;
+  /* new players are asked whether they'd like the guided tour, in AntiFeed too (Jacob, 19 Dec 2026) */
+  if(!window.TOUR){openTut();return}
+  track('tour-lamplight-offer');
+  TOUR.offer({title:'New to Lamplight?',body:'Try a one-minute tour on a small sample street. Reopen it anytime from **How to play**.',
+    onYes:()=>startTour(true),onNo:()=>{save('lamplight-tour-seen',1);save('lamplight-tutorial-seen-2',1);track('tour-lamplight-declined')}})}
 
 /* today's article, for the link on the finish card (articles/index.json is written by build_articles.py) */
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;lampArt=a;prepareCard();
@@ -947,8 +1022,8 @@ function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(
   w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 /* ---------- go ---------- */
 startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily',false,true);prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);
-if(!load('lamplight-tutorial-seen-2'))openTut();  /* new rules on 19 Dec 2026, so everyone sees the guide once more */
-window.__lamplight={get P(){return P},act,get st(){return st},hint};
+maybeTut();
+window.__lamplight={get P(){return P},act,get st(){return st},hint,rect:i=>cellRect(i),get mode(){return mode}};
 }
 </script>
 <script>/* keep room under the page for the phone tray, whatever its height */
