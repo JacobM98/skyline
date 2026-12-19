@@ -789,7 +789,7 @@ function tourPlace(v){const s=window.TOUR&&TOUR.step;if(!s||!s.targets||!v||tour
   if(!left.length){tourDone=true;setTimeout(()=>{tourDone=false;if(window.TOUR&&TOUR.step===s)TOUR.advance()},700)}}
 function tourSteps(){
   const pad=()=>$('pad').getBoundingClientRect(),all=()=>[...[...Array(N*N).keys()].map(plotRect),...clueSprites.map(sp=>clueRect(sp.userData.s))];
-  const act=(tap,click)=>({tap,click}),back=touring.moves||touring.solved||touring.mode!=='daily';
+  const act=(tap,click)=>({tap,click});
   return[
     {title:'Intro',body:'Let’s finish a sample city together – about one minute.',
       hi:all,enter:()=>tourEnter('top')},
@@ -808,7 +808,7 @@ function tourSteps(){
     {title:'Tools',body:'**Notes** pencils in options. **Hint** solves a deducible plot. **Undo** steps back.',
       hi:()=>[$('undoBtn').parentElement.getBoundingClientRect()],enter:()=>tourEnter('top')},
     {title:'Wrap-up',body:'Every city has one solution. Your score is based on your moves and speed. Good luck!',
-      hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('city'),primary:back?'Finish':'Build today’s city'}
+      hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('city'),primary:'Finish'}
   ]}
 function startTour(auto){
   if(!window.TOUR||TOUR.active||!P)return;
