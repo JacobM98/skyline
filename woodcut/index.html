@@ -78,6 +78,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .foot button{font-size:14px;min-height:40px}
 .tip{display:none}
 .fbtns{display:flex;gap:8px;flex-wrap:wrap}
+/* computers: the "New …" button sits under the board, at its bottom left, outside the side panel (Jacob, 19 Dec 2026).
+   Phones keep it in the tray. In AntiFeed the button is hidden, so no room is kept for it. */
+@media(min-width:861px){.wrap{position:relative;margin-bottom:56px}.panel .foot{position:absolute;left:0;top:calc(100% + 12px)}body.af-step .wrap{margin-bottom:0}}
 .help{min-height:40px;font-size:15px;background:var(--key)}
 .linkb{background:transparent;color:var(--amber);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:40px;font-size:15px}
 .linkb.small{font-size:13px;min-height:0;color:var(--soft)}
