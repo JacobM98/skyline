@@ -808,7 +808,7 @@ function tourSteps(){
     {title:'Tools',body:'**Notes** pencils in options. **Hint** solves a deducible plot. **Undo** steps back.',
       hi:()=>[$('undoBtn').parentElement.getBoundingClientRect()],enter:()=>tourEnter('top')},
     {title:'Wrap-up',body:'Every city has one solution. Your score is based on your moves and speed. Good luck!',
-      hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('city'),primary:back?'Back to your city':'Build today’s city'}
+      hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('city'),primary:back?'Finish':'Build today’s city'}
   ]}
 function startTour(auto){
   if(!window.TOUR||TOUR.active||!P)return;

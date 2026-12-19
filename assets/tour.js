@@ -18,9 +18,8 @@
 .tour-dim,.tour-block{position:fixed;inset:0;z-index:60}
 .tour-dim{background:rgba(34,26,32,.55);pointer-events:none;transition:opacity .3s}
 .tour-block{background:transparent}
-.tour-spot{position:fixed;z-index:61;border:3px solid #ff5a36;border-radius:12px;pointer-events:none;box-shadow:0 0 0 6px rgba(255,90,54,.22);transition:opacity .25s}
-.tour-spot.act{animation:tourPulse 1.6s ease-in-out infinite}
-@keyframes tourPulse{50%{box-shadow:0 0 0 11px rgba(255,90,54,.1)}}
+/* one thicker solid coral line, no soft halo (Jacob, 19 Dec 2026) */
+.tour-spot{position:fixed;z-index:61;border:4px solid #ff5a36;border-radius:12px;pointer-events:none;transition:opacity .25s}
 .tour-keys{position:fixed;z-index:61;border:3px dashed #ff5a36;border-radius:14px;pointer-events:none}
 .tour-bub{position:fixed;z-index:62;width:min(320px,calc(100vw - 24px));background:var(--panel,#fffaf4);color:var(--ink,#221a20);border-radius:16px;padding:14px 16px 10px;
   box-shadow:0 16px 44px rgba(0,0,0,.32);font:15px/1.5 Figtree,system-ui,sans-serif;transition:top .3s,left .3s,opacity .25s}
@@ -45,7 +44,7 @@
 .tour-offer .tour-nav{justify-content:flex-end}
 .tour-offer small{display:block;color:var(--soft,#6a5f66);font-size:13px;margin-top:2px}
 @keyframes tourIn{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.tour-spot.act,.tour-bub.shake{animation:none}.tour-bub{transition:none}}`;
+@media(prefers-reduced-motion:reduce){.tour-bub.shake{animation:none}.tour-bub{transition:none}}`;
   let st=null;
   const el=(c,tag='div')=>{const e=document.createElement(tag);e.className=c;return e};
   /* step text may mark **bold** words; everything else stays plain text */
@@ -61,11 +60,11 @@
     const b=st.bub,W=innerWidth,H=innerHeight,m=12,bw=b.offsetWidth,bh=b.offsetHeight,g=14;
     if(!spot){b.style.left=(W-bw)/2+'px';b.style.top=Math.max(m,H*.25)+'px';return}
     const cx=Math.min(W-bw-m,Math.max(m,(spot.l+spot.r)/2-bw/2)),cy=Math.min(H-bh-m,Math.max(m,(spot.t+spot.b)/2-bh/2));
-    const c={below:[cx,spot.b+g],above:[cx,spot.t-g-bh],right:[spot.r+g,cy],left:[spot.l-g-bw,cy]};
-    const order=W>860?['right','left','below','above']:['below','above','right','left'];
+    const c={below:[cx,spot.b+g],above:[cx,spot.t-g-bh],right:[spot.r+g,cy],left:[spot.l-g-bw,cy],top:[cx,m],bottom:[cx,H-bh-m]};
+    const order=W>860?['right','left','below','above','top','bottom']:['below','above','right','left','top','bottom'];
     const hit=(x,y,r)=>r&&x<r.r&&x+bw>r.l&&y<r.b&&y+bh>r.t;
-    for(const k of order){const[x,y]=c[k];if(x>=m&&y>=m&&x+bw<=W-m&&y+bh<=H-m&&!hit(x,y,keys)){b.style.left=x+'px';b.style.top=y+'px';return}}
-    /* nothing fits cleanly: the screen edge farthest from the box */
+    /* never over the coral box or the keys; failing that, never over the keys (they're needed on your-turn steps) */
+    for(const strict of[true,false])for(const k of order){const[x,y]=c[k];if(x>=m&&y>=m&&x+bw<=W-m&&y+bh<=H-m&&!hit(x,y,keys)&&!(strict&&hit(x,y,spot))){b.style.left=x+'px';b.style.top=y+'px';return}}
     b.style.left=cx+'px';b.style.top=((spot.t+spot.b)/2>H/2?m:Math.max(m,H-bh-m))+'px'}
   function frame(){if(!st)return;st.raf=requestAnimationFrame(frame);
     const s=st.steps[st.i];if(performance.now()<st.showAt)return;
