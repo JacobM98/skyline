@@ -1,6 +1,6 @@
 # Skyline
 
-*Part of Strivium. The daily puzzle alternates between **Skyline** (odd-numbered days) and **Lamplight** (even-numbered days, at [/lamplight/](https://strivium.app/lamplight/)) – a Light Up puzzle: place lamps so every street is lit. The home page, `index.html`, holds Daily (today's read and puzzle) and AntiFeed as two views of one page.*
+*Part of Strivium. The daily puzzle alternates between **Skyline** (odd-numbered days) and **Lamplight** (even-numbered days, at [/lamplight/](https://strivium.app/lamplight/)) – one lamp in every row, column and city block, none touching (two each on the 10×10 Harder street). The home page, `index.html`, holds Daily (today's read and puzzle) and AntiFeed as two views of one page.*
 
 A daily 3D skyscraper logic puzzle. Play it at **https://strivium.app/**
 

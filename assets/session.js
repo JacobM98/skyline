@@ -100,7 +100,7 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('blur',pause);
     return {set(v){ms=v||0;last=0},tick,get ms(){return ms}}}
   /* typical minutes before we know this player: Normal, Hard, Harder (a first guess, replaced by their own times) */
-  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,5,7],woodcut:[6,9,12]};
+  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,6,10],woodcut:[6,9,12]};  /* Lamplight: one lamp per block from 19 Dec 2026, Harder is 10×10 */
   /* minutes a puzzle should take this player at a level: their recent active solve times there (the median of the
      last 10), weighed against the typical time as if it were two extra solves, so one odd day can't swing it.
      Solves at other levels count too, scaled by how much harder or easier that level usually is. Only solves with
