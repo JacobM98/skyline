@@ -799,7 +799,7 @@ function tourSteps(){
       hi:()=>[clueRect(11),...tourRow(1).map(plotRect)],enter:()=>tourEnter('top')},
     {title:'Reading a 3',body:'Look along this row from the **3**: **3, 2, 4, 5, 1**. You see the **3**, **4** and **5** (3 towers total). The **2** hides behind the **3**, and the **1** behind the **5**.',
       hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('kerb'),wait:reduced?0:1100},
-    {title:'The 1 clue',body:'A **1** only sees one tower, so **5** must sit right next to it.',act:act('Tap the coral plot, then **5**.','Click it, then press **5**.'),
+    {title:'The 1 clue',body:'A **1** only sees one tower, so **5** must sit right next to it.',act:act('Tap **5**.','Press **5**.'),
       targets:[0],nudge:'Not quite – only **5** can’t be hidden.',hi:()=>[clueRect(0),plotRect(0)],keys:pad,enter:()=>tourEnter('top',[0]),wait:reduced?0:900},
     {title:'The 5 clue',body:'A **5** sees every tower, so this column climbs **1, 2, 3, 4, 5** away from it. Fill both gaps.',act:act('',''),
       targets:[11,21],nudge:'Count **1, 2, 3, 4, 5** from the **5**.',hi:()=>[clueRect(1),...[1,6,11,16,21].map(plotRect)],keys:pad,enter:()=>tourEnter('top',[11,21])},
@@ -808,7 +808,7 @@ function tourSteps(){
     {title:'Tools',body:'**Notes** pencils in options. **Hint** solves a deducible plot. **Undo** steps back.',
       hi:()=>[$('undoBtn').parentElement.getBoundingClientRect()],enter:()=>tourEnter('top')},
     {title:'Wrap-up',body:'Every city has one solution. Your score is based on your moves and speed. Good luck!',
-      hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('city'),primary:back?'Back to your city':'Build today’s city'}
+      hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('city'),primary:back?'Finish':'Build today’s city'}
   ]}
 function startTour(auto){
   if(!window.TOUR||TOUR.active||!P)return;
