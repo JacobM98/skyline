@@ -9,7 +9,7 @@
    TOUR.start({
      steps:[{title, body, body2?, act?:{tap,click}, hi:()=>[rects], keys?:()=>rect, enter?(), primary?, wait?}],
      onEnd(how, stepIndex),   how = 'done' | 'skip'
-     extra?: {label, run}     a small link on the last step (e.g. All controls)
+     extra?: {label, run}     a small link on every step (e.g. All controls); run() opens over the tour, which keeps going
    })
    A rect is anything with left/top/right/bottom in viewport pixels (a DOMRect, or the game's own projection of a 3D object).
    The boxes follow their rects every frame, so a moving camera or a resize keeps them in place. */
@@ -94,7 +94,8 @@
     if(s.act){const t=el('tour-turn','span');t.textContent='Your turn';nav.appendChild(t)}
     else{const k=el('tour-go','button');k.type='button';k.textContent=s.primary||(last?'Start':'Next');k.onclick=()=>last?end('done'):go(1);nav.appendChild(k);st.goBtn=k}
     b.appendChild(nav);
-    if(last&&st.extra){const x=el('tour-extra','button');x.type='button';x.textContent=st.extra.label;x.onclick=()=>{end('done');st0.extra.run()};b.appendChild(x)}
+    /* the extra link (e.g. All controls) sits on every step and opens above the tour without ending it */
+    if(st.extra){const x=el('tour-extra','button');x.type='button';x.textContent=st.extra.label;x.onclick=()=>st.extra.run();b.appendChild(x)}
     const st0=st;
     if(!s.act&&st.goBtn)setTimeout(()=>{if(st===st0&&st.goBtn&&st.goBtn.isConnected)st.goBtn.focus({preventScroll:true})},(s.wait||0)+30);
   }
