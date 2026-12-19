@@ -1046,9 +1046,9 @@
   const ARM = { CX: 255.8, CY: 204.2, MX: 254.96, MY: 206.35, AXIS: (-53.32 * Math.PI) / 180, OX: 255.16, OY: 203.79, OR: 38.75,
     ICX: 255.26, ICY: 204.79, IRX: 113.29, IRY: 115.46, FOCAL: 680, SEG: 108 };
   function armillary(el, s) {
-    const token = el._token = {}, still = s.currentSrc || s.src;
-    s.src = BASE + 'science-unlit.webp';   // the plain brass orb shows while the rings get ready, too
-    Promise.all([loadImg(still), loadImg(BASE + 'science-unlit.webp').catch(() => null)]).then(([lit, unlit]) => {
+    const token = el._token = {};
+    // the still is the unlit armillary; the fixed rings and arrow are cut from the lit copy, as Jacob's script expects
+    Promise.all([loadImg(BASE + 'science-lit.webp'), loadImg(BASE + 'science-unlit.webp').catch(() => null)]).then(([lit, unlit]) => {
       if (el._token !== token || !el.isConnected) return;
       armRun(el, s, armLayers(lit, unlit));
     }).catch(() => {});
