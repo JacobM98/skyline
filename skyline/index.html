@@ -314,7 +314,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <script src="../assets/share-card.js"></script>
 <script src="../assets/session.js?v=34"></script>
 <script src="../assets/score.js?v=2"></script>
-<script src="../assets/tour.js?v=2"></script>
+<script src="../assets/tour.js?v=3"></script>
 <script>
 {
 const N=5;
@@ -706,7 +706,7 @@ window.addEventListener('keydown',e=>{
   if(statsOpen){if(e.key==='Escape')closeStats();return}
   if(lvlOpen){if(e.key==='Escape'||e.key==='Enter')closeLevel();return}
   if(tutOpen){if(e.key==='Escape'||e.key==='Enter')closeTut();return}
-  if(window.TOUR&&TOUR.active){if(e.key==='Escape')TOUR.end('skip');else if(TOUR.step.act){if(/^[1-5]$/.test(e.key))place(+e.key)}else if(e.key==='ArrowRight')TOUR.next();else if(e.key==='ArrowLeft')TOUR.back();return}
+  if(window.TOUR&&TOUR.active){if(e.key==='Escape')TOUR.end('skip');else if(TOUR.step.act){if(/^[1-5]$/.test(e.key))place(+e.key)}else if(e.key==='ArrowRight'||(e.key==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();TOUR.next()}else if(e.key==='ArrowLeft')TOUR.back();return}
   if($('game').hidden)return;
   if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
   if(e.altKey)return;const k=e.key;
@@ -746,8 +746,8 @@ function renderTut(){
   $('tutTitle').textContent=st.t;$('tutBody').innerHTML=st.b;f.hidden=true;f.innerHTML='';
   $('tutDots').innerHTML='';$('tutBack').hidden=true;$('tutSkip').hidden=true;$('tutNext').textContent='Close';
 }
-function openTut(){tutStep=0;tutOpen=true;$('tut').hidden=false;renderTut();$('tutNext').focus()}
-function closeTut(){tutOpen=false;$('tut').hidden=true;save('skyline-tutorial-seen',1);if(!(window.TOUR&&TOUR.active))$('helpBtn').focus({preventScroll:true})}
+function openTut(){tutStep=0;tutOpen=true;$('tut').hidden=false;renderTut();if(!window.TOUR||TOUR.kbd)$('tutNext').focus()}
+function closeTut(){tutOpen=false;$('tut').hidden=true;save('skyline-tutorial-seen',1);if(!(window.TOUR&&TOUR.active)&&(!window.TOUR||TOUR.kbd))$('helpBtn').focus({preventScroll:true})}
 function tutGo(d){const n=tutStep+d;if(n<0)return;if(n>=TUT.length){closeTut();return}tutStep=n;renderTut()}
 $('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip').onclick=closeTut;$('helpBtn').onclick=openTut;
 $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
@@ -831,7 +831,7 @@ function endTour(how,i){
   for(let k=0;k<N*N;k++)setTower(k,0);buildClues();sync(true);tourShow('top');
   $('sub').innerHTML=s.sub;camAnim=null;setView(true);
   if(s.win)$('win').classList.add('on');syncReopen();
-  if(!tutOpen)$('helpBtn').focus({preventScroll:true});
+  if(!tutOpen&&TOUR.kbd)$('helpBtn').focus({preventScroll:true});
 }
 $('helpBtn').onclick=()=>window.TOUR?startTour(false):openTut();
 
