@@ -1,0 +1,126 @@
+/* Guided tours for the puzzles (Jacob, 19 Dec 2026). Shared by the games; each game supplies a sample board and its steps.
+
+   Everything is dimmed except a coral box round the part being explained, with a short note beside it.
+   - Look steps explain something and wait for Next.
+   - Your-turn steps (act) let only the highlighted squares and the keys through. The game checks the move and calls
+     TOUR.nudge(text) for a wrong one or TOUR.advance() for a right one.
+   The tour never touches the real puzzle: the game swaps in its sample board while the tour runs and puts its own back after.
+
+   TOUR.start({
+     steps:[{title, body, body2?, act?:{tap,click}, hi:()=>[rects], keys?:()=>rect, enter?(), primary?, wait?}],
+     onEnd(how, stepIndex),   how = 'done' | 'skip'
+     extra?: {label, run}     a small link on the last step (e.g. All controls)
+   })
+   A rect is anything with left/top/right/bottom in viewport pixels (a DOMRect, or the game's own projection of a 3D object).
+   The boxes follow their rects every frame, so a moving camera or a resize keeps them in place. */
+(function(){
+  const css=`
+.tour-dim,.tour-block{position:fixed;inset:0;z-index:60}
+.tour-dim{background:rgba(34,26,32,.55);pointer-events:none;transition:opacity .3s}
+.tour-block{background:transparent}
+.tour-spot{position:fixed;z-index:61;border:3px solid #ff5a36;border-radius:12px;pointer-events:none;box-shadow:0 0 0 6px rgba(255,90,54,.22);transition:opacity .25s}
+.tour-spot.act{animation:tourPulse 1.6s ease-in-out infinite}
+@keyframes tourPulse{50%{box-shadow:0 0 0 11px rgba(255,90,54,.1)}}
+.tour-keys{position:fixed;z-index:61;border:3px dashed #ff5a36;border-radius:14px;pointer-events:none}
+.tour-bub{position:fixed;z-index:62;width:min(320px,calc(100vw - 24px));background:var(--panel,#fffaf4);color:var(--ink,#221a20);border-radius:16px;padding:14px 16px 10px;
+  box-shadow:0 16px 44px rgba(0,0,0,.32);font:15px/1.5 Figtree,system-ui,sans-serif;transition:top .3s,left .3s,opacity .25s}
+.tour-bub h2{margin:0 0 4px;font:800 24px/1.1 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.01em}
+.tour-bub p{margin:0 0 6px}
+.tour-bub .tour-do{font-weight:700}
+.tour-bub .tour-nudge{color:#d23d1c;font-weight:700;font-size:14px}
+.tour-bub .tour-nudge:empty{display:none}
+.tour-nav{display:flex;align-items:center;gap:6px;margin-top:8px}
+.tour-dots{display:flex;gap:5px;margin-right:auto}
+.tour-dots i{width:7px;height:7px;border-radius:50%;background:var(--line,#e3d8ce)}.tour-dots i.on{background:#ff5a36}
+.tour-nav button{border:0;border-radius:10px;font:700 14px Figtree,system-ui,sans-serif;min-height:40px;padding:0 14px;cursor:pointer;background:var(--key,#f1e9e1);color:var(--ink,#221a20)}
+.tour-nav .tour-go{background:#ff5a36;color:#fff}
+.tour-nav .tour-skip{background:transparent;color:var(--soft,#6a5f66);padding:0 8px}
+.tour-nav .tour-turn{font-size:13px;font-weight:700;color:var(--soft,#6a5f66);padding:0 4px}
+.tour-extra{background:none;border:0;padding:6px 0 0;color:var(--soft,#6a5f66);font:500 13px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tour-bub.shake{animation:tourShake .35s}
+@keyframes tourShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.tour-hidden{opacity:0}
+.tour-offer{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(34,26,32,.45);animation:tourIn .3s ease-out}
+.tour-offer .tour-bub{position:static;width:min(340px,100%)}
+.tour-offer .tour-nav{justify-content:flex-end}
+.tour-offer small{display:block;color:var(--soft,#6a5f66);font-size:13px;margin-top:2px}
+@keyframes tourIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tour-spot.act,.tour-bub.shake{animation:none}.tour-bub{transition:none}}`;
+  let st=null;
+  const el=(c,tag='div')=>{const e=document.createElement(tag);e.className=c;return e};
+  const coarse=()=>matchMedia('(pointer:coarse)').matches;
+  function union(rs){rs=rs.filter(Boolean);if(!rs.length)return null;const p=8;
+    return{l:Math.min(...rs.map(r=>r.left))-p,t:Math.min(...rs.map(r=>r.top))-p,r:Math.max(...rs.map(r=>r.right))+p,b:Math.max(...rs.map(r=>r.bottom))+p}}
+  const box=(e,r)=>{if(!r){e.style.display='none';return}e.style.display='';Object.assign(e.style,{left:r.l+'px',top:r.t+'px',width:(r.r-r.l)+'px',height:(r.b-r.t)+'px'})};
+  /* a full-screen path with rectangular holes: clip-path cuts them out of the dimming and out of the tap blocker */
+  function holes(rs){const W=innerWidth,H=innerHeight;let d=`M0 0H${W}V${H}H0Z`;
+    for(const r of rs)if(r)d+=`M${r.l} ${r.t}V${r.b}H${r.r}V${r.t}Z`;return`path(evenodd,'${d}')`}
+  function place(spot,keys){
+    const b=st.bub,W=innerWidth,H=innerHeight,m=12,bw=b.offsetWidth,bh=b.offsetHeight,g=14;
+    if(!spot){b.style.left=(W-bw)/2+'px';b.style.top=Math.max(m,H*.25)+'px';return}
+    const cx=Math.min(W-bw-m,Math.max(m,(spot.l+spot.r)/2-bw/2)),cy=Math.min(H-bh-m,Math.max(m,(spot.t+spot.b)/2-bh/2));
+    const c={below:[cx,spot.b+g],above:[cx,spot.t-g-bh],right:[spot.r+g,cy],left:[spot.l-g-bw,cy]};
+    const order=W>860?['right','left','below','above']:['below','above','right','left'];
+    const hit=(x,y,r)=>r&&x<r.r&&x+bw>r.l&&y<r.b&&y+bh>r.t;
+    for(const k of order){const[x,y]=c[k];if(x>=m&&y>=m&&x+bw<=W-m&&y+bh<=H-m&&!hit(x,y,keys)){b.style.left=x+'px';b.style.top=y+'px';return}}
+    /* nothing fits cleanly: the screen edge farthest from the box */
+    b.style.left=cx+'px';b.style.top=((spot.t+spot.b)/2>H/2?m:Math.max(m,H-bh-m))+'px'}
+  function frame(){if(!st)return;st.raf=requestAnimationFrame(frame);
+    const s=st.steps[st.i];if(performance.now()<st.showAt)return;
+    const spot=union(s.hi?s.hi():[]),keys=s.act&&s.keys?union([s.keys()]):null;
+    const sig=JSON.stringify([spot,keys,innerWidth,innerHeight,st.bub.offsetHeight]);if(sig===st.sig)return;st.sig=sig;
+    [st.dim,st.spot,st.bub].forEach(e=>e.classList.remove('tour-hidden'));
+    box(st.spot,spot);box(st.keys,keys);st.spot.classList.toggle('act',!!s.act);
+    st.dim.style.clipPath=holes([spot,keys]);
+    st.block.style.clipPath=s.act?holes([spot,keys]):'none';
+    place(spot,keys)}
+  function render(){
+    const s=st.steps[st.i],n=st.steps.length,last=st.i===n-1,prevAct=st.i>0&&st.steps[st.i-1].act;
+    if(s.enter)s.enter();
+    st.sig='';st.showAt=performance.now()+(s.wait||0);
+    if(s.wait)[st.dim,st.spot,st.bub].forEach(e=>e.classList.add('tour-hidden')),st.keys.style.display='none';
+    const b=st.bub;b.innerHTML='';
+    const h=el('','h2');h.id='tourTitle';h.textContent=s.title;b.appendChild(h);
+    for(const t of[s.body,s.body2])if(t){const p=el('','p');p.textContent=t;b.appendChild(p)}
+    if(s.act){const p=el('tour-do','p');p.textContent=coarse()?s.act.tap:s.act.click;b.appendChild(p)}
+    const nd=el('tour-nudge','p');nd.setAttribute('aria-live','polite');b.appendChild(nd);st.nudgeEl=nd;
+    const nav=el('tour-nav');const dots=el('tour-dots');dots.setAttribute('aria-hidden','true');
+    dots.innerHTML=st.steps.map((_,k)=>`<i class="${k===st.i?'on':''}"></i>`).join('');nav.appendChild(dots);
+    if(!last){const k=el('tour-skip','button');k.type='button';k.textContent='Skip';k.onclick=()=>end('skip');nav.appendChild(k)}
+    if(st.i>0&&!s.act&&!prevAct){const k=el('','button');k.type='button';k.textContent='Back';k.onclick=()=>go(-1);nav.appendChild(k)}
+    if(s.act){const t=el('tour-turn','span');t.textContent='Your turn';nav.appendChild(t)}
+    else{const k=el('tour-go','button');k.type='button';k.textContent=s.primary||(last?'Start':'Next');k.onclick=()=>last?end('done'):go(1);nav.appendChild(k);st.goBtn=k}
+    b.appendChild(nav);
+    if(last&&st.extra){const x=el('tour-extra','button');x.type='button';x.textContent=st.extra.label;x.onclick=()=>{end('done');st0.extra.run()};b.appendChild(x)}
+    const st0=st;
+    if(!s.act&&st.goBtn)setTimeout(()=>{if(st===st0&&st.goBtn&&st.goBtn.isConnected)st.goBtn.focus({preventScroll:true})},(s.wait||0)+30);
+  }
+  function go(d){if(!st)return;const n=st.i+d;if(n<0||n>=st.steps.length)return;st.i=n;st.goBtn=null;render()}
+  function end(how){if(!st)return;const s=st;cancelAnimationFrame(s.raf);[s.dim,s.block,s.spot,s.keys,s.bub].forEach(e=>e.remove());st=null;s.onEnd&&s.onEnd(how,s.i)}
+  function start(o){
+    if(st)end('skip');
+    if(!document.getElementById('tour-css')){const c=el('','style');c.id='tour-css';c.textContent=css;document.head.appendChild(c)}
+    st=Object.assign({i:0,sig:'',showAt:0},o);
+    st.dim=el('tour-dim');st.block=el('tour-block');st.spot=el('tour-spot');st.keys=el('tour-keys');
+    st.bub=el('tour-bub');st.bub.setAttribute('role','dialog');st.bub.setAttribute('aria-labelledby','tourTitle');
+    [st.dim,st.block,st.spot,st.keys,st.bub].forEach(e=>document.body.appendChild(e));
+    render();st.raf=requestAnimationFrame(frame)}
+  function nudge(t){if(!st)return;st.nudgeEl.textContent=t;const b=st.bub;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');st.sig=''}
+  /* the first-visit question: a tour only if they want one (Jacob, 19 Dec 2026) */
+  let offerEl=null;
+  function offer(o){
+    if(!document.getElementById('tour-css')){const c=el('','style');c.id='tour-css';c.textContent=css;document.head.appendChild(c)}
+    if(offerEl||st)return;const w=el('tour-offer'),b=el('tour-bub');b.setAttribute('role','dialog');b.setAttribute('aria-labelledby','tourOfferT');
+    b.innerHTML='<h2 id="tourOfferT"></h2><p></p><small></small><div class="tour-nav"><button type="button" class="tour-skip"></button><button type="button" class="tour-go"></button></div>';
+    b.querySelector('h2').textContent=o.title;b.querySelector('p').textContent=o.body;b.querySelector('small').textContent=o.note||'';
+    const[no,yes]=b.querySelectorAll('button');no.textContent=o.no||'No thanks';yes.textContent=o.yes||'Show me how';
+    const close=f=>{if(!offerEl)return;offerEl.remove();offerEl=null;removeEventListener('keydown',key,true);f&&f()};
+    const key=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close(o.onNo)}else if(e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' '){e.stopPropagation()}};
+    no.onclick=()=>close(o.onNo);yes.onclick=()=>close(o.onYes);
+    w.appendChild(b);document.body.appendChild(w);offerEl=w;addEventListener('keydown',key,true);yes.focus({preventScroll:true})}
+  window.TOUR={start,end,nudge,offer,get offering(){return !!offerEl},
+    advance(){if(st){st.goBtn=null;if(st.i<st.steps.length-1){st.i++;render()}}},
+    next(){if(st&&!st.steps[st.i].act){if(st.i===st.steps.length-1)end('done');else go(1)}},
+    back(){if(st&&!st.steps[st.i].act&&!(st.i>0&&st.steps[st.i-1].act))go(-1)},
+    get active(){return !!st},get step(){return st?st.steps[st.i]:null},get index(){return st?st.i:-1}};
+})();
