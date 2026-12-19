@@ -927,6 +927,116 @@
     el._raf = requestAnimationFrame(drawFrame);
   }
 
+  /* Woodcut: black ink spreads over the raised W and border, along the grain, like a roller passing, with a wet
+     sheen trailing the edge; it rests, wipes back to bare wood, and goes again. Jacob's ink-spread script
+     (19 Dec 2026, from Gemini), fitted in here: it blends the inked still into the bare copy pixel by pixel. */
+  function woodcutInk(el, s) {
+    const S = 512, AXIS = (-18.05 * Math.PI) / 180, CX = 252.3, CY = 223.2;   // the W's centre in the 512px still
+    const token = el._token = {};
+    const ld = src => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    Promise.all([ld(s.currentSrc || s.src), ld(BASE + 'woodcut-bare.webp')]).then(([inked, bare]) => {
+      if (el._token !== token || !el.isConnected) return;
+      woodcutRun(el, s, inked, bare, S, AXIS, CX, CY);
+    }).catch(() => {});
+  }
+  function wHash(ix, iy) { let n = ix * 374761393 + iy * 668265263; n = (n ^ (n >> 13)) * 1274126177; return ((n ^ (n >> 16)) >>> 0) / 4294967295; }
+  function wNoise(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+    const a = wHash(ix, iy), b = wHash(ix + 1, iy), c = wHash(ix, iy + 1), d = wHash(ix + 1, iy + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  function wFbm(x, y) { let val = 0, amp = 0.52, f = 1; for (let o = 0; o < 4; o++) { val += amp * (wNoise(x * f, y * f) - 0.5); f *= 2.07; amp *= 0.48; } return val; }
+  const c01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const sstep = (e0, e1, x) => { const t = c01((x - e0) / Math.max(1e-5, e1 - e0)); return t * t * (3 - 2 * t); };
+  const cb = n => n < 0 ? 0 : n > 255 ? 255 : n | 0;
+  function woodcutRun(el, s, inkedImg, bareImg, S, AXIS, CX, CY) {
+    const total = S * S;
+    const px = im => { const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, S, S); return x.getImageData(0, 0, S, S).data; };
+    const ip = px(inkedImg), bp = px(bareImg);
+    const lum = (d, o) => d[o] * 0.299 + d[o + 1] * 0.587 + d[o + 2] * 0.114;
+    // the inked parts: dark in the inked picture, light in the bare one; the two biggest pieces are the W and the border
+    const core = new Uint8Array(total);
+    for (let i = 0; i < total; i++) { const o = i * 4; if (ip[o + 3] >= 120 && lum(ip, o) < 108 && lum(bp, o) - lum(ip, o) > 34) core[i] = 1; }
+    const q = new Int32Array(total), lbl = new Int32Array(total), sizes = []; let nid = 1;
+    for (let i = 0; i < total; i++) {
+      if (!core[i] || lbl[i]) continue;
+      let h = 0, t = 0; q[t++] = i; lbl[i] = nid;
+      while (h < t) {
+        const c = q[h++], x = c % S;
+        if (x > 0 && core[c - 1] && !lbl[c - 1]) { lbl[c - 1] = nid; q[t++] = c - 1; }
+        if (x < S - 1 && core[c + 1] && !lbl[c + 1]) { lbl[c + 1] = nid; q[t++] = c + 1; }
+        if (c >= S && core[c - S] && !lbl[c - S]) { lbl[c - S] = nid; q[t++] = c - S; }
+        if (c < total - S && core[c + S] && !lbl[c + S]) { lbl[c + S] = nid; q[t++] = c + S; }
+      }
+      sizes.push({ id: nid, size: t }); nid++;
+    }
+    sizes.sort((a, b) => b.size - a.size);
+    const letId = sizes[0] ? sizes[0].id : -1, brdId = sizes[1] ? sizes[1].id : -1;
+    const reg = new Uint8Array(total);
+    for (let i = 0; i < total; i++) reg[i] = lbl[i] === letId ? 1 : lbl[i] === brdId ? 2 : 0;
+    for (let pass = 0; pass < 4; pass++) {
+      const prev = reg.slice();
+      for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
+        const k = y * S + x; if (prev[k]) continue;
+        const n = prev[k - 1] || prev[k + 1] || prev[k - S] || prev[k + S]; if (n) reg[k] = n;
+      }
+    }
+    const ux = Math.cos(AXIS), uy = Math.sin(AXIS), nx = -uy, ny = ux;
+    const T = [];
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const i = y * S + x; if (!reg[i]) continue;
+      const o = i * 4; if (ip[o + 3] < 80) continue;
+      const diff = lum(bp, o) - lum(ip, o); if (diff <= 14) continue;
+      const m = core[i] ? 1 : c01((diff - 14) / 40); if (m < 0.04) continue;
+      T.push([o, x, y, m]);
+    }
+    const n = T.length; let minU = 1e9, maxU = -1e9;
+    for (const [, x, y] of T) { const u = (x - CX) * ux + (y - CY) * uy; if (u < minU) minU = u; if (u > maxU) maxU = u; }
+    const span = Math.max(1, maxU - minU);
+    const off = new Uint32Array(n), mask = new Float32Array(n), dirU = new Float32Array(n), nz = new Float32Array(n), pore = new Float32Array(n);
+    T.forEach(([o, x, y, m], k) => {
+      const dx = x - CX, dy = y - CY, u = dx * ux + dy * uy, v = dx * nx + dy * ny;
+      off[k] = o; mask[k] = m; dirU[k] = (u - minU) / span;
+      nz[k] = wFbm(u * 0.018 + 3.1, v * 0.068 + 1.7); pore[k] = wFbm(x * 0.11 + 8.3, y * 0.11 + 2.9);
+    });
+    const cv = document.createElement('canvas'); cv.width = cv.height = S; cv.className = 'lay';
+    const ctx = cv.getContext('2d'), data = new ImageData(new Uint8ClampedArray(bp), S, S), p = data.data;
+    el.appendChild(cv); s.style.opacity = '0';
+    const soft = 0.08, grain = 0.9 * 0.14, sheenAmt = 0.95, pad = soft + grain + 0.14;
+    // Jacob's timing: ink 3.6s, rest inked 1.45s, wipe back 0.85s, rest bare 0.45s. It starts inked, like the still.
+    const INK = 3.6, HOLD_INK = 1.45, CLEAR = 0.85, HOLD_BARE = 0.45;
+    let phase = 'hold-inked', prog = 1, timer = 0, last = 0;
+    function render(pr) {
+      const e = pr * pr * (3 - 2 * pr), front = -pad + e * (1 + pad * 2);
+      for (let k = 0; k < n; k++) {
+        const o = off[k], uE = dirU[k] + (nz[k] * 0.72 + pore[k] * 0.28) * grain, edge = front - uE;
+        const cov = sstep(-soft * 0.65, soft * 0.75, edge);
+        let sheen = 0, bead = 0;
+        if (edge > 0.005 && edge < 0.28) { const sn = edge / 0.28; sheen = Math.pow(Math.sin(sn * Math.PI), 1.35) * (1 - sn * 0.35); }
+        if (edge > -soft * 0.4 && edge < soft * 0.55) bead = Math.max(0, 1 - Math.abs(edge - soft * 0.08) / (soft * 0.55));
+        const a = cov * mask[k], wr = bp[o], wg = bp[o + 1], wb = bp[o + 2];
+        if (a <= 0.002) { p[o] = wr; p[o + 1] = wg; p[o + 2] = wb; continue; }
+        const bd = 1 - bead * 0.22; let tr = ip[o] * bd, tg = ip[o + 1] * bd, tb = ip[o + 2] * bd;
+        if (sheen > 0) { const g = sheen * sheenAmt * (0.65 + 0.55 * (0.5 + pore[k])); tr += g * 48; tg += g * 46; tb += g * 44; }
+        p[o] = cb(wr + (tr - wr) * a); p[o + 1] = cb(wg + (tg - wg) * a); p[o + 2] = cb(wb + (tb - wb) * a);
+      }
+      ctx.putImageData(data, 0, 0);
+    }
+    function tick(now) {
+      el._raf = requestAnimationFrame(tick);
+      if (!live(el) || now - last < 20) return;
+      const dt = Math.min(0.08, last ? (now - last) / 1000 : 0.02); last = now;
+      const was = prog;
+      if (phase === 'ink') { prog += dt / INK; if (prog >= 1) { prog = 1; phase = 'hold-inked'; timer = 0; } }
+      else if (phase === 'hold-inked') { timer += dt; if (timer >= HOLD_INK) { phase = 'clear'; timer = 0; } }
+      else if (phase === 'clear') { prog -= dt / CLEAR; if (prog <= 0) { prog = 0; phase = 'hold-bare'; timer = 0; } }
+      else { timer += dt; if (timer >= HOLD_BARE) { phase = 'ink'; timer = 0; } }
+      if (prog !== was || phase === 'ink') render(prog);   // nothing to redraw while it rests
+    }
+    render(prog);
+    el._raf = requestAnimationFrame(tick);
+  }
+
   const KINDS = {
     /* the lantern flickers now and then: the lit lantern sits over an unlit copy and dips */
     lamplight(el, s) {
@@ -963,6 +1073,8 @@
       };
       later(el, step, 900);
     },
+    /* ink rolls over the raised W and border, rests, and wipes back to bare wood */
+    woodcut(el, s) { woodcutInk(el, s); },
     /* the sprout sways slowly from behind the acorn, which stays put */
     nature(el, s) {
       const p = GEO.nature && GEO.nature.pivot; if (!p) return;

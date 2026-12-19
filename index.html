@@ -267,7 +267,7 @@ button:active:not(:disabled){transform:scale(.96)}
       r.href='articles/'+a.slug+'/'}
     if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.091);pl.style.setProperty('--ib',.909);
       setIc('playIc','lamplight','games');$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
-    if(todays==='woodcut'){const pl=$('play');pl.href='woodcut/';pl.style.setProperty('--it',.17);pl.style.setProperty('--ib',.78);
+    if(todays==='woodcut'){const pl=$('play');pl.href='woodcut/';pl.style.setProperty('--it',.186);pl.style.setProperty('--ib',.804);
       setIc('playIc','woodcut','games');$('playKicker').textContent='Today’s puzzle · Woodcut';$('playTitle').textContent='Carve today’s block'}
     const saved=get('strivium-index'),early=Array.isArray(saved)&&saved.find(x=>x.date===key)||null;
     if(early){const rc=get('recall:'+early.slug),rd=!!rc&&Object.keys(rc).length>=(early.questions??3);fillRead(early,rd);
@@ -346,7 +346,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <script src="/assets/share-card.js"></script>
 <script src="/assets/session.js?v=33"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
-<script src="/assets/icon-motion.js?v=3"></script>
+<script src="/assets/icon-motion.js?v=4"></script>
 <script>
 /* Strivium AntiFeed – the first version of the anti-feed idea (spec: Anti Feed v1, 9 Dec 2026).
    Builds a finite list of articles and puzzles that fits the time picked; state lives in assets/session.js's af-session.

@@ -19,8 +19,8 @@ from scipy.ndimage import label, binary_opening, binary_closing, binary_dilation
 SRC = "assets/source/icons"
 OUT = "assets/icons"
 CATS = ["nature", "history", "philosophy", "places", "people", "science", "culture"]
-GAMES = ["skyline", "lamplight"]
-EXTRA = {"lamplight": ["off"], "skyline": ["lit"], "nature": ["nosprout", "sprout"],
+GAMES = ["skyline", "lamplight", "woodcut"]
+EXTRA = {"lamplight": ["off"], "skyline": ["lit"], "woodcut": ["bare"], "nature": ["nosprout", "sprout"],
          "philosophy": ["top", "bottom"], "science": ["unlit"], "culture": ["base", "page", "ribbon"]}
 C = 1024          # working canvas
 SIZE = 0.70       # sqrt(width*height) of the artwork as a share of the canvas
