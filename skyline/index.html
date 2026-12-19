@@ -312,8 +312,8 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=32"></script>
-<script src="../assets/score.js?v=1"></script>
+<script src="../assets/session.js?v=34"></script>
+<script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=1"></script>
 <script>
 {
@@ -375,7 +375,7 @@ const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getD
 /* the daily puzzle alternates: odd-numbered days Skyline, even-numbered days Lamplight (No. 6 = 4 Dec 2026 is Lamplight).
    Keep in step with ROTATION on the home page, in .github/scripts/send_daily_email.py and build_articles.py. */
 const ROTATION=['skyline','lamplight'];
-const todays=dayNo>=23?['woodcut','skyline','lamplight'][(dayNo-23)%3]:ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];  /* Woodcut joins on No. 23 */
+const todays=dayNo>=22?['woodcut','lamplight','skyline'][(dayNo-22)%3]:ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];  /* Woodcut joins on No. 22 (Sun 20 Dec); then Lamplight, Skyline */
 let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
 const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(e){return null}};
 const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};

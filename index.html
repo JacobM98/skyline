@@ -242,9 +242,9 @@ button:active:not(:disabled){transform:scale(.96)}
     const dayNo=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,10,29))/864e5)+1;
     /* the daily puzzle alternates: odd-numbered days Skyline, even-numbered days Lamplight (No. 6 = 4 Dec 2026 is Lamplight).
        Keep in step with ROTATION in .github/scripts/send_daily_email.py, build_articles.py, assets/session.js and woodcut/. */
-    /* Woodcut joins on No. 23 (Mon 21 Dec 2026): from then on Woodcut, Skyline, Lamplight, in turn (Jacob, 18 Dec 2026) */
-    const ROTATION=['skyline','lamplight'],WOOD_FROM=23;
-    const todays=dayNo>=WOOD_FROM?['woodcut','skyline','lamplight'][(dayNo-WOOD_FROM)%3]:ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];
+    /* Woodcut joins on No. 22 (Sun 20 Dec 2026): from then on Woodcut, Lamplight, Skyline, in turn (Jacob, 19 Dec 2026) */
+    const ROTATION=['skyline','lamplight'],WOOD_FROM=22;
+    const todays=dayNo>=WOOD_FROM?['woodcut','lamplight','skyline'][(dayNo-WOOD_FROM)%3]:ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];
     /* old links: the Skyline puzzle used to live on this page (/#play, ?utm_source=email or article, ?mode=practice): send them on to today's puzzle page */
     {const q=new URLSearchParams(location.search),u=q.get('utm_source'),pr=q.get('mode')==='practice';
      if(location.hash==='#play'||u==='email'||u==='article'||pr)location.replace('/'+(pr?'skyline':todays)+'/'+location.search);
@@ -267,7 +267,7 @@ button:active:not(:disabled){transform:scale(.96)}
       r.href='articles/'+a.slug+'/'}
     if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.091);pl.style.setProperty('--ib',.909);
       setIc('playIc','lamplight','games');$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
-    if(todays==='woodcut'){const pl=$('play');pl.href='woodcut/';pl.style.setProperty('--it',.17);pl.style.setProperty('--ib',.78);
+    if(todays==='woodcut'){const pl=$('play');pl.href='woodcut/';pl.style.setProperty('--it',.186);pl.style.setProperty('--ib',.804);
       setIc('playIc','woodcut','games');$('playKicker').textContent='Today’s puzzle · Woodcut';$('playTitle').textContent='Carve today’s block'}
     const saved=get('strivium-index'),early=Array.isArray(saved)&&saved.find(x=>x.date===key)||null;
     if(early){const rc=get('recall:'+early.slug),rd=!!rc&&Object.keys(rc).length>=(early.questions??3);fillRead(early,rd);
@@ -344,9 +344,9 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=32"></script>
+<script src="/assets/session.js?v=34"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
-<script src="/assets/icon-motion.js?v=3"></script>
+<script src="/assets/icon-motion.js?v=5"></script>
 <script>
 /* Strivium AntiFeed – the first version of the anti-feed idea (spec: Anti Feed v1, 9 Dec 2026).
    Builds a finite list of articles and puzzles that fits the time picked; state lives in assets/session.js's af-session.
@@ -406,7 +406,7 @@ function build(mins,list,bank,poemData){
   /* 2. then unread articles and new puzzles take turns. Readers aren't sent back to articles they've read (Jacob,
      12 Dec 2026): once the unread ones run out, puzzles fill the rest, and an old article only comes back if nothing
      else fits the time left. */
-  const GAMES=['woodcut','skyline','lamplight'],nextG=x=>GAMES[(GAMES.indexOf(x)+1)%3];  /* new puzzles take turns, after today's game */
+  const GAMES=['woodcut','lamplight','skyline'],nextG=x=>GAMES[(GAMES.indexOf(x)+1)%3];  /* new puzzles take turns, after today's game */
   let g=nextG(todays),wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
   while(mins-reserve-used>=2&&guard++<40){
     const a=unread.find(x=>room(artMins(x,p))),pm=puzzleMins(g);

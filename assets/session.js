@@ -100,7 +100,7 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('blur',pause);
     return {set(v){ms=v||0;last=0},tick,get ms(){return ms}}}
   /* typical minutes before we know this player: Normal, Hard, Harder (a first guess, replaced by their own times) */
-  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,5,7],woodcut:[6,9,12]};
+  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,6,10],woodcut:[6,9,12]};  /* Lamplight: one lamp per block from 19 Dec 2026, Harder is 10×10 */
   /* minutes a puzzle should take this player at a level: their recent active solve times there (the median of the
      last 10), weighed against the typical time as if it were two extra solves, so one odd day can't swing it.
      Solves at other levels count too, scaled by how much harder or easier that level usually is. Only solves with
@@ -397,9 +397,9 @@
   /* Strivium Daily, outside a session (Jacob, 11 Dec 2026): the "what next" after an article or a puzzle points to the
      other Daily item until both are done, in either order, and then to AntiFeed instead.
      Today's game: keep ROTATION in step with the home page, the games, send_daily_email.py and build_articles.py. */
-  const ROTATION=['skyline','lamplight'],WOOD_FROM=23;  /* from No. 23 (21 Dec 2026): Woodcut, Skyline, Lamplight, … */
+  const ROTATION=['skyline','lamplight'],WOOD_FROM=22;  /* from No. 22 (Sun 20 Dec 2026): Woodcut, Lamplight, Skyline, … (Jacob, 19 Dec) */
   function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-  function gameFor(no){return no>=WOOD_FROM?['woodcut','skyline','lamplight'][(no-WOOD_FROM)%3]:ROTATION[((no-1)%2+2)%2]}
+  function gameFor(no){return no>=WOOD_FROM?['woodcut','lamplight','skyline'][(no-WOOD_FROM)%3]:ROTATION[((no-1)%2+2)%2]}
   function todaysGame(){const d=new Date(),n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,10,29))/864e5);
     return gameFor(n+1)}
   function puzzleSolvedToday(){return (get(todaysGame()+'-solved')||[]).includes(todayKey())}

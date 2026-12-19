@@ -18,8 +18,8 @@ TEMPLATE = (ROOT / "templates/article.html").read_text()
 LAUNCH = date(2026, 11, 29)  # Strivium No. 1
 ROTATION = ["skyline", "lamplight"]
 ROTATION_FROM = date(2026, 12, 4)  # Lamplight joined on No. 6; every day before it was Skyline
-WOOD_FROM = date(2026, 12, 21)  # Woodcut joined on No. 23: from then on Woodcut, Skyline, Lamplight, in turn
-ROTATION3 = ["woodcut", "skyline", "lamplight"]
+WOOD_FROM = date(2026, 12, 20)  # Woodcut joined on No. 22: from then on Woodcut, Lamplight, Skyline, in turn
+ROTATION3 = ["woodcut", "lamplight", "skyline"]
 PUZZLES = {
     "skyline": {"puzzle_lede": "Today’s city is ready to build. No luck, just logic.",
                 "puzzle_href": "../../skyline/?utm_source=article", "puzzle_go": "Play Skyline →"},
