@@ -810,23 +810,23 @@ function tourSteps(){
   const pad=()=>$('pad').getBoundingClientRect(),all=()=>[...[...Array(N*N).keys()].map(plotRect),...clueSprites.map(sp=>clueRect(sp.userData.s))];
   const act=(tap,click)=>({tap,click}),back=touring.moves||touring.solved||touring.mode!=='daily';
   return[
-    {title:'Let’s build a city',body:'Here’s a sample city with a few plots left to fill. We’ll finish it together. It takes about a minute.',body2:'Towers with dark roofs come with the city and can’t be changed.',
+    {body:'Let’s finish a sample city together – about one minute.',
       hi:all,enter:()=>tourEnter('top')},
-    {title:'One of each height',body:'Every plot gets a tower of 1 to 5 storeys. Each row and each column has exactly one of each height, with no repeats.',
+    {body:'Fill the empty plots with **1–5 storeys**. Each row and column uses each height **once**.',
       hi:()=>tourRow(3).map(plotRect),enter:()=>tourEnter('top')},
-    {title:'Count what you can see',body:'The numbers on the kerb count how many towers you can see from there. Taller towers hide shorter ones behind them.',body2:'Let’s stand at this 3 and look along its row.',
+    {body:'Edge numbers count how many towers you see from there. Taller towers hide shorter ones behind them.',
       hi:()=>[clueRect(11),...tourRow(1).map(plotRect)],enter:()=>tourEnter('top')},
-    {title:'From the kerb',body:'From the 3 you see the 3 in front, with the 4 and the 5 rising behind it.',body2:'The 1 and 2 are hidden behind the 5, so you can see three towers.',
+    {body:'Look along this row from the **3**. You see it, then **4**, then **5** – blocking **1** and **2** (3 towers total).',
       hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('kerb'),wait:reduced?0:1100},
-    {title:'A 1 is a gift',body:'A 1 means you can see only one tower, so the tallest, the 5, must be right next to it.',act:act('Tap the coral plot, then 5.','Click the coral plot, then press 5.'),
-      targets:[0],nudge:'Not quite. Only a 5 hides everything behind it.',hi:()=>[clueRect(0),plotRect(0)],keys:pad,enter:()=>tourEnter('top',[0]),wait:reduced?0:900},
-    {title:'A 5 climbs',body:'A 5 means you can see every tower, so this row climbs 1, 2, 3, 4, 5 going away from it.',act:act('Fill in the two gaps.','Fill in the two gaps.'),
-      targets:[11,13],nudge:'Count up from the 5: 1, 2, 3, 4, 5.',hi:()=>[clueRect(12),...tourRow(2).map(plotRect)],keys:pad,enter:()=>tourEnter('top',[11,13])},
-    {title:'The last gap',body:'This row already has four different heights. Only one is missing.',act:act('Which one? Fill it in.','Which one? Fill it in.'),
-      targets:[22],nudge:'That height is already in this row. Which one isn’t?',hi:()=>tourRow(4).map(plotRect),keys:pad,enter:()=>tourEnter('top',[22])},
-    {title:'When you’re stuck',body:'Notes lets you pencil in options. Hint fills in a plot you could have worked out, and Undo takes back a move.',
+    {body:'A **1** only sees one tower, so **5** must sit right next to it.',act:act('Tap the coral plot, then **5**.','Click it, then press **5**.'),
+      targets:[0],nudge:'Not quite – only **5** can’t be hidden.',hi:()=>[clueRect(0),plotRect(0)],keys:pad,enter:()=>tourEnter('top',[0]),wait:reduced?0:900},
+    {body:'A **5** sees every tower, so this row climbs **1, 2, 3, 4, 5** away from it. Fill both gaps.',act:act('',''),
+      targets:[11,13],nudge:'Count **1, 2, 3, 4, 5** from the **5**.',hi:()=>[clueRect(12),...tourRow(2).map(plotRect)],keys:pad,enter:()=>tourEnter('top',[11,13])},
+    {body:'Four heights are already in this row. Which one is left?',act:act('',''),
+      targets:[22],nudge:'That height is already in this row. Pick the missing one.',hi:()=>tourRow(4).map(plotRect),keys:pad,enter:()=>tourEnter('top',[22])},
+    {body:'**Notes** pencils in options. **Hint** solves a deducible plot. **Undo** steps back.',
       hi:()=>[$('undoBtn').parentElement.getBoundingClientRect()],enter:()=>tourEnter('top')},
-    {title:'That’s Skyline',body:'Every city has one answer, and you can always reach it by logic alone. The fewer moves you make, the better your score.',
+    {body:'Every city has one solution. Your score is based on your moves and speed.',
       hi:()=>[stage.getBoundingClientRect()],enter:()=>tourEnter('city'),primary:back?'Back to your city':'Build today’s city'}
   ]}
 function startTour(auto){
@@ -889,7 +889,7 @@ function maybeTut(){if(tutAsked||load('skyline-tutorial-seen')||load('skyline-to
   /* new players are asked whether they'd like the guided tour, in AntiFeed too (Jacob, 19 Dec 2026); anyone who saw the old cards isn't asked */
   if(!window.TOUR){openTut();return}
   track('tour-skyline-offer');
-  TOUR.offer({title:'New to Skyline?',body:'Take a one-minute tour of how to play, on a small sample city.',note:'You can find it any time under How to play.',
+  TOUR.offer({body:'New to Skyline? Try a one-minute tour on a small sample city. Reopen it anytime from **How to play**.',
     onYes:()=>startTour(true),onNo:()=>{save('skyline-tour-seen',1);save('skyline-tutorial-seen',1);track('tour-skyline-declined')}})}
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);if(!a)return;todayArt=a;prepareCard();
   dailyLink=a;setWinRead()}).catch(()=>{});
