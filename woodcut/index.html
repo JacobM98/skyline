@@ -268,7 +268,7 @@ button:active:not(:disabled){transform:scale(.96)}
   <div class="wrap">
     <div class="stage" id="stage">
       <div class="block" id="block"><div class="grid" id="grid" role="grid" aria-label="Today’s block"></div></div>
-      <p class="hidlab" id="hidlab">The underlined row hides a word</p>
+      <p class="hidlab" id="hidlab"></p>
       <p class="tip" id="tip"></p>
       <button class="reopen" id="reopenWin" type="button" hidden>Your result</button>
       <div class="win" id="win" role="dialog" aria-live="polite">
@@ -360,7 +360,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <script src="../assets/share-card.js"></script>
 <script src="../assets/session.js?v=34"></script>
 <script src="../assets/score.js?v=2"></script>
-<script src="../assets/tour.js?v=4"></script>
+<script src="../assets/tour.js?v=5"></script>
 <script>
 {
 // Woodcut core: letter Sudoku (6x6, 2x3 blocks) with a hidden word in one row. Shared by the page and the Node tests.
@@ -518,7 +518,7 @@ function sync(){
   const rec={v:GEN,g,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level};
   if(mode==='daily')save(dKey(level),rec);else save(NEW_KEY,Object.assign(rec,{sess:stepTag(),word:P.word,seed:P.seed,at:Date.now()}))}
 function drawWord(){const h=$('hidlab');h.classList.toggle('word',solved);
-  h.innerHTML=solved?(mode==='daily'?'Today’s word: ':'The word: ')+'<b>'+P.word+'</b>':'The underlined row hides a word'}
+  h.innerHTML=solved?(mode==='daily'?'Today’s word: ':'The word: ')+'<b>'+P.word+'</b>':''}  /* no label while you play (Jacob, 19 Dec 2026); the word shows here once it's carved */
 let inkN=0,tourTint=new Set();
 function fit(){const s=$('stage'),w=s.clientWidth,h=s.clientHeight;document.documentElement.style.setProperty('--bh',Math.max(220,Math.min(w,h))+'px')}
 new ResizeObserver(fit).observe($('stage'));
@@ -702,7 +702,7 @@ function tourSel(i){sel=i;sync()}
 function tourSteps(){const act=(tap,click)=>({tap,click}),L=i=>P.letters[TOUR_SOL[i]-1].toUpperCase();return[
   {title:'Intro',body:'Let’s carve a sample block together – about one minute. A few squares are filled in already.',hi:tBlock,enter:()=>{tourTintSet();tourSel(-1)}},
   {title:'Six letters, once each',body:'Every row, column and boxed block of six squares uses each of the six letters **once**. The black letters are cut in and can’t change.',
-    hi:tBlock,enter:()=>tourTintSet([...tRow(4),...tCol(4),...tBox(4)])},
+    hi:tBlock,enter:()=>tourTintSet([...tRow(4),...tCol(4),...tBox(0)])},
   {title:'The hidden word',body:'The **underlined** row hides a word. Its letters always make more than one word – GARDEN, DANGER, RANGED.',
     hi:tCells(()=>tRow(3)),enter:()=>{tourTintSet();tourSel(-1)}},
   {title:'The missing letter',body:'This row has five letters already. Only one is missing.',act:act('Tap **'+L(9)+'**.','Press **'+L(9)+'**.'),

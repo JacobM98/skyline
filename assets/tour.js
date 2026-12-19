@@ -117,7 +117,8 @@
     st.bub=el('tour-bub');st.bub.setAttribute('role','dialog');
     [st.dim,st.block,st.spot,st.keys,st.bub].forEach(e=>document.body.appendChild(e));
     render();st.raf=requestAnimationFrame(frame)}
-  function nudge(t){if(!st)return;rich(st.nudgeEl,t);const b=st.bub;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');st.sig=''}
+  function nudge(t){if(!st)return;rich(st.nudgeEl,t);if(!t)return;  /* clearing the note on a right answer must not shake */
+    const b=st.bub;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');st.sig=''}
   /* the first-visit question: a tour only if they want one (Jacob, 19 Dec 2026) */
   let offerEl=null;
   function offer(o){
