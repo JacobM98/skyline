@@ -48,6 +48,8 @@
 @media(prefers-reduced-motion:reduce){.tour-spot.act,.tour-bub.shake{animation:none}.tour-bub{transition:none}}`;
   let st=null;
   const el=(c,tag='div')=>{const e=document.createElement(tag);e.className=c;return e};
+  /* step text may mark **bold** words; everything else stays plain text */
+  const rich=(e,t)=>{e.textContent='';String(t||'').split('**').forEach((x,k)=>{if(!x)return;const n=k%2?document.createElement('b'):document.createTextNode(x);if(k%2)n.textContent=x;e.appendChild(n)});return e};
   const coarse=()=>matchMedia('(pointer:coarse)').matches;
   function union(rs){rs=rs.filter(Boolean);if(!rs.length)return null;const p=8;
     return{l:Math.min(...rs.map(r=>r.left))-p,t:Math.min(...rs.map(r=>r.top))-p,r:Math.max(...rs.map(r=>r.right))+p,b:Math.max(...rs.map(r=>r.bottom))+p}}
@@ -80,9 +82,10 @@
     st.sig='';st.showAt=performance.now()+(s.wait||0);
     if(s.wait)[st.dim,st.spot,st.bub].forEach(e=>e.classList.add('tour-hidden')),st.keys.style.display='none';
     const b=st.bub;b.innerHTML='';
-    const h=el('','h2');h.id='tourTitle';h.textContent=s.title;b.appendChild(h);
-    for(const t of[s.body,s.body2])if(t){const p=el('','p');p.textContent=t;b.appendChild(p)}
-    if(s.act){const p=el('tour-do','p');p.textContent=coarse()?s.act.tap:s.act.click;b.appendChild(p)}
+    if(s.title){const h=el('','h2');h.textContent=s.title;b.appendChild(h)}
+    b.setAttribute('aria-label',(s.body||'').replace(/\*\*/g,''));
+    for(const t of[s.body,s.body2])if(t)b.appendChild(rich(el('','p'),t));
+    if(s.act&&(s.act.tap||s.act.click))b.appendChild(rich(el('tour-do','p'),coarse()?s.act.tap:s.act.click));
     const nd=el('tour-nudge','p');nd.setAttribute('aria-live','polite');b.appendChild(nd);st.nudgeEl=nd;
     const nav=el('tour-nav');const dots=el('tour-dots');dots.setAttribute('aria-hidden','true');
     dots.innerHTML=st.steps.map((_,k)=>`<i class="${k===st.i?'on':''}"></i>`).join('');nav.appendChild(dots);
@@ -102,17 +105,17 @@
     if(!document.getElementById('tour-css')){const c=el('','style');c.id='tour-css';c.textContent=css;document.head.appendChild(c)}
     st=Object.assign({i:0,sig:'',showAt:0},o);
     st.dim=el('tour-dim');st.block=el('tour-block');st.spot=el('tour-spot');st.keys=el('tour-keys');
-    st.bub=el('tour-bub');st.bub.setAttribute('role','dialog');st.bub.setAttribute('aria-labelledby','tourTitle');
+    st.bub=el('tour-bub');st.bub.setAttribute('role','dialog');
     [st.dim,st.block,st.spot,st.keys,st.bub].forEach(e=>document.body.appendChild(e));
     render();st.raf=requestAnimationFrame(frame)}
-  function nudge(t){if(!st)return;st.nudgeEl.textContent=t;const b=st.bub;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');st.sig=''}
+  function nudge(t){if(!st)return;rich(st.nudgeEl,t);const b=st.bub;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');st.sig=''}
   /* the first-visit question: a tour only if they want one (Jacob, 19 Dec 2026) */
   let offerEl=null;
   function offer(o){
     if(!document.getElementById('tour-css')){const c=el('','style');c.id='tour-css';c.textContent=css;document.head.appendChild(c)}
-    if(offerEl||st)return;const w=el('tour-offer'),b=el('tour-bub');b.setAttribute('role','dialog');b.setAttribute('aria-labelledby','tourOfferT');
+    if(offerEl||st)return;const w=el('tour-offer'),b=el('tour-bub');b.setAttribute('role','dialog');
     b.innerHTML='<h2 id="tourOfferT"></h2><p></p><small></small><div class="tour-nav"><button type="button" class="tour-skip"></button><button type="button" class="tour-go"></button></div>';
-    b.querySelector('h2').textContent=o.title;b.querySelector('p').textContent=o.body;b.querySelector('small').textContent=o.note||'';
+    const h2=b.querySelector('h2');if(o.title)h2.textContent=o.title;else h2.remove();rich(b.querySelector('p'),o.body);const sm=b.querySelector('small');if(o.note)sm.textContent=o.note;else sm.remove();b.setAttribute('aria-label',o.body.replace(/\*\*/g,''));
     const[no,yes]=b.querySelectorAll('button');no.textContent=o.no||'No thanks';yes.textContent=o.yes||'Show me how';
     const close=f=>{if(!offerEl)return;offerEl.remove();offerEl=null;removeEventListener('keydown',key,true);f&&f()};
     const key=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close(o.onNo)}else if(e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' '){e.stopPropagation()}};
