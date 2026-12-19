@@ -84,7 +84,7 @@ IC = 88  # icon size in the email
 # where each icon's artwork starts and ends (share of its height) – as on the homepage
 EDGES = {"nature": (0.180, 0.890), "history": (0.113, 0.887), "philosophy": (0.073, 0.927), "places": (0.162, 0.837),
          "people": (0.060, 0.939), "science": (0.135, 0.895), "culture": (0.246, 0.749), "skyline": (.215, .857),
-         "lamplight": (.203, .861), "woodcut": (.17, .78)}
+         "lamplight": (.203, .861), "woodcut": (.186, .804)}
 
 
 def step(icon, slug, first, kicker, title, meta, go, link) -> str:
