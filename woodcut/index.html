@@ -253,7 +253,7 @@ button:active:not(:disabled){transform:scale(.96)}
 .c.ink{transition:transform .28s cubic-bezier(.3,1.6,.5,1),box-shadow .28s ease,background .2s ease,color .2s ease}
 .c.ink.in{transform:none;box-shadow:inset 2px 3px 5px rgba(70,45,20,.42)}  /* the word's square starts flat, then rises out of the wood */
 .hidlab.word{font:italic 17px/1.2 'IM Fell English',Georgia,serif;color:var(--ink)}.hidlab.word b{font-style:normal;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:860px){.stage{padding:6px;border-radius:14px}.keys button{min-height:52px;font-size:28px}.hidlab{display:none}}
+@media(max-width:860px){body.touring .foot{display:none}.stage{padding:6px;border-radius:14px}.keys button{min-height:52px;font-size:28px}.hidlab{display:none}}
 @media(prefers-reduced-motion:reduce){.c.ink{transition:none}.c.ink.in{transform:none}}
 .dshort{display:none}@media(max-width:860px){.dlong{display:none}.dshort{display:inline}}
 </style>
@@ -360,7 +360,7 @@ button:active:not(:disabled){transform:scale(.96)}
 <script src="../assets/share-card.js"></script>
 <script src="../assets/session.js?v=34"></script>
 <script src="../assets/score.js?v=2"></script>
-<script src="../assets/tour.js?v=5"></script>
+<script src="../assets/tour.js?v=6"></script>
 <script>
 {
 // Woodcut core: letter Sudoku (6x6, 2x3 blocks) with a hidden word in one row. Shared by the page and the Node tests.
@@ -520,7 +520,8 @@ function sync(){
 function drawWord(){const h=$('hidlab');h.classList.toggle('word',solved);
   h.innerHTML=solved?(mode==='daily'?'Today’s word: ':'The word: ')+'<b>'+P.word+'</b>':''}  /* no label while you play (Jacob, 19 Dec 2026); the word shows here once it's carved */
 let inkN=0,tourTint=new Set();
-function fit(){const s=$('stage'),w=s.clientWidth,h=s.clientHeight;document.documentElement.style.setProperty('--bh',Math.max(220,Math.min(w,h))+'px')}
+let tourTop=0;
+function fit(){const s=$('stage'),w=s.clientWidth,h=s.clientHeight-tourTop;document.documentElement.style.setProperty('--bh',Math.max(220,Math.min(w,h))+'px')}
 new ResizeObserver(fit).observe($('stage'));
 
 /* ---------- moves ---------- */
@@ -715,7 +716,7 @@ function tourSteps(){const act=(tap,click)=>({tap,click}),L=i=>P.letters[TOUR_SO
   {title:'Tools',body:'**Notes** writes letters small, as reminders. **Hint** shows a next move and why. **Undo** steps back.',
     hi:()=>[$('notesBtn').parentElement.getBoundingClientRect()],enter:()=>tourSel(-1)},
   {title:'Wrap-up',body:'Every block has one solution. On **Harder**, fewer letters are cut in to start with. Your score is based on your moves and speed. Good luck!',
-    hi:tBlock,primary:'Finish'}]}
+    hi:tBlock,primary:'Finish'}].map(s=>Object.assign({phonePlace:'top'},s))}
 /* on a your-turn step only the squares it asks for can be picked */
 function tourTap(i){const s=window.TOUR&&TOUR.step;if(s&&s.targets&&s.targets.includes(i)&&!g[i]){sel=i;sync()}}
 function tourPut(v){const s=window.TOUR&&TOUR.step;if(!s||!s.targets||!v||tourBusy||sel<0||!s.targets.includes(sel)||g[sel])return;
@@ -742,11 +743,24 @@ function startTour(auto){
   $('keys').innerHTML=P.letters.map((l,k)=>`<button data-v="${k+1}" aria-label="${l.toUpperCase()}">${l}</button>`).join('');
   $('sub').textContent='A sample block';sync();drawWord();syncReopen();
   track('tour-woodcut-start'+(auto?'-offered':''));
-  TOUR.start({steps:tourSteps(),onEnd:endTour,extra:{label:'All controls',run:openTut}})}
+  TOUR.start({steps:tourSteps(),onEnd:endTour,extra:{label:'All controls',run:openTut}});tourMakeRoom()}
+/* phones: the tour's note sits at the top of the screen on every step, and the board shrinks just enough to sit below the
+   tallest note, so no letter you need is ever covered (Jacob, 20 Dec 2026). New Block is hidden meanwhile to give the board room. */
+function tourMakeRoom(){
+  const st=$('stage');tourTop=0;st.style.paddingTop='';document.body.classList.toggle('touring',mode==='tour');
+  if(mode==='tour'&&innerWidth<=860){
+    const B=t=>(t||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');let hmax=0;
+    for(const s of tourSteps()){const d=document.createElement('div');d.className='tour-bub';d.style.cssText='visibility:hidden;left:0;top:0';
+      d.innerHTML='<h2>'+B(s.title)+'</h2><p>'+B(s.body)+'</p>'+(s.act&&s.act.tap?'<p class="tour-do">'+B(s.act.tap)+'</p>':'')+(s.nudge?'<p class="tour-nudge">'+B(s.nudge)+'</p>':'')+
+        '<div class="tour-nav"><button>Next</button></div><button class="tour-extra">All controls</button>';
+      document.body.appendChild(d);hmax=Math.max(hmax,d.offsetHeight);d.remove()}
+    tourTop=Math.max(0,12+hmax+10-st.getBoundingClientRect().top);st.style.paddingTop=(6+tourTop)+'px'}
+  fit()}
 function endTour(how,i){
   save('woodcut-tour-seen',1);save('woodcut-tutorial-seen',1);
   track('tour-woodcut-'+(how==='done'?'done':'skip-'+(i+1)));
   const s=touring;if(!s)return;touring=null;tourBusy=false;tourTint=new Set();
+  document.body.classList.remove('touring');tourTop=0;$('stage').style.paddingTop='';fit();
   ({P,g,notes,undoStack,elapsed,hints,moves,solved,scoreNow,mode,level,sel,noteMode,inkN}=s);
   $('keys').innerHTML=s.keys;$('sub').innerHTML=s.sub;sync();drawWord();
   if(s.win)$('win').classList.add('on');syncReopen();

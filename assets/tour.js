@@ -37,6 +37,9 @@
 .tour-nav .tour-turn{font-size:13px;font-weight:700;color:var(--soft,#6a5f66);padding:0 4px}
 .tour-extra{background:none;border:0;padding:6px 0 0;color:var(--soft,#6a5f66);font:500 13px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tour-bub.shake{animation:tourShake .35s}
+/* phones: a tighter note, with All controls tucked in the top corner, so it covers less of the board */
+@media(max-width:860px){.tour-bub{padding:12px 14px 8px;font-size:14px;line-height:1.42}.tour-bub h2{font-size:21px;padding-right:88px}
+  .tour-extra{position:absolute;top:12px;right:14px;padding:0;min-height:0;height:auto;line-height:23px}.tour-nav{margin-top:4px}.tour-nav button{min-height:36px}}
 @keyframes tourShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .tour-hidden{opacity:0}
 .tour-offer{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(34,26,32,.45);animation:tourIn .3s ease-out}
