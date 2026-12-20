@@ -100,10 +100,16 @@ button:active{transform:scale(.97)}
 
 /* the choice: Today, Choose or Fill my time. The page opens on it, and it comes back underneath whatever you finish
    (Jacob, 20 Dec 2026: "the whole website is the player… simple, not too many buttons") */
-.hub{min-height:calc(100svh - var(--fh));display:grid;align-content:center;padding:36px max(5vw,18px) 48px;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hub{min-height:calc(100svh - var(--fh));display:grid;align-content:start;padding:clamp(20px,7vh,90px) max(5vw,18px) 48px;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+/* the home page's choice sits still: it starts at the same place whatever opens under it, so nothing above moves when Choose
+   or Fill my time opens (Jacob, 20 Dec 2026), and it all fits one phone screen */
+.hub.home{min-height:calc(100svh - var(--fh))}
 .hub .in2{width:100%;max-width:560px;margin:0 auto}
 .kick{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
-.hub h1,.hub h2{font:800 clamp(44px,11vw,64px)/.95 var(--display);text-transform:uppercase;margin:0 0 24px;text-wrap:balance}
+.hub h1,.hub h2{font:800 clamp(34px,9vw,60px)/.95 var(--display);text-transform:uppercase;margin:0 0 18px;text-wrap:balance}
+.card.carry{border-color:color-mix(in srgb,var(--coral) 55%,var(--line));background:light-dark(#fff6f2,#221816)}
+.card.carry .ic{background:var(--coral);color:#fff}
+.cards+.cards{margin-top:10px}
 .cards{display:grid;gap:10px}
 .card{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center;width:100%;text-align:left;padding:14px 18px 14px 14px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 92%,transparent);transition:opacity .3s ease,border-color .2s ease}
 .card:hover:not(:disabled){border-color:color-mix(in srgb,var(--coral) 55%,var(--line))}
@@ -144,6 +150,19 @@ button:active{transform:scale(.97)}
 .mrow button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--coral);color:#fff;font-weight:700}
 .signup .fine{font-size:13px;margin:10px 0 0}
 .signup .fine a{color:inherit}
+/* the summary: what you did this time, with your puzzle scores, and the way back to a fresh home page (Jacob, 20 Dec 2026) */
+.finale{min-height:calc(100svh - var(--fh));display:grid;place-items:center;padding:48px 22px 60px;text-align:center;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.finale .box{width:100%;max-width:520px}
+.finale h2{font:800 clamp(40px,10vw,64px)/.95 var(--display);text-transform:uppercase;margin:0 0 12px;text-wrap:balance}
+.finale .lede{font-size:17px;color:var(--soft);margin:0 0 22px;text-wrap:balance}
+.recap{list-style:none;padding:0;margin:0 auto 28px;display:grid;gap:8px;text-align:left}
+.recap li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--paper) 90%,transparent);border:1px solid var(--line)}
+.recap img{width:44px;height:44px;object-fit:contain}
+.recap .t{font-size:15px;line-height:1.3}
+.recap .t small{display:block;color:var(--soft);font-size:13px}
+.recap .sc{font:800 26px/1 var(--display);color:light-dark(#d93d1b,#ff7a5c);text-align:right}
+.recap .sc small{display:block;font:600 11px/1.2 var(--sans);color:var(--soft)}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -154,6 +173,7 @@ button:active{transform:scale(.97)}
     <a class="brand" href="/" id="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium</span></a>
     <span class="gap"></span>
     <button class="fb" id="skip" type="button" hidden>Skip</button>
+    <button class="fb" id="end" type="button" hidden>End</button>
     <a class="me" id="me" href="/settings/">Sign in</a>
   </div>
 </header>
@@ -184,8 +204,15 @@ button:active{transform:scale(.97)}
     <div class="md" hidden><h3>Nearly there</h3><p>A Buttondown page has opened in a new tab – finish any check it asks for, then look for a confirmation email and click the link inside. Not seeing it? Check your spam or promotions folder.</p></div>
   </section>
 </div></section></template>
+<template id="finaleT"><section class="finale" data-tone="paper"><div class="box">
+  <p class="kick"></p>
+  <h2>That’s you done.</h2>
+  <p class="lede"></p>
+  <ul class="recap"></ul>
+  <a class="go" href="/">Back to homepage</a>
+</div></section></template>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=42"></script>
+<script src="/assets/session.js?v=43"></script>
 <script src="/assets/explore-pick.js?v=1"></script>
 <script src="/assets/fill.js?v=1"></script>
 <script>
@@ -241,7 +268,7 @@ function drawMe(){const a=get('strivium-account'),me=$('me');
   if(a&&(a.name||a.email)){const n=(a.name||a.email).trim();me.textContent=n[0].toUpperCase();me.className='me in';me.setAttribute('aria-label','Settings and your account');me.title=n}
   else{me.textContent='Sign in';me.className='me';me.removeAttribute('aria-label');me.removeAttribute('title')}}
 drawMe();addEventListener('strivium:account',drawMe);addEventListener('pageshow',drawMe);
-function drawSkip(){$('skip').hidden=cur<0}
+function drawBar(){$('skip').hidden=cur<0;$('end').hidden=!PLAY||over||!session()}
 
 /* ---- the colour follows whatever is in the middle of the screen (Jacob, 15 Dec 2026) ---- */
 let toneNow='';
@@ -262,7 +289,7 @@ const repaint=()=>requestAnimationFrame(paint);
 /* ---- the reading pages can't scroll themselves, so they're told which part of them is on screen ---- */
 let viewQ=0;
 function sendViews(){viewQ=0;paint();
-  for(const [i,st] of steps){if(!st.f||!st.f.contentWindow||st.game)continue;const r=st.f.getBoundingClientRect();
+  for(const [i,st] of steps){if(!st.f||!st.f.contentWindow||st.game||st.left)continue;   /* a skipped article isn't told it's being scrolled past, so it doesn't count as read */const r=st.f.getBoundingClientRect();
     if(r.bottom<0||r.top>innerHeight)continue;
     try{st.f.contentWindow.postMessage({afView:{t:Math.max(0,FH()-r.top),b:Math.max(0,innerHeight-r.top)}},location.origin)}catch(e){}}}
 addEventListener('scroll',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)},{passive:true});
@@ -321,19 +348,29 @@ function bridgeEl(w,t,end){
   in2.insertAdjacentHTML('beforeend','<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>');
   return d}
 
-/* ---- the session: one per sitting, everything picked is added to it ---- */
-function addItems(list){
+/* ---- the session: one per sitting. A choice on the home page starts a fresh one; a choice in the player adds to it ---- */
+const PLAY=/(^|&)play(=|&|$)/.test(location.search.slice(1));   /* this page is the player (/?play), not the home page */
+function sameDay(s){return !!s&&ymd(new Date(s.start))===key}
+function addItems(list,fresh){
   let s=session();
+  if(s&&fresh){SESSION.endSession(s,'stop');s=null}
   if(s&&!s.pick){s.pick=1;s.items.forEach(x=>{x.from=x.from||'fill';x.fill=x.fill||s.mins})}   /* a list from before the change */
   if(!s){const old=get(KEY);if(old&&!old.ended)SESSION.endSession(old,'done');s={v:1,pick:1,mins:0,over:0,start:Date.now(),items:[]}}
   s.items.forEach(x=>{if(!x.done&&!x.skipped)x.skipped=true});
   const first=s.items.length;s.items.push(...list);s.mins=Math.round(s.items.reduce((t,x)=>t+(x.est||0),0));put(KEY,s);
   return first}
+/* a choice on the home page opens the player (Jacob, 20 Dec 2026: "Today should open a separate player… the Strivium
+   wordmark should take you back to the homepage") */
+function start(list){if(!list.length)return;addItems(list,true);location.assign('/?play')}
+function todayItems(){const a=todayArt(),list=[];
+  if(a&&!readDone())list.push({type:'article',slug:a.slug,kind:'today',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:Math.max(1,Math.round(SESSION.articleMins(a))),read_mins:a.read_mins,from:'today'});
+  if(!puzzleDone())list.push({type:'puzzle',game:todays,practice:false,est:Math.max(1,Math.round(SESSION.puzzleMins(todays,SESSION.puzzleLevel(todays,true)))),from:'today'});
+  return list}
 
 /* ---- a step joins the page: its bridge (not for a thing you picked yourself), then the step itself below it ---- */
 function add(i,prev,resume){
   const s=session();if(!s)return null;
-  cur=i;const it=s.items[i];it.opened=true;put(KEY,s);drawSkip();
+  cur=i;const it=s.items[i];it.opened=true;put(KEY,s);drawBar();
   const t=toneOf(it),br=it.from==='pick'&&!resume?null:bridgeEl(words(prev,it,resume),t);if(br){stream.appendChild(br);repaint()}
   const game=it.type==='puzzle',sec=document.createElement('section');sec.className='step wait'+(game?' game':'');sec.dataset.tone=t;
   sec.setAttribute('aria-label',game?NAMES[it.game]:it.type==='article'?'Article':it.type==='poem'?'Poem':'Quiz');
@@ -356,42 +393,53 @@ function checkAim(){if(!aim)return;const a=aim;aim=null;if(!a.el.isConnected)ret
 for(const ev of ['touchstart','wheel','keydown'])addEventListener(ev,()=>{aim=null},{passive:true});
 const later=(el,soft)=>{if(el&&!soft)setTimeout(()=>glideTo(el),60)};
 
-/* the next thing that isn't done or skipped; or, when there's none, the end of that choice and the choice again */
+/* the next thing that isn't done or skipped; or, when there's none, the end of that choice and the choice again.
+   A puzzle is folded to its one line first, so the page doesn't glide away and then jump back as it closes (Jacob,
+   20 Dec 2026: Skip on a puzzle scrolled down, then pulled back up; a solved puzzle's board lingered for a second) */
 function advance(soft){
   const s=session();
-  const prev=s&&s.items[cur];retire(cur);
+  const prev=s&&s.items[cur];retire(cur,true);
   const n=s?s.items.findIndex(it=>!it.done&&!it.skipped):-1;
   if(n>=0){later(add(n,prev,false),soft);setTimeout(()=>{busy=false},600);return}
-  cur=-1;drawSkip();
+  cur=-1;drawBar();
   const from=prev&&prev.from;
-  if(from==='today'&&todayLeft()===0){const e=dayEnd();const h=hub('Got more time?');later(e,soft)}
-  else if(from==='fill'){const e=bridgeEl({a:'That’s your '+prev.fill+' minutes.',b:''},'paper',true);stream.appendChild(e);repaint();hub('Still got time?');later(e,soft)}
-  else if(from==='pick')later(chooser(),soft);
-  else later(hub('What next?'),soft);
+  if(from==='today'&&todayLeft()===0){const e=dayEnd();chooser('Got more time?');later(e,soft)}
+  else if(from==='fill'){const e=bridgeEl({a:'That’s your '+prev.fill+' minutes.',b:''},'paper',true);stream.appendChild(e);repaint();chooser('Still got time?');later(e,soft)}
+  else later(chooser('What next?'),soft);
   setTimeout(()=>{busy=false},600)}
-/* a finished puzzle gives up its 3D board once the page has moved past it: one line stays in its place */
+/* a puzzle that's been left gives up its 3D board: one line stays in its place. Above the screen, the page is moved by
+   what it lost, so what you're looking at stays put. */
 function retire(i,now){const st=steps.get(i);if(!st||!st.game)return;
-  setTimeout(()=>{if(!st.f)return;const it=(session()||get(KEY)||{items:[]}).items[i]||st.it,h0=st.sec.getBoundingClientRect(),above=h0.bottom<FH();
+  const go=()=>{if(!st.f)return;const it=(session()||get(KEY)||{items:[]}).items[i]||st.it,top=st.sec.getBoundingClientRect().top;
     const line=document.createElement('div');line.className='solved';
     const img=document.createElement('img');img.alt='';img.src=SESSION.stepIcon(it);const tx=document.createElement('span');
-    const b=document.createElement('b');b.textContent=it.done?(it.game==='lamplight'?'Street lit':it.game==='woodcut'?'Block carved':'City built'):'Skipped';tx.append(NAMES[it.game]+' · ',b);
+    const b=document.createElement('b');b.textContent=it.done?(it.game==='lamplight'?'Street lit':it.game==='woodcut'?'Block carved':'City built')+(it.score!=null?' · '+it.score+'/'+it.cap:''):'Skipped';tx.append(NAMES[it.game]+' · ',b);
     line.append(img,tx);const before=st.sec.offsetHeight;st.f.remove();st.f=null;st.sec.textContent='';st.sec.className='step';st.sec.appendChild(line);
-    if(above)scrollBy(0,-(before-st.sec.offsetHeight))},now?0:reduced?200:1800)}
+    if(top<FH())scrollBy(0,-(before-st.sec.offsetHeight))};
+  if(now)go();else setTimeout(go,reduced?200:1800)}
 
-/* ---- the choice ---- */
+/* ---- the home page: the date, a greeting and the three choices, all on one screen ---- */
 const partOfDay=()=>{const h=new Date().getHours();return h<5?'evening':h<12?'morning':h<17?'afternoon':'evening'};
 function greeting(){const a=get('strivium-account'),n=a&&a.name?a.name.trim().split(/\s+/)[0]:'';return 'Good '+partOfDay()+(n?', '+n:'')+'.'}
 function todayLine(){const left=todayLeft(),tot=todayTotal();
   return left===0?'Done – back tomorrow':(tot===2?'Today’s read and puzzle':'Today’s puzzle')+' · '+(tot-left)+' of '+tot}
 const MINS=[5,10,15,20,30,60];
-function hub(title){
-  const sec=$('hubT').content.firstElementChild.cloneNode(true),first=!title;
-  const h=sec.querySelector('h2');
-  if(first){const h1=document.createElement('h1');h.replaceWith(h1);h1.textContent=greeting();
-    sec.querySelector('.kick').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
-  else{h.textContent=title;sec.querySelector('.kick').remove()}
+function itemName(it){return it.type==='article'?(it.from==='today'?'Today’s read':'An article'):it.type==='puzzle'?(it.practice?'A ':'Today’s ')+NAMES[it.game]+' puzzle':it.type==='poem'?it.title+', '+it.poet:'A quiz'}
+function hub(){
+  const sec=$('hubT').content.firstElementChild.cloneNode(true);sec.classList.add('home');
+  const h=sec.querySelector('h2'),h1=document.createElement('h1');h.replaceWith(h1);h1.textContent=greeting();
+  sec.querySelector('.kick').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   const more=sec.querySelector('.more'),cards=[...sec.querySelectorAll('.card')];
-  let used=false;
+  let used=false;const lock=()=>{used=true;sec.classList.add('used');sec.querySelectorAll('.card').forEach(c=>c.disabled=true)};
+  /* left part-way through earlier today: ask, rather than drop you back into it (Jacob, 20 Dec 2026). Another day's is let go. */
+  const s=session(),left=s&&sameDay(s)?s.items.find(it=>!it.done&&!it.skipped):null;
+  if(s&&!left&&!sameDay(s))SESSION.endSession(s,'done');
+  if(left){const box=document.createElement('div');box.className='cards';
+    const c=document.createElement('button');c.type='button';c.className='card carry';
+    c.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></span><span class="nm">Carry on</span><span class="ds"></span>';
+    c.querySelector('.ds').textContent='Where you left off: '+itemName(left);
+    c.addEventListener('click',()=>{if(used)return;lock();location.assign('/?play')});
+    box.appendChild(c);sec.querySelector('.cards').before(box)}
   const tc=cards[0],drawToday=()=>{tc.querySelector('.ds').textContent=todayLine();tc.classList.toggle('done',todayLeft()===0)};
   drawToday();listReady.then(()=>{if(!used)drawToday()});
   /* the Saturday quiz, on Saturdays (Jacob, 12 Dec 2026) */
@@ -399,36 +447,55 @@ function hub(title){
   function open(k){
     cards.forEach(c=>c.setAttribute('aria-expanded',String(c.dataset.k===k)));sec.classList.toggle('open',!!k);more.textContent='';
     if(k==='choose'){const box=document.createElement('div');more.appendChild(box);
-      PICK.mount(box,it=>{used=true;sec.classList.add('used');cards.forEach(c=>c.disabled=true);pick(it)})}
+      PICK.mount(box,it=>{lock();it.from='pick';start([it])})}
     if(k==='fill'){const row=document.createElement('div');row.className='mins';row.setAttribute('aria-label','How many minutes');
       for(const m of MINS){const b=document.createElement('button');b.type='button';b.textContent=m+' min';
-        b.addEventListener('click',async()=>{if(used)return;used=true;sec.classList.add('used');cards.forEach(c=>c.disabled=true);
+        b.addEventListener('click',async()=>{if(used)return;lock();
           row.querySelectorAll('button').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');put('af-last-mins',m);
-          const items=await FILL.items(m);items.forEach(x=>{x.from='fill';x.fill=m});track('fill-'+m);
-          const i=addItems(items);later(add(i,null,false))});
+          const items=await FILL.items(m);items.forEach(x=>{x.from='fill';x.fill=m});track('fill-'+m);start(items)});
         row.appendChild(b)}
       more.appendChild(row)}}
   cards.forEach(c=>c.addEventListener('click',async()=>{if(used)return;const k=c.dataset.k;
-    if(k==='today'){if(todayLeft()===0)return;used=true;sec.classList.add('used');c.setAttribute('aria-expanded','true');cards.forEach(x=>x.disabled=true);more.textContent='';
-      await listReady;const a=todayArt(),list=[];
-      if(a&&!readDone())list.push({type:'article',slug:a.slug,kind:'today',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:Math.max(1,Math.round(SESSION.articleMins(a))),read_mins:a.read_mins,from:'today'});
-      if(!puzzleDone())list.push({type:'puzzle',game:todays,practice:false,est:Math.max(1,Math.round(SESSION.puzzleMins(todays,SESSION.puzzleLevel(todays,true)))),from:'today'});
-      track('today');const i=addItems(list);later(add(i,null,false));return}
+    if(k==='today'){if(todayLeft()===0)return;lock();c.setAttribute('aria-expanded','true');more.textContent='';
+      await listReady;track('today');start(todayItems());return}
     open(c.getAttribute('aria-expanded')==='true'?null:k)}));
   stream.appendChild(sec);repaint();return sec}
-/* after something you picked yourself: Article | Puzzle | Poem again straight away, and "Something else →" for the rest
-   (Jacob, 20 Dec 2026) */
-function chooser(){
+/* ---- in the player, once a thing is done: Article | Puzzle | Poem straight away, or Finish (Jacob, 20 Dec 2026) ---- */
+function chooser(title){
   const sec=$('hubT').content.firstElementChild.cloneNode(true);
-  sec.querySelector('.kick').remove();sec.querySelector('h2').textContent='What next?';sec.querySelector('.cards').remove();
+  sec.querySelector('.kick').remove();sec.querySelector('h2').textContent=title;sec.querySelector('.cards').remove();
   const more=sec.querySelector('.more'),box=document.createElement('div');more.appendChild(box);
   let used=false;
-  PICK.mount(box,it=>{used=true;sec.classList.add('used');pick(it)});
-  const o=document.createElement('button');o.type='button';o.className='quiet';o.textContent='Something else →';
-  o.addEventListener('click',()=>{if(used)return;used=true;sec.classList.add('used');later(hub('Something else?'))});
+  PICK.mount(box,it=>{used=true;sec.classList.add('used');it.from='pick';const i=addItems([it]);later(add(i,null,false))});
+  const o=document.createElement('button');o.type='button';o.className='quiet';o.textContent='Finish';
+  o.addEventListener('click',()=>{if(used)return;used=true;sec.classList.add('used');finale()});
   sec.querySelector('.in2').appendChild(o);
   stream.appendChild(sec);repaint();return sec}
-function pick(it){it.from='pick';const i=addItems([it]);later(add(i,null,false))}
+/* ---- Finish (or End): what you did, with puzzle scores, and the way back to a fresh home page ---- */
+let over=false;
+function finale(){
+  if(over)return;over=true;const s0=session()||get(KEY);
+  if(s0){const it=s0.items[cur];if(it&&!it.done&&!it.skipped){it.skipped=true;put(KEY,s0)}}
+  retire(cur,true);
+  for(const [k,st] of steps)if(st.f&&st.game)retire(k,true);
+  const s=s0?SESSION.endSession(s0,'done')||s0:null;cur=-1;drawBar();
+  const sec=$('finaleT').content.firstElementChild.cloneNode(true),ul=sec.querySelector('.recap');
+  const done=s?s.items.filter(it=>it.done):[];
+  sec.querySelector('.kick').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const n={article:0,puzzle:0,poem:0};done.forEach(it=>n[it.type]=(n[it.type]||0)+1);
+  const parts=[n.article&&n.article+' article'+(n.article>1?'s':'')+' read',n.puzzle&&n.puzzle+' puzzle'+(n.puzzle>1?'s':'')+' solved',n.poem&&n.poem+' poem'+(n.poem>1?'s':'')].filter(Boolean);
+  sec.querySelector('.lede').textContent=parts.length?parts.join(', ').replace(/, ([^,]*)$/,' and $1')+'.':'Nothing finished this time – that’s fine.';
+  for(const it of done){const li=document.createElement('li'),img=document.createElement('img'),t=document.createElement('span'),sc=document.createElement('span');
+    img.src=SESSION.stepIcon(it);img.alt='';t.className='t';sc.className='sc';
+    const small=document.createElement('small');
+    if(it.type==='article'){t.textContent=it.title;small.textContent=it.cat;const r=get('recall-score:'+it.slug);if(r&&r.of){sc.textContent=r.n+'/'+r.of;const q=document.createElement('small');q.textContent='questions';sc.appendChild(q)}}
+    else if(it.type==='puzzle'){t.textContent=(it.practice?'':'Today’s ')+NAMES[it.game];small.textContent=['Normal','Hard','Harder'][it.lv!=null?it.lv:SESSION.puzzleLevel(it.game,!it.practice)]||'';
+      if(it.score!=null){sc.textContent=it.score;const q=document.createElement('small');q.textContent='out of '+it.cap;sc.appendChild(q)}}
+    else{t.textContent=it.title||'A poem';small.textContent=it.poet||''}
+    t.appendChild(small);li.append(img,t,sc);ul.appendChild(li)}
+  ul.hidden=!done.length;
+  sec.querySelector('.go').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}});
+  stream.appendChild(sec);repaint();later(sec);return sec}
 
 /* ---- "That's today." ---- */
 function dayEnd(){
@@ -466,21 +533,21 @@ addEventListener('message',e=>{
   if(d.next&&i===cur&&!busy){busy=true;const s=session();if(s){const it=s.items[cur];if(it&&!it.done){it.done=true;put(KEY,s)}}
     setTimeout(()=>advance(!!d.soft),reduced?0:(d.wait||300))}});
 
-/* Skip: this thing is left (skipped if it wasn't finished), on to the next */
-$('skip').addEventListener('click',()=>{if(busy||cur<0)return;const s=session();if(!s)return;
-  busy=true;const it=s.items[cur];if(it&&!it.done){it.skipped=true;put(KEY,s)}advance(false)});
-/* the wordmark takes you back to the top of the page */
-$('brand').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();scrollTo({top:0,behavior:reduced?'auto':'smooth'})});
+/* Skip: this thing is left (skipped if it wasn't finished), on to the next. End: the summary, now. */
+$('skip').addEventListener('click',()=>{if(busy||cur<0||over)return;const s=session();if(!s)return;
+  busy=true;const it=s.items[cur];if(it&&!it.done){it.skipped=true;put(KEY,s)}const st=steps.get(cur);if(st)st.left=true;advance(false)});
+$('end').addEventListener('click',()=>{if(!over)finale()});
 
-/* ---- start: the choice; or, in the middle of something, carry on with it under the choice. The page is built afresh each
-   time, so the browser isn't left to put back an old scroll position on a refresh ---- */
+/* ---- start. The page is built afresh each time, so the browser isn't left to put back an old scroll position ---- */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-{const s=session();
-  hub();
-  if(s){if(!s.pick){s.pick=1;s.items.forEach(x=>{x.from=x.from||'fill';x.fill=x.fill||s.mins});put(KEY,s)}
+if(!PLAY)hub();
+else{const s=session();
+  if(!s||!s.items.length)location.replace('/');
+  else{document.title='Strivium';
+    if(!s.pick){s.pick=1;s.items.forEach(x=>{x.from=x.from||'fill';x.fill=x.fill||s.mins});put(KEY,s)}
     const n=s.items.findIndex(it=>!it.done&&!it.skipped);
-    if(n>=0){const sec=stream.lastElementChild;sec.classList.add('used');sec.querySelectorAll('.card').forEach(c=>c.disabled=true);
-      later(add(n,null,true))}}}
+    if(n>=0)add(n,null,s.items.some(it=>it.done||it.skipped));else chooser('What next?')}}
+drawBar();
 /* back from the browser's cache: things may have moved on in another tab */
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 }

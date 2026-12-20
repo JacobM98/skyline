@@ -314,7 +314,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=42"></script>
+<script src="../assets/session.js?v=43"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
@@ -585,7 +585,7 @@ function checkWin(){
   PC.tick();elapsed=total();runStart=0;solved=true;
   if(window.PSCORE)scoreNow=PSCORE.finish({game:'skyline',lv:level,moves,par:minMoves(),ms:elapsed,hints,rating:P.rounds});
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('skyline-results',r)}track('solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level:level});  /* a step of an Explore session: assets/session.js */
+  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,score:scoreNow&&scoreNow.score,cap:scoreNow&&scoreNow.cap,level:level});  /* a step of an Explore session: assets/session.js */
   sync();showWin(true);
 }
 function showWin(fresh){
