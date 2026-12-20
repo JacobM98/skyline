@@ -55,7 +55,7 @@
     if(!s||!s.access_token)throw new Error('No session');
     const u=s.user||{},m=u.user_metadata||{},old=acct()||{};
     const a={at:s.access_token,rt:s.refresh_token,exp:Date.now()+((s.expires_in||3600)-60)*1000,
-      email:u.email||old.email||'',name:m.full_name||m.name||old.name||'',pulled:old.pulled||null};
+      email:u.email||old.email||'',name:m.full_name||m.name||old.name||'',pulled:old.pulled||null,sv:old.sv};
     jput(A,a);return a;
   }
   let refreshing=null;
@@ -145,8 +145,13 @@
   addEventListener('pagehide',()=>push(true));
 
   let syncing=null;
+  /* bump when what's synced or how it's merged changes: the next sync on each device then reads every row again, not just
+     the ones changed since it last looked. (A device on older code skipped rows it didn't sync yet but still moved its
+     'pulled' mark past them, so e.g. a puzzle solved on the phone never reached the laptop's homepage. Jacob, 20 Dec 2026.) */
+  const SV=3;
   function sync(){
     if(!READY||!acct())return Promise.resolve([]);
+    {const a=acct();if(a.sv!==SV){a.sv=SV;a.pulled=null;jput(A,a)}}
     if(!syncing)syncing=pull().then(c=>push(false).then(()=>c)).catch(()=>[]).finally(()=>{syncing=null});
     return syncing;
   }
