@@ -91,6 +91,24 @@ button.row{width:100%;font:inherit;color:inherit;text-align:left;background:none
 button.row:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 .row .chev{color:var(--soft);font-weight:700}
 .row.danger .nm{color:var(--coral-ink)}
+/* Account (20 Dec 2026): optional sign-in, above the tabs. Hidden until assets/account.js has its Supabase/Google config */
+.sign{padding:16px}
+.sign .ds{margin-bottom:14px}
+.gbtn{min-height:44px;display:flex;justify-content:center}
+.or{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.sign form{display:flex;gap:8px}
+.sign input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px}
+.sign input:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+#cd{letter-spacing:.3em;font-variant-numeric:tabular-nums}
+.pill{font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--coral);border:0;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;flex:none;transition:transform .08s}
+.pill:active{transform:scale(.97)}
+.pill:disabled{opacity:.6;cursor:default}
+.sent{font-size:14px;color:var(--soft);margin:10px 4px 0;line-height:1.45}
+.link{font:inherit;color:var(--coral-ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.err{font-size:14px;color:var(--coral-ink);margin:10px 4px 0;min-height:0}
+.err:empty{display:none}
+a.row{color:inherit;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -98,6 +116,30 @@ button.row:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 <header class="bar"><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium – today’s article and puzzle</span></a></header>
 <main>
 <h1>Settings</h1>
+<section class="grp" id="acct" aria-labelledby="acH" hidden>
+<h2 id="acH">Account</h2>
+<div class="box" id="acOut">
+  <div class="sign">
+    <span class="nm">Sign in</span><span class="ds">See everything you’ve read, on all your devices</span>
+    <div class="gbtn" id="gbtn"></div>
+    <div class="or"><span>or use your email</span></div>
+    <form id="emF"><input type="email" id="em" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required><button class="pill" id="emB">Send code</button></form>
+    <form id="cdF" hidden><input id="cd" inputmode="numeric" pattern="[0-9 ]*" autocomplete="one-time-code" maxlength="7" placeholder="123456" aria-label="6-digit code" required><button class="pill" id="cdB">Sign in</button></form>
+    <p class="sent" id="cdNote" hidden></p>
+    <p class="err" id="acErr" aria-live="polite"></p>
+  </div>
+</div>
+<div class="box" id="acIn" hidden>
+  <div class="row"><span class="txt"><span class="nm" id="acWho"></span><span class="ds">What you read is saved to your account</span></span></div>
+  <div class="row" id="mailRow"><span class="txt"><span class="nm">Daily email</span><span class="ds" id="mailDs">Today’s article and puzzle, each morning</span></span><button class="pill" id="mailB" type="button">Sign up</button></div>
+  <a class="row" href="/reading/"><span class="txt"><span class="nm">Your reading</span></span><span class="chev" aria-hidden="true">→</span></a>
+  <button class="row" id="outBtn" type="button"><span class="txt"><span class="nm">Sign out</span></span></button>
+  <button class="row danger" id="delBtn" type="button"><span class="txt"><span class="nm">Delete my account</span></span></button>
+</div>
+<form id="bdF" method="post" target="_blank" action="https://buttondown.com/api/emails/embed-subscribe/strivium" hidden><input type="hidden" name="email"></form>
+<p class="note" id="acNote">Optional – Strivium works just the same without one.</p>
+</section>
+
 <div class="tabs" role="tablist" aria-label="Settings"><button type="button" role="tab" id="tabP" aria-controls="prefs" data-tab="prefs">Preferences</button><button type="button" role="tab" id="tabD" aria-controls="data" data-tab="data">My data</button></div>
 <div id="prefs" role="tabpanel" aria-labelledby="tabP">
 
@@ -143,6 +185,7 @@ button.row:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 <h2 id="dcH">Your data</h2>
 <div class="box">
   <label class="row"><span class="txt"><span class="nm">Learn from my reading</span><span class="ds">Reading speed, puzzle times and favourite topics, to fit AntiFeed to you</span></span><span class="sw"><input type="checkbox" id="learn"><i></i></span></label>
+  <a class="row" href="/reading/"><span class="txt"><span class="nm">Articles I’ve read</span></span><span class="chev" aria-hidden="true">→</span></a>
   <button class="row" id="dlBtn" type="button"><span class="txt"><span class="nm">Download my data</span></span><span class="chev" aria-hidden="true">↓</span></button>
   <button class="row danger" id="clearBtn" type="button"><span class="txt"><span class="nm">Clear my data</span></span></button>
 </div>
@@ -153,7 +196,7 @@ button.row:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 <div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=34"></script>
+<script src="/assets/session.js?v=35"></script>
 <script>
 {
 const $=id=>document.getElementById(id),S=window.SESSION;
@@ -259,6 +302,53 @@ show();addEventListener('pageshow',e=>{if(e.persisted)show()});
 /* Done goes back to where you came from on Strivium (Daily or AntiFeed), else to Daily */
 $('done').addEventListener('click',e=>{let r=null;try{r=new URL(document.referrer)}catch(_){}
   if(r&&r.origin===location.origin&&r.pathname!==location.pathname&&history.length>1){e.preventDefault();history.back()}});
+}
+</script>
+<script src="/assets/account.js?v=1"></script>
+<script>
+/* Account section (20 Dec 2026): Google button, or a 6-digit code by email; then Your reading, Sign out, Delete my account */
+{
+const $=id=>document.getElementById(id),AC=window.ACCOUNT;
+if(AC&&AC.ready){
+  $('acct').hidden=false;
+  let email='',gDrawn=false;
+  const err=m=>{$('acErr').textContent=m||''};
+  const nice=e=>/rate|seconds|too many/i.test(e.message)?'Too many tries – please wait a minute and try again.':
+    /expired|invalid|otp/i.test(e.message)?'That code didn’t work. Check it, or send a new one.':
+    /fetch|network/i.test(e.message)?'Couldn’t reach Strivium – check your connection.':'Something went wrong – please try again.';
+  function draw(){
+    const u=AC.user;$('acOut').hidden=!!u;$('acIn').hidden=!u;$('acNote').hidden=!!u;
+    if(u){$('acWho').textContent=u.name?u.name+' · '+u.email:u.email;mail();return}
+    $('emF').hidden=false;$('cdF').hidden=true;$('cdNote').hidden=true;
+    if(!gDrawn){gDrawn=true;AC.googleButton($('gbtn'),{onError:()=>err('Google sign-in didn’t work – please try again, or use your email.')}).catch(()=>{$('gbtn').hidden=true})}
+  }
+  $('emF').addEventListener('submit',async e=>{e.preventDefault();err('');email=$('em').value.trim();if(!email)return;
+    $('emB').disabled=true;
+    try{await AC.sendCode(email);$('emF').hidden=true;$('cdF').hidden=false;
+      const n=$('cdNote');n.hidden=false;n.textContent='';
+      n.append('We’ve sent a 6-digit code to '+email+'. It can take a minute to arrive. ');
+      const b=document.createElement('button');b.type='button';b.className='link';b.textContent='Use a different email';
+      b.addEventListener('click',()=>{draw();$('em').focus()});n.append(b);$('cd').focus()}
+    catch(x){err(nice(x))}
+    finally{$('emB').disabled=false}});
+  $('cdF').addEventListener('submit',async e=>{e.preventDefault();err('');$('cdB').disabled=true;
+    try{await AC.verifyCode(email,$('cd').value)}catch(x){err(nice(x))}finally{$('cdB').disabled=false}});
+  /* the daily email stays Buttondown's and the reader's own choice: one tap signs the account's address up (Buttondown opens
+     in a new tab to confirm, as with the homepage box); skyline-mail-signed is the homepage's own "already signed up" flag */
+  function mail(){const on=!!localStorage.getItem('skyline-mail-signed');$('mailB').hidden=on;
+    $('mailDs').textContent=on?'You’re signed up – it comes each morning':'Today’s article and puzzle, each morning'}
+  $('mailB').addEventListener('click',()=>{const u=AC.user;if(!u||!u.email)return;const f=$('bdF');f.elements.email.value=u.email;f.submit();
+    try{localStorage.setItem('skyline-mail-signed','1')}catch(e){}setTimeout(mail,50)});
+  $('outBtn').addEventListener('click',async()=>{await AC.signOut()});
+  /* two taps, like Clear my data (no pop-up dialogs) */
+  let armed=0;
+  $('delBtn').addEventListener('click',async()=>{const nm=$('delBtn').querySelector('.nm');
+    if(Date.now()-armed>4000){armed=Date.now();nm.textContent='Tap again to delete your account';setTimeout(()=>{if(Date.now()-armed>=4000)nm.textContent='Delete my account'},4100);return}
+    armed=0;nm.textContent='Deleting…';
+    try{await AC.deleteAccount();nm.textContent='Delete my account'}catch(x){nm.textContent='Couldn’t delete – try again'}});
+  addEventListener('strivium:account',draw);
+  draw();
+}
 }
 </script>
 </body>
