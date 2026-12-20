@@ -264,5 +264,31 @@
   "questions": 0,
   "share_q": "What did Virginia Woolf think films could become, back in 1926?",
   "clue": "On a great novelist, silent films and a new art"
+ },
+ {
+  "date": "2026-12-21",
+  "slug": "mistletoe",
+  "title": "Marvelous misunderstood mistletoe",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Rachel Ehrenberg",
+  "read_mins": 8,
+  "words": 1776,
+  "questions": 3,
+  "share_q": "Which Christmas plant has a cousin whose roots can slice through phone cables?",
+  "clue": "On a thief in the treetops that pays its way"
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "princess-mary-christmas-gifts",
+  "title": "Presents from a princess: the mission to deliver 2.6 million Christmas gifts to soldiers and sailors on the 1914 frontline",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Peter Doyle",
+  "read_mins": 16,
+  "words": 3565,
+  "questions": 3,
+  "share_q": "What did a 17-year-old princess send to 2.6 million soldiers and sailors?",
+  "clue": "On a brass box, a teenage princess and a dented pocket"
  }
 ]
