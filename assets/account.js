@@ -19,10 +19,10 @@
 (function(){
   if(window.ACCOUNT)return;
   /* ---- config: public values (safe in a public repo); filled in once Jacob has set up Supabase and Google ---- */
-  const URL_='https://SUPABASE-PROJECT.supabase.co';
-  const KEY_='SUPABASE-PUBLISHABLE-KEY';
+  const URL_='https://nnajfzkeeskgaqifutzm.supabase.co';
+  const KEY_='sb_publishable_B9EGyxA9WvHPQ60C5G3xqA_-V6Zadm2';
   const GOOGLE_CLIENT='GOOGLE-CLIENT-ID.apps.googleusercontent.com';
-  const READY=!/SUPABASE-PROJECT|SUPABASE-PUBLISHABLE|GOOGLE-CLIENT-ID/.test(URL_+KEY_+GOOGLE_CLIENT);
+  const READY=!/SUPABASE-PROJECT|SUPABASE-PUBLISHABLE/.test(URL_+KEY_),GOOGLE=!/GOOGLE-CLIENT-ID/.test(GOOGLE_CLIENT);
 
   const A='strivium-account',SENT='strivium-sync-sent';
   const SYNC=[/^recall:/,/^recall-score:/,/^skyline-mail-signed$/];   /* the last: so the homepage doesn't offer the email again on another device */
@@ -132,7 +132,7 @@
   /* Google's own button (Google Identity Services), so Google shows strivium.app rather than the Supabase address.
      The ID token it returns is swapped for a Supabase session; the nonce stops a token being replayed. */
   async function googleButton(el,{onError}={}){
-    if(!READY){el.textContent='';return false}
+    if(!READY||!GOOGLE){el.hidden=true;return false}
     await loadScript('https://accounts.google.com/gsi/client');
     const nonce=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
     const hashed=await sha256hex(nonce);

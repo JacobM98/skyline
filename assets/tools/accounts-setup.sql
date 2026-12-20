@@ -9,6 +9,10 @@ create table if not exists public.progress (
   primary key (user_id, key)
 );
 alter table public.progress enable row level security;
+-- The project doesn't expose new tables to the API automatically, so say who may use this one (the policies below still
+-- limit each reader to their own rows; anon is only there so the daily keep-awake ping gets an empty answer, not an error).
+grant select, insert, update, delete on public.progress to authenticated;
+grant select on public.progress to anon;
 
 -- Each reader can only ever see and change their own rows.
 create policy "own rows: read"   on public.progress for select to authenticated using ((select auth.uid()) = user_id);

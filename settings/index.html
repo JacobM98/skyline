@@ -320,7 +320,7 @@ if(AC&&AC.ready){
     const u=AC.user;$('acOut').hidden=!!u;$('acIn').hidden=!u;$('acNote').hidden=!!u;
     if(u){$('acWho').textContent=u.name?u.name+' · '+u.email:u.email;mail();return}
     $('emF').hidden=false;$('cdF').hidden=true;$('cdNote').hidden=true;
-    if(!gDrawn){gDrawn=true;AC.googleButton($('gbtn'),{onError:()=>err('Google sign-in didn’t work – please try again, or use your email.')}).catch(()=>{$('gbtn').hidden=true})}
+    if(!gDrawn){gDrawn=true;AC.googleButton($('gbtn'),{onError:()=>err('Google sign-in didn’t work – please try again, or use your email.')}).then(ok=>{if(!ok){$('gbtn').hidden=true;document.querySelector('.or').hidden=true}}).catch(()=>{$('gbtn').hidden=true;document.querySelector('.or').hidden=true})}
   }
   $('emF').addEventListener('submit',async e=>{e.preventDefault();err('');email=$('em').value.trim();if(!email)return;
     $('emB').disabled=true;
