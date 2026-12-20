@@ -1,10 +1,10 @@
-/* Bump ?v=N on every <script src=".../session.js?v=N"> (index, lamplight, antifeed, templates/article.html) when this file changes: browsers cache it.
-   Strivium AntiFeed sessions (strivium.app/antifeed/): a finite list of articles and puzzles that fits the time someone has.
-   This small script is shared by the time page, the articles, Skyline and Lamplight. Everything stays in this browser's
+/* Bump ?v=N on every <script src=".../session.js?v=N"> (index, lamplight, woodcut, explore, templates/article.html) when this file changes: browsers cache it.
+   Strivium Explore sessions (strivium.app/explore/): a finite list of articles and puzzles that fits the time someone has.
+   This small script is shared by the time page, the articles, Skyline, Lamplight and Woodcut. Everything stays in this browser's
    localStorage – nothing personal is sent anywhere (GoatCounter only gets anonymous, rounded counts):
      af-session  the running session: {v, mins, start, ended, items:[{type:'article'|'puzzle'|'quiz'|'poem', slug|game|qs, practice, est, done, secs}]}
      af-log      solved puzzles and how long they took: {articles:{slug:{secs,est,at}}, puzzles:[{game,secs,act,at}]}
-     af-diary    the reading diary (AntiFeed data plan, 9 Dec 2026): {v, device, lines:[…]}. One line per thing that happened,
+     af-diary    the reading diary (Explore data plan, 9 Dec 2026): {v, device, lines:[…]}. One line per thing that happened,
                  each with its own id and time, only ever added to – so a future account can sync devices by swapping the
                  lines the other hasn't got. Scores (reading speed, puzzle times, topics) are worked out from it, never stored.
                    article  {slug, cat, words, readSecs, qSecs, depth, end:'finished'|'left'|'reread', est?, sess?}
@@ -17,9 +17,9 @@
      af-poems    poems read and how they went down: {slug: {at, v?}} (v = thumbs, 1 | -1)
      af-ratings  thumbs up/down per article: {slug: 1|-1}
      af-prefs    {learn:false} when the reader has switched learning off (Settings → My data, /settings/?data), and the reader's settings
-                 (/settings/): {hide:[topic slugs left out of AntiFeed], poems:false, quiz:false}
+                 (/settings/): {hide:[topic slugs left out of Explore], poems:false, quiz:false}
    Pages tell it something is finished with SESSION.done(...). When that page is a step of a running session, it shows a
-   "Next" link back to /antifeed/ (at the end of an article, and on the puzzle finish card in #winNext). */
+   "Next" link back to /explore/ (at the end of an article, and on the puzzle finish card in #winNext). */
 (function(){
   const S='af-session',L='af-log';
   const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
@@ -30,7 +30,11 @@
   const MAX_AGE=3*36e5;
   function stale(s){const last=Math.max(s.start||0,s.seen||0),now=Date.now();
     return now-last>MAX_AGE&&new Date(last).toDateString()!==new Date(now).toDateString()}
-  function session(){const s=get(S);if(!s||s.v!==1||s.ended||stale(s))return null;return s}
+  /* quick quizzes are gone from Explore (Jacob, 18 Dec 2026): a session built before then drops any quiz step it hasn't opened yet */
+  function session(){const s=get(S);if(!s||s.v!==1||s.ended||stale(s))return null;
+    if(s.items&&s.items.some(it=>it.type==='quiz'&&!it.opened&&!it.done)){s.items=s.items.filter(it=>!(it.type==='quiz'&&!it.opened&&!it.done));
+      try{localStorage.setItem(S,JSON.stringify(s))}catch(e){}}
+    return s}
   function log(){const l=get(L)||{};l.articles=l.articles||{};l.puzzles=l.puzzles||[];return l}
   function minsLeft(s){return Math.max(0,s.mins-(Date.now()-s.start)/6e4)}
   /* a list may run a little over the time picked (s.over minutes, set when it's built), so the session only
@@ -44,26 +48,27 @@
   const uid=()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}};
   const learning=()=>(get(PR)||{}).learn!==false;
   /* settings (/settings/, Jacob 13 Dec 2026) live in af-prefs beside the learning switch, so they're never cleared with the data:
-       hide    topic slugs left out of AntiFeed (Daily always shows today's article)
-       poems   false when poems are switched off in AntiFeed
-       quiz    false when quick quizzes are switched off in AntiFeed
+       hide    topic slugs left out of Explore (Daily always shows today's article)
+       poems   false when poems are switched off in Explore
      Change one key at a time with setPref, which keeps the others. */
   const prefs=()=>get(PR)||{};
   function setPref(k,v){const p=prefs();if(v===undefined)delete p[k];else p[k]=v;put(PR,p)}
   const topicOn=slug=>!(prefs().hide||[]).includes(slug);
   const poemsOn=()=>prefs().poems!==false;
-  const quizOn=()=>prefs().quiz!==false;
-  /* puzzle level: one saved level for both games, in Daily and AntiFeed (skyline-level and lamplight-level, plus af-level for
-     the AntiFeed picker). The games can still change their own level on the board; if they differ, the one last picked
-     in AntiFeed or Settings wins. A puzzle already begun keeps the level it started at. */
-  function level(){const s=get('skyline-level'),l=get('lamplight-level');return s!=null&&s===l?s:get('af-level')??s??l??0}
-  function setLevel(lv){put('af-level',lv);put('skyline-level',lv);put('lamplight-level',lv)}
+  /* Jacob, 18 Dec 2026: no general-knowledge quizzes in Explore at all, so this is always off (the Settings switch is gone).
+     The Saturday weekly quiz at /quiz/ is separate and stays. */
+  const quizOn=()=>false;
+  /* puzzle level: one saved level for both games, in Today and Explore (skyline-level and lamplight-level, plus af-level for
+     the Explore picker). The games can still change their own level on the board; if they differ, the one last picked
+     in Explore or Settings wins. A puzzle already begun keeps the level it started at. */
+  function level(){const s=get('skyline-level'),l=get('lamplight-level'),w=get('woodcut-level');return s!=null&&s===l&&(w==null||w===s)?s:get('af-level')??s??l??w??0}
+  function setLevel(lv){put('af-level',lv);put('skyline-level',lv);put('lamplight-level',lv);put('woodcut-level',lv)}
   function diary(){const d=get(D);return d&&d.v===1&&Array.isArray(d.lines)?d:{v:1,device:uid(),lines:[]}}
   function lines(){return learning()?diary().lines:[]}
   function note(kind,data){if(!learning())return null;
     const d=diary(),line=Object.assign({id:uid(),at:Date.now(),kind},data);d.lines.push(line);
     if(d.lines.length>MAXL)d.lines=d.lines.slice(-MAXL);put(D,d);return line}
-  /* anonymous, rounded counts for GoatCounter – how AntiFeed is doing across everyone, never who */
+  /* anonymous, rounded counts for GoatCounter – how Explore is doing across everyone, never who */
   function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
   const to5=m=>Math.max(5,Math.round(m/5)*5);
   const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
@@ -80,7 +85,7 @@
   /* minutes an article should take this reader: its words at their speed, plus their usual time on the questions */
   function articleMins(a,m){m=m||model();const words=a.words||(a.read_mins||3)*WPM;return words/m.wpm+m.qMins}
 
-  /* ---- puzzle times (Jacob, 12 Dec 2026: AntiFeed should get very good at how long things take) ----
+  /* ---- puzzle times (Jacob, 12 Dec 2026: Explore should get very good at how long things take) ----
      The games' own clocks run while the page is on screen, even when nobody's playing, so a board left open on a
      computer could log half an hour. For estimates we keep a second, active clock: the time between one input and
      the next counts up to GAP (thinking time), longer gaps and time with the tab hidden or another window in front
@@ -95,7 +100,7 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('blur',pause);
     return {set(v){ms=v||0;last=0},tick,get ms(){return ms}}}
   /* typical minutes before we know this player: Normal, Hard, Harder (a first guess, replaced by their own times) */
-  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,5,7]};
+  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,6,10],woodcut:[6,9,12]};  /* Lamplight: one lamp per block from 19 Dec 2026, Harder is 10×10 */
   /* minutes a puzzle should take this player at a level: their recent active solve times there (the median of the
      last 10), weighed against the typical time as if it were two extra solves, so one odd day can't swing it.
      Solves at other levels count too, scaled by how much harder or easier that level usually is. Only solves with
@@ -110,17 +115,17 @@
   /* the level the player will get: today's own level once begun, otherwise the one they've picked */
   function puzzleLevel(g,daily){
     if(daily){const k=new Date(),ymd=k.getFullYear()+'-'+String(k.getMonth()+1).padStart(2,'0')+'-'+String(k.getDate()).padStart(2,'0');
-      const sv=g==='skyline'?get('skyline-day-'+ymd):get('lamplight-lv-'+ymd);
-      if(g==='skyline'&&sv&&sv.lv!=null&&(sv.moves||sv.hints||sv.solved))return sv.lv;if(g==='lamplight'&&sv!=null)return sv}
+      const sv=g==='skyline'?get('skyline-day-'+ymd):get(g+'-lv-'+ymd);
+      if(g==='skyline'&&sv&&sv.lv!=null&&(sv.moves||sv.hints||sv.solved))return sv.lv;if(g!=='skyline'&&sv!=null)return sv}
     return get(g+'-level')??0}
 
-  /* how a step is shown and where it goes – shared with /antifeed/ */
-  const NAMES={skyline:'Skyline',lamplight:'Lamplight'};
+  /* how a step is shown and where it goes – shared with /explore/ */
+  const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'};
   function stepHref(it){
     if(it.type==='article')return '/articles/'+it.slug+'/';
-    if(it.type==='quiz')return '/antifeed/quiz/';
-    if(it.type==='poem')return '/antifeed/poem/?p='+it.slug;
-    if(it.game==='skyline')return it.practice?'/skyline/?mode=practice':'/skyline/';
+    if(it.type==='quiz')return '/explore/quiz/';
+    if(it.type==='poem')return '/explore/poem/?p='+it.slug;
+    if(it.game==='skyline'||it.game==='woodcut')return it.practice?'/'+it.game+'/?mode=practice':'/'+it.game+'/';
     return it.practice?'/lamplight/?mode=practice':'/lamplight/'}
   function stepKicker(it){
     if(it.type==='article')return ({today:'Today’s read',new:'Read',again:'Read again'})[it.kind]+' · '+it.cat;
@@ -135,17 +140,17 @@
   function stepTitle(it){
     if(it.type==='article')return stepClued(it)?it.clue:it.title;
     if(it.type==='quiz'||it.type==='poem')return it.title;
-    return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):(it.practice?'Light a new street':'Light today’s street')}
+    return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):it.game==='woodcut'?(it.practice?'Carve a new block':'Carve today’s block'):(it.practice?'Light a new street':'Light today’s street')}
 
   /* which page is this? */
   const path=location.pathname;
   const art=(path.match(/\/articles\/([^/]+)\/?$/)||[])[1]||null;
-  const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':null;
-  const quizPage=/^\/antifeed\/quiz\/?/.test(path);
-  const poemPage=/^\/antifeed\/poem\/?/.test(path)?new URLSearchParams(location.search).get('p'):null;
+  const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':/^\/woodcut\/?/.test(path)?'woodcut':null;
+  const quizPage=/^\/explore\/quiz\/?/.test(path);
+  const poemPage=/^\/explore\/poem\/?/.test(path)?new URLSearchParams(location.search).get('p'):null;
 
   /* ---- one fluid session (Jacob, 14 Dec 2026: the items felt stitched together; he wants one experience) ----
-     A running session plays in /antifeed/play/, which shows each step in a frame of its own under one fixed bar.
+     A running session plays in /explore/play/, which shows each step in a frame of its own under one fixed bar.
      A page shown there (window.name 'af-step') hides its own header, footer and finish card, its "what next" becomes
      a quiet "Carry on", and it tells the player what's happening: ready (with its background colour, so the bar
      can match it), how far down the page the reader is, and when to move on. Links leave the frame: our own pages open
@@ -237,7 +242,7 @@
     const i=s.items.findIndex((it,j)=>j!==me&&!it.done&&!it.skipped);return i<0?null:{i,it:s.items[i]}}
   /* what the next step is called on a button: "Play Lamplight →", "Next read: History →" */
   function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':n.it.type==='quiz'?'Take the quiz →':n.it.type==='poem'?'Read the poem →':'Play '+NAMES[n.it.game]+' →'}
-  /* quizzes and poems have their own AntiFeed icons, in /assets/icons/antifeed/ */
+  /* quizzes and poems have their own Explore icons, in /assets/icons/antifeed/ */
   function stepIcon(it){return it.type==='quiz'||it.type==='poem'?'/assets/icons/antifeed/'+it.type+'-256.webp?v=2':it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
   /* what a step is called in a heading: the article's topic, "Quick quiz", or the game */
   function stepName(it){return it.type==='article'?it.cat:it.type==='quiz'?'Quick quiz':it.type==='poem'?'A poem':NAMES[it.game]}
@@ -246,8 +251,9 @@
     if(it.type==='quiz')return it.qs.length+' questions on things you’ve read: '+it.title+'.';
     if(it.type==='poem')return it.title+', by '+it.poet;  /* just the title and poet (Jacob, 12 Dec 2026) */
     if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
+    if(it.game==='woodcut')return (it.practice?'A new block to carve.':'Today’s block is ready to carve.')+' No luck, just logic.';
     return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
-  function goHref(n){return n?stepHref(n.it):'/antifeed/'}
+  function goHref(n){return n?stepHref(n.it):'/explore/'}
   /* leaving for the next step: this one counts as finished, the next one as opened */
   function leave(me,n,secs){const s=session();if(!s)return;
     if(me>=0&&!s.items[me].done){s.items[me].done=true;s.items[me].secs=secs}if(n&&s.items[n.i])s.items[n.i].opened=true;put(S,s)}
@@ -318,6 +324,9 @@
       if(qs&&!s.items[me].done&&!(Object.keys(get('recall:'+art)||{}).length>=qs)){a.lastChild.textContent='';a.firstChild.textContent='Skip the questions';a.className='afskip'}
       return}
     const n=nextFrom(s,me),h=box.querySelector('h2'),p=box.querySelector('.lede'),a=box.querySelector('a.btn');
+    /* a single pick: the way on is back to Explore, to pick the next thing */
+    if(s.pick){if(h)h.textContent='Got more time?';if(p)p.textContent=PICK_LINE;
+      if(a){a.href='/explore/';a.textContent='Explore →';a.addEventListener('click',()=>leave(me,null,onScreen()))}return}
     /* the box becomes whatever's next: its icon, its name, its button */
     if(h)h.textContent=n?stepName(n.it):'That’s your list';
     if(p){p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.style.fontWeight='700'}
@@ -347,6 +356,11 @@
       '@media (max-width:520px){.afnext.big{padding:22px 16px 18px;margin-left:-6px;margin-right:-6px}}';  /* one way on from the finish card, not two */
       document.head.appendChild(st)}
     document.body.classList.add('af-on');el.textContent='';
+    if(s.pick){el.href='/explore/';el.onclick=()=>leave(me,null,0);
+      if(!game){el.classList.add('big');const h=document.createElement('span'),p=document.createElement('span'),b=document.createElement('span');h.className='h';p.className='p';b.className='b';
+        h.textContent='Got more time?';p.textContent=PICK_LINE;b.textContent='Explore →';el.append(h,p,b);return}
+      const k=document.createElement('span'),t=document.createElement('span'),g=document.createElement('span');k.className='k';t.className='t';g.className='g';
+      k.textContent='Explore';t.textContent='Pick what’s next';g.textContent='Explore →';el.append(k,t,g);el.style.gridTemplateColumns='1fr';return}
     /* on a page of its own (a poem, a quick quiz) "Up next" is the same box as at the end of an article: icon centred
        above, what it is, then the button. Only a puzzle's finish card, a smaller box, keeps the compact card with the
        icon on the left (Jacob, 12 Dec 2026). */
@@ -372,7 +386,9 @@
   function mountJourneyHeader(){
     const s=session(),i=myStep(s);if(!s||!(art||quizPage||poemPage)||i<0)return;
     const top=document.querySelector('.bar .to-puzzle');if(!top)return;
-    top.hidden=false;top.href='/antifeed/';top.classList.add('af-left');
+    top.hidden=false;top.href='/explore/';top.classList.add('af-left');
+    /* one thing picked in Explore (Jacob, 20 Dec 2026): no "Item 1 of 1", just the way back to pick the next */
+    if(s.pick){top.textContent='Explore →';top.setAttribute('aria-label','Back to Explore');return}
     top.textContent=stepOf(s,i);top.setAttribute('aria-label',stepOf(s,i)+' – back to your list')}
 
   /* once a session is running, its pages keep you in it (Jacob, 13 Dec 2026, replacing the 11 Dec "wordmark always goes to
@@ -381,27 +397,31 @@
   function mountSessionStay(){
     const s=session();if(!s)return;
     if(game?myStep(s)<0&&!s.items.some(mine):!(art||quizPage||poemPage)||myStep(s)<0)return;
-    document.body.classList.add('af-step');
+    /* a single pick (s.pick) isn't a list: its puzzle keeps the level slider and the New City / New Street button, so
+       another one is a tap away, and only the wordmark leads back to Explore (Jacob, 20 Dec 2026) */
+    if(!s.pick)document.body.classList.add('af-step');
     if(!document.getElementById('afStepCss')){const st=document.createElement('style');st.id='afStepCss';
       st.textContent='body.af-step #modeBtn{display:none!important}';document.head.appendChild(st)}
     const wm=document.querySelector(game?'#backBtn':'a.brand');if(!wm)return;
-    wm.href='/antifeed/';const sr=wm.querySelector('.sr');if(sr)sr.textContent='Back to your AntiFeed list';
-    else wm.setAttribute('aria-label','Strivium – back to your AntiFeed list')}
+    wm.href='/explore/';const sr=wm.querySelector('.sr'),lb=s.pick?'Back to Explore':'Back to your Explore list';if(sr)sr.textContent=lb;
+    else wm.setAttribute('aria-label','Strivium – '+lb.toLowerCase())}
 
   /* Strivium Daily, outside a session (Jacob, 11 Dec 2026): the "what next" after an article or a puzzle points to the
-     other Daily item until both are done, in either order, and then to AntiFeed instead.
+     other Daily item until both are done, in either order, and then to Explore instead.
      Today's game: keep ROTATION in step with the home page, the games, send_daily_email.py and build_articles.py. */
-  const ROTATION=['skyline','lamplight'];
+  const ROTATION=['skyline','lamplight'],WOOD_FROM=22;  /* from No. 22 (Sun 20 Dec 2026): Woodcut, Lamplight, Skyline, … (Jacob, 19 Dec) */
   function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function gameFor(no){return no>=WOOD_FROM?['woodcut','lamplight','skyline'][(no-WOOD_FROM)%3]:ROTATION[((no-1)%2+2)%2]}
   function todaysGame(){const d=new Date(),n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,10,29))/864e5);
-    return ROTATION[(n%ROTATION.length+ROTATION.length)%ROTATION.length]}
+    return gameFor(n+1)}
   function puzzleSolvedToday(){return (get(todaysGame()+'-solved')||[]).includes(todayKey())}
   /* a = today's entry from /articles/index.json; read = all its questions answered */
   function articleRead(a){if(!a)return false;const r=get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions??3)}
   function dailyDone(a){return !!a&&puzzleSolvedToday()&&articleRead(a)}
-  const AF_LINE='Got more time? Try AntiFeed →';
+  const AF_LINE='Got more time? Explore →';
+  const PICK_LINE='Pick an article, a puzzle or a poem – whatever suits the time you have.';
   /* on an article, outside a session: once today's puzzle is solved, the closing "Now for the puzzle" box points on instead –
-     to AntiFeed on today's article (or on an older one once today's is read), else to today's article */
+     to Explore on today's article (or on an older one once today's is read), else to today's article */
   function mountDailyNext(){
     if(session()&&myStep(session())>=0)return;
     const box=document.querySelector('section.next');if(!box||!puzzleSolvedToday())return;
@@ -410,8 +430,8 @@
       const h=box.querySelector('h2'),p=box.querySelector('.lede'),btn=box.querySelector('a.btn');
       if(a.slug===art||articleRead(a)){
         if(h)h.textContent='Got more time?';
-        if(p)p.textContent='Tell AntiFeed how long you’ve got and it picks reads and puzzles to fit.';
-        if(btn){btn.href='/antifeed/';btn.textContent='Try AntiFeed →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
+        if(p)p.textContent=PICK_LINE;
+        if(btn){btn.href='/explore/';btn.textContent='Explore →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
       }else{
         if(h)h.textContent='Now for today’s read';
         if(p){p.textContent=cardTitle(a);p.style.fontWeight='700'}
@@ -421,7 +441,7 @@
   /* games open straight into a practice puzzle with ?mode=practice */
   const practice=new URLSearchParams(location.search).get('mode')==='practice';
 
-  /* ---- quick quizzes in AntiFeed (Jacob, 12 Dec 2026) ----
+  /* ---- quick quizzes in Explore (Jacob, 12 Dec 2026) ----
      Every article has a small bank of fun general-knowledge questions in /quiz/bank.json, the same ones the weekly quiz
      is written from. A quiz step only asks about articles this reader has read on this device, and never about this
      week's articles (weeks run Monday to Sunday), so the Saturday quiz is still new to them. Questions answered right
@@ -434,7 +454,7 @@
   const ratings=()=>learning()?get(R)||{}:{};
   /* topic scores from the reading diary: +1 for each article finished, +2 for a thumbs up, −3 for a thumbs down,
      −1 for each one left before halfway. Higher scores come first among unread articles. Nothing when learning is off.
-     Used by AntiFeed's list and the My data tab in Settings. */
+     Used by Explore's list and the My data tab in Settings. */
   function affinity(list){const c={};if(!learning())return c;
     const add=(k,v)=>{if(k)c[k]=(c[k]||0)+v},r=ratings();
     for(const a of list){if(answered(a))add(a.cat_slug,1);if(r[a.slug])add(a.cat_slug,r[a.slug]>0?2:-3)}
@@ -480,7 +500,7 @@
     return i<0?null:{s,i,it:s.items[i]}}
   function quizSave(ans){const s=session(),i=myStep(s);if(i<0)return;s.items[i].ans=ans;put(S,s)}
 
-  /* ---- poems in AntiFeed (Jacob, 12 Dec 2026) ----
+  /* ---- poems in Explore (Jacob, 12 Dec 2026) ----
      Public-domain poems from /poems/poems.json, as a short breather between other steps: never in Daily, never quizzed.
      None in sessions under 10 minutes, one in most, two from 30 minutes and three from an hour. A poem is never the
      first or last step. Unread poems first (oldest-read next, once all are read); seasonal ones only in season. A reader
@@ -520,16 +540,16 @@
   /* "Next" on the poem page counts as having read it */
   function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
-  /* ---- the end of a session: shared by the list (/antifeed/) and the player (/antifeed/play/) ----
+  /* ---- the end of a session: shared by the list (/explore/) and the player (/explore/play/) ----
      endSession marks it ended once and writes it to the reading diary: what was picked, when, how much was used, and how
      each step went. endLine is the sentence under "That's your N minutes." */
   function endSession(s,why){
-    if(s.ended)return s;s.ended=Date.now();s.why=why;put(S,s);track('time-end-'+why+'-'+s.mins);
+    if(s.ended)return s;s.ended=Date.now();s.why=why;put(S,s);if(!s.pick)track('time-end-'+why+'-'+s.mins);
     const d=new Date(s.start);
-    note('session',{sess:s.start,mins:s.mins,hour:d.getHours(),dow:d.getDay(),used:Math.round(Math.min(s.mins,(s.ended-s.start)/6e4)*10)/10,why,
+    note('session',{sess:s.start,...(s.pick?{pick:1}:{}),mins:s.mins,hour:d.getHours(),dow:d.getDay(),used:Math.round(Math.min(s.mins,(s.ended-s.start)/6e4)*10)/10,why,
       items:s.items.map(it=>({type:it.type,...(it.type==='quiz'?{n:it.qs.length,right:it.right}:it.slug?{slug:it.slug,cat:it.cat_slug}:{game:it.game,daily:!it.practice}),est:it.est,
         secs:it.secs||0,state:it.done?'done':it.skipped?'skipped':it.opened?'opened':'not reached'}))});
-    s.items.forEach(it=>{if(it.skipped)track('af-skip-'+(it.type==='poem'?'poem':it.cat_slug||it.game))});
+    if(!s.pick)s.items.forEach(it=>{if(it.skipped)track('af-skip-'+(it.type==='poem'?'poem':it.cat_slug||it.game))});
     return s}
   function endLine(s){
     const arts=s.items.filter(i=>i.done&&i.type==='article').length,puz=s.items.filter(i=>i.done&&i.type==='puzzle').length,qz=s.items.filter(i=>i.done&&i.type==='quiz'),pm=s.items.filter(i=>i.done&&i.type==='poem').length;
@@ -538,7 +558,7 @@
     if(pm)bits.push(pm>1?pm+' poems':'a poem');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
@@ -548,3 +568,6 @@
   if(quizPage||poemPage){const go=mountJourneyHeader;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(art){const go=()=>{mountArticleNext();mountDailyNext();mountJourneyHeader();watchArticle()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
 })();
+/* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,
+   so everyone else's pages stay exactly as light as before. Bump its ?v=N here (and on /settings/ and /reading/) when it changes. */
+(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=4';s.async=true;document.head.appendChild(s)}}catch(e){}})();

@@ -19,8 +19,8 @@ from scipy.ndimage import label, binary_opening, binary_closing, binary_dilation
 SRC = "assets/source/icons"
 OUT = "assets/icons"
 CATS = ["nature", "history", "philosophy", "places", "people", "science", "culture"]
-GAMES = ["skyline", "lamplight"]
-EXTRA = {"lamplight": ["off"], "skyline": ["lit"], "nature": ["nosprout", "sprout"],
+GAMES = ["skyline", "lamplight", "woodcut"]
+EXTRA = {"lamplight": ["off"], "skyline": ["lit"], "woodcut": ["bare"], "nature": ["nosprout", "sprout"],
          "philosophy": ["top", "bottom"], "science": ["unlit"], "culture": ["base", "page", "ribbon"]}
 C = 1024          # working canvas
 SIZE = 0.70       # sqrt(width*height) of the artwork as a share of the canvas
@@ -118,8 +118,12 @@ for name in CATS + GAMES:
         main = comp(extras["sprout"], extras["nosprout"])   # the sprout grows from behind the acorn
     if name == "culture":
         main = comp(extras["base"], extras["page"], extras["ribbon"])
-    still = P(main)
+    # Science's still is the unlit copy: the orb is plain brass, with no glow (Jacob, 19 Dec 2026). The lit picture
+    # is still kept as a motion layer, since the armillary animation cuts its fixed rings and arrow out of it.
+    still = P(extras["unlit"]) if name == "science" else P(main)
     save_still(still, "games" if name in GAMES else "categories", name)
+    if name == "science":
+        save_layer(P(main), "science-lit")
     g = {"edges": edges(still)}
     for k, im in extras.items():
         if k not in NO_LAYER:
@@ -266,7 +270,7 @@ with open(f"{OUT}/motion/geometry.js", "w") as f:
     f.write("/* made by assets/tools/process_icons.py – don't edit by hand */\nwindow.STRIVIUM_ICON_GEO=" + json.dumps(geo, separators=(",", ":")) + ";\n")
 print(json.dumps(geo, indent=1))
 
-# AntiFeed-only icons (quiz, poem): stills only, no animation, in icons/antifeed/
+# Explore-only icons (quiz, poem): stills only, no animation, in icons/antifeed/
 for name in ["quiz", "poem"]:
     if os.path.exists(f"{SRC}/{name}-gemini.webp"):
         im = load(name)

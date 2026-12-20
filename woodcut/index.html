@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woodcut – Strivium</title>
+<meta name="description" content="Can you carve today’s block? A letter puzzle with a hidden word. No luck, just logic.">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Strivium">
+<meta property="og:title" content="Can you carve today’s block?">
+<meta property="og:description" content="A letter puzzle with a hidden word. No luck, just logic.">
+<meta property="og:url" content="https://strivium.app/woodcut/">
+<meta property="og:image" content="https://strivium.app/assets/icons/games/woodcut-512.png">
+<meta property="og:image:alt" content="A carved wooden printing block with raised letters">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IM+Fell+English&family=Figtree:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same daily ritual as Skyline and Lamplight, in daylight at a printmaker's bench.
+   IDEA: a letter Sudoku cut into a woodblock. Six letters, each once in every row, column and block; one row hides a word,
+   and the six letters always make more than one word, so it has to be worked out, not guessed.
+   PICTURE: a block of pale limewood seen from above, its edge showing: given letters stand proud and inked, yours are carved in;
+   at the finish the hidden word rises out of the wood and inks, left to right, like the letters you were given.
+   COLOUR and TYPE: paper white and black ink only (Skyline is a sunset, Lamplight a night street); Strivium coral only for clashes.
+   Letters in IM Fell English (an old woodcut face); Big Shoulders with Figtree, as across Strivium.
+   LAYOUT: Lamplight's frame – title, board first, scorecard beside it on wide screens, a tray below on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#111318);--ink:light-dark(#141414,#f3eee8);--soft:light-dark(#6b675f,#a9a2a6);--panel:light-dark(#fbfaf6,#1a1c22);--line:light-dark(#d8d3c8,#2b2e36);--key:light-dark(#e9e5dc,#262931);
+  --amber:var(--ink);--amber2:var(--ink);--coral:#e8401c;--paper:light-dark(#fbfaf6,#1a1c22);--hatch:rgba(20,20,20,.12)}
+/* the window: like Skyline's sky and Lamplight's night, the block sits in its own pane of bench light, the same in light
+   and dark mode, so the page around it can follow the phone (and the Explore player) while the board never changes */
+.stage,.tut{color-scheme:light;--bg:#f4f1ea;--ink:#141414;--soft:#6b675f;--panel:#fbfaf6;--line:#d8d3c8;--key:#e9e5dc;--amber:#141414;--amber2:#141414;--paper:#fbfaf6;color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:18px max(5vw,16px) clamp(20px,3.5vw,44px);max-width:1240px;margin:0 auto}  /* 18px top: the wordmark sits where it does on article pages */
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+h1{font:800 clamp(40px,5.4vw,52px)/1 'Big Shoulders Display',Impact,sans-serif;margin:0;letter-spacing:.01em}
+h1 i{font-style:normal;color:var(--amber)}
+.sub{margin:0;color:var(--soft);font-weight:500}
+.back{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--soft);font-weight:700;font-size:18px;line-height:1;text-decoration:none}
+.back .wordmark{display:block;height:38px;width:auto;color:var(--ink)}
+.back:hover{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.topr{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.topr .sub{margin-right:4px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;margin-top:16px}
+.stage{position:relative;min-height:clamp(380px,68vh,660px);border-radius:22px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  background:linear-gradient(180deg,#d9d3c6 0%,#e8e3d9 42%,#f5f2eb 100%);display:grid;place-items:center;padding:14px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tip{position:absolute;left:16px;bottom:12px;right:16px;margin:0;font-size:13px;color:#aab0cf;pointer-events:none;text-shadow:0 1px 2px #000}
+.panel{display:flex;flex-direction:column;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat b{display:block;font:700 clamp(28px,3.2vw,34px)/1.05 'Big Shoulders Display',Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span,.label{font-size:13px;color:var(--soft)}
+.label{margin:0 0 6px}
+.meter .mtop{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--soft);margin-bottom:6px}
+.meter .mtop b{font:700 22px/1 'Big Shoulders Display',Impact,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:99px;background:var(--key);overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--ink);transition:width .35s ease}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border:0;border-radius:10px;background:var(--key);color:var(--ink);cursor:pointer;padding:0 12px}
+button:hover{filter:brightness(.96)}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tools button{min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px}
+.tools svg{width:26px;height:26px;flex:none}
+.tools button[aria-pressed=true],.row button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.status{min-height:3.1em;margin:0;font-size:15px}
+.status strong{color:var(--amber)}
+.status em{font-style:normal;color:var(--coral);font-weight:700}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft)}
+.foot button{font-size:14px;min-height:40px}
+.tip{display:none}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap}
+/* computers: the "New …" button sits under the board, at its bottom left, outside the side panel (Jacob, 19 Dec 2026).
+   Phones keep it in the tray. In Explore the button is hidden, so no room is kept for it. */
+@media(min-width:861px){.wrap{position:relative;margin-bottom:56px}.panel .foot{position:absolute;left:0;top:calc(100% + 12px)}body.af-step .wrap{margin-bottom:0}}
+.help{min-height:40px;font-size:15px;background:var(--key)}
+.linkb{background:transparent;color:var(--amber);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:40px;font-size:15px}
+.linkb.small{font-size:13px;min-height:0;color:var(--soft)}
+.reopen{position:absolute;right:12px;bottom:12px;z-index:2;min-height:0;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;background:var(--key);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18)}.reopen[hidden]{display:none}  /* brings the finish card back after "See the city/street" (Jacob, 13 Dec 2026) */
+.win{position:absolute;inset:0;display:none;place-items:center;z-index:3;background:rgba(244,241,234,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.win.on{display:grid;animation:fadeIn .6s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.card{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:18px;padding:24px;text-align:center;max-width:420px;margin:16px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.card h2{margin:0 0 6px;font:800 36px/1 'Big Shoulders Display',Impact,sans-serif}
+.card p{margin:0 0 16px;color:#6b675f}
+.card h2.wlbl{font:700 13px/1.3 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+#winText span{display:block}
+#winText .wbig{font:800 96px/.9 'Big Shoulders Display',Impact,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#winText .wunit{font-weight:700;color:#6b675f;margin:4px 0 14px}
+#winText .wok{font-weight:700;font-size:17px;color:var(--amber)}
+#winText .wmeh{font-size:17px;color:#6b675f}
+#winText .wmeta{font-size:13px;color:var(--soft);margin-top:14px}
+#winText .wline{font-size:15px;color:#6b675f;margin-top:10px}
+.card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.go{background:var(--ink);color:var(--paper)}
+.card .linkb{display:inline-block;margin-top:10px;line-height:40px}
+.card .gicon{display:block;width:72px;height:72px;object-fit:contain;margin:-4px auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}  /* the game's 3D icon, as on Today and Explore (Jacob, 20 Dec 2026) */
+.tut{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,20,20,.45);padding:12px}
+.tut[hidden]{display:none}
+.tcard{background:var(--panel);color:var(--ink);border:1.5px solid var(--ink);border-radius:20px;width:min(500px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.tcard h2{font:800 32px/1.05 'Big Shoulders Display',Impact,sans-serif;margin:14px 0 8px}
+.tbody p{margin:0 0 10px}
+.tbody b{color:var(--ink)}
+.tfig{background:var(--bg);border-radius:14px;padding:12px 8px 6px}
+.tfig[hidden]{display:none}
+.tfig svg{display:block;width:100%;height:auto}
+.tfig .cap{font:600 13px Figtree,system-ui,sans-serif;fill:#6b675f}
+.tnav{display:flex;align-items:center;gap:8px;margin-top:6px}
+.dots{display:flex;gap:6px;margin-right:auto}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--amber)}
+#tutSkip{background:transparent;color:var(--soft)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 16px}
+.sgrid div{background:var(--key);border-radius:12px;padding:10px 12px}
+.sgrid b{display:block;font:700 28px/1.05 'Big Shoulders Display',Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sgrid span{font-size:13px;color:var(--soft)}
+.dist{display:grid;gap:6px;margin-bottom:12px}
+.drow{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.dbar{height:24px;border-radius:6px;background:var(--key);color:var(--ink);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;min-width:28px}
+.dbar.on{background:var(--ink);color:var(--paper)}
+.nextc{margin:0 0 4px;color:var(--soft);font-size:15px}
+.empty{color:var(--soft);font-size:15px;margin:0 0 12px}
+.plist{margin:0 0 6px;padding-left:1.1em}.plist li{margin:0 0 8px}
+.fine{font-size:13px;color:var(--soft);margin:10px 0 4px}.fine a{color:inherit}
+.keys2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:16px;margin-bottom:10px}
+.keys2 h3{font-size:14px;margin:0 0 6px;color:var(--soft);font-weight:600}
+.keys2 ul{margin:0;padding-left:1.1em;font-size:15px}
+.keys2 li{margin:0 0 4px}
+.keys2 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;margin:0;font-size:15px;align-items:baseline}
+.keys2 dt{white-space:nowrap}.keys2 dd{margin:0}
+kbd{font:600 13px Figtree,system-ui,sans-serif;background:var(--key);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;white-space:nowrap}
+@media(max-width:500px){.keys2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage{min-height:min(100vw,470px)}.tools button{min-height:56px}.topr .sub{flex-basis:100%}.top{gap:10px}}
+.tray{display:flex;flex-direction:column;gap:16px}
+.tbtns{display:flex;gap:8px}
+/* difficulty: a three-stop slider in a small sheet; easier stops reveal some of the day's answers */
+.lvl input{display:block;width:100%;margin:18px 0 6px;accent-color:var(--amber);height:28px}
+.lvlticks{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:var(--soft)}
+.lvlticks span.on{color:var(--ink)}
+.lvl .tnav{justify-content:flex-end}.lvl .tnav .dots{display:none}
+.lvlnote{margin:14px 0 6px;min-height:2.6em}
+.lvlnote small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+/* PHONES AND SMALL TABLETS (up to 860px): the tools sit in a tray pinned to the bottom of the screen, like a keyboard,
+   so the board and everything you tap fit on one screen. Stats shrink to one line above the board; Stats and How to play become icons. */
+.help svg{display:none;width:20px;height:20px}
+@media(max-width:860px){
+  .back{margin-bottom:6px}.back .wordmark{height:24px}
+  .top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px}
+  .top h1{font-size:40px}
+  .topr{display:contents}.topr .sub{grid-row:2;grid-column:1;font-size:14px;flex-basis:auto}
+  .tbtns{grid-column:2;grid-row:1/3;display:flex;gap:8px}
+  .help{width:42px;height:42px;min-height:0;padding:0;display:grid;place-items:center;border-radius:12px}
+  .help svg{display:block}.help .hl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .wrap{gap:10px;margin-top:10px}
+  .panel{display:contents}
+  .stats{order:-2;display:flex;gap:18px;align-items:baseline}
+  .stat b{display:inline;font-size:22px;margin-right:4px}
+  .foot{order:2;padding:2px 2px 0}
+  .tray{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;flex-direction:column;gap:8px;
+    padding:12px max(14px,calc((100vw - 560px)/2)) calc(12px + env(safe-area-inset-bottom));
+    background:var(--panel);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+  .tray .label{display:none}
+  .tray .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tray .row button{min-height:44px;font-size:15px}
+  .tray .status{order:-1;min-height:0;font-size:14px;line-height:1.35;color:var(--soft);text-align:center}
+  .tray .status:empty{display:none}
+  .stage{min-height:max(300px,min(118vw,calc(100svh - 400px)))}
+  body .sitefoot{padding-bottom:var(--trayh,220px)}
+}
+@media(max-width:860px){
+  .meter{order:-1}
+  .tray .keys button{min-height:52px}
+  .tray{box-shadow:0 -8px 24px rgba(0,0,0,.08);border-top:1.5px solid var(--ink)}
+}
+/* PHONES: the whole game sits on one screen, no scrolling. Strivium wordmark as big as on articles, with Stats and How to play
+   beside it; a smaller title; moves, streak and hints wait for the finish card and Stats; the board takes whatever height is left. */
+@media(max-width:860px){
+  html,body{overscroll-behavior:none}
+  .back{margin:0 0 8px}.back .wordmark{height:38px}
+  .tbtns{position:absolute;right:0;top:-2px}
+  .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:0 6px}
+  .win{position:fixed;z-index:30}  /* the finish card covers the screen, so it never gets cut off by a short board */
+  .top h1{font:700 12px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}  /* Strivium is the title; the game is a small label, like the homepage's */
+  .top h1::after{content:" ·";letter-spacing:0}
+  .topr .sub{font-size:12px}
+  .stats{display:none}
+  .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .stage{flex:1;min-height:200px}
+  .foot{padding:0}.foot button{min-height:36px;font-size:14px;padding:0 14px}
+  .sitefoot{display:none}
+}
+@media(max-width:860px){
+  .band{position:relative;display:flex;flex-direction:column;height:calc(100svh - var(--trayh,236px) + 16px);padding-top:18px;padding-bottom:10px}
+  .tbtns{top:16px;right:max(5vw,16px)}
+  /* messages (hints, mistakes) float just above the tray for a few seconds instead of taking a line in it, so the board never moves */
+  .tray .status{position:absolute;left:14px;right:14px;bottom:calc(100% + 8px);order:0;margin:0;padding:8px 12px;border-radius:12px;
+    background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);color:var(--ink);pointer-events:none}
+  .meter{order:-1;display:flex;align-items:center;gap:10px}
+  .meter .mtop{order:2;margin:0}.meter .mtop span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .meter .mtop b{font-size:17px}.meter .bar{flex:1;height:8px}
+}
+/* feel like an app on phones: no blue flash or text selection on tap, no double-tap zoom on buttons, a small press instead */
+html{-webkit-tap-highlight-color:transparent}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .08s ease}
+button:active:not(:disabled){transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* site footer: About · Privacy · Contact, small and quiet */
+.sitefoot{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--soft);padding:8px 22px 40px}
+.sitefoot a{color:inherit;text-decoration:none}
+.sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* ---------- the block ---------- */
+.block{position:relative;width:min(100%,calc(var(--bh,520px) - 34px),470px);aspect-ratio:1;padding:4.2%;border-radius:10px;
+  background:url(grain.jpg) 30% 50%/cover,#ecdcbf;transform-origin:50% 0;
+  /* the block's edge: a few px of darker side and a soft shadow, so it sits on the bench like a real block (Jacob, 19 Dec 2026) */
+  box-shadow:1px 1px 0 #c9b28b,2px 2px 0 #c3ab83,3px 3px 0 #bca37a,4px 4px 0 #b59b72,5px 5px 0 #ad936a,6px 6px 0 #a68b62,8px 14px 22px rgba(60,40,20,.35)}
+/* six 2x3 blocks, with clearly wider gaps between blocks than between squares */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%;height:100%}
+.bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4.5%}
+/* empty squares are cut into the wood; the letters you add are carved in; the given letters stand proud, inked black */
+.c{position:relative;display:grid;place-items:center;border-radius:4px;cursor:pointer;background:rgba(80,55,30,.07);
+  box-shadow:inset 2px 3px 5px rgba(70,45,20,.42),inset -1px -1px 0 rgba(255,255,255,.55);
+  font:400 clamp(22px,6.6vw,40px)/1 'IM Fell English',Georgia,serif;color:#3d2a18;text-shadow:0 1px 0 rgba(255,255,255,.6),0 -1px 0 rgba(0,0,0,.35);
+  text-transform:uppercase;-webkit-user-select:none;user-select:none}
+.c.gv,.c.ink{background:#141414;color:#f1e6cf;text-shadow:none;cursor:default;transform:translate(-2px,-3px);
+  box-shadow:1px 1px 0 #b8a07a,2px 2px 0 #b0976f,3px 3px 0 #a68c64,3px 6px 7px rgba(50,30,10,.35)}
+.c.pe{background:rgba(80,55,30,.17)}
+.c.gv.pe{background:#141414}
+.c.same{box-shadow:inset 2px 3px 5px rgba(70,45,20,.42),inset 0 0 0 2px #141414}
+.c.gv.same{box-shadow:1px 1px 0 #b8a07a,2px 2px 0 #b0976f,3px 3px 0 #a68c64,3px 6px 7px rgba(50,30,10,.35),inset 0 0 0 3px #f1e6cf}
+.c.sel{outline:2.5px solid #141414;outline-offset:2px;z-index:1}
+.c.tt{background:rgba(232,64,28,.2)}.c.gv.tt{background:#6e2414}  /* the guided tour shades what a step is about */
+.c.bad{color:var(--coral);text-shadow:none}
+.c.hr::after{content:"";position:absolute;left:14%;right:14%;bottom:9%;height:3px;border-radius:2px;background:currentColor;opacity:.85}
+.c .nt{position:absolute;inset:6%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);place-items:center;
+  font:600 clamp(8px,2.1vw,12px)/1 Figtree,system-ui,sans-serif;color:var(--soft)}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.keys button{min-height:60px;padding:.2em 0 0;display:flex;align-items:center;justify-content:center;overflow:hidden;font:400 30px/1 'IM Fell English',Georgia,serif;text-transform:uppercase;background:var(--paper);border:1.5px solid var(--ink);color:var(--ink)}
+.row button{border:1.5px solid var(--ink);background:var(--paper)}
+.tray .row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hidlab{position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:12px;color:var(--soft);pointer-events:none}
+/* the finish: the hidden word's row inks in, square by square, so it looks carved like the given letters. The board keeps its look. */
+.c.ink{transition:transform .28s cubic-bezier(.3,1.6,.5,1),box-shadow .28s ease,background .2s ease,color .2s ease}
+.c.ink.in{transform:none;box-shadow:inset 2px 3px 5px rgba(70,45,20,.42)}  /* the word's square starts flat, then rises out of the wood */
+.hidlab.word{font:italic 17px/1.2 'IM Fell English',Georgia,serif;color:var(--ink)}.hidlab.word b{font-style:normal;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:860px){.stage{padding:6px;border-radius:14px}.keys button{min-height:52px;font-size:28px}.hidlab{display:none}}
+@media(prefers-reduced-motion:reduce){.c.ink{transition:none}.c.ink.in{transform:none}}
+.dshort{display:none}@media(max-width:860px){.dlong{display:none}.dshort{display:inline}}
+</style>
+</head>
+<body>
+<main class="band">
+  <a class="back" id="backBtn" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Back to Strivium</span></a>
+  <div class="top">
+    <h1>Woodcut</h1>
+    <div class="topr"><p class="sub" id="sub">Today’s block</p><span class="tbtns"><button class="help" id="statsBtn" aria-label="Stats"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V10M10 16V4M16 16v-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><span class="hl">Stats</span></button><button class="help" id="lvlBtn" aria-label="Difficulty"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="7" cy="6" r="2.6" fill="var(--key)" stroke="currentColor" stroke-width="2.2"/><circle cx="13" cy="14" r="2.6" fill="var(--key)" stroke="currentColor" stroke-width="2.2"/></svg><span class="hl" id="lvlBtnL">Normal</span></button><button class="help" id="helpBtn" aria-label="How to play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.4 7.3a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="10" cy="15.4" r="1.3" fill="currentColor"/></svg><span class="hl">How to play</span></button></span></div>
+  </div>
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <div class="block" id="block"><div class="grid" id="grid" role="grid" aria-label="Today’s block"></div></div>
+      <p class="hidlab" id="hidlab"></p>
+      <p class="tip" id="tip"></p>
+      <button class="reopen" id="reopenWin" type="button" hidden>Your result</button>
+      <div class="win" id="win" role="dialog" aria-live="polite">
+        <div class="card">
+          <img class="gicon" src="/assets/icons/games/woodcut-256.webp" alt="" width="72" height="72">
+          <h2 class="wlbl" id="winTitle">Woodcut</h2>
+          <p id="winText"></p>
+          <p class="lvup" id="winUp" hidden></p>
+          <div class="btns">
+            <button class="go" id="copyBtn">Share result</button>
+            <button id="winStats">Stats</button>
+            <button id="closeWin">See the block</button>
+          </div>
+          <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
+          <a class="linkb" id="winNext" hidden href="/explore/"></a>
+        </div>
+      </div>
+    </div>
+    <aside class="panel">
+      <div class="stats">
+        <div class="stat"><b id="sMoves">0</b><span>Moves</span></div>
+        <div class="stat"><b id="sStreak">0</b><span>Day streak</span></div>
+        <div class="stat"><b id="sHints">0</b><span>Hints</span></div>
+      </div>
+      <div class="meter" aria-live="off">
+        <div class="mtop"><span>Squares filled</span><b id="litCount">0 / 36</b></div>
+        <div class="bar"><i id="litBar"></i></div>
+      </div>
+      <div class="tray" id="tray">
+      <div>
+        <p class="label">A tap places</p>
+        <div class="keys" id="keys" role="group" aria-label="Letters"></div>
+      </div>
+      <div class="row">
+        <button id="undoBtn">Undo</button>
+        <button id="hintBtn">Hint</button>
+        <button id="resetBtn">Clear all</button>
+        <button id="notesBtn" aria-pressed="false">Notes</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      </div>
+      <div class="foot">
+        <span class="fbtns"><button id="modeBtn">New Block</button></span>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
+<div class="tut" id="privDlg" role="dialog" aria-modal="true" aria-labelledby="privTitle" hidden>
+  <div class="tcard">
+    <h2 id="privTitle">Privacy</h2>
+    <p>Strivium doesn’t use cookies, adverts or log-ins.</p>
+    <ul class="plist">
+      <li><b>Your progress</b> – today’s block, your streak and your stats are saved only in your own browser. Nothing is sent anywhere.</li>
+      <li><b>Visitor counts</b> – visits, solves and shares are counted with GoatCounter, which doesn’t use cookies or follow you across other sites.</li>
+      <li><b>Daily email</b> – if you sign up, your address is kept by Buttondown and used only to send the daily email. Every email has an unsubscribe link, and you can ask for your address to be deleted at any time.</li>
+    </ul>
+    <p class="fine">Questions? Email <a href="mailto:hello@strivium.app">hello@strivium.app</a>.</p>
+    <div class="tnav"><span class="dots"></span><button id="privClose">Close</button></div>
+  </div>
+</div>
+<div class="tut" id="lvlDlg" role="dialog" aria-modal="true" aria-labelledby="lvlTitle" hidden>
+  <div class="tcard lvl">
+    <h2 id="lvlTitle">Difficulty</h2>
+    <input type="range" id="lvlRange" min="0" max="2" step="1" value="0" aria-label="Difficulty">
+    <div class="lvlticks" aria-hidden="true"><span>Normal</span><span>Hard</span><span>Harder</span></div>
+    <p class="lvlnote" id="lvlNote" aria-live="polite"></p>
+    <div class="tnav"><span class="dots"></span><button class="go" id="lvlClose">Done</button></div>
+  </div>
+</div>
+<div class="tut" id="statsDlg" role="dialog" aria-modal="true" aria-labelledby="statsTitle" hidden>
+  <div class="tcard">
+    <h2 id="statsTitle">Your woodcut</h2>
+    <div class="sgrid" id="sgrid"></div>
+    <p class="label">Moves beyond the fewest possible</p>
+    <div class="dist" id="dist"></div>
+    <p class="nextc" id="nextCity"></p>
+    <div class="tnav"><span class="dots"></span><button class="go" id="statsShare">Share today’s result</button><button id="statsClose">Close</button></div>
+  </div>
+</div>
+<div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tutTitle" hidden>
+  <div class="tcard">
+    <div class="tfig" id="tutFig"></div>
+    <h2 id="tutTitle">How to play</h2>
+    <div class="tbody" id="tutBody"></div>
+    <div class="tnav"><div class="dots" id="tutDots"></div><button id="tutSkip">Skip</button><button id="tutBack">Back</button><button class="go" id="tutNext">Next</button></div>
+  </div>
+</div>
+<script src="../assets/share-card.js"></script>
+<script src="../assets/session.js?v=39"></script>
+<script src="../assets/score.js?v=2"></script>
+<script src="../assets/tour.js?v=6"></script>
+<script>
+{
+// Woodcut core: letter Sudoku (6x6, 2x3 blocks) with a hidden word in one row. Shared by the page and the Node tests.
+const N=6;
+function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^=h>>>16)>>>0}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,rnd){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const box=i=>(Math.floor(i/N)>>1)*2+((i%N)>=3?1:0);
+/* the cells that share a row, column or block with each cell */
+const PEERS=[...Array(N*N).keys()].map(i=>[...Array(N*N).keys()].filter(j=>j!==i&&(Math.floor(j/N)===Math.floor(i/N)||j%N===i%N||box(j)===box(i))));
+const UNITS=[];for(let k=0;k<N;k++){UNITS.push([...Array(N).keys()].map(c=>k*N+c));UNITS.push([...Array(N).keys()].map(r=>r*N+k));UNITS.push([...Array(N*N).keys()].filter(i=>box(i)===k))}
+/* g: array of N*N, 0 = empty, 1..6 = letter index into the day's letters (alphabetical) */
+function count(g,limit=2){g=g.slice();let n=0;
+  (function rec(){if(n>=limit)return;let best=-1,bo=null;
+    for(let i=0;i<N*N;i++){if(g[i])continue;const used=new Set(PEERS[i].map(j=>g[j]));const o=[1,2,3,4,5,6].filter(v=>!used.has(v));if(!o.length)return;if(!bo||o.length<bo.length){best=i;bo=o;if(o.length===1)break}}
+    if(best<0){n++;return}for(const v of bo){g[best]=v;rec();g[best]=0}})();return n}
+/* solving by singles only: a square with one possible letter, or a letter with one possible square in a row, column or block.
+   Returns how many rounds it took, or -1 if singles get stuck. */
+function singles(g){g=g.slice();let rounds=0;
+  for(;;){if(g.every(Boolean))return rounds;rounds++;let moved=false;
+    const cand=g.map((v,i)=>v?null:[1,2,3,4,5,6].filter(x=>!PEERS[i].some(j=>g[j]===x)));
+    for(let i=0;i<N*N;i++)if(cand[i]&&cand[i].length===1){g[i]=cand[i][0];moved=true}
+    if(!moved)for(const u of UNITS)for(let v=1;v<=6;v++){if(u.some(i=>g[i]===v))continue;const at=u.filter(i=>cand[i]&&cand[i].includes(v));if(at.length===1&&!g[at[0]]){g[at[0]]=v;moved=true}}
+    if(!moved)return -1}}
+function fill(rnd,row,word){const g=new Array(N*N).fill(0);for(let c=0;c<N;c++)g[row*N+c]=word[c];
+  (function rec(){const i=g.indexOf(0);if(i<0)return true;const used=new Set(PEERS[i].map(j=>g[j]));
+    for(const v of shuffle([1,2,3,4,5,6],rnd)){if(used.has(v))continue;g[i]=v;if(rec())return true}g[i]=0;return false})();
+  return g}
+/* Levels share one block: Harder keeps the fewest letters that still give one answer (about 9–11), Hard adds 2 back,
+   Normal tops up to 15 and must fall to singles alone, so there's always a next step to find. */
+function generate(seedStr,word){
+  const rnd=mulberry(hashStr(seedStr));const letters=[...word].sort();const w=[...word].map(ch=>letters.indexOf(ch)+1);
+  let best=null;
+  for(let attempt=0;attempt<12;attempt++){
+    const row=Math.floor(rnd()*N),sol=fill(rnd,row,w);
+    /* take letters away in a random order, the hidden row first, as long as one answer remains */
+    const hid=[...Array(N).keys()].map(c=>row*N+c),rest=shuffle([...Array(N*N).keys()].filter(i=>Math.floor(i/N)!==row),rnd);
+    const order=shuffle(hid.slice(),rnd).concat(rest);
+    const g=sol.slice();for(const i of order){const v=g[i];g[i]=0;if(count(g)!==1)g[i]=v}
+    const minimal=g.slice(),gone=order.filter(i=>!minimal[i]&&Math.floor(i/N)!==row);
+    const hard=minimal.slice();for(const i of gone.slice(0,2))hard[i]=sol[i];
+    /* Normal: add letters back (never more than one in the hidden row) until 15 are given and singles solve it */
+    const normal=hard.slice();let nh=hid.filter(i=>normal[i]).length;
+    for(const i of shuffle(order.filter(i=>!normal[i]),rnd)){if(normal.filter(Boolean).length>=15&&singles(normal)>=0)break;
+      if(Math.floor(i/N)===row){if(nh>=1)continue;nh++}normal[i]=sol[i]}
+    if(singles(normal)<0)continue;
+    const cand={letters,word,row,sol,lv:[normal,hard,minimal],sr:singles(normal)};
+    if(!best||minimal.filter(Boolean).length<best.lv[2].filter(Boolean).length)best=cand;
+    if(best.lv[2].filter(Boolean).length<=11)break}
+  return best}
+if(typeof module!=='undefined')module.exports={N,generate,count,singles,PEERS,box,hashStr,mulberry};
+
+/* ---------- words ---------- */
+/* Hand-checked six-letter words with six different letters, each one an anagram of at least one other everyday word, so
+   the hidden row has to be worked out from the grid rather than guessed from the letters (GARDEN: DANGER, RANGED, GANDER).
+   No names, places or anything unpleasant. The order is shuffled once by a fixed seed; Christmas has its own list. */
+const WORDS=['united','source','friend','piston','replay','rustle','design','stifle','region','direct','fresco','despot','arches','wonder','stream','lament','marine','afield','silver','spread','dynamo','garden','seldom','forest','escort','worsen','lights','ideals','beings','denial','nebula','sacred','wander','detail','kindle','steady','reigns','caring','barley','fringe','strove','brakes','hearts','thread','flower','struck','towels','castor','phased','darken','sprite','duties','trails','burden','aspire','paltry','divers','stoker','optics','strain','margin','hostel','pastel','routes','presto','strode','layers','cinema','panels','retina','starch','solver','portal','scream','pilots','hornet','salted','sprint','bustle','outlay','skater','maiden','ascent','saline','wolves','timber','covert','slower','unreal','damsel','ramble','brainy','rustic','amidst','debris','ransom','farmed','bedlam','plains','crates','misled','repaid','debuts','insect','squeal','shrine','sleuth','timers','depart','briefs','oyster','rumble','hoarse','nectar','blower','ordeal','chaste','stride','lemons','hurdle','detour','scrape','mashed','earthy','umpire','binder','carton','bistro','dangle','rewind','pedals','joiner','cavern','garnet','livery','glider','impart','damper','docile','signet','pathos','lather'];
+const XMAS=['tinsel','manger','angels','stable','trifle','parcel','sprout','antler'];
+const ORDER=shuffle(WORDS.slice(),mulberry(hashStr('woodcut-words-1')));
+/* Woodcut joins the rotation on WOOD_FROM (Strivium No. 22, Sun 20 Dec 2026) – keep in step with the home page,
+   assets/session.js, send_daily_email.py and build_articles.py. From then on: Woodcut, Lamplight, Skyline, Woodcut… (Jacob, 19 Dec) */
+const WOOD_FROM=22;
+function wordFor(no,d){const wood=no>=WOOD_FROM&&(no-WOOD_FROM)%3===0,k=wood?(no-WOOD_FROM)/3:1000+no;
+  const m=d.getMonth(),dd=d.getDate();if(m===11&&dd>=18||m===0&&dd<=1)return XMAS[(k%XMAS.length+XMAS.length)%XMAS.length];
+  return ORDER[(k%ORDER.length+ORDER.length)%ORDER.length]}
+
+const $=id=>document.getElementById(id);
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const today=new Date();
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const key=ymd(today);
+const dayNo=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(2026,10,29))/864e5)+1;
+let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
+const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(e){return null}};
+const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};
+let statusT=0;const phoneTray=matchMedia('(max-width:860px)');
+const status=h=>{$('status').innerHTML=h;clearTimeout(statusT);if(h&&phoneTray.matches)statusT=setTimeout(()=>{$('status').innerHTML=''},4500)};
+const where=i=>'row '+(Math.floor(i/N)+1)+', column '+(i%N+1);
+const SITE='https://strivium.app/woodcut/';
+const GEN=1;// generator version – bump when puzzle generation or the word list changes
+const LV=['Normal','Hard','Harder'];
+
+/* ---------- game state ---------- */
+/* Moves: every letter placed, changed or rubbed out counts; each hint counts as one too; notes and undo don't.
+   Fewest possible = one per empty square. Time is kept quietly for Stats; the panel and share text count moves. */
+let P=null,level=0,mode='daily',g=[],notes=[],undoStack=[],sel=-1,noteMode=false,moves=0,hints=0,solved=false,elapsed=0,runStart=0,kbd=false,scoreNow=null;  /* scoreNow: this solve's score (assets/score.js) */
+const givens=()=>P.lv[P.l];
+const minMoves=()=>P?givens().filter(v=>!v).length:0;
+const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
+const total=()=>elapsed+(runStart?performance.now()-runStart:0);
+const PC=window.SESSION&&SESSION.playClock?SESSION.playClock(()=>!!runStart):{set(){},tick(){},ms:0};
+if(window.SESSION)SESSION.gameState=()=>P&&mode!=='tour'?{daily:mode==='daily',moves,secs:total()/1000,act:PC.ms/1000,hints,level:P.l||0,solved}:null;
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function solvedDays(){return load('woodcut-solved')||[]}
+/* the streak counts days you solved that day's puzzle, whichever game it was */
+function puzzleDays(){return [...new Set(solvedDays().concat(load('skyline-solved')||[],load('lamplight-solved')||[]))]}
+function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+const sfx=lv=>lv?'-'+lv:'',dKey=lv=>'woodcut-day-'+key+sfx(lv);
+const todaySolved=()=>solvedDays().includes(key);
+const NEW_KEY='woodcut-new';
+const stepTag=()=>window.SESSION&&SESSION.stepTag?SESSION.stepTag():null;
+const reloaded=()=>{const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];return !!n&&(n.type==='reload'||n.type==='back_forward')};
+/* a new block left part-way is kept, like Lamplight's new streets: a refresh or "Carry on" brings it back */
+function resumable(onLoad){const r=load(NEW_KEY);return r&&r.v===GEN&&r.word&&r.seed&&Array.isArray(r.g)&&r.g.length===N*N&&(!r.solved||onLoad&&(reloaded()||(r.sess??null)===stepTag()))&&(r.lv|0)===(load('woodcut-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
+function makeP(seed,word,lv){const q=generate(seed,word);q.seed=seed;q.l=lv;return q}
+function startPuzzle(m,fresh,onLoad){
+  if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();
+  mode=m;const back=m==='practice'&&!fresh?resumable(onLoad):null;
+  g=null;notes=Array.from({length:N*N},()=>[]);undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;scoreNow=null;
+  if(m==='daily'){level=load('woodcut-lv-'+key)??load('woodcut-level')??0;P=makeP('woodcut-'+key,wordFor(dayNo,today),level);
+    const s=load(dKey(level));if(s&&s.v===GEN&&Array.isArray(s.g)&&s.g.length===N*N){g=s.g;notes=s.notes||notes;elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
+  else if(back){level=back.lv|0;P=makeP(back.seed,back.word,level);g=back.g;notes=back.notes||notes;elapsed=back.elapsed||0;PC.set(back.act);hints=back.hints||0;moves=back.moves||0;solved=!!back.solved}
+  else{level=load('woodcut-level')??0;const w=ORDER[Math.floor(Math.random()*ORDER.length)];P=makeP('woodcut-new-'+Math.random().toString(36).slice(2),w,level)}
+  if(!g)g=givens().slice();
+  sel=g.findIndex(v=>!v);
+  /* the long date on computers, a short one on phones (Jacob, 18 Dec 2026: “Fri 18 Dec”) */
+  $('sub').innerHTML=m==='daily'?'No. '+dayNo+' · <span class="dlong">'+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</span><span class="dshort">'+today.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'</span>':'<span class="dnew">A new block</span>';
+  $('modeBtn').textContent=m==='daily'?'New Block':'Today’s Block';
+  $('keys').innerHTML=P.letters.map((l,k)=>`<button data-v="${k+1}" aria-label="${l.toUpperCase()}">${l}</button>`).join('');
+  $('win').classList.remove('on');
+  inkN=solved?N:0;sync();drawWord();
+  status('');
+  if(solved)showWin()
+  syncReopen()}
+/* levels: free to switch until today's block is carved; each level keeps its own progress. Locked inside an Explore step. */
+const afLock=()=>document.body.classList.contains('af-step');
+function setLevel(lv){
+  if(afLock()||lv===level||(mode==='daily'&&todaySolved()))return;
+  level=lv;save('woodcut-level',lv);if(mode==='daily'){save('woodcut-lv-'+key,lv);startPuzzle('daily')}else startPuzzle('practice',true)}
+let lvlOpen=false;
+function renderLevel(){const r=$('lvlRange'),af=afLock(),lock=af||mode==='daily'&&todaySolved();r.value=level;r.disabled=lock;r.setAttribute('aria-valuetext',LV[level]);
+  [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
+  const what=mode==='daily'?'Today’s block':'A new block';
+  $('lvlNote').innerHTML=[what+' with 15 letters cut in.','The same block with fewer letters to start from.','The fewest letters that still leave only one answer.'][level]+
+    (af?'<small>Set for your Explore list.</small>':lock?'<small>Today’s block is carved.</small>':'');
+  $('lvlBtnL').textContent=LV[level]}
+function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
+function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}
+$('lvlRange').addEventListener('input',e=>{setLevel(+e.target.value);renderLevel()});
+
+/* ---------- drawing ---------- */
+const clashes=()=>g.map((v,i)=>!!v&&!givens()[i]&&PEERS[i].some(j=>g[j]===v));
+function sync(){
+  const bad=clashes(),hit=new Set(bad.flatMap((b,i)=>b?PEERS[i].filter(j=>g[j]===g[i]):[])),pe=sel>=0?new Set(PEERS[sel]):new Set(),sv=sel>=0?g[sel]:0,G=givens(),L=P.letters;
+  const cell=i=>{const v=g[i],cls=['c',G[i]?'gv':'',Math.floor(i/N)===P.row?'hr':'',Math.floor(i/N)===P.row&&i%N<inkN?'ink':'',i===sel?'sel':pe.has(i)?'pe':'',sv&&v===sv&&i!==sel?'same':'',bad[i]?'bad':'',hit.has(i)?'bad':'',tourTint.has(i)?'tt':''].join(' ');
+    const nt=!v&&notes[i].length?'<span class="nt">'+L.map((l,k)=>'<i>'+(notes[i].includes(k+1)?l:'')+'</i>').join('')+'</span>':'';
+    return `<div class="${cls}" data-i="${i}" role="gridcell" aria-label="${where(i)}${Math.floor(i/N)===P.row?', the hidden word’s row':''}: ${v?L[v-1].toUpperCase()+(G[i]?', given':''):'empty'}">${v?L[v-1]:''}${nt}</div>`};
+  $('grid').innerHTML=[0,1,2,3,4,5].map(b=>'<div class="bl">'+[...Array(N*N).keys()].filter(i=>box(i)===b).map(cell).join('')+'</div>').join('');
+  const f=g.filter(Boolean).length;$('litCount').textContent=f+' / '+N*N;$('litBar').style.width=(f/(N*N)*100)+'%';
+  $('sHints').textContent=hints;$('sMoves').textContent=moves;$('sStreak').textContent=streak();
+  $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!g.some((v,i)=>v&&!G[i])&&!notes.some(n=>n.length);$('hintBtn').disabled=solved;
+  $('notesBtn').setAttribute('aria-pressed',noteMode);$('lvlBtnL').textContent=LV[level];
+  [...$('keys').children].forEach(b=>b.disabled=solved);
+  if(mode==='tour')return;  /* the guided tour's sample block is never saved */
+  const rec={v:GEN,g,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level};
+  if(mode==='daily')save(dKey(level),rec);else save(NEW_KEY,Object.assign(rec,{sess:stepTag(),word:P.word,seed:P.seed,at:Date.now()}))}
+function drawWord(){const h=$('hidlab');h.classList.toggle('word',solved);
+  h.innerHTML=solved?(mode==='daily'?'Today’s word: ':'The word: ')+'<b>'+P.word+'</b>':''}  /* no label while you play (Jacob, 19 Dec 2026); the word shows here once it's carved */
+let inkN=0,tourTint=new Set();
+function fit(){const s=$('stage'),w=s.clientWidth,h=s.clientHeight;document.documentElement.style.setProperty('--bh',Math.max(220,Math.min(w,h))+'px')}
+new ResizeObserver(fit).observe($('stage'));
+
+/* ---------- moves ---------- */
+function snapshot(){undoStack.push({g:g.slice(),notes:notes.map(n=>n.slice())});if(undoStack.length>300)undoStack.shift()}
+function startClock(){if(!runStart&&!solved){runStart=performance.now();PC.tick()}}
+function put(v){
+  if(mode==='tour'){tourPut(v);return}
+  if(solved||sel<0)return;if(givens()[sel]){status('That letter is cut into the block – it can’t change.');return}
+  if(noteMode&&v){if(g[sel])return;snapshot();const n=notes[sel];notes[sel]=n.includes(v)?n.filter(x=>x!==v):n.concat(v).sort();sync();return}
+  const was=g[sel];if(!v&&!was){if(notes[sel].length){snapshot();notes[sel]=[];sync()}return}
+  const nv=v&&was===v?0:v;  /* tapping the same letter again rubs it out */
+  snapshot();startClock();g[sel]=nv;moves++;
+  /* placing a letter tidies it out of the notes around it */
+  if(nv)for(const j of PEERS[sel])notes[j]=notes[j].filter(x=>x!==nv);
+  sync();
+  if(nv&&clashes()[sel]){const j=PEERS[sel].find(k=>g[k]===nv),same=Math.floor(j/N)===Math.floor(sel/N)?'row':j%N===sel%N?'column':'block';
+    const U=P.letters[nv-1].toUpperCase();status('<em>There’s already '+('AEFHILMNORSX'.includes(U)?'an ':'a ')+U+' in that '+same+'.</em> Each letter goes once in every row, column and block.')}
+  else status('');
+  checkWin()}
+function checkWin(){
+  if(g.some((v,i)=>v!==P.sol[i]))return;
+  PC.tick();elapsed=total();runStart=0;solved=true;
+  if(window.PSCORE)scoreNow=PSCORE.finish({game:'woodcut',lv:level,moves,par:minMoves(),ms:elapsed,hints});
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('woodcut-solved',d.slice(-400))}save('woodcut-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,word:P.word,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);save('woodcut-lv-'+key,level);const r=load('woodcut-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('woodcut-results',r)}
+  track('woodcut-solved-'+mode);
+  if(window.SESSION)SESSION.puzzleDone('woodcut',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level});
+  sel=-1;status('');
+  /* the finish: the hidden word inks in, left to right, then the result card comes up */
+  if(reduced){inkN=N;sync();drawWord();showWin();return}
+  inkN=0;sync();
+  for(let c=0;c<N;c++)setTimeout(()=>{inkN=c+1;const e=document.querySelector('#grid .c[data-i="'+(P.row*N+c)+'"]');
+    if(e){e.classList.add('ink','in');setTimeout(()=>e.classList.remove('in'),180)}},200+c*160);
+  setTimeout(drawWord,200+N*160+200);setTimeout(()=>showWin(),200+N*160+1000)}
+function showWin(){
+  setWinRead();
+  const rec=mode==='daily'?load('woodcut-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
+  $('winTitle').textContent=(mode==='daily'?'Woodcut No. '+dayNo:'Woodcut')+' · '+LV[level];
+  const mn=minMoves(),meta=['The word: '+P.word.toUpperCase(),h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextText()]:[]).join(' · ');
+  const o={game:'woodcut',lv:level,moves:m,par:mn,ms:rec?rec.t:elapsed,hints:h},sc=window.PSCORE&&m!=null?scoreNow||PSCORE.calc(o):null;
+  $('winText').innerHTML=sc?PSCORE.card(sc,'woodcut',o,meta):'<span class="wbig">'+m+'</span><span class="wunit">move'+(m===1?'':'s')+'</span>'+(m<=mn&&!h?'<span class="wok">✓ The fewest possible</span>':m<=mn?'':'<span class="wmeh">The fewest possible is '+mn+'.</span>')+'<span class="wmeta">'+meta+'</span>';
+  $('sMoves').textContent=m;levelUpOffer(rec&&rec.lv);$('win').classList.add('on')}
+/* seven daily puzzles in a row (any game) solved in the fewest possible moves with no hints: suggest the next level up, for all games */
+function perfectRun(){let n=0;const d=new Date(today);for(;n<400;n++){const k=ymd(d),r=load('skyline-time-'+k)||load('lamplight-time-'+k)||load('woodcut-time-'+k);if(!r||r.hints||r.moves==null||r.min==null||r.moves>r.min)break;d.setDate(d.getDate()-1)}return n}
+function levelUpOffer(lv){const el=$('winUp');el.hidden=true;if(mode!=='daily'||lv==null||lv>=2)return;
+  const next=lv+1,G=['skyline','lamplight','woodcut'],cur=G.map(x=>load(x+'-level')??0),n=perfectRun();
+  if(n<7||n%7||cur.every(v=>v>=next))return;
+  el.innerHTML='<button class="linkb" id="upBtn">Move up to '+LV[next]+'</button>';el.hidden=false;
+  $('upBtn').onclick=()=>{G.forEach((x,k)=>save(x+'-level',Math.max(cur[k],next)));el.textContent='Done. Your next puzzle will be '+LV[next]+'.'}}
+/* Hint: first takes away a wrong letter; otherwise fills a square you could have worked out – one where only one letter fits,
+   or the only place a letter can go in a row, column or block. Counts as a move. */
+function hint(){
+  if(solved)return;let i=g.findIndex((v,k)=>v&&v!==P.sol[k]),msg;
+  if(i>=0){snapshot();g[i]=0;msg='The letter at '+where(i)+' doesn’t belong there – I’ve taken it away.'}
+  else{const cand=g.map((v,k)=>v?null:[1,2,3,4,5,6].filter(x=>!PEERS[k].some(j=>g[j]===x)));
+    i=cand.findIndex(c=>c&&c.length===1);
+    if(i>=0)msg='Only one letter fits '+where(i)+': <strong>'+P.letters[P.sol[i]-1].toUpperCase()+'</strong>.';
+    else{for(const u of UNITS){for(let v=1;v<=6&&i<0;v++){if(u.some(k=>g[k]===v))continue;const at=u.filter(k=>cand[k]&&cand[k].includes(v));if(at.length===1){i=at[0];
+        const kind=u.every(k=>Math.floor(k/N)===Math.floor(u[0]/N))?'row':u.every(k=>k%N===u[0]%N)?'column':'block';
+        msg='<strong>'+P.letters[v-1].toUpperCase()+'</strong> can only go at '+where(i)+' in its '+kind+'.'}}if(i>=0)break}}
+    if(i<0){i=g.findIndex(v=>!v);if(i<0)return;msg='Try '+where(i)+': it’s <strong>'+P.letters[P.sol[i]-1].toUpperCase()+'</strong>.'}
+    snapshot();g[i]=P.sol[i];for(const j of PEERS[i])notes[j]=notes[j].filter(x=>x!==P.sol[i])}
+  startClock();hints++;moves++;sel=i;sync();status(msg);checkWin()}
+function undo(){if(!undoStack.length||solved)return;const u=undoStack.pop();g=u.g;notes=u.notes;sync();status('')}
+
+/* ---------- controls ---------- */
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.c');if(!c||solved)return;kbd=false;if(mode==='tour'){tourTap(+c.dataset.i);return}sel=+c.dataset.i;sync()});
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)put(+b.dataset.v)});
+$('undoBtn').onclick=undo;$('hintBtn').onclick=hint;
+$('notesBtn').onclick=()=>{noteMode=!noteMode;sync();status(noteMode?'Notes on: letters go in small, as reminders. Tap <strong>Notes</strong> again to write for real.':'')};
+$('resetBtn').onclick=()=>{if(solved)return;snapshot();g=givens().slice();notes=notes.map(()=>[]);sync();status('Every letter rubbed out – press <strong>Undo</strong> if you want them back.')};
+$('closeWin').onclick=()=>$('win').classList.remove('on');
+const syncReopen=()=>{$('reopenWin').hidden=!solved||$('win').classList.contains('on')};
+new MutationObserver(syncReopen).observe($('win'),{attributes:true,attributeFilter:['class']});
+$('reopenWin').onclick=()=>$('win').classList.add('on');
+$('modeBtn').onclick=()=>startPuzzle(mode==='daily'?'practice':'daily');
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&runStart){elapsed=total();runStart=0;sync()}});
+window.addEventListener('keydown',e=>{
+  if(privOpen){if(e.key==='Escape')closePriv();return}
+  if(statsOpen){if(e.key==='Escape')closeStats();return}
+  if(lvlOpen){if(e.key==='Escape'||e.key==='Enter')closeLevel();return}
+  if(tutOpen){if(e.key==='Escape'||e.key==='Enter')closeTut();return}
+  if(window.TOUR&&TOUR.offering)return;
+  if(window.TOUR&&TOUR.active){const s=TOUR.step;
+    if(e.key==='Escape'){e.preventDefault();TOUR.end('skip');return}
+    if(!s.act){if(e.target.tagName==='BUTTON')return;if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();TOUR.next()}else if(e.key==='ArrowLeft'){e.preventDefault();TOUR.back()}return}
+    const v=P.letters.indexOf(e.key.toLowerCase())+1;if(v>0){e.preventDefault();put(v)}return}
+  if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
+  if(e.altKey||solved)return;const k=e.key;
+  const mv={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[k];
+  if(mv!=null){e.preventDefault();if(sel<0)sel=0;const r=Math.floor(sel/N),c=sel%N;kbd=true;if(!((k==='ArrowLeft'&&c===0)||(k==='ArrowRight'&&c===N-1)||(k==='ArrowUp'&&r===0)||(k==='ArrowDown'&&r===N-1)))sel+=mv;sync();return}
+  const v=P.letters.indexOf(k.toLowerCase())+1;
+  if(v>0){e.preventDefault();put(v);return}
+  if(k==='Backspace'||k==='Delete'){e.preventDefault();put(0);return}
+  if(k==='n'&&!P.letters.includes('n')||k==='.'){noteMode=!noteMode;sync()}
+});
+
+function nextText(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const mins=Math.max(1,Math.round((m-n)/60000));const h=Math.floor(mins/60),mm=mins%60;return 'Next puzzle in '+(h?h+' h ':'')+mm+' min'}
+function resultText(){
+  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I carved a Woodcut block in '+movesLine(moves,minMoves())+'. Can you do it in fewer?\n'+SITE;return 'Can you carve today’s block? No luck, just logic.\n'+SITE}
+  const rec=load('woodcut-time-'+key)||{t:elapsed,hints},h=rec.hints||0,s=streak();
+  const m=rec.moves,mn=rec.min||minMoves();
+  return 'Woodcut No. '+dayNo+' 🪵'+(rec.lv!=null?' · '+LV[rec.lv]:'')+'\n'+(m!=null?'Carved in '+movesLine(m,mn):'Carved')+(h?', '+h+' hint'+(h>1?'s':''):', no hints')+(s>1?' · '+s+'-day streak':'')+'\n'+SITE}
+/* today's daily result shares the Strivium picture card (assets/share-card.js); practice streets share text */
+var blockArt=null;
+const cardToday=()=>window.StriviumCard?StriviumCard.today({no:dayNo,key,art:blockArt,game:'woodcut'}):null;
+function prepareCard(){const s=cardToday();return s&&StriviumCard.prepare(s)}
+async function shareResult(btn,label){
+  const txt=resultText();track('woodcut-shared');
+  const cs=mode==='daily'&&solvedDays().includes(key)?cardToday():null;
+  if(cs&&cs.solved){StriviumCard.share({state:cs,caption:'Strivium No. '+dayNo+' https://strivium.app/',text:txt,btn,label});return}
+  try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}
+  catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied – paste it anywhere':'Couldn’t copy'}
+  setTimeout(()=>{btn.textContent=label},2400)}
+$('copyBtn').onclick=()=>shareResult($('copyBtn'),'Share result');
+$('statsShare').onclick=()=>shareResult($('statsShare'),$('statsShare').dataset.label||'Share');
+/* stats */
+let statsOpen=false;
+function results(){const r=load('woodcut-results')||{};for(const d of solvedDays())if(!r[d]){const x=load('woodcut-time-'+d);if(x)r[d]={t:Math.round(x.t),h:x.hints||0,m:x.moves,p:x.min}}return r}
+function bestStreak(){const ds=[...new Set(puzzleDays())].sort();let best=0,run=0,prev=null;for(const d of ds){const t=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));run=prev!=null&&t-prev===864e5?run+1:1;best=Math.max(best,run);prev=t}return best}
+function renderStats(){
+  const days=solvedDays(),r=results(),times=days.map(d=>r[d]&&r[d].t).filter(t=>t>0);
+  const avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0,clean=days.filter(d=>r[d]&&!r[d].h).length;
+  /* extra moves = moves beyond the fewest possible; only days solved since moves were counted */
+  const extra=days.map(d=>r[d]&&r[d].m!=null&&r[d].p!=null?Math.max(0,r[d].m-r[d].p):null).filter(x=>x!=null),perfect=extra.filter(x=>x===0).length;
+  const tiles=[[days.length,'Blocks carved'],[streak(),'Current streak'],[bestStreak(),'Best streak'],[perfect,'In the fewest moves'],[clean,'With no hints'],[avg?fmt(avg):'–','Average time']];
+  $('sgrid').innerHTML=tiles.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const B=[['Fewest possible',0,1],['1–3 extra',1,4],['4–8 extra',4,9],['9–15 extra',9,16],['16+ extra',16,Infinity]];
+  const counts=B.map(([,a,b])=>extra.filter(x=>x>=a&&x<b).length),max=Math.max(1,...counts),tx=r[key]&&r[key].m!=null&&r[key].p!=null?Math.max(0,r[key].m-r[key].p):null;
+  $('dist').innerHTML=extra.length?B.map(([l,a,b],i)=>`<div class="drow"><span>${l}</span><div class="dbar${tx!=null&&tx>=a&&tx<b?' on':''}" style="width:${Math.max(8,counts[i]/max*100)}%">${counts[i]}</div></div>`).join(''):'<p class="empty">Carve a block to start counting your moves.</p>';
+  $('nextCity').textContent=nextText()+'.';
+  const done=days.includes(key);$('statsShare').dataset.label=done?'Share tonight’s result':'Share Woodcut';$('statsShare').textContent=$('statsShare').dataset.label}
+function openStats(){statsOpen=true;renderStats();$('statsDlg').hidden=false;$('statsClose').focus()}
+function closeStats(){statsOpen=false;$('statsDlg').hidden=true}
+$('lvlBtn').onclick=openLevel;$('lvlClose').onclick=closeLevel;$('lvlDlg').addEventListener('click',e=>{if(e.target===$('lvlDlg'))closeLevel()});
+$('statsBtn').onclick=openStats;$('winStats').onclick=()=>{$('win').classList.remove('on');openStats()};$('statsClose').onclick=closeStats;
+$('statsDlg').addEventListener('click',e=>{if(e.target===$('statsDlg'))closeStats()});
+let privOpen=false;
+function openPriv(){privOpen=true;$('privDlg').hidden=false;$('privClose').focus()}
+function closePriv(){privOpen=false;$('privDlg').hidden=true}
+$('privClose').onclick=closePriv;$('privDlg').addEventListener('click',e=>{if(e.target===$('privDlg'))closePriv()});
+/* visitor counting (GoatCounter) */
+const GOAT='jacobm';
+if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
+function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+
+
+
+/* ---------- how to play ---------- */
+const TUT=[
+  {t:'All controls',b:`<div class="keys2"><div><h3>Mouse or touch</h3><ul><li>Tap a square, then a letter</li><li>Tap the same letter again to rub it out</li><li><b>Notes</b> writes letters small, as reminders</li></ul></div>
+    <div><h3>Keyboard</h3><dl><dt><kbd>Arrow keys</kbd></dt><dd>Move around the block</dd><dt><kbd>A</kbd>–<kbd>Z</kbd></dt><dd>Write one of today’s letters</dd><dt><kbd>Backspace</kbd></dt><dd>Rub a letter out</dd><dt><kbd>.</kbd></dt><dd>Notes on or off</dd><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd></dl></div></div>
+    <p>Every block has exactly one answer, reachable by logic alone. Stuck? <b>Hint</b> shows a next move and why.</p>`,f:null}];
+let tutOpen=false,tutI=0;
+/* the old How to play cards are gone (the guided tour teaches the rules); this dialog is only All controls, opened from any tour step */
+function tutRender(){const s=TUT[tutI],f=$('tutFig');$('tutTitle').textContent=s.t;$('tutBody').innerHTML=s.b;f.hidden=true;f.innerHTML='';
+  $('tutDots').innerHTML='';$('tutBack').hidden=true;$('tutSkip').hidden=true;$('tutNext').textContent='Close'}
+function openTut(){tutOpen=true;tutI=0;tutRender();$('tut').hidden=false;if(!window.TOUR||TOUR.kbd)$('tutNext').focus()}
+function closeTut(){tutOpen=false;$('tut').hidden=true;save('woodcut-tutorial-seen',1);if(!(window.TOUR&&TOUR.active)&&(!window.TOUR||TOUR.kbd))$('helpBtn').focus({preventScroll:true})}
+function tutGo(d){const n=tutI+d;if(n<0)return;if(n>=TUT.length){closeTut();return}tutI=n;tutRender()}
+$('tutNext').onclick=()=>tutGo(1);$('tutBack').onclick=()=>tutGo(-1);$('tutSkip').onclick=closeTut;
+$('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
+
+/* ---------- guided tour ----------
+   A one-minute walk through a sample GARDEN block (assets/tour.js draws the coral ring and the notes). Today's block is put
+   aside and comes back exactly as it was; nothing in the tour is saved or scored. New players are asked first, in Explore
+   too (Jacob, 19 Dec 2026); How to play replays it. The sample was checked so each step's reasoning holds: a row missing one
+   letter; then a block whose last N can only go in one place (its other spaces sit in the underlined row, which has an N);
+   then three squares where only one letter fits, ending with the word. */
+const TOUR_SOL=[5,6,1,4,2,3,3,4,2,1,5,6,2,3,5,6,4,1,4,1,6,2,3,5,6,5,4,3,1,2,1,2,3,5,6,4],TOUR_GAPS=[9,14,15,19,20];
+const TOUR_GIVEN=[0,4,5,7,10,12,13,16,17,18,27,29,30,31,32];
+let touring=null,tourBusy=false;
+const tRow=r=>[...Array(N).keys()].map(c=>r*N+c),tCol=c=>[...Array(N).keys()].map(r=>r*N+c),tBox=b=>[...Array(N*N).keys()].filter(i=>box(i)===b);
+const cRect=i=>{const e=document.querySelector('#grid .c[data-i="'+i+'"]');return e?e.getBoundingClientRect():null};
+const tCells=f=>()=>f().map(cRect),tBlock=()=>[$('block').getBoundingClientRect()];
+const tKeys=()=>$('keys').getBoundingClientRect();
+function tourTintSet(a){tourTint=new Set(a||[]);sync()}
+function tourSel(i){sel=i;sync()}
+function tourSteps(){const act=(tap,click)=>({tap,click}),L=i=>P.letters[TOUR_SOL[i]-1].toUpperCase();return[
+  {title:'Intro',body:'Let’s carve a sample block together – about one minute. A few squares are filled in already.',hi:tBlock,enter:()=>{tourTintSet();tourSel(-1)}},
+  {title:'Six letters, once each',body:'Every row, column and boxed block of six squares uses each of the six letters **once**. The black letters are cut in and can’t change.',
+    hi:tBlock,enter:()=>tourTintSet([...tRow(4),...tCol(4),...tBox(0)])},
+  {title:'The hidden word',body:'The **underlined** row hides a word. Its letters always make more than one word – GARDEN, DANGER, RANGED.',
+    hi:tCells(()=>tRow(3)),enter:()=>{tourTintSet();tourSel(-1)}},
+  {title:'The missing letter',body:'This row has five letters already. Only one is missing.',act:act('Tap **'+L(9)+'**.','Press **'+L(9)+'**.'),
+    avoid:tBlock,targets:[9],nudge:'That letter’s already in this row. Which one is missing?',hi:tCells(()=>tRow(1)),keys:tKeys,enter:()=>tourSel(9)},
+  {title:'Only one place',body:'This block still needs an **N**. Its other two spaces are in the underlined row, which already has an N – so the N goes here.',act:act('Tap **N**.','Press **N**.'),
+    avoid:tBlock,phonePlace:'top',targets:[14],nudge:'Not quite – this block is missing an **N**.',hi:tCells(()=>tBox(2)),keys:tKeys,enter:()=>{tourTintSet([23]);tourSel(14)}},
+  {title:'Finish the block',body:'Three squares left, and only one letter fits each. Fill them in – then read the word.',act:act('',''),
+    avoid:tBlock,targets:[15,19,20],nudge:'That letter’s already in this row, column or block.',hi:tCells(()=>{const t=[15,19,20].find(x=>!g[x]);return t==null||t===20?tRow(3):t===15?tRow(2):tCol(1)}),keys:tKeys,
+    enter:()=>{tourTintSet();tourSel(15)}},
+  {title:'Tools',body:'**Notes** writes letters small, as reminders. **Hint** shows a next move and why. **Undo** steps back.',
+    hi:()=>[$('notesBtn').parentElement.getBoundingClientRect()],enter:()=>tourSel(-1)},
+  {title:'Wrap-up',body:'Every block has one solution. On **Harder**, fewer letters are cut in to start with. Your score is based on your moves and speed. Good luck!',
+    hi:tBlock,primary:'Finish'}]}
+/* on a your-turn step only the squares it asks for can be picked */
+function tourTap(i){const s=window.TOUR&&TOUR.step;if(s&&s.targets&&s.targets.includes(i)&&!g[i]){sel=i;sync()}}
+function tourPut(v){const s=window.TOUR&&TOUR.step;if(!s||!s.targets||!v||tourBusy||sel<0||!s.targets.includes(sel)||g[sel])return;
+  const i=sel;
+  if(TOUR_SOL[i]!==v){g[i]=v;sync();TOUR.nudge(s.nudge);tourBusy=true;  /* a wrong letter shows red for a moment, then goes */
+    setTimeout(()=>{tourBusy=false;if(mode==='tour'&&g[i]===v){g[i]=0;sync()}},700);return}
+  g[i]=v;TOUR.nudge('');const next=s.targets.find(x=>!g[x]);
+  if(next!=null){sel=next;sync();return}
+  sel=-1;sync();tourBusy=true;
+  if(i===20||s.targets.includes(20)){  /* the word inks in, left to right, as at a real finish */
+    for(let c=0;c<N;c++)setTimeout(()=>{inkN=c+1;const e=document.querySelector('#grid .c[data-i="'+(P.row*N+c)+'"]');if(e){e.classList.add('ink','in');setTimeout(()=>e.classList.remove('in'),180)}},reduced?0:200+c*160);
+    setTimeout(()=>{$('hidlab').classList.add('word');$('hidlab').innerHTML='The word: <b>'+P.word+'</b>';tourBusy=false;TOUR.advance()},reduced?50:200+N*160+500)}
+  else setTimeout(()=>{tourBusy=false;TOUR.advance()},700)}
+function startTour(auto){
+  if(!window.TOUR||TOUR.active||!P)return;
+  if(tutOpen){tutOpen=false;$('tut').hidden=true}
+  if(lvlOpen)closeLevel();if(statsOpen)closeStats();
+  if(runStart){elapsed=total();runStart=0}
+  touring={P,g,notes,undoStack,elapsed,hints,moves,solved,scoreNow,mode,level,sel,noteMode,inkN,win:$('win').classList.contains('on'),sub:$('sub').innerHTML,keys:$('keys').innerHTML};
+  $('win').classList.remove('on');status('');
+  const letters=[...'garden'].sort(),giv=TOUR_SOL.map((v,i)=>TOUR_GIVEN.includes(i)?v:0);
+  mode='tour';P={letters,word:'garden',row:3,sol:TOUR_SOL,lv:[giv,giv,giv],l:0};
+  g=TOUR_SOL.map((v,i)=>TOUR_GAPS.includes(i)?0:v);notes=Array.from({length:N*N},()=>[]);undoStack=[];hints=0;moves=0;solved=false;scoreNow=null;sel=-1;noteMode=false;inkN=0;tourTint=new Set();
+  $('keys').innerHTML=P.letters.map((l,k)=>`<button data-v="${k+1}" aria-label="${l.toUpperCase()}">${l}</button>`).join('');
+  $('sub').textContent='A sample block';sync();drawWord();syncReopen();
+  track('tour-woodcut-start'+(auto?'-offered':''));
+  TOUR.start({steps:tourSteps(),onEnd:endTour,extra:{label:'All controls',run:openTut}})}
+function endTour(how,i){
+  save('woodcut-tour-seen',1);save('woodcut-tutorial-seen',1);
+  track('tour-woodcut-'+(how==='done'?'done':'skip-'+(i+1)));
+  const s=touring;if(!s)return;touring=null;tourBusy=false;tourTint=new Set();
+  ({P,g,notes,undoStack,elapsed,hints,moves,solved,scoreNow,mode,level,sel,noteMode,inkN}=s);
+  $('keys').innerHTML=s.keys;$('sub').innerHTML=s.sub;sync();drawWord();
+  if(s.win)$('win').classList.add('on');syncReopen();
+  if(!tutOpen&&TOUR.kbd)$('helpBtn').focus({preventScroll:true})}
+$('helpBtn').onclick=()=>window.TOUR?startTour(false):openTut();
+let tutAsked=false;
+function maybeTut(){if(tutAsked||load('woodcut-tutorial-seen')||load('woodcut-tour-seen'))return;tutAsked=true;
+  /* new players are asked whether they'd like the guided tour, in Explore too (Jacob, 19 Dec 2026) */
+  if(!window.TOUR){openTut();return}
+  track('tour-woodcut-offer');
+  TOUR.offer({title:'New to Woodcut?',body:'Try a one-minute tour on a small sample block. Reopen it anytime from **How to play**.',
+    onYes:()=>startTour(true),onNo:()=>{save('woodcut-tour-seen',1);save('woodcut-tutorial-seen',1);track('tour-woodcut-declined')}})}
+
+/* today's article, for the link on the finish card (articles/index.json is written by build_articles.py) */
+fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;blockArt=a;prepareCard();
+  dailyLink=a;setWinRead()}).catch(()=>{});
+/* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, Explore (assets/session.js) */
+var dailyLink=null;
+function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(window.SESSION&&SESSION.dailyDone&&SESSION.dailyDone(a));
+  w.href=af?'/explore/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
+  w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
+
+/* ---------- go ---------- */
+startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily',false,true);fit();
+maybeTut();
+window.__woodcut={get P(){return P},put,get g(){return g},hint,set sel(v){sel=v},get mode(){return mode},rect:i=>cRect(i)};
+
+}
+</script>
+<script>/* keep room under the page for the phone tray, whatever its height */
+{const t=document.getElementById("tray");if(t&&window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty("--trayh",(t.offsetHeight+16)+"px")).observe(t)}</script>
+</body>
+</html>

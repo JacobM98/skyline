@@ -1,6 +1,42 @@
 [
  {
   "library": true,
+  "slug": "addison-the-royal-exchange",
+  "title": "The Royal Exchange",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Joseph Addison",
+  "read_mins": 6,
+  "words": 1231,
+  "questions": 3,
+  "clue": "On a crowded trading floor and where your breakfast comes from"
+ },
+ {
+  "library": true,
+  "slug": "bird-the-ascent-of-longs-peak",
+  "title": "The Ascent of Long's Peak",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Isabella L. Bird",
+  "read_mins": 15,
+  "words": 3242,
+  "questions": 3,
+  "clue": "On borrowed boots, a one-eyed guide and a terrible ridge"
+ },
+ {
+  "library": true,
+  "slug": "bly-ten-days-in-a-mad-house",
+  "title": "Ten Days in a Mad-House",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Nellie Bly",
+  "read_mins": 11,
+  "words": 2526,
+  "questions": 3,
+  "clue": "On a reporter who faked her way inside and an ice-cold bath"
+ },
+ {
+  "library": true,
   "slug": "chesterton-a-piece-of-chalk",
   "title": "A Piece of Chalk",
   "category": "Philosophy",
@@ -10,6 +46,54 @@
   "words": 1520,
   "questions": 3,
   "clue": "On brown paper, a missing colour and a very big hill"
+ },
+ {
+  "library": true,
+  "slug": "chesterton-on-running-after-ones-hat",
+  "title": "On Running After One's Hat",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "G. K. Chesterton",
+  "read_mins": 6,
+  "words": 1330,
+  "questions": 3,
+  "clue": "On a flooded city, a stuck drawer and a hat in the wind"
+ },
+ {
+  "library": true,
+  "slug": "darwin-on-his-own-mind",
+  "title": "Darwin on His Own Mind",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Charles Darwin",
+  "read_mins": 7,
+  "words": 1526,
+  "questions": 3,
+  "clue": "On a beetle in the mouth and a mind that became a machine"
+ },
+ {
+  "library": true,
+  "slug": "darwin-the-galapagos-islands",
+  "title": "The Galapagos Archipelago",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Charles Darwin",
+  "read_mins": 15,
+  "words": 3361,
+  "questions": 3,
+  "clue": "On finches, giant tortoises and birds that won't fly away"
+ },
+ {
+  "library": true,
+  "slug": "de-quincey-knocking-at-the-gate-in-macbeth",
+  "title": "On the Knocking at the Gate in Macbeth",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Thomas De Quincey",
+  "read_mins": 9,
+  "words": 1844,
+  "questions": 3,
+  "clue": "On a murder, a castle door and why a small sound is so terrifying"
  },
  {
   "library": true,
@@ -25,6 +109,30 @@
  },
  {
   "library": true,
+  "slug": "dickens-a-walk-in-a-workhouse",
+  "title": "A Walk in a Workhouse",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Charles Dickens",
+  "read_mins": 11,
+  "words": 2451,
+  "questions": 3,
+  "clue": "On a Sunday visit, too little bread and an hour of fresh air"
+ },
+ {
+  "library": true,
+  "slug": "dickens-dullborough-town",
+  "title": "Dullborough Town",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Charles Dickens",
+  "read_mins": 11,
+  "words": 2479,
+  "questions": 3,
+  "clue": "On a childhood town, a vanished field and a friend who doesn't know you"
+ },
+ {
+  "library": true,
   "slug": "dickens-night-walks",
   "title": "Night Walks",
   "category": "Places",
@@ -34,6 +142,30 @@
   "words": 2621,
   "questions": 3,
   "clue": "On a sleepless writer and a city between midnight and dawn"
+ },
+ {
+  "library": true,
+  "slug": "douglass-learning-to-read",
+  "title": "Learning to Read",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Frederick Douglass",
+  "read_mins": 11,
+  "words": 2464,
+  "questions": 3,
+  "clue": "On bread for lessons and letters chalked on timber"
+ },
+ {
+  "library": true,
+  "slug": "fabre-the-sacred-beetle",
+  "title": "The Sacred Beetle",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Jean-Henri Fabre",
+  "read_mins": 15,
+  "words": 3425,
+  "questions": 3,
+  "clue": "On an ancient symbol, a perfect ball and a gang of thieves"
  },
  {
   "library": true,
@@ -49,6 +181,90 @@
  },
  {
   "library": true,
+  "slug": "franklin-an-economical-project",
+  "title": "An Economical Project",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Benjamin Franklin",
+  "read_mins": 8,
+  "words": 1679,
+  "questions": 3,
+  "clue": "On a noise at six in the morning and a very bright idea"
+ },
+ {
+  "library": true,
+  "slug": "franklin-arriving-at-moral-perfection",
+  "title": "Arriving at Moral Perfection",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Benjamin Franklin",
+  "read_mins": 12,
+  "words": 2546,
+  "questions": 3,
+  "clue": "On a little red-ruled book and a plan that half worked"
+ },
+ {
+  "library": true,
+  "slug": "gilbert-white-a-letter-on-swifts",
+  "title": "A Letter on Swifts",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Gilbert White",
+  "read_mins": 11,
+  "words": 2473,
+  "questions": 3,
+  "clue": "On a village parson, a screaming bird and a life spent in the air"
+ },
+ {
+  "library": true,
+  "slug": "hearn-insect-musicians",
+  "title": "Insect-Musicians",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Lafcadio Hearn",
+  "read_mins": 13,
+  "words": 2989,
+  "questions": 3,
+  "clue": "On tiny cages, night songs and a thousand years of poems"
+ },
+ {
+  "library": true,
+  "slug": "huxley-on-a-piece-of-chalk",
+  "title": "On a Piece of Chalk",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Thomas Henry Huxley",
+  "read_mins": 14,
+  "words": 3188,
+  "questions": 3,
+  "clue": "On a carpenter's pencil, an ancient sea and elephants in Norfolk"
+ },
+ {
+  "library": true,
+  "slug": "huxley-the-method-of-scientific-investigation",
+  "title": "The Method of Scientific Investigation",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Thomas Henry Huxley",
+  "read_mins": 14,
+  "words": 3085,
+  "questions": 3,
+  "clue": "On a sour apple, a stolen teapot and how you already think"
+ },
+ {
+  "library": true,
+  "slug": "jerome-on-being-idle",
+  "title": "On Being Idle",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jerome K. Jerome",
+  "read_mins": 9,
+  "words": 2042,
+  "questions": 3,
+  "clue": "On a month of doing nothing and five more minutes in bed"
+ },
+ {
+  "library": true,
   "slug": "johnson-the-corruption-of-news-writers",
   "title": "The Corruption of News-Writers",
   "category": "History",
@@ -58,6 +274,30 @@
   "words": 881,
   "questions": 3,
   "clue": "On a sudden boom in newspapers and a war of words"
+ },
+ {
+  "library": true,
+  "slug": "lamb-a-dissertation-upon-roast-pig",
+  "title": "A Dissertation upon Roast Pig",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Charles Lamb",
+  "read_mins": 12,
+  "words": 2611,
+  "questions": 3,
+  "clue": "On a burnt-down house and the invention of dinner"
+ },
+ {
+  "library": true,
+  "slug": "marcus-aurelius-begin-the-morning",
+  "title": "Begin the Morning",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Marcus Aurelius",
+  "read_mins": 9,
+  "words": 1858,
+  "questions": 3,
+  "clue": "On annoying people, a tent by a river and the present moment"
  },
  {
   "library": true,
@@ -73,6 +313,18 @@
  },
  {
   "library": true,
+  "slug": "montaigne-of-cannibals",
+  "title": "Of Cannibals",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Michel de Montaigne",
+  "read_mins": 15,
+  "words": 3291,
+  "questions": 3,
+  "clue": "On a far-off people, a French king and who the real barbarians are"
+ },
+ {
+  "library": true,
   "slug": "muir-a-wind-storm-in-the-forests",
   "title": "A Wind-Storm in the Forests",
   "category": "Nature",
@@ -82,6 +334,18 @@
   "words": 2400,
   "questions": 3,
   "clue": "On a gale, a 100-foot tree and a man who climbed it on purpose"
+ },
+ {
+  "library": true,
+  "slug": "okakura-the-cup-of-humanity",
+  "title": "The Cup of Humanity",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Okakura Kakuzō",
+  "read_mins": 11,
+  "words": 2359,
+  "questions": 3,
+  "clue": "On a bowl of leaves, a world at war and what counts as civilised"
  },
  {
   "library": true,
@@ -97,6 +361,18 @@
  },
  {
   "library": true,
+  "slug": "pliny-a-letter-on-ghosts",
+  "title": "A Letter on Ghosts",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Pliny the Younger",
+  "read_mins": 6,
+  "words": 1286,
+  "questions": 3,
+  "clue": "On a cheap house, a rattling chain and a man who kept writing"
+ },
+ {
+  "library": true,
   "slug": "pliny-letters-on-vesuvius",
   "title": "Letters on the Eruption of Vesuvius",
   "category": "History",
@@ -106,6 +382,18 @@
   "words": 2691,
   "questions": 3,
   "clue": "On a cloud shaped like a pine tree and an uncle who sailed towards it"
+ },
+ {
+  "library": true,
+  "slug": "poe-maelzels-chess-player",
+  "title": "Maelzel's Chess-Player",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Edgar Allan Poe",
+  "read_mins": 12,
+  "words": 2638,
+  "questions": 3,
+  "clue": "On a machine that played chess and the man who didn't believe it"
  },
  {
   "library": true,
@@ -121,6 +409,90 @@
  },
  {
   "library": true,
+  "slug": "scott-the-last-entries",
+  "title": "The Last Entries",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Robert Falcon Scott",
+  "read_mins": 11,
+  "words": 2508,
+  "questions": 3,
+  "clue": "On a flag in the snow and a diary kept to the end"
+ },
+ {
+  "library": true,
+  "slug": "shackleton-the-boat-journey",
+  "title": "The Boat Journey",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Ernest Shackleton",
+  "read_mins": 17,
+  "words": 3791,
+  "questions": 3,
+  "clue": "On a crushed ship, a tiny boat and 800 miles of the worst sea on Earth"
+ },
+ {
+  "library": true,
+  "slug": "stevenson-a-chapter-on-dreams",
+  "title": "A Chapter on Dreams",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Robert Louis Stevenson",
+  "read_mins": 16,
+  "words": 3476,
+  "questions": 3,
+  "clue": "On a theatre inside your head and a story written in your sleep"
+ },
+ {
+  "library": true,
+  "slug": "stevenson-an-apology-for-idlers",
+  "title": "An Apology for Idlers",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Robert Louis Stevenson",
+  "read_mins": 12,
+  "words": 2757,
+  "questions": 3,
+  "clue": "On skipping class, waiting for a train and the trouble with being busy"
+ },
+ {
+  "library": true,
+  "slug": "stevenson-walking-tours",
+  "title": "Walking Tours",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Robert Louis Stevenson",
+  "read_mins": 12,
+  "words": 2704,
+  "questions": 3,
+  "clue": "On walking alone, a pipe at the inn and a mind left empty"
+ },
+ {
+  "library": true,
+  "slug": "swift-a-modest-proposal",
+  "title": "A Modest Proposal",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Jonathan Swift",
+  "read_mins": 15,
+  "words": 3386,
+  "questions": 3,
+  "clue": "On a very reasonable plan that nobody should follow"
+ },
+ {
+  "library": true,
+  "slug": "thoreau-where-i-lived-and-what-i-lived-for",
+  "title": "Where I Lived, and What I Lived For",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Henry David Thoreau",
+  "read_mins": 14,
+  "words": 3001,
+  "questions": 3,
+  "clue": "On a cabin by a pond and why the news can wait"
+ },
+ {
+  "library": true,
   "slug": "twain-corn-pone-opinions",
   "title": "Corn-pone Opinions",
   "category": "Philosophy",
@@ -133,6 +505,30 @@
  },
  {
   "library": true,
+  "slug": "twain-fenimore-coopers-literary-offences",
+  "title": "Fenimore Cooper's Literary Offences",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mark Twain",
+  "read_mins": 12,
+  "words": 2749,
+  "questions": 3,
+  "clue": "On a bestselling novelist, a painted nail and 18 rules for writing"
+ },
+ {
+  "library": true,
+  "slug": "twain-the-awful-german-language",
+  "title": "The Awful German Language",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mark Twain",
+  "read_mins": 17,
+  "words": 3784,
+  "questions": 3,
+  "clue": "On a turnip that's female, a girl that isn't and a verb that never comes"
+ },
+ {
+  "library": true,
   "slug": "twain-two-ways-of-seeing-a-river",
   "title": "Two Ways of Seeing a River",
   "category": "Nature",
@@ -142,5 +538,41 @@
   "words": 955,
   "questions": 3,
   "clue": "On a sunset, a steamboat and the cost of knowing too much"
+ },
+ {
+  "library": true,
+  "slug": "william-james-habit",
+  "title": "Habit",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "William James",
+  "read_mins": 11,
+  "words": 2490,
+  "questions": 3,
+  "clue": "On a dropped dinner, riderless horses and the flywheel of society"
+ },
+ {
+  "library": true,
+  "slug": "william-james-on-a-certain-blindness",
+  "title": "On a Certain Blindness in Human Beings",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "William James",
+  "read_mins": 11,
+  "words": 2486,
+  "questions": 3,
+  "clue": "On ugly clearings, boys with lanterns and other people's joy"
+ },
+ {
+  "library": true,
+  "slug": "zitkala-sa-school-days-of-an-indian-girl",
+  "title": "The School Days of an Indian Girl",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Zitkala-Ša",
+  "read_mins": 15,
+  "words": 3268,
+  "questions": 3,
+  "clue": "On a land of red apples, a pair of scissors and a jar of turnips"
  }
 ]

@@ -7,7 +7,7 @@
 (function () {
   const GEO = window.STRIVIUM_ICON_GEO || {};
   const BASE = '/assets/icons/motion/';
-  const GAMES = { skyline: 1, lamplight: 1 };
+  const GAMES = { skyline: 1, lamplight: 1, woodcut: 1 };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const R = (a, b) => a + Math.random() * (b - a);
   const css = document.createElement('style');
@@ -927,6 +927,320 @@
     el._raf = requestAnimationFrame(drawFrame);
   }
 
+  /* Woodcut: black oil ink spreads over the raised W and border along the grain, like a roller passing, with a
+     wet sheen trailing the edge. It rests freshly inked, then dries back over a few seconds to a dull, part-inked
+     block (it never goes back to bare wood) and is rolled again. A tap rolls it straight away. Jacob's organic
+     ink-spread script (20 Dec 2026, from Gemini), fitted in here, in its default "brayer" mode with the border
+     inked with the letter: it blends the inked still into the bare copy pixel by pixel. */
+  function woodcutInk(el, s) {
+    const S = 512, AXIS = (-18.05 * Math.PI) / 180, CX = 252.3, CY = 223.2;   // the W's centre in the 512px still
+    const token = el._token = {};
+    const ld = src => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    Promise.all([ld(s.currentSrc || s.src), ld(BASE + 'woodcut-bare.webp')]).then(([inked, bare]) => {
+      if (el._token !== token || !el.isConnected) return;
+      woodcutRun(el, s, inked, bare, S, AXIS, CX, CY);
+    }).catch(() => {});
+  }
+  function wHash(ix, iy) { let n = ix * 374761393 + iy * 668265263; n = (n ^ (n >> 13)) * 1274126177; return ((n ^ (n >> 16)) >>> 0) / 4294967295; }
+  function wNoise(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+    const a = wHash(ix, iy), b = wHash(ix + 1, iy), c = wHash(ix, iy + 1), d = wHash(ix + 1, iy + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  function wFbm(x, y) { let val = 0, amp = 0.52, f = 1; for (let o = 0; o < 4; o++) { val += amp * (wNoise(x * f, y * f) - 0.5); f *= 2.07; amp *= 0.48; } return val; }
+  const c01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const sstep = (e0, e1, x) => { const t = c01((x - e0) / Math.max(1e-5, e1 - e0)); return t * t * (3 - 2 * t); };
+  const cb = n => n < 0 ? 0 : n > 255 ? 255 : n | 0;
+  function woodcutRun(el, s, inkedImg, bareImg, S, AXIS, CX, CY) {
+    const total = S * S;
+    const px = im => { const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, S, S); return x.getImageData(0, 0, S, S).data; };
+    const ip = px(inkedImg), bp = px(bareImg);
+    const lum = (d, o) => d[o] * 0.299 + d[o + 1] * 0.587 + d[o + 2] * 0.114;
+    // the inked parts: dark in the inked picture, light in the bare one; the two biggest pieces are the W and the border
+    const core = new Uint8Array(total);
+    for (let i = 0; i < total; i++) { const o = i * 4; if (ip[o + 3] >= 120 && lum(ip, o) < 108 && lum(bp, o) - lum(ip, o) > 34) core[i] = 1; }
+    const q = new Int32Array(total), lbl = new Int32Array(total), sizes = []; let nid = 1;
+    for (let i = 0; i < total; i++) {
+      if (!core[i] || lbl[i]) continue;
+      let h = 0, t = 0; q[t++] = i; lbl[i] = nid;
+      while (h < t) {
+        const c = q[h++], x = c % S;
+        if (x > 0 && core[c - 1] && !lbl[c - 1]) { lbl[c - 1] = nid; q[t++] = c - 1; }
+        if (x < S - 1 && core[c + 1] && !lbl[c + 1]) { lbl[c + 1] = nid; q[t++] = c + 1; }
+        if (c >= S && core[c - S] && !lbl[c - S]) { lbl[c - S] = nid; q[t++] = c - S; }
+        if (c < total - S && core[c + S] && !lbl[c + S]) { lbl[c + S] = nid; q[t++] = c + S; }
+      }
+      sizes.push({ id: nid, size: t }); nid++;
+    }
+    sizes.sort((a, b) => b.size - a.size);
+    const letId = sizes[0] ? sizes[0].id : -1, brdId = sizes[1] ? sizes[1].id : -1;
+    const reg = new Uint8Array(total);
+    for (let i = 0; i < total; i++) reg[i] = lbl[i] === letId ? 1 : lbl[i] === brdId ? 2 : 0;
+    for (let pass = 0; pass < 4; pass++) {
+      const prev = reg.slice();
+      for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
+        const k = y * S + x; if (prev[k]) continue;
+        const n = prev[k - 1] || prev[k + 1] || prev[k - S] || prev[k + S]; if (n) reg[k] = n;
+      }
+    }
+    const ux = Math.cos(AXIS), uy = Math.sin(AXIS), nx = -uy, ny = ux;
+    const T = [];
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const i = y * S + x; if (!reg[i]) continue;
+      const o = i * 4; if (ip[o + 3] < 80) continue;
+      const diff = lum(bp, o) - lum(ip, o); if (diff <= 14) continue;
+      const m = core[i] ? 1 : c01((diff - 14) / 40); if (m < 0.04) continue;
+      T.push([o, x, y, m]);
+    }
+    const n = T.length; let minU = 1e9, maxU = -1e9;
+    for (const [, x, y] of T) { const u = (x - CX) * ux + (y - CY) * uy; if (u < minU) minU = u; if (u > maxU) maxU = u; }
+    const span = Math.max(1, maxU - minU);
+    const off = new Uint32Array(n), mask = new Float32Array(n), dirU = new Float32Array(n), nz = new Float32Array(n), pore = new Float32Array(n);
+    T.forEach(([o, x, y, m], k) => {
+      const dx = x - CX, dy = y - CY, u = dx * ux + dy * uy, v = dx * nx + dy * ny;
+      off[k] = o; mask[k] = m; dirU[k] = (u - minU) / span;
+      nz[k] = wFbm(u * 0.018 + 3.1, v * 0.068 + 1.7); pore[k] = wFbm(x * 0.11 + 8.3, y * 0.11 + 2.9);
+    });
+    const cv = document.createElement('canvas'); cv.width = cv.height = S; cv.className = 'lay';
+    const ctx = cv.getContext('2d'), data = new ImageData(new Uint8ClampedArray(bp), S, S), p = data.data;
+    el.appendChild(cv); s.style.opacity = '0';
+    const soft = 0.08, grain = 0.9 * 0.14, sheenAmt = 0.95, pad = soft + grain + 0.14;
+    // between rolls the block keeps 72% of its ink, dried a little lighter and flatter (Jacob's "floor")
+    const FLOOR = 0.72, lift = (1 - FLOOR) * 125, restF = 0.55 * sstep(0.05, 0.35, FLOOR);
+    const rest = new Uint8ClampedArray(n * 3);
+    for (let k = 0; k < n; k++) {
+      const o = off[k], m = mask[k];
+      for (let c = 0; c < 3; c++) {
+        const w = bp[o + c], i = ip[o + c], mid = w + (i - w) * FLOOR, r = mid * (1 - restF) + (i + lift * [1, 0.976, 0.96][c]) * restF;
+        rest[k * 3 + c] = cb(w + (r - w) * m);
+      }
+    }
+    // Jacob's timing: roll 3.6s, rest freshly inked 6.5s, dry back 2.8s, rest dry 2.4s. It starts freshly inked,
+    // like the still, and dries for the first time after 2s.
+    const INK = 3.6, HOLD_INK = 6.5, FADE = 2.8, HOLD_DRY = 2.4, FIRST_HOLD = 2;
+    let phase = 'hold-inked', prog = 1, dry = 0, timer = HOLD_INK - FIRST_HOLD, last = 0;
+    function render(pr, fade) {
+      const fresh = 1 - fade, e = pr * pr * (3 - 2 * pr), front = -pad + e * (1 + pad * 2);
+      for (let k = 0; k < n; k++) {
+        const o = off[k], k3 = k * 3, uE = dirU[k] + (nz[k] * 0.72 + pore[k] * 0.28) * grain, edge = front - uE;
+        const cov = sstep(-soft * 0.65, soft * 0.75, edge);
+        const local = fade > 0.001 ? c01(1 - fade * (0.9 + 0.2 * (0.5 + pore[k]))) : 1, a = cov * local;
+        if (a <= 0.002) { p[o] = rest[k3]; p[o + 1] = rest[k3 + 1]; p[o + 2] = rest[k3 + 2]; continue; }
+        let sheen = 0, bead = 0;
+        if (edge > 0.005 && edge < 0.28) { const sn = edge / 0.28; sheen = Math.pow(Math.sin(sn * Math.PI), 1.35) * (1 - sn * 0.35); }
+        if (edge > -soft * 0.4 && edge < soft * 0.55) bead = Math.max(0, 1 - Math.abs(edge - soft * 0.08) / (soft * 0.55));
+        const bd = 1 - bead * fresh * 0.22; let tr = ip[o] * bd, tg = ip[o + 1] * bd, tb = ip[o + 2] * bd;
+        if (sheen > 0 && fresh > 0.01) { const g = sheen * sheenAmt * fresh * (0.65 + 0.55 * (0.5 + pore[k])); tr += g * 48; tg += g * 46; tb += g * 44; }
+        // the dry block shows through where the fresh ink hasn't reached, or has dried off
+        const wr = bp[o], wg = bp[o + 1], wb = bp[o + 2], m = mask[k];
+        const tR = wr + (tr - wr) * m, tG = wg + (tg - wg) * m, tB = wb + (tb - wb) * m;
+        p[o] = cb(rest[k3] + (tR - rest[k3]) * a); p[o + 1] = cb(rest[k3 + 1] + (tG - rest[k3 + 1]) * a); p[o + 2] = cb(rest[k3 + 2] + (tB - rest[k3 + 2]) * a);
+      }
+      ctx.putImageData(data, 0, 0);
+    }
+    el.addEventListener('click', () => { phase = 'ink'; prog = 0; dry = 0; timer = 0; });
+    function tick(now) {
+      el._raf = requestAnimationFrame(tick);
+      if (!live(el) || now - last < 20) return;
+      const dt = Math.min(0.08, last ? (now - last) / 1000 : 0.02); last = now;
+      const was = prog + ',' + dry;
+      if (phase === 'ink') { prog += dt / INK; if (prog >= 1) { prog = 1; phase = 'hold-inked'; timer = 0; } }
+      else if (phase === 'hold-inked') { timer += dt; if (timer >= HOLD_INK) { phase = 'fade'; timer = 0; } }
+      else if (phase === 'fade') { timer += dt; const u = Math.min(1, timer / FADE); dry = u * u * (3 - 2 * u); if (u >= 1) { prog = 0; dry = 0; phase = 'hold-dry'; timer = 0; } }
+      else { timer += dt; if (timer >= HOLD_DRY) { phase = 'ink'; timer = 0; } }
+      if (prog + ',' + dry !== was) render(prog, dry);   // nothing to redraw while it rests
+    }
+    render(prog, dry);
+    el._raf = requestAnimationFrame(tick);
+  }
+
+  /* Science: the two inner gimbal rings of the armillary turn in 3D around the arrow, at different speeds,
+     while the meridian ring, the horizon ring, the arrow, the stand and the plain brass orb stay put.
+     Jacob's armillary script (19 Dec 2026, second version, from Gemini), fitted in here: it cuts the fixed parts
+     out of the still, rebuilds the horizon ring where the old inner rings crossed it, and draws the moving rings
+     as shaded brass in a canvas. The orb is the unlit one, with no glow (Jacob). All the numbers are positions in
+     the 512px still. */
+  const ARM = { CX: 255.8, CY: 204.2, MX: 254.96, MY: 206.35, AXIS: (-53.32 * Math.PI) / 180, OX: 255.16, OY: 203.79, OR: 38.75,
+    ICX: 255.26, ICY: 204.79, IRX: 113.29, IRY: 115.46, FOCAL: 680, SEG: 108 };
+  function armillary(el, s) {
+    const token = el._token = {};
+    // the still is the unlit armillary; the fixed rings and arrow are cut from the lit copy, as Jacob's script expects
+    Promise.all([loadImg(BASE + 'science-lit.webp'), loadImg(BASE + 'science-unlit.webp').catch(() => null)]).then(([lit, unlit]) => {
+      if (el._token !== token || !el.isConnected) return;
+      armRun(el, s, armLayers(lit, unlit));
+    }).catch(() => {});
+  }
+  const aNorm = v => { const l = Math.hypot(v.x, v.y, v.z) || 1; return { x: v.x / l, y: v.y / l, z: v.z / l }; };
+  const aDot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
+  const aCross = (a, b) => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
+  const aRotX = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return { x: v.x, y: v.y * c - v.z * s, z: v.y * s + v.z * c }; };
+  const aRotZ = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return { x: v.x * c - v.y * s, y: v.x * s + v.y * c, z: v.z }; };
+  const aProj = v => { const k = ARM.FOCAL / (ARM.FOCAL - v.z); return { x: ARM.MX + v.x * k, y: ARM.MY + v.y * k, s: k }; };
+  const A_KEY = aNorm({ x: -0.46, y: -0.72, z: 0.52 }), A_FILL = aNorm({ x: 0.58, y: 0.32, z: 0.74 }), A_HALF = aNorm({ x: A_KEY.x, y: A_KEY.y, z: A_KEY.z + 1 });
+  function armBrass(n, z, kind) {
+    n = aNorm(n);
+    const ndl = Math.max(0, aDot(n, A_KEY)), fill = Math.max(0, aDot(n, A_FILL)), spec = Math.pow(Math.max(0, aDot(n, A_HALF)), 22) * 0.8;
+    let r = 86 + ndl * 72 + fill * 28, g = 58 + ndl * 54 + fill * 21, b = 30 + ndl * 30 + fill * 13;
+    if (kind === 1) { r *= 0.85; g *= 0.83; b *= 0.80; } else if (kind === 2) { r *= 0.88; g *= 0.86; b *= 0.81; }
+    r += spec * 86; g += spec * 74; b += spec * 52;
+    const fade = z < 0 ? Math.max(0.76, 1 + z / 380) : 1;
+    return 'rgb(' + cb(r * fade) + ',' + cb(g * fade) + ',' + cb(b * fade) + ')';
+  }
+  function armLayers(litImg, unlitImg) {
+    const S = 512, { CX, CY, MX, MY, AXIS, OX, OY, OR, ICX, ICY, IRX, IRY } = ARM;
+    const ux = Math.cos(AXIS), uy = Math.sin(AXIS), nx = -uy, ny = ux;
+    const pixels = im => { const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'); x.drawImage(im, 0, 0, S, S); return x.getImageData(0, 0, S, S).data; };
+    const sp = pixels(litImg), up = unlitImg ? pixels(unlitImg) : sp;
+    const ellR = (x, y) => Math.hypot((x - ICX) / IRX, (y - ICY) / IRY);   // 1 on the inside edge of the meridian ring
+    const frontY = x => { const q = (x - 255.5) / 156; return 204.5 + 34 * Math.sqrt(Math.max(0, 1 - q * q)); };              // front of the horizon ring
+    const backY = x => { const q = (x - 255.5) / 156; return 203.4 - 20.5 * Math.sqrt(Math.max(0, 1 - q * q)); };             // back of the horizon ring
+    function bilin(fx, fy) {
+      const x0 = Math.max(0, Math.min(S - 2, Math.floor(fx))), y0 = Math.max(0, Math.min(S - 2, Math.floor(fy))), tx = fx - x0, ty = fy - y0;
+      const i00 = (y0 * S + x0) * 4, i10 = i00 + 4, i01 = i00 + S * 4, i11 = i01 + 4;
+      const w00 = (1 - tx) * (1 - ty), w10 = tx * (1 - ty), w01 = (1 - tx) * ty, w11 = tx * ty, o = [];
+      for (let c = 0; c < 4; c++) o.push(sp[i00 + c] * w00 + sp[i10 + c] * w10 + sp[i01 + c] * w01 + sp[i11 + c] * w11);
+      return o;
+    }
+    function over(d, i, r, g, b, a) {
+      const aS = a / 255; if (aS <= 0.001) return;
+      const aD = d[i + 3] / 255, out = aS + aD * (1 - aS); if (out <= 0.001) return;
+      d[i] = Math.round((r * aS + d[i] * aD * (1 - aS)) / out); d[i + 1] = Math.round((g * aS + d[i + 1] * aD * (1 - aS)) / out);
+      d[i + 2] = Math.round((b * aS + d[i + 2] * aD * (1 - aS)) / out); d[i + 3] = Math.round(out * 255);
+    }
+    // a clean cross-section of the arrow shaft, and of the back of the horizon ring at each side, to rebuild them from
+    const HALF = 4.2, shaftCols = [];
+    for (let d = -HALF; d <= HALF; d += 0.25) shaftCols.push(bilin(MX + 82 * ux + d * nx, MY + 82 * uy + d * ny));
+    const backCol = (x0, x1) => { const col = []; for (let dy = -10; dy <= 10; dy += 0.5) { const t = [0, 0, 0, 0]; for (let x = x0; x <= x1; x++) bilin(x, backY(x) + dy).forEach((v, c) => t[c] += v); col.push(t.map(v => v / (x1 - x0 + 1))); } return col; };
+    const leftCol = backCol(158, 165), rightCol = backCol(345, 352);
+    const frontCol = (x0, x1) => { const col = []; for (let dy = -12; dy <= -2; dy += 0.5) { const t = [0, 0, 0, 0]; for (let x = x0; x <= x1; x++) bilin(x, frontY(x) + dy).forEach((v, c) => t[c] += v); col.push(t.map(v => v / (x1 - x0 + 1))); } return col; };
+    const leftFront = frontCol(160, 170), rightFront = frontCol(344, 354);
+    const mk = () => { const c = document.createElement('canvas'); c.width = c.height = S; const ctx = c.getContext('2d'); return { c, ctx, d: ctx.createImageData(S, S) }; };
+    const frame = mk(), shaft = mk(), front = mk(), orb = mk();
+    const fp = frame.d.data, shp = shaft.d.data, hp = front.d.data, op = orb.d.data;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const i = (y * S + x) * 4, r0 = sp[i], g0 = sp[i + 1], b0 = sp[i + 2], a = sp[i + 3];
+      const dx = x - CX, dy = y - CY, fD = y - frontY(x), bD = y - backY(x), oD = Math.hypot(x - OX, y - OY);
+      // the front of the horizon ring, drawn over everything; its top edge is healed from clean samples at the sides,
+      // where the old inner rings used to sit on it
+      const top = -10 - 1.4 * sstep(82, 108, Math.abs(dx));
+      if (Math.abs(dx) <= 118 && fD >= top - 0.8 && fD <= 10.2 && a > 4) {
+        const m = sstep(top - 0.5, top + 0.7, fD) * (1 - sstep(8.9, 9.9, fD)) * (1 - sstep(109, 117, Math.abs(dx)));
+        if (m > 0.01) {
+          let hr = r0, hg = g0, hb = b0;
+          const heal = 1 - sstep(-3.6, -2.3, fD);
+          if (heal > 0.01) {
+            const mix = sstep(-95, 95, dx), si = Math.max(0, Math.min(leftFront.length - 1, Math.round((fD + 12) * 2))), L = leftFront[si], Rc = rightFront[si];
+            hr += (L[0] * (1 - mix) + Rc[0] * mix - hr) * heal; hg += (L[1] * (1 - mix) + Rc[1] * mix - hg) * heal; hb += (L[2] * (1 - mix) + Rc[2] * mix - hb) * heal;
+          }
+          hp[i] = cb(hr); hp[i + 1] = cb(hg); hp[i + 2] = cb(hb); hp[i + 3] = Math.round(a * m);
+        }
+      }
+      // the orb, unlit brass
+      if (oD <= OR + 0.8 && fD < -9 && up[i + 3] > 4) {
+        const k = (1 - sstep(OR - 0.7, OR + 0.4, oD)) * (1 - sstep(-10.8, -9.2, fD));
+        if (k > 0.01) { op[i] = up[i]; op[i + 1] = up[i + 1]; op[i + 2] = up[i + 2]; op[i + 3] = Math.round(up[i + 3] * k); }
+      }
+      // the back of the horizon ring, rebuilt where the old inner rings crossed it
+      if (Math.abs(dx) <= 116 && Math.abs(bD) <= 10) {
+        const vAA = sstep(-9.2, -7.6, bD) * (1 - sstep(7.4, 9.1, bD)), cut = sstep(OR - 1.2, OR + 0.8, oD);
+        if (vAA > 0.01 && cut > 0.01) {
+          const mix = sstep(-95, 95, dx), si = Math.max(0, Math.min(leftCol.length - 1, Math.round((bD + 10) * 2))), L = leftCol[si], Rc = rightCol[si];
+          const fa = Math.round((L[3] * (1 - mix) + Rc[3] * mix) * vAA * cut);
+          if (fa > 2) over(fp, i, L[0] * (1 - mix) + Rc[0] * mix, L[1] * (1 - mix) + Rc[1] * mix, L[2] * (1 - mix) + Rc[2] * mix, fa);
+        }
+      }
+      // everything outside the meridian ring (with the ring itself, the horizon ring's flanges and the cap the
+      // stand meets) stays as it is
+      const inFl = Math.abs(dx) >= 111 && y >= 180 && y <= 242;
+      const fAA = inFl ? sstep(111, 114.5, Math.abs(dx)) * sstep(180, 184, y) * (1 - sstep(238, 242, y)) : 0;
+      const capAA = y >= 316 && y <= 323 ? sstep(316.3, 317.3, y) * (1 - sstep(11.5, 13.5, Math.abs(x - ICX))) : 0;
+      const mAA = Math.max(sstep(0.999, 1.009, ellR(x, y)), fAA, capAA);
+      if (mAA > 0.01 && a > 4) over(fp, i, r0, g0, b0, a * mAA);
+      // the arrow shaft through the middle, rebuilt clean from one cross-section
+      const ax = x - MX, ay = y - MY, along = ax * ux + ay * uy, perp = ax * nx + ay * ny;
+      if (Math.abs(perp) <= HALF + 0.8 && Math.abs(along) <= 116) {
+        const m = (1 - sstep(HALF - 0.9, HALF + 0.45, Math.abs(perp))) * sstep(OR - 1.0, OR + 0.6, oD) * (1 - sstep(111, 116, Math.abs(along)));
+        if (m > 0.01) {
+          const pos = ((perp + HALF) / (HALF * 2)) * (shaftCols.length - 1), s0 = Math.max(0, Math.min(shaftCols.length - 1, Math.floor(pos))), s1 = Math.min(shaftCols.length - 1, s0 + 1), f = pos - s0;
+          const c0 = shaftCols[s0], c1 = shaftCols[s1], sa = (c0[3] * (1 - f) + c1[3] * f) * m;
+          if (sa > 3) { for (let c = 0; c < 3; c++) shp[i + c] = cb(c0[c] * (1 - f) + c1[c] * f); shp[i + 3] = Math.round(sa); }
+        }
+      }
+    }
+    [frame, shaft, front, orb].forEach(L => L.ctx.putImageData(L.d, 0, 0));
+    return { frame: frame.c, shaft: shaft.c, front: front.c, orb: orb.c };
+  }
+  function armRing(rIn, rOut, h, xf, bQ, fQ, bR, fR) {
+    const view = { x: 0, y: 0, z: 1 }, SEG = ARM.SEG;
+    const push = (v0, v1, v2, v3, n, kind) => {
+      if (aDot(n, view) <= -0.08) return;
+      const p0 = aProj(v0), p1 = aProj(v1), p2 = aProj(v2), p3 = aProj(v3), z = (v0.z + v1.z + v2.z + v3.z) / 4;
+      (z < -0.5 ? bQ : fQ).push({ pts: [p0.x, p0.y, p1.x, p1.y, p2.x, p2.y, p3.x, p3.y], z, fill: armBrass(n, z, kind) });
+    };
+    for (let i = 0; i < SEG; i++) {
+      const a0 = (i / SEG) * Math.PI * 2, a1 = ((i + 1) / SEG) * Math.PI * 2, am = (a0 + a1) / 2;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      const fi0 = xf({ x: rIn * c0, y: rIn * s0, z: h }), fo0 = xf({ x: rOut * c0, y: rOut * s0, z: h }), fo1 = xf({ x: rOut * c1, y: rOut * s1, z: h }), fi1 = xf({ x: rIn * c1, y: rIn * s1, z: h });
+      const bi0 = xf({ x: rIn * c0, y: rIn * s0, z: -h }), bo0 = xf({ x: rOut * c0, y: rOut * s0, z: -h }), bo1 = xf({ x: rOut * c1, y: rOut * s1, z: -h }), bi1 = xf({ x: rIn * c1, y: rIn * s1, z: -h });
+      const mid = xf({ x: (rIn + rOut) / 2 * Math.cos(am), y: (rIn + rOut) / 2 * Math.sin(am), z: 0 });
+      const sub = (p, q) => ({ x: p.x - q.x, y: p.y - q.y, z: p.z - q.z }), neg = v => ({ x: -v.x, y: -v.y, z: -v.z });
+      const rimN = aNorm(aCross(sub(fo1, fo0), sub(fo0, bo0))), faceN = aNorm(aCross(sub(fo0, fi0), sub(fi1, fi0)));
+      if (aDot(faceN, view) >= 0) push(fi0, fo0, fo1, fi1, faceN, 0); else push(bi1, bo1, bo0, bi0, neg(faceN), 0);
+      const outN = aDot(rimN, sub(fo0, mid)) >= 0 ? rimN : neg(rimN);
+      push(fo0, bo0, bo1, fo1, outN, 1);
+      push(bi0, fi0, fi1, bi1, neg(outN), 2);
+    }
+    const rM = (rIn + rOut) / 2;
+    [0.25, 0.75, 1.25, 1.75].forEach(t => {   // four rivets on each ring
+      const ang = Math.PI * t, c = Math.cos(ang) * rM, sn = Math.sin(ang) * rM;
+      const base = xf({ x: c, y: sn, z: 0 }), fP = xf({ x: c, y: sn, z: h + 0.65 }), kP = xf({ x: c, y: sn, z: -(h + 0.65) });
+      const fn = aNorm({ x: fP.x - base.x, y: fP.y - base.y, z: fP.z - base.z }), P = fn.z >= 0 ? fP : kP, N = fn.z >= 0 ? fn : { x: -fn.x, y: -fn.y, z: -fn.z };
+      if (N.z > 0.14) { const pr = aProj(P); (P.z < -0.5 ? bR : fR).push({ x: pr.x, y: pr.y, z: P.z, s: pr.s, sh: Math.max(0.22, aDot(N, A_KEY)) }); }
+    });
+  }
+  function armDraw(ctx, quads, rivs) {
+    quads.sort((a, b) => a.z - b.z);
+    ctx.lineJoin = 'round'; ctx.lineWidth = 0.55;
+    for (const q of quads) {
+      const p = q.pts; ctx.fillStyle = ctx.strokeStyle = q.fill;
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[2], p[3]); ctx.lineTo(p[4], p[5]); ctx.lineTo(p[6], p[7]); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    rivs.sort((a, b) => a.z - b.z);
+    for (const rv of rivs) {
+      const rad = 2.6 * rv.s, hi = cb(205 + rv.sh * 48), g = ctx.createRadialGradient(rv.x - rad * 0.35, rv.y - rad * 0.35, 0.2, rv.x, rv.y, rad);
+      g.addColorStop(0, 'rgb(' + hi + ',' + cb(hi * 0.85) + ',' + cb(hi * 0.58) + ')'); g.addColorStop(0.7, 'rgb(138,97,54)'); g.addColorStop(1, 'rgb(74,46,20)');
+      ctx.beginPath(); ctx.arc(rv.x, rv.y, rad, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(58,34,14,0.55)'; ctx.lineWidth = 0.6; ctx.stroke();
+    }
+  }
+  function armRun(el, s, L) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = el.getBoundingClientRect().width || 180;
+    const S = Math.min(512, Math.max(256, Math.round(w * dpr))), scale = S / 512;
+    const cv = document.createElement('canvas'); cv.width = cv.height = S; cv.className = 'lay';
+    el.appendChild(cv); s.style.opacity = '0';
+    const ctx = cv.getContext('2d'), CYCLE = 14;   // the rings come round every 14s
+    let last = 0, t = 0;
+    function draw() {
+      const p = ((t % CYCLE) / CYCLE) * Math.PI * 2;
+      const spin1 = 0.78 + p + 0.14 * Math.sin(p), spin2 = -0.52 - p * 2 + 0.22 * Math.cos(p * 2 + 0.9);
+      const bQ = [], fQ = [], bR = [], fR = [];
+      armRing(81.5, 95.0, 4.2, v => aRotZ(aRotX(v, spin1), ARM.AXIS), bQ, fQ, bR, fR);
+      armRing(66.5, 78.8, 3.8, v => aRotZ(aRotX(v, spin2), ARM.AXIS), bQ, fQ, bR, fR);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.clearRect(0, 0, 512, 512);
+      ctx.drawImage(L.frame, 0, 0); armDraw(ctx, bQ, bR); ctx.drawImage(L.shaft, 0, 0);
+      ctx.drawImage(L.orb, 0, 0);
+      armDraw(ctx, fQ, fR); ctx.drawImage(L.front, 0, 0);
+    }
+    function tick(now) {
+      el._raf = requestAnimationFrame(tick);
+      if (!live(el) || now - last < 33) return;
+      t += Math.min(0.06, last ? (now - last) / 1000 : 0.033); last = now;
+      draw();
+    }
+    draw();
+    el._raf = requestAnimationFrame(tick);
+  }
+
   const KINDS = {
     /* the lantern flickers now and then: the lit lantern sits over an unlit copy and dips */
     lamplight(el, s) {
@@ -963,6 +1277,8 @@
       };
       later(el, step, 900);
     },
+    /* ink rolls over the raised W and border, rests, and wipes back to bare wood */
+    woodcut(el, s) { woodcutInk(el, s); },
     /* the sprout sways slowly from behind the acorn, which stays put */
     nature(el, s) {
       const p = GEO.nature && GEO.nature.pivot; if (!p) return;
@@ -990,11 +1306,8 @@
     places(el, s) { blizzard(el, s); },
     /* a soft band of light passes slowly over the bust */
     people(el, s) { relight(el, s); },
-    /* the light at the centre slowly brightens and dims */
-    science(el, s) {
-      s.src = BASE + 'science-unlit.webp';
-      el.appendChild(img(BASE + 'science-glow.webp', 'lay glow'));
-    },
+    /* the two inner rings turn around the arrow; the orb stays plain brass */
+    science(el, s) { armillary(el, s); },
     /* the top page and the ribbon lift and settle, as if in a faint breeze */
     culture(el, s) {
       const g = GEO.culture; if (!g || !g.page) return;
