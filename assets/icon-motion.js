@@ -927,9 +927,11 @@
     el._raf = requestAnimationFrame(drawFrame);
   }
 
-  /* Woodcut: black ink spreads over the raised W and border, along the grain, like a roller passing, with a wet
-     sheen trailing the edge; it rests, wipes back to bare wood, and goes again. Jacob's ink-spread script
-     (19 Dec 2026, from Gemini), fitted in here: it blends the inked still into the bare copy pixel by pixel. */
+  /* Woodcut: black oil ink spreads over the raised W and border along the grain, like a roller passing, with a
+     wet sheen trailing the edge. It rests freshly inked, then dries back over a few seconds to a dull, part-inked
+     block (it never goes back to bare wood) and is rolled again. A tap rolls it straight away. Jacob's organic
+     ink-spread script (20 Dec 2026, from Gemini), fitted in here, in its default "brayer" mode with the border
+     inked with the letter: it blends the inked still into the bare copy pixel by pixel. */
   function woodcutInk(el, s) {
     const S = 512, AXIS = (-18.05 * Math.PI) / 180, CX = 252.3, CY = 223.2;   // the W's centre in the 512px still
     const token = el._token = {};
@@ -1003,37 +1005,52 @@
     const ctx = cv.getContext('2d'), data = new ImageData(new Uint8ClampedArray(bp), S, S), p = data.data;
     el.appendChild(cv); s.style.opacity = '0';
     const soft = 0.08, grain = 0.9 * 0.14, sheenAmt = 0.95, pad = soft + grain + 0.14;
-    // Jacob's timing: ink 3.6s, rest inked 1.45s, wipe back 0.85s, rest bare 0.45s. It starts inked, like the still.
-    const INK = 3.6, HOLD_INK = 1.45, CLEAR = 0.85, HOLD_BARE = 0.45;
-    let phase = 'hold-inked', prog = 1, timer = 0, last = 0;
-    function render(pr) {
-      const e = pr * pr * (3 - 2 * pr), front = -pad + e * (1 + pad * 2);
+    // between rolls the block keeps 72% of its ink, dried a little lighter and flatter (Jacob's "floor")
+    const FLOOR = 0.72, lift = (1 - FLOOR) * 125, restF = 0.55 * sstep(0.05, 0.35, FLOOR);
+    const rest = new Uint8ClampedArray(n * 3);
+    for (let k = 0; k < n; k++) {
+      const o = off[k], m = mask[k];
+      for (let c = 0; c < 3; c++) {
+        const w = bp[o + c], i = ip[o + c], mid = w + (i - w) * FLOOR, r = mid * (1 - restF) + (i + lift * [1, 0.976, 0.96][c]) * restF;
+        rest[k * 3 + c] = cb(w + (r - w) * m);
+      }
+    }
+    // Jacob's timing: roll 3.6s, rest freshly inked 6.5s, dry back 2.8s, rest dry 2.4s. It starts freshly inked,
+    // like the still, and dries for the first time after 2s.
+    const INK = 3.6, HOLD_INK = 6.5, FADE = 2.8, HOLD_DRY = 2.4, FIRST_HOLD = 2;
+    let phase = 'hold-inked', prog = 1, dry = 0, timer = HOLD_INK - FIRST_HOLD, last = 0;
+    function render(pr, fade) {
+      const fresh = 1 - fade, e = pr * pr * (3 - 2 * pr), front = -pad + e * (1 + pad * 2);
       for (let k = 0; k < n; k++) {
-        const o = off[k], uE = dirU[k] + (nz[k] * 0.72 + pore[k] * 0.28) * grain, edge = front - uE;
+        const o = off[k], k3 = k * 3, uE = dirU[k] + (nz[k] * 0.72 + pore[k] * 0.28) * grain, edge = front - uE;
         const cov = sstep(-soft * 0.65, soft * 0.75, edge);
+        const local = fade > 0.001 ? c01(1 - fade * (0.9 + 0.2 * (0.5 + pore[k]))) : 1, a = cov * local;
+        if (a <= 0.002) { p[o] = rest[k3]; p[o + 1] = rest[k3 + 1]; p[o + 2] = rest[k3 + 2]; continue; }
         let sheen = 0, bead = 0;
         if (edge > 0.005 && edge < 0.28) { const sn = edge / 0.28; sheen = Math.pow(Math.sin(sn * Math.PI), 1.35) * (1 - sn * 0.35); }
         if (edge > -soft * 0.4 && edge < soft * 0.55) bead = Math.max(0, 1 - Math.abs(edge - soft * 0.08) / (soft * 0.55));
-        const a = cov * mask[k], wr = bp[o], wg = bp[o + 1], wb = bp[o + 2];
-        if (a <= 0.002) { p[o] = wr; p[o + 1] = wg; p[o + 2] = wb; continue; }
-        const bd = 1 - bead * 0.22; let tr = ip[o] * bd, tg = ip[o + 1] * bd, tb = ip[o + 2] * bd;
-        if (sheen > 0) { const g = sheen * sheenAmt * (0.65 + 0.55 * (0.5 + pore[k])); tr += g * 48; tg += g * 46; tb += g * 44; }
-        p[o] = cb(wr + (tr - wr) * a); p[o + 1] = cb(wg + (tg - wg) * a); p[o + 2] = cb(wb + (tb - wb) * a);
+        const bd = 1 - bead * fresh * 0.22; let tr = ip[o] * bd, tg = ip[o + 1] * bd, tb = ip[o + 2] * bd;
+        if (sheen > 0 && fresh > 0.01) { const g = sheen * sheenAmt * fresh * (0.65 + 0.55 * (0.5 + pore[k])); tr += g * 48; tg += g * 46; tb += g * 44; }
+        // the dry block shows through where the fresh ink hasn't reached, or has dried off
+        const wr = bp[o], wg = bp[o + 1], wb = bp[o + 2], m = mask[k];
+        const tR = wr + (tr - wr) * m, tG = wg + (tg - wg) * m, tB = wb + (tb - wb) * m;
+        p[o] = cb(rest[k3] + (tR - rest[k3]) * a); p[o + 1] = cb(rest[k3 + 1] + (tG - rest[k3 + 1]) * a); p[o + 2] = cb(rest[k3 + 2] + (tB - rest[k3 + 2]) * a);
       }
       ctx.putImageData(data, 0, 0);
     }
+    el.addEventListener('click', () => { phase = 'ink'; prog = 0; dry = 0; timer = 0; });
     function tick(now) {
       el._raf = requestAnimationFrame(tick);
       if (!live(el) || now - last < 20) return;
       const dt = Math.min(0.08, last ? (now - last) / 1000 : 0.02); last = now;
-      const was = prog;
+      const was = prog + ',' + dry;
       if (phase === 'ink') { prog += dt / INK; if (prog >= 1) { prog = 1; phase = 'hold-inked'; timer = 0; } }
-      else if (phase === 'hold-inked') { timer += dt; if (timer >= HOLD_INK) { phase = 'clear'; timer = 0; } }
-      else if (phase === 'clear') { prog -= dt / CLEAR; if (prog <= 0) { prog = 0; phase = 'hold-bare'; timer = 0; } }
-      else { timer += dt; if (timer >= HOLD_BARE) { phase = 'ink'; timer = 0; } }
-      if (prog !== was || phase === 'ink') render(prog);   // nothing to redraw while it rests
+      else if (phase === 'hold-inked') { timer += dt; if (timer >= HOLD_INK) { phase = 'fade'; timer = 0; } }
+      else if (phase === 'fade') { timer += dt; const u = Math.min(1, timer / FADE); dry = u * u * (3 - 2 * u); if (u >= 1) { prog = 0; dry = 0; phase = 'hold-dry'; timer = 0; } }
+      else { timer += dt; if (timer >= HOLD_DRY) { phase = 'ink'; timer = 0; } }
+      if (prog + ',' + dry !== was) render(prog, dry);   // nothing to redraw while it rests
     }
-    render(prog);
+    render(prog, dry);
     el._raf = requestAnimationFrame(tick);
   }
 
