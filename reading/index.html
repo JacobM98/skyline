@@ -62,7 +62,7 @@ const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){re
 const today=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
 const fmt=iso=>new Date(iso.length===10?iso+'T12:00':iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:new Date(iso).getFullYear()===new Date().getFullYear()?undefined:'numeric'});
 let LIST=null,WHEN={};
-/* read = the same rule as the homepage and AntiFeed: every question answered (or, for a no-questions article, its end reached) */
+/* read = the same rule as the homepage and Explore: every question answered (or, for a no-questions article, its end reached) */
 const isRead=a=>{const r=get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions??3)};
 function draw(){
   if(!LIST)return;

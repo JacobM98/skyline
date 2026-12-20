@@ -69,17 +69,17 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .foot button{font-size:14px;min-height:40px}
 .fbtns{display:flex;gap:8px;flex-wrap:wrap}
 /* computers: the "New …" button sits under the board, at its bottom left, outside the side panel (Jacob, 19 Dec 2026).
-   Phones keep it in the tray. In AntiFeed the button is hidden, so no room is kept for it. */
+   Phones keep it in the tray. In Explore the button is hidden, so no room is kept for it. */
 @media(min-width:861px){.wrap{position:relative;margin-bottom:56px}.panel .foot{position:absolute;left:0;top:calc(100% + 12px)}body.af-step .wrap{margin-bottom:0}}
 .reopen{position:absolute;right:12px;bottom:12px;z-index:2;min-height:0;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;background:var(--key);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18)}.reopen[hidden]{display:none}  /* brings the finish card back after "See the city/street" (Jacob, 13 Dec 2026) */
 .win{position:absolute;inset:0;display:none;place-items:center;z-index:3;background:rgba(255,236,220,.55);backdrop-filter:blur(2px)}
 .win.on{display:grid}
 .card{background:#fffaf4;color:#221a20;border-radius:18px;padding:24px 24px;text-align:center;max-width:420px;margin:16px;box-shadow:0 24px 60px rgba(80,30,30,.25)}
-/* the AntiFeed next-step card (assets/session.js) sits on this always-light finish card, so it stays light in dark mode too */
+/* the Explore next-step card (assets/session.js) sits on this always-light finish card, so it stays light in dark mode too */
 #win .afnext{background:#fff;border-color:#ebe2da;color:#221a20}#win .afnext .k{color:#6a5f66}#win .afnext .g{color:#d93d1b}
 .card h2{margin:0 0 6px;font:800 36px/1 'Big Shoulders Display',Impact,sans-serif}
 .card p{margin:0 0 16px;color:#5d4f56}
-.card .gicon{display:block;width:72px;height:72px;object-fit:contain;margin:-4px auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}  /* the game's 3D icon, as on Daily and AntiFeed (Jacob, 20 Dec 2026) */
+.card .gicon{display:block;width:72px;height:72px;object-fit:contain;margin:-4px auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}  /* the game's 3D icon, as on Today and Explore (Jacob, 20 Dec 2026) */
 .card h2.wlbl{font:700 13px/1.3 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a7b82;margin:0 0 10px}
 #winText span{display:block}
 #winText .wbig{font:800 96px/.9 'Big Shoulders Display',Impact,sans-serif;color:#221a20;font-variant-numeric:tabular-nums}
@@ -254,7 +254,7 @@ button:active:not(:disabled){transform:scale(.96)}
             <button id="closeWin">See the city</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
-          <a class="linkb" id="winNext" hidden href="/antifeed/"></a>
+          <a class="linkb" id="winNext" hidden href="/explore/"></a>
         </div>
       </div>
     </div>
@@ -314,7 +314,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=38"></script>
+<script src="../assets/session.js?v=39"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
@@ -472,7 +472,7 @@ let level=0,mode='daily',P=null,grid=[],notes=[],sel=12,notesMode=false,undoStac
 const minMoves=()=>P?N*N-Object.keys(P.givens).length:0;
 const movesLine=(m,min)=>m==null?'':m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
-/* active play time for AntiFeed's estimates (assets/session.js playClock): idle gaps and hidden time don't count */
+/* active play time for Explore's estimates (assets/session.js playClock): idle gaps and hidden time don't count */
 const PC=window.SESSION&&SESSION.playClock?SESSION.playClock(()=>!!runStart):{set(){},tick(){},ms:0};
 if(window.SESSION)SESSION.gameState=()=>P&&mode!=='tour'?{daily:mode==='daily',moves,secs:total()/1000,act:PC.ms/1000,hints,level:level,solved}:null;  /* read by assets/session.js when a puzzle is left */
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -480,13 +480,13 @@ function solvedDays(){return load('skyline-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
 function puzzleDays(){return [...new Set(solvedDays().concat(load('lamplight-solved')||[],load('woodcut-solved')||[]))]}
 function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
-/* a new city left part-way is kept (skyline-new), so coming back to it – from an AntiFeed list's "Carry on", or with
+/* a new city left part-way is kept (skyline-new), so coming back to it – from an Explore list's "Carry on", or with
    "New City" – carries on where you were, like today's city does. Only a started, unsolved one from the last 12 hours. */
 const NEW_KEY='skyline-new';let seedNow='';
 /* on page load a finished city comes back too, so a refresh shows the same one (Jacob, 13 Dec 2026); "New City" skips a finished one */
-/* only a real refresh (or back/forward) brings a finished one back: opening the puzzle afresh, e.g. from a new AntiFeed list, gives a new one (Jacob, 13 Dec 2026) */
-/* a finished one comes back on a refresh, or when it belongs to the same AntiFeed step (or to no session, if none is running);
-   a new AntiFeed step gets a new one (Jacob, 13 Dec 2026) */
+/* only a real refresh (or back/forward) brings a finished one back: opening the puzzle afresh, e.g. from a new Explore list, gives a new one (Jacob, 13 Dec 2026) */
+/* a finished one comes back on a refresh, or when it belongs to the same Explore step (or to no session, if none is running);
+   a new Explore step gets a new one (Jacob, 13 Dec 2026) */
 const stepTag=()=>window.SESSION&&SESSION.stepTag?SESSION.stepTag():null;
 const reloaded=()=>{const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];return !!n&&(n.type==='reload'||n.type==='back_forward')};
 function resumable(onLoad){const r=load(NEW_KEY);return r&&r.seed&&Array.isArray(r.grid)&&r.grid.length===N*N&&(!r.solved||onLoad&&(reloaded()||(r.sess??null)===stepTag()))&&Date.now()-(r.at||0)<432e5?r:null}
@@ -519,7 +519,7 @@ const LV=['Normal','Hard','Harder'],GIFTS=[6,3,0];
 function giftsFor(lv){const g=Object.assign({},P.base);for(const k of P.order.slice(0,GIFTS[lv]))g[k]=P.sol[k];return g}
 const started=()=>moves>0||hints>0||grid.some((v,k)=>v&&!isGiven(k))||notes.some(Boolean);
 /* you can make the puzzle easier at any point, but not harder once you've started */
-/* in an AntiFeed session the level was picked with the time, so it's locked here (Jacob, 13 Dec 2026) */
+/* in an Explore session the level was picked with the time, so it's locked here (Jacob, 13 Dec 2026) */
 const afLock=()=>document.body.classList.contains('af-step');
 function setLevel(lv){
   if(afLock()||!P||solved||lv===level||(lv>level&&started()))return false;
@@ -532,7 +532,7 @@ function renderLevel(){const r=$('lvlRange'),af=afLock();r.value=level;r.disable
   [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
   const what=mode==='daily'?'today’s city':'this city';
   $('lvlNote').innerHTML=(level===2?'No help: '+what+' as it comes.':GIFTS[level]+' towers are already built for you.')+
-    (af?'<small>Set for your AntiFeed list.</small>':solved?'<small>This city is built.</small>':started()&&level<2?'<small>You’ve started, so it can only get easier now.</small>':started()?'<small>You’ve started – slide left if you’d like some help.</small>':'');
+    (af?'<small>Set for your Explore list.</small>':solved?'<small>This city is built.</small>':started()&&level<2?'<small>You’ve started, so it can only get easier now.</small>':started()?'<small>You’ve started – slide left if you’d like some help.</small>':'');
   $('lvlBtnL').textContent=LV[level]}
 function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
 function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}
@@ -585,7 +585,7 @@ function checkWin(){
   PC.tick();elapsed=total();runStart=0;solved=true;
   if(window.PSCORE)scoreNow=PSCORE.finish({game:'skyline',lv:level,moves,par:minMoves(),ms:elapsed,hints,rating:P.rounds});
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('skyline-results',r)}track('solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level:level});  /* a step of an AntiFeed session: assets/session.js */
+  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level:level});  /* a step of an Explore session: assets/session.js */
   sync();showWin(true);
 }
 function showWin(fresh){
@@ -869,17 +869,17 @@ function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.sl
 function puzzleDone(){return (load(todays+'-solved')||[]).includes(key)}
 var tutAsked=false;
 function maybeTut(){if(tutAsked||load('skyline-tutorial-seen')||load('skyline-tour-seen'))return;tutAsked=true;
-  /* new players are asked whether they'd like the guided tour, in AntiFeed too (Jacob, 19 Dec 2026); anyone who saw the old cards isn't asked */
+  /* new players are asked whether they'd like the guided tour, in Explore too (Jacob, 19 Dec 2026); anyone who saw the old cards isn't asked */
   if(!window.TOUR){openTut();return}
   track('tour-skyline-offer');
   TOUR.offer({title:'New to Skyline?',body:'Try a one-minute tour on a small sample city. Reopen it anytime from **How to play**.',
     onYes:()=>startTour(true),onNo:()=>{save('skyline-tour-seen',1);save('skyline-tutorial-seen',1);track('tour-skyline-declined')}})}
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);if(!a)return;todayArt=a;prepareCard();
   dailyLink=a;setWinRead()}).catch(()=>{});
-/* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, AntiFeed (assets/session.js) */
+/* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, Explore (assets/session.js) */
 var dailyLink=null;
 function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(window.SESSION&&SESSION.dailyDone&&SESSION.dailyDone(a));
-  w.href=af?'/antifeed/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
+  w.href=af?'/explore/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
   w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 
 }

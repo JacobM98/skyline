@@ -78,7 +78,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .stage .tip{display:none}  /* controls are in How to play; the board stays clean */
 .fbtns{display:flex;gap:8px;flex-wrap:wrap}
 /* computers: the "New …" button sits under the board, at its bottom left, outside the side panel (Jacob, 19 Dec 2026).
-   Phones keep it in the tray. In AntiFeed the button is hidden, so no room is kept for it. */
+   Phones keep it in the tray. In Explore the button is hidden, so no room is kept for it. */
 @media(min-width:861px){.wrap{position:relative;margin-bottom:56px}.panel .foot{position:absolute;left:0;top:calc(100% + 12px)}body.af-step .wrap{margin-bottom:0}}
 .help{min-height:40px;font-size:15px;background:var(--key)}
 .linkb{background:transparent;color:var(--amber);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:40px;font-size:15px}
@@ -101,7 +101,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .go{background:var(--amber);color:#1d1306}
 .card .linkb{display:inline-block;margin-top:10px;line-height:40px}
-.card .gicon{display:block;width:72px;height:72px;object-fit:contain;margin:-4px auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}  /* the game's 3D icon, as on Daily and AntiFeed (Jacob, 20 Dec 2026) */
+.card .gicon{display:block;width:72px;height:72px;object-fit:contain;margin:-4px auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}  /* the game's 3D icon, as on Today and Explore (Jacob, 20 Dec 2026) */
 .tut{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(4,6,16,.7);padding:12px}
 .tut[hidden]{display:none}
 .tcard{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(500px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -244,7 +244,7 @@ button:active:not(:disabled){transform:scale(.96)}
             <button id="closeWin">See the street</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
-          <a class="linkb" id="winNext" hidden href="/antifeed/"></a>
+          <a class="linkb" id="winNext" hidden href="/explore/"></a>
         </div>
       </div>
     </div>
@@ -322,7 +322,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=38"></script>
+<script src="../assets/session.js?v=39"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
@@ -614,7 +614,7 @@ const movesLine=(m,min)=>m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possi
 let moves=0,scoreNow=null;  /* scoreNow: this solve's score, set when it's solved here (assets/score.js) */
 let level=0,waiting=-1,mode='daily',P=null,st=[],undoStack=[],elapsed=0,runStart=0,hints=0,solved=false,cur=0,tool='lamp',kbd=false;
 const total=()=>elapsed+(runStart?performance.now()-runStart:0);
-/* active play time for AntiFeed's estimates (assets/session.js playClock): idle gaps and hidden time don't count */
+/* active play time for Explore's estimates (assets/session.js playClock): idle gaps and hidden time don't count */
 const PC=window.SESSION&&SESSION.playClock?SESSION.playClock(()=>!!runStart):{set(){},tick(){},ms:0};
 if(window.SESSION)SESSION.gameState=()=>P&&mode!=='tour'?{daily:mode==='daily',moves,secs:total()/1000,act:PC.ms/1000,hints,level:(P&&P.lv)||0,solved}:null;  /* read by assets/session.js when a puzzle is left */
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -638,15 +638,15 @@ function prepPractice(){nextPractice=null;if(practiceWorker)practiceWorker.postM
 const asked={};
 function prepDaily(lv){if(lv&&!asked[lv]&&!cachedDaily(lv)&&practiceWorker){asked[lv]=1;practiceWorker.postMessage({tag:'daily',lv,seed:'lamplight-'+key+'-'+LV[lv].toLowerCase()})}}
 const todaySolved=()=>solvedDays().includes(key);
-/* a new street left part-way is kept (lamplight-new), so coming back to it – from an AntiFeed list's "Carry on", or with
+/* a new street left part-way is kept (lamplight-new), so coming back to it – from an Explore list's "Carry on", or with
    "New Street" – carries on where you were, like tonight's street does. Only a started, unsolved one from the last 12 hours;
    asking for a fresh street (a level change) starts a new one. A street is kept from the moment it's shown, so a refresh
    brings back the same one, not a new one (Jacob, 13 Dec 2026). */
 const NEW_KEY='lamplight-new';
 /* on page load a lit street comes back too, so a refresh shows the same one (Jacob, 13 Dec 2026); "New Street" skips a lit one */
-/* only a real refresh (or back/forward) brings a finished one back: opening the puzzle afresh, e.g. from a new AntiFeed list, gives a new one (Jacob, 13 Dec 2026) */
-/* a finished one comes back on a refresh, or when it belongs to the same AntiFeed step (or to no session, if none is running);
-   a new AntiFeed step gets a new one (Jacob, 13 Dec 2026) */
+/* only a real refresh (or back/forward) brings a finished one back: opening the puzzle afresh, e.g. from a new Explore list, gives a new one (Jacob, 13 Dec 2026) */
+/* a finished one comes back on a refresh, or when it belongs to the same Explore step (or to no session, if none is running);
+   a new Explore step gets a new one (Jacob, 13 Dec 2026) */
 const stepTag=()=>window.SESSION&&SESSION.stepTag?SESSION.stepTag():null;
 const reloaded=()=>{const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];return !!n&&(n.type==='reload'||n.type==='back_forward')};
 function resumable(onLoad){const r=load(NEW_KEY);return r&&r.v===GEN&&r.P&&Array.isArray(r.st)&&r.st.length===r.P.n*r.P.n&&(!r.solved||onLoad&&(reloaded()||(r.sess??null)===stepTag()))&&(r.lv|0)===(load('lamplight-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
@@ -654,7 +654,7 @@ function startPuzzle(m,fresh,onLoad){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   mode=m;waiting=-1;
   const back=m==='practice'&&!fresh?resumable(onLoad):null;
-  if(m==='practice'&&!back)level=load('lamplight-level')??0;  /* a new street is at the level picked (in AntiFeed, the one picked with the time) */
+  if(m==='practice'&&!back)level=load('lamplight-level')??0;  /* a new street is at the level picked (in Explore, the one picked with the time) */
   if(back){P=back.P;level=P.lv=back.lv|0}
   else if(m==='daily'){
     const want=load('lamplight-lv-'+key)??load('lamplight-level')??0;level=want;
@@ -679,7 +679,7 @@ function startPuzzle(m,fresh,onLoad){
   syncReopen();
 }
 /* levels: free to switch until tonight's street is lit; each level keeps its own progress */
-/* in an AntiFeed session the level was picked with the time, so it's locked here (Jacob, 13 Dec 2026) */
+/* in an Explore session the level was picked with the time, so it's locked here (Jacob, 13 Dec 2026) */
 const afLock=()=>document.body.classList.contains('af-step');
 function setLevel(lv){
   if(afLock()||lv===level||(mode==='daily'&&todaySolved()))return;
@@ -689,7 +689,7 @@ function renderLevel(){const r=$('lvlRange'),af=afLock(),lock=af||mode==='daily'
   [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
   const what=mode==='daily'?'Tonight’s street':'A new street';
   $('lvlNote').innerHTML=[what+' as it comes: one lamp in every row, column and block.','A street that needs more careful thinking: one lamp in every row, column and block.','The big street: 10 × 10, with <b>two</b> lamps in every row, column and block.'][level]+
-    (af?'<small>Set for your AntiFeed list.</small>':lock?'<small>Tonight’s street is lit.</small>':waiting>=0?'<small>Laying it out – a moment…</small>':'');
+    (af?'<small>Set for your Explore list.</small>':lock?'<small>Tonight’s street is lit.</small>':waiting>=0?'<small>Laying it out – a moment…</small>':'');
   $('lvlBtnL').textContent=LV[level]}
 function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
 function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}
@@ -763,7 +763,7 @@ function checkWin(){
   if(window.PSCORE)scoreNow=PSCORE.finish({game:'lamplight',lv:P.lv||0,moves,par:minMoves(),ms:elapsed,hints,rating:P.rate});
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv,a:Math.round(PC.ms)};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level:(P&&P.lv)||0});  /* a step of an AntiFeed session: assets/session.js */
+  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,level:(P&&P.lv)||0});  /* a step of an Explore session: assets/session.js */
   /* every block lights up fully, one after another */
   winAt=reduced?0:performance.now()+200;
   sync();winAt=0;status('Every block is lit. Well done, lamplighter.');
@@ -933,7 +933,7 @@ $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 
 /* ---------- guided tour ----------
    A one-minute walk through a sample street (assets/tour.js draws the coral ring and the notes). The real street is put
-   aside and comes back exactly as it was; nothing in the tour is saved or scored. New players are asked first, in AntiFeed
+   aside and comes back exactly as it was; nothing in the tour is saved or scored. New players are asked first, in Explore
    too (Jacob, 19 Dec 2026); How to play replays it. The sample street was checked so each step's reasoning holds: after the
    four lamps already in, one block has a single space; then a block squeezed into one row; then a column with one space. */
 const TOUR_REG=[0,0,2,2,3,1,1,1,0,0,2,2,3,3,3,1,4,2,2,2,3,3,3,1,4,4,2,2,2,3,3,3,4,4,2,2,3,3,5,5,4,4,6,7,7,5,5,5,6,6,6,6,7,5,5,5,6,6,7,7,7,7,7,5];
@@ -1006,7 +1006,7 @@ function endTour(how,i){
 $('helpBtn').onclick=()=>window.TOUR?startTour(false):openTut();
 let tutAsked=false;
 function maybeTut(){if(tutAsked||load('lamplight-tutorial-seen-2')||load('lamplight-tour-seen'))return;tutAsked=true;
-  /* new players are asked whether they'd like the guided tour, in AntiFeed too (Jacob, 19 Dec 2026) */
+  /* new players are asked whether they'd like the guided tour, in Explore too (Jacob, 19 Dec 2026) */
   if(!window.TOUR){openTut();return}
   track('tour-lamplight-offer');
   TOUR.offer({title:'New to Lamplight?',body:'Try a one-minute tour on a small sample street. Reopen it anytime from **How to play**.',
@@ -1015,10 +1015,10 @@ function maybeTut(){if(tutAsked||load('lamplight-tutorial-seen-2')||load('lampli
 /* today's article, for the link on the finish card (articles/index.json is written by build_articles.py) */
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;lampArt=a;prepareCard();
   dailyLink=a;setWinRead()}).catch(()=>{});
-/* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, AntiFeed (assets/session.js) */
+/* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, Explore (assets/session.js) */
 var dailyLink=null;
 function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(window.SESSION&&SESSION.dailyDone&&SESSION.dailyDone(a));
-  w.href=af?'/antifeed/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
+  w.href=af?'/explore/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
   w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 /* ---------- go ---------- */
 startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily',false,true);prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);

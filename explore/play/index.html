@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strivium Explore</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<!-- The Explore player (Jacob, 14 Dec 2026): a running session as one continuous page, like the preview he liked.
+     One bar stays put at the top (the wordmark, "Item N of M", Skip, End and a thin progress line). Below it the steps
+     stack up in one long scroll, each the site's own page in a frame as tall as the page (assets/session.js, EMBED):
+     finish one – answer an article's last question, solve a puzzle, finish the quiz, "Carry on" after a poem – and a
+     short written bridge and the next step follow underneath, and the page glides down to them. Earlier steps stay above
+     to scroll back to. The colour drifts with whatever is in the middle of the screen, and the contour lines run behind
+     it all. The session ends once, at the bottom, on one closing screen. -->
+<style>
+:root{color-scheme:light dark;
+  --paper:light-dark(#ffffff,#111318);--ink0:light-dark(#221a20,#f3eee8);--soft0:light-dark(#6a5f66,#a9a2a6);
+  --line:light-dark(#ebe2da,#2b2e36);--coral:#ff5a36;
+  /* one tone per kind of step; the page takes the tone of the step in the middle of the screen */
+  --t-paper:var(--paper);--t-night:#0b0e1a;--t-poem:light-dark(#f2eff6,#17151f);--t-quiz:light-dark(#fff3ee,#1c1514);
+  --bg:var(--t-paper);--ink:var(--ink0);--soft:var(--soft0);
+  --serif:"Newsreader",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--display:"Big Shoulders Display",Impact,sans-serif;
+  --fh:52px}
+body[data-tone=night]{--bg:var(--t-night);--ink:#f2ebdf;--soft:#9ea3bb;--line:#232a42}
+body[data-tone=poem]{--bg:var(--t-poem)}
+body[data-tone=quiz]{--bg:var(--t-quiz)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:var(--fh);scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;transition:color .6s ease}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the contour lines, behind everything (assets/contours.js) */
+.dots{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+.dots canvas{width:100%;height:100%;display:block}
+
+/* the bar that stays put */
+.frame{position:fixed;top:0;left:0;right:0;height:var(--fh);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:color .6s ease,transform .6s ease}
+.frame .row{display:flex;align-items:center;gap:16px;height:calc(var(--fh) - 3px);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.brand{display:block;line-height:0;color:inherit;text-decoration:none}
+.brand .wordmark{display:block;height:24px;width:auto}
+.where{flex:1;text-align:right;font-size:14px;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.where:hover{text-decoration:underline;text-underline-offset:3px}
+.fb{border:0;background:none;padding:6px 0;min-height:40px;font-size:14px;color:var(--soft)}
+.fb:hover{color:var(--ink)}
+.bar{display:flex;gap:4px;height:3px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.bar i{position:relative;overflow:hidden;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.bar i::after{content:"";position:absolute;inset:0;background:var(--coral);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .35s ease}
+body.over .frame{transform:translateY(-100%)}
+
+/* the stream: bridges and steps, one after another */
+#stream{position:relative;z-index:1;padding-top:var(--fh)}
+.step{position:relative}
+.step:last-child{min-height:calc(100svh - var(--fh))}   /* the newest step can always be brought up to just under the bar, even a short poem */
+.step iframe{display:block;width:100%;border:0;background:transparent;height:70vh}
+.step.game iframe{height:calc(100svh - var(--fh));height:calc(100dvh - var(--fh))}  /* follows Chrome's address bar as it slides away and back, so the puzzle's tools stay on screen (Jacob, 15 Dec 2026) */
+.step[data-tone=night] iframe{color-scheme:dark}   /* must match Lamplight's own, or the browser paints an opaque black box behind the see-through page */
+/* a puzzle settles with its top just under the bar, so its title is never left half hidden (Jacob, 15 Dec 2026) */
+.step.game{scroll-snap-align:start;scroll-margin-top:var(--fh);opacity:var(--fade,1)}  /* a puzzle has no box of its own: it appears as the page turns to its colour (Jacob, 15 Dec 2026) */
+.step.wait iframe{opacity:0}
+.step.rise iframe{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.step .load{position:absolute;left:0;right:0;top:28vh;text-align:center;color:var(--soft);font-size:14px}
+.step:not(.wait) .load{display:none}
+/* a puzzle once it's solved and the page has moved on: one quiet line in its place (its 3D board is let go) */
+.solved{display:flex;align-items:center;justify-content:center;gap:12px;padding:26px 22px;color:var(--soft);font-size:15px}
+.solved img{width:44px;height:44px}
+.solved b{color:var(--ink)}
+
+/* the bridge: one written line between two steps */
+.bridge{min-height:58svh;display:grid;place-items:center;text-align:center;padding:40px 24px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.bridge .in2{max-width:600px}
+.bridge .a,.bridge .b{font:italic 400 clamp(25px,4.8vw,34px)/1.28 var(--serif);margin:0;text-wrap:balance}
+.bridge .arrow{display:block;width:22px;height:22px;margin:26px auto 0;color:var(--coral);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* one ending for the whole session, at the bottom of the page */
+.finale{min-height:100svh;display:grid;place-items:center;padding:60px 22px 60px;text-align:center;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.finale .box{max-width:560px}
+.finale .wordmark{display:block;height:38px;width:auto;margin:0 auto 34px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+.finale h1{font:800 clamp(44px,10vw,72px)/.95 var(--display);text-transform:uppercase;margin:0 0 14px;text-wrap:balance}
+.finale .lede{font-size:18px;color:var(--soft);margin:0 0 24px;text-wrap:balance}
+.recap{list-style:none;padding:0;margin:0 auto 30px;display:grid;gap:6px;max-width:440px;text-align:left}
+.recap li{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--paper) 82%,transparent);border:1px solid var(--line);font-size:15px;line-height:1.35}
+.recap li span{flex:none;width:58px;font-size:13px;color:var(--soft)}
+.finale .row{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.linkb{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:15px}
+.linkb:hover{color:var(--ink)}
+
+/* the whole list, inside the player: tap "Item N of M" (or the wordmark) and it slides up over the step, without leaving it */
+.sheet{position:fixed;top:var(--fh);left:0;right:0;bottom:0;z-index:15;overflow:auto;background:var(--paper);color:var(--ink);transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
+.sheet.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sheet .in2{max-width:640px;margin:0 auto;padding:26px 20px 40px}
+.sheet h2{font:800 clamp(34px,7vw,48px)/1 var(--display);text-transform:uppercase;margin:0 0 18px}
+.steps{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:60px minmax(0,1fr);grid-template-areas:"img k" "img t" "img m";column-gap:14px;align-items:center;padding:10px 16px 10px 10px;border-radius:18px;border:1px solid var(--line);background:light-dark(#faf6f2,#1a1c22)}
+.steps img{grid-area:img;width:60px;height:60px}
+.steps .k{grid-area:k;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.steps .t{grid-area:t;font-weight:700;font-size:16px;line-height:1.3}
+.steps .m{grid-area:m;font-size:14px;color:var(--soft)}
+.steps .now{border:2px solid var(--coral)}
+.steps .done,.steps .skipped{opacity:.55}
+.steps .done .m{color:light-dark(#d93d1b,#ff7a5c);font-weight:700}
+.sheet .back{display:flex;margin:0 auto;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;font-size:16px;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-tone="paper">
+<div class="dots" aria-hidden="true"><canvas id="dots"></canvas></div>
+<header class="frame" id="frame">
+  <div class="row">
+    <a class="brand" href="/explore/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium – see your Explore list</span></a>
+    <a class="where" id="where" href="/explore/" aria-live="polite"></a>
+    <button class="fb" id="skip" type="button">Skip</button>
+    <button class="fb" id="stop" type="button">End</button>
+  </div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+</header>
+<main id="stream"></main>
+<section class="sheet" id="sheet" aria-labelledby="sheetTitle" aria-hidden="true"><div class="in2">
+  <p class="kick" id="sheetKick"></p><h2 id="sheetTitle"></h2>
+  <ol class="steps" id="steps"></ol>
+  <button class="back" id="sheetBack" type="button">Back to it</button>
+</div></section>
+<template id="finaleT"><section class="finale" data-tone="paper" aria-labelledby="endTitle"><div class="box">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg>
+  <p class="kick" id="endKick"></p>
+  <h1 id="endTitle"></h1>
+  <p class="lede" id="endText"></p>
+  <ul class="recap" id="recap"></ul>
+  <div class="row"><a class="go" href="/" id="toToday">Back to today</a><button class="linkb" id="again" type="button">Got more time?</button></div>
+</div></section></template>
+<script src="/assets/session.js?v=39"></script>
+<script>
+{
+const GOAT='jacobm';
+if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
+const $=id=>document.getElementById(id);
+const {session,get,put,KEY,stepHref,stepOf,stepTitle,track}=SESSION;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'};
+const toneOf=it=>it.type==='puzzle'?(it.game==='lamplight'?'night':'paper'):it.type==='poem'?'poem':it.type==='quiz'?'quiz':'paper';
+const stream=$('stream');
+const FH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fh'))||52;
+let cur=-1,busy=false,over=false;
+const steps=new Map();   /* item index → {sec, f, it} for the steps on the page */
+
+/* ---- the bar: a segment per step, as wide as its minutes; the current one fills as the reader goes down it ---- */
+function drawBar(){
+  const s=session();if(!s)return;const bar=$('bar');
+  if(bar.children.length!==s.items.length)bar.innerHTML=s.items.map(it=>'<i style="flex:'+Math.max(1,it.est||1)+'"></i>').join('');
+  const st=steps.get(cur);let p=0;
+  if(st&&s.items[cur]&&s.items[cur].type!=='puzzle'){const r=st.sec.getBoundingClientRect();p=Math.max(0,Math.min(.95,(innerHeight-r.top)/Math.max(1,r.height)))}
+  [...bar.children].forEach((el,j)=>{const it=s.items[j];el.style.setProperty('--p',it.done||it.skipped?1:j===cur?p:0)});
+  if(cur>=0){$('where').textContent=stepOf(s,cur);$('where').setAttribute('aria-label',stepOf(s,cur)+' – see your list')}}
+
+/* ---- the colour follows whatever is in the middle of the screen ---- */
+/* the colour moves with the scroll, not on a timer (Jacob, 15 Dec 2026: the fade into Lamplight wasn't smooth). Where a step of
+   another tone comes up – its bridge, or the ending – the page blends from the old tone to the new one while that bridge
+   rises: it starts as the bridge's top comes on screen and is done as its bottom does, so the next step's own page
+   (Lamplight's night street, say) always meets a page already in its colour, with no hard edge */
+let toneNow='';
+function paint(){
+  const els=[...stream.children],vh=innerHeight;if(!els.length)return;
+  let from=els[0].dataset.tone||'paper',to=from,t=1;
+  let run=1;   /* how far the page has turned to the colour of the stretch we're in: a puzzle fades in with it */
+  for(let i=1;i<els.length;i++){const e=els[i],a=els[i-1].dataset.tone||'paper',b=e.dataset.tone||'paper';
+    if(a!==b){const r=e.getBoundingClientRect(),tt=(vh*.85-r.top)/Math.max(1,Math.min(r.height,vh)-vh*.15);
+      run=Math.max(0,Math.min(1,tt));if(tt>0){from=a;to=b;t=Math.min(1,tt)}}
+    if(e.classList.contains('game'))e.style.setProperty('--fade',run.toFixed(3))}
+  const body=document.body;
+  body.style.setProperty('--bg',t>=1?'var(--t-'+to+')':'color-mix(in oklab,var(--t-'+to+') '+(t*100).toFixed(1)+'%,var(--t-'+from+'))');
+  const tone=t>.5?to:from;if(tone!==toneNow){toneNow=tone;body.dataset.tone=tone;
+    document.querySelector('meta[name=theme-color]').content=tone==='night'?'#0b0e1a':matchMedia('(prefers-color-scheme: dark)').matches?'#111318':'#ffffff'}}
+const toneIO={observe(){requestAnimationFrame(paint)}};   /* a new step or bridge joining the page repaints too */
+
+/* ---- the reading pages can't scroll themselves, so they're told which part of them is on screen ---- */
+let viewQ=0;
+function sendViews(){viewQ=0;drawBar();paint();
+  for(const [i,st] of steps){if(!st.f||!st.f.contentWindow||st.game)continue;const r=st.f.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight)continue;
+    try{st.f.contentWindow.postMessage({afView:{t:Math.max(0,FH()-r.top),b:Math.max(0,innerHeight-r.top)}},location.origin)}catch(e){}}}
+addEventListener('scroll',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)},{passive:true});
+/* a puzzle left part-way under the bar (or with its tools cut off at the bottom) settles into place once scrolling stops,
+   when it's the thing on screen: within 40% of a screen of lining up. Further than that, the reader is moving on. */
+let settleT=0;
+function settle(){settleT=0;if(sheet.classList.contains('on'))return;
+  const fh=FH(),vh=innerHeight;
+  const now=steps.get(cur),ln=now&&now.br&&(now.br.querySelector('.in2')||now.br).getBoundingClientRect();
+  const waiting=now&&now.game&&!now.pulled&&ln&&ln.top>=fh&&ln.bottom<=vh?now.sec:null;   /* its line is showing: dwellCheck brings it up */
+  for(const sec of document.querySelectorAll('.step.game')){if(!sec.querySelector('iframe')||sec===waiting)continue;
+    const d=sec.getBoundingClientRect().top-fh;
+    if(Math.abs(d)>2&&Math.abs(d)<vh*.4){glideTo(sec);return}}}
+/* the next step comes up by itself (Jacob, 15 Dec 2026 for puzzles; 18 Dec 2026 for every step – article, poem, quiz):
+   the step is pulled up so its top sits just under the bar and the bridge has gone off the top. However the reader got
+   there: the page's own glide, their own scrolling, or the step being first. Every bridge holds for the same time
+   (Jacob, 18 Dec 2026: the same length for all items): the pull starts BRIDGE_MS after the bridge joined the page, as long
+   as its line is fully on screen and nothing has moved for a moment. A scroll by the reader pushes it back. A reading
+   step also waits until its page has loaded (so it has its full height). Once per step, so scrolling back up to look
+   at something isn't undone. */
+const BRIDGE_MS=2200,STILL_MS=400;
+let dwellT=0;
+function dwellCheck(){clearTimeout(dwellT);if(sheet.classList.contains('on'))return;
+  const st=steps.get(cur);if(!st||st.pulled||!st.br||!st.f||(!st.game&&st.sec.classList.contains('wait')))return;
+  const fh=FH(),vh=innerHeight,line=(st.br.querySelector('.in2')||st.br).getBoundingClientRect();
+  if(line.top<fh||line.bottom>vh||Math.abs(st.sec.getBoundingClientRect().top-fh)<=2)return;
+  const now=Date.now();
+  dwellT=setTimeout(()=>{const l=(st.br.querySelector('.in2')||st.br).getBoundingClientRect();
+    if(steps.get(cur)!==st||sheet.classList.contains('on')||l.top<fh||l.bottom>innerHeight)return;
+    st.pulled=true;glideTo(st.sec)},Math.max(STILL_MS,st.at+BRIDGE_MS-now))}
+addEventListener('scroll',()=>clearTimeout(dwellT),{passive:true});
+const afterScroll=()=>{clearTimeout(settleT);settleT=setTimeout(()=>{checkAim();settle();dwellCheck()},60)};
+if('onscrollend' in window)addEventListener('scrollend',afterScroll);
+else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(()=>{checkAim();settle();dwellCheck()},220)},{passive:true});
+addEventListener('resize',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)});
+
+/* ---- the bridge's words: what just happened, what's next. No article name or clue here (Jacob, 18 Dec 2026: clue titles are
+   for Daily; in Explore the bridge just says "First, something to read." and the article itself follows) ---- */
+function verb(it){const today=!it.practice;return it.game==='skyline'?(today?'build today’s city':'build a city'):it.game==='woodcut'?(today?'carve today’s block':'carve a block'):(today?'light today’s street':'light a street')}
+function words(prev,it,s,resume){
+  let a='',b='';
+  if(resume)a='Welcome back.';
+  else if(!prev)a='Your '+s.mins+' minutes.';
+  else if(it.type==='poem')a='Time for a breather.';
+  else if(it.type==='quiz')a='A quick look back.';
+  else if(prev.type==='puzzle'&&prev.done)a=prev.game==='lamplight'?'Street lit.':prev.game==='woodcut'?'Block carved.':'City built.';
+  else if(prev.type==='article'&&it.type==='puzzle')a='Put the reading down for a moment.';
+  else if(prev.type==='article'&&it.type==='article')a='One more read.';
+  else a=it.type==='article'?'Back to reading.':'Something for your hands now.';
+  if(it.type==='article'){
+    b=!prev||resume?(resume?'Next, something to read.':'First, something to read.'):prev.type==='puzzle'?'Now, something to read.':''}
+  else if(it.type==='puzzle')b=(!prev||resume?'First, ':prev.type==='puzzle'?'Now another: ':prev.type==='article'?'Now ':'')+verb(it)+'.';
+  else if(it.type==='poem')b='A short poem by '+it.poet+'.';
+  else b=it.qs.length+' questions on things you’ve read before.';
+  return {a,b:b.replace(/^./,x=>x.toUpperCase())}}
+function bridgeEl(w,t){
+  const d=document.createElement('section');d.className='bridge';d.dataset.tone=t;d.setAttribute('aria-live','polite');
+  const in2=document.createElement('div');in2.className='in2';d.appendChild(in2);
+  const pa=document.createElement('p');pa.className='a';pa.textContent=w.a;in2.appendChild(pa);
+  if(w.b){const pb=document.createElement('p');pb.className='b';pb.textContent=w.b;in2.appendChild(pb)}
+  in2.insertAdjacentHTML('beforeend','<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>');
+  return d}
+
+/* ---- a step joins the page: its bridge, then the step itself below it ---- */
+function add(i,prev,resume){
+  const s=session();if(!s){toList();return}
+  cur=i;const it=s.items[i];it.opened=true;put(KEY,s);
+  const t=toneOf(it),br=bridgeEl(words(prev,it,s,resume),t);stream.appendChild(br);toneIO.observe(br);
+  const game=it.type==='puzzle',sec=document.createElement('section');sec.className='step wait'+(game?' game':'');sec.dataset.tone=t;
+  sec.setAttribute('aria-label',stepOf(s,i));
+  const f=document.createElement('iframe');f.name='af-step';f.title=game?NAMES[it.game]:it.type==='article'?'Article':it.type==='poem'?'Poem':'Quick quiz';
+  f.setAttribute('scrolling',game?'auto':'no');f.setAttribute('allow','clipboard-write');f.src=stepHref(it);
+  const ld=document.createElement('p');ld.className='load';ld.textContent='Loading…';
+  sec.append(f,ld);stream.appendChild(sec);toneIO.observe(sec);
+  steps.set(i,{sec,f,it,game,br,at:Date.now()});
+  track('af-play-'+(game?it.game:it.type));
+  setTimeout(()=>{const st=steps.get(i);if(st&&st.sec.classList.contains('wait'))shown(i)},9000);  /* never stuck loading */
+  setTimeout(dwellCheck,STILL_MS);   /* the line may already be in view with nothing scrolling */
+  drawBar();return br}
+function shown(i){const st=steps.get(i);if(!st||!st.sec.classList.contains('wait'))return;st.sec.classList.remove('wait');if(!reduced)st.sec.classList.add('rise');sendViews();dwellCheck()}
+/* the page glides to a bridge or step and makes sure it gets there (Jacob, 18 Dec 2026: Skip on an article sometimes stopped
+   short of the next bridge). The page above can still grow during the glide – a skipped article's photos loading as it
+   passes – which moves the target after the glide has set off. So when the glide ends, if the target isn't in place,
+   it goes again (a few times at most). Any touch, wheel or key from the reader drops it: they've taken over. */
+let aim=null;
+function glideTo(el,tries){aim={el,left:tries==null?3:tries};const y=el.getBoundingClientRect().top+scrollY-FH();scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
+function checkAim(){if(!aim)return;const a=aim;aim=null;if(!a.el.isConnected||sheet.classList.contains('on'))return;
+  const d=a.el.getBoundingClientRect().top-FH(),max=document.documentElement.scrollHeight-innerHeight;
+  if(Math.abs(d)>2&&a.left>0&&!(d>0&&scrollY>=max-1))glideTo(a.el,a.left-1)}
+for(const ev of ['touchstart','wheel','keydown'])addEventListener(ev,()=>{aim=null},{passive:true});
+
+/* the next step that isn't done or skipped, or the end */
+function advance(soft){
+  closeList();if(over)return;const s=session();if(!s){if(get(KEY))ending('done',soft);else toList();return}   /* left too long: close it properly rather than drop the reader on a fresh list */
+  const prev=s.items[cur],n=s.items.findIndex(it=>!it.done&&!it.skipped);
+  retire(cur);
+  if(n<0){ending('done',soft);return}
+  const br=add(n,prev,false);if(!soft)setTimeout(()=>glideTo(br),60);
+  setTimeout(()=>{busy=false},600)}
+/* a finished puzzle gives up its 3D board once the page has moved past it: one line stays in its place */
+function retire(i,now){const st=steps.get(i);if(!st||!st.game)return;   /* done/skipped is read fresh: the puzzle page marks it in storage, not in st.it (a solved puzzle once said "Skipped") */
+  setTimeout(()=>{if(!st.f)return;const it=(session()||get(KEY)||{items:[]}).items[i]||st.it,h0=st.sec.getBoundingClientRect(),above=h0.bottom<FH();
+    const line=document.createElement('div');line.className='solved';
+    const img=document.createElement('img');img.alt='';img.src=SESSION.stepIcon(it);const tx=document.createElement('span');
+    const b=document.createElement('b');b.textContent=it.done?(it.game==='lamplight'?'Street lit':it.game==='woodcut'?'Block carved':'City built'):'Skipped';tx.append(NAMES[it.game]+' · ',b);
+    line.append(img,tx);const before=st.sec.offsetHeight;st.f.remove();st.f=null;st.sec.textContent='';st.sec.className='step';st.sec.appendChild(line);
+    if(above)scrollBy(0,-(before-st.sec.offsetHeight))},now?0:reduced?200:1800)}
+
+/* ---- what the step pages tell us (assets/session.js, EMBED) ---- */
+addEventListener('message',e=>{
+  if(e.origin!==location.origin||!e.data||!e.data.af)return;const d=e.data;
+  let i=-1;for(const [k,st] of steps)if(st.f&&e.source===st.f.contentWindow){i=k;break}
+  if(i<0)return;const st=steps.get(i);
+  if(d.h&&!st.game){st.f.style.height=d.h+'px';sendViews()}
+  if(d.ready)shown(i);
+  if(d.next&&i===cur&&!busy){busy=true;const s=session();if(s){const it=s.items[cur];if(it&&!it.done){it.done=true;put(KEY,s)}}drawBar();
+    setTimeout(()=>advance(!!d.soft),reduced?0:(d.wait||300))}});
+
+/* Skip: this step is left (skipped if it wasn't finished), on to the next. End: the session ends here. */
+$('skip').addEventListener('click',()=>{if(busy||over)return;const s=session();if(!s){toList();return}
+  busy=true;const it=s.items[cur];if(it&&!it.done){it.skipped=true;put(KEY,s)}advance(false)});
+$('stop').addEventListener('click',()=>{if(over)return;if(session())ending('stop');else toList()});
+function toList(){location.replace('/explore/')}
+
+/* ---- the list, inside the player ---- */
+const sheet=$('sheet');
+function openList(){const s=session();if(!s||over)return;
+  $('sheetKick').textContent='Your '+s.mins+' minutes';$('sheetTitle').textContent=stepOf(s,cur);
+  const ol=$('steps');ol.textContent='';
+  s.items.forEach((it,i)=>{const li=document.createElement('li');li.className=it.done?'done':it.skipped?'skipped':i===cur?'now':'';
+    li.innerHTML='<img alt="" width="60" height="60"><span class="k"></span><span class="t"></span><span class="m"></span>';
+    li.querySelector('img').src=SESSION.stepIcon(it);li.querySelector('.k').textContent=SESSION.stepKicker(it);
+    li.querySelector('.t').textContent=stepTitle(it);   /* articles keep their clue here too */
+    li.querySelector('.m').textContent=it.done?'Done':it.skipped?'Skipped':i===cur?'Now':'About '+it.est+' min';ol.appendChild(li)});
+  sheet.classList.add('on');sheet.setAttribute('aria-hidden','false');sheet.scrollTop=0;$('sheetBack').focus({preventScroll:true})}
+function closeList(){sheet.classList.remove('on');sheet.setAttribute('aria-hidden','true');}
+for(const a of [$('where'),document.querySelector('.frame .brand')])a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();sheet.classList.contains('on')?closeList():openList()});
+$('sheetBack').addEventListener('click',closeList);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeList()});
+
+/* ---- one ending, at the bottom of the page ---- */
+function ending(why,soft){
+  over=true;closeList();let s=get(KEY);if(!s){toList();return}
+  SESSION.endSession(s,why);s=get(KEY)||s;if(!s.shown){s.shown=1;put(KEY,s)}drawBar();
+  const fin=$('finaleT').content.firstElementChild.cloneNode(true);stream.appendChild(fin);toneIO.observe(fin);
+  $('endKick').textContent=s.why==='stop'?'Stopped':'All done';
+  $('endTitle').textContent='That’s your '+s.mins+' minutes.';
+  $('endText').textContent=SESSION.endLine(s);
+  const label={article:'Read',puzzle:'Puzzle',poem:'Poem',quiz:'Quiz'};
+  const name=it=>it.type==='article'?it.title:it.type==='puzzle'?(it.game==='lamplight'?(it.practice?'A Lamplight street':'Today’s Lamplight street'):it.game==='woodcut'?(it.practice?'A Woodcut block':'Today’s Woodcut block'):(it.practice?'A Skyline city':'Today’s Skyline city')):it.type==='poem'?it.title+', '+it.poet:'Quick quiz'+(it.right!=null?' · '+it.right+' of '+it.qs.length:'');
+  const ul=$('recap');s.items.filter(it=>it.done).forEach(it=>{const li=document.createElement('li'),sp=document.createElement('span'),b=document.createElement('b');
+    sp.textContent=label[it.type];b.textContent=name(it);b.style.fontWeight='500';li.append(sp,b);ul.appendChild(li)});
+  ul.hidden=!ul.children.length;
+  $('again').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.assign('/explore/')});
+  document.body.classList.add('over');
+  /* an unfinished step's frame is let go, so a puzzle doesn't keep running above the ending */
+  for(const [k,st] of steps)if(st.f&&st.game)retire(k,true);   /* every puzzle, the last one too, leaves its one line, so scrolling back up shows what was done */
+  if(!soft)setTimeout(()=>glideTo(fin),60)}
+
+/* ---- start: carry on where the session is, or show its ending if it has just ended ---- */
+const s=session();
+if(!s){const last=get(KEY);if(last&&last.ended&&!last.shown&&Date.now()-last.ended<15*6e4)ending(last.why||'done',true);else toList()}
+else{const n=s.items.findIndex(it=>!it.done&&!it.skipped);
+  if(n<0)ending('done',true);
+  else add(n,null,s.items.some(it=>it.done||it.skipped)||!!s.items[n].opened)}
+/* back from the browser's cache: the session may have moved on in another tab */
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+}
+</script>
+<script src="/assets/contours.js?v=4"></script>
+</body>
+</html>
