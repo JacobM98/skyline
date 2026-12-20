@@ -290,5 +290,31 @@
   "questions": 3,
   "share_q": "What did a 17-year-old princess send to 2.6 million soldiers and sailors?",
   "clue": "On a brass box, a teenage princess and a dented pocket"
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "winter-solstice-celebrations",
+  "title": "Why Winter Solstice Celebrations Persist",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Elizabeth Svoboda",
+  "read_mins": 7,
+  "words": 1569,
+  "questions": 3,
+  "share_q": "What happens at a Maya pyramid every 21 December?",
+  "clue": "On the shortest day and a shadow that splits a stone"
+ },
+ {
+  "date": "2026-12-26",
+  "slug": "snowflake-man",
+  "title": "The Snowflake Man of Vermont",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Keith C. Heidorn",
+  "read_mins": 7,
+  "words": 1506,
+  "questions": 3,
+  "share_q": "Who first showed that no two snowflakes are alike?",
+  "clue": "On a velvet tray, a turkey feather and a farmer’s obsession"
  }
 ]
