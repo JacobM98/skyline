@@ -26,7 +26,7 @@
 
   const A='strivium-account',SENT='strivium-sync-sent';
   /* Everything a reader builds up is kept in their account (Jacob, 20 Dec 2026: "all your data needs to be held in the account"):
-     reading and answers, puzzles (days solved, stats, boards, best scores, levels), the AntiFeed diary, ratings, log and
+     reading and answers, puzzles (days solved, stats, boards, best scores, levels), the Explore diary, ratings, log and
      settings, which tours and welcome screens you've seen. So this lists what is NOT synced: this file's own keys, caches that
      each device rebuilds, and things that only make sense on one device (a session in progress, an extra puzzle being played). */
   const LOCAL=[/^strivium-account$/,/^strivium-sync-/,/^strivium-index$/,/^af-session$/,

@@ -33,7 +33,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#111318);--ink:light-dark(#141414,#f3eee8);--soft:light-dark(#6b675f,#a9a2a6);--panel:light-dark(#fbfaf6,#1a1c22);--line:light-dark(#d8d3c8,#2b2e36);--key:light-dark(#e9e5dc,#262931);
   --amber:var(--ink);--amber2:var(--ink);--coral:#e8401c;--paper:light-dark(#fbfaf6,#1a1c22);--hatch:rgba(20,20,20,.12)}
 /* the window: like Skyline's sky and Lamplight's night, the block sits in its own pane of bench light, the same in light
-   and dark mode, so the page around it can follow the phone (and the AntiFeed player) while the board never changes */
+   and dark mode, so the page around it can follow the phone (and the Explore player) while the board never changes */
 .stage,.tut{color-scheme:light;--bg:#f4f1ea;--ink:#141414;--soft:#6b675f;--panel:#fbfaf6;--line:#d8d3c8;--key:#e9e5dc;--amber:#141414;--amber2:#141414;--paper:#fbfaf6;color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -79,7 +79,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .tip{display:none}
 .fbtns{display:flex;gap:8px;flex-wrap:wrap}
 /* computers: the "New …" button sits under the board, at its bottom left, outside the side panel (Jacob, 19 Dec 2026).
-   Phones keep it in the tray. In AntiFeed the button is hidden, so no room is kept for it. */
+   Phones keep it in the tray. In Explore the button is hidden, so no room is kept for it. */
 @media(min-width:861px){.wrap{position:relative;margin-bottom:56px}.panel .foot{position:absolute;left:0;top:calc(100% + 12px)}body.af-step .wrap{margin-bottom:0}}
 .help{min-height:40px;font-size:15px;background:var(--key)}
 .linkb{background:transparent;color:var(--amber);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:40px;font-size:15px}
@@ -102,7 +102,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .go{background:var(--ink);color:var(--paper)}
 .card .linkb{display:inline-block;margin-top:10px;line-height:40px}
-.card .gicon{display:block;width:72px;height:72px;object-fit:contain;margin:-4px auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}  /* the game's 3D icon, as on Daily and AntiFeed (Jacob, 20 Dec 2026) */
+.card .gicon{display:block;width:72px;height:72px;object-fit:contain;margin:-4px auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}  /* the game's 3D icon, as on Today and Explore (Jacob, 20 Dec 2026) */
 .tut{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,20,20,.45);padding:12px}
 .tut[hidden]{display:none}
 .tcard{background:var(--panel);color:var(--ink);border:1.5px solid var(--ink);border-radius:20px;width:min(500px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
@@ -283,7 +283,7 @@ button:active:not(:disabled){transform:scale(.96)}
             <button id="closeWin">See the block</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
-          <a class="linkb" id="winNext" hidden href="/antifeed/"></a>
+          <a class="linkb" id="winNext" hidden href="/explore/"></a>
         </div>
       </div>
     </div>
@@ -358,7 +358,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=38"></script>
+<script src="../assets/session.js?v=39"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
@@ -485,7 +485,7 @@ function startPuzzle(m,fresh,onLoad){
   status('');
   if(solved)showWin()
   syncReopen()}
-/* levels: free to switch until today's block is carved; each level keeps its own progress. Locked inside an AntiFeed step. */
+/* levels: free to switch until today's block is carved; each level keeps its own progress. Locked inside an Explore step. */
 const afLock=()=>document.body.classList.contains('af-step');
 function setLevel(lv){
   if(afLock()||lv===level||(mode==='daily'&&todaySolved()))return;
@@ -495,7 +495,7 @@ function renderLevel(){const r=$('lvlRange'),af=afLock(),lock=af||mode==='daily'
   [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
   const what=mode==='daily'?'Today’s block':'A new block';
   $('lvlNote').innerHTML=[what+' with 15 letters cut in.','The same block with fewer letters to start from.','The fewest letters that still leave only one answer.'][level]+
-    (af?'<small>Set for your AntiFeed list.</small>':lock?'<small>Today’s block is carved.</small>':'');
+    (af?'<small>Set for your Explore list.</small>':lock?'<small>Today’s block is carved.</small>':'');
   $('lvlBtnL').textContent=LV[level]}
 function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
 function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}
@@ -686,7 +686,7 @@ $('tut').addEventListener('click',e=>{if(e.target===$('tut'))closeTut()});
 
 /* ---------- guided tour ----------
    A one-minute walk through a sample GARDEN block (assets/tour.js draws the coral ring and the notes). Today's block is put
-   aside and comes back exactly as it was; nothing in the tour is saved or scored. New players are asked first, in AntiFeed
+   aside and comes back exactly as it was; nothing in the tour is saved or scored. New players are asked first, in Explore
    too (Jacob, 19 Dec 2026); How to play replays it. The sample was checked so each step's reasoning holds: a row missing one
    letter; then a block whose last N can only go in one place (its other spaces sit in the underlined row, which has an N);
    then three squares where only one letter fits, ending with the word. */
@@ -754,7 +754,7 @@ function endTour(how,i){
 $('helpBtn').onclick=()=>window.TOUR?startTour(false):openTut();
 let tutAsked=false;
 function maybeTut(){if(tutAsked||load('woodcut-tutorial-seen')||load('woodcut-tour-seen'))return;tutAsked=true;
-  /* new players are asked whether they'd like the guided tour, in AntiFeed too (Jacob, 19 Dec 2026) */
+  /* new players are asked whether they'd like the guided tour, in Explore too (Jacob, 19 Dec 2026) */
   if(!window.TOUR){openTut();return}
   track('tour-woodcut-offer');
   TOUR.offer({title:'New to Woodcut?',body:'Try a one-minute tour on a small sample block. Reopen it anytime from **How to play**.',
@@ -763,10 +763,10 @@ function maybeTut(){if(tutAsked||load('woodcut-tutorial-seen')||load('woodcut-to
 /* today's article, for the link on the finish card (articles/index.json is written by build_articles.py) */
 fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;blockArt=a;prepareCard();
   dailyLink=a;setWinRead()}).catch(()=>{});
-/* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, AntiFeed (assets/session.js) */
+/* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, Explore (assets/session.js) */
 var dailyLink=null;
 function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(window.SESSION&&SESSION.dailyDone&&SESSION.dailyDone(a));
-  w.href=af?'/antifeed/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
+  w.href=af?'/explore/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
   w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 
 /* ---------- go ---------- */

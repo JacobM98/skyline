@@ -1,4 +1,4 @@
-/* contours: faint topographic lines of a slowly shifting landscape, across the whole screen, behind the homepage and AntiFeed.
+/* contours: faint topographic lines of a slowly shifting landscape, across the whole screen, behind the homepage and Explore.
    Needs <div class="dots" aria-hidden="true"><canvas id="dots"></canvas></div>. Runs only while on screen (and, on the homepage, while the hub is showing); one still frame for "reduce motion".
    The drawing happens in a Web Worker on an OffscreenCanvas where the browser has them, so redrawing the whole screen 15 times a second
    never blocks scrolling, taps or hovers on the page itself (on a large desktop screen it used to keep the main thread over half busy).
@@ -8,7 +8,7 @@
 function engine(cv,first){
 const ctx=cv.getContext('2d');
 /* classic Perlin noise in 3D, with a fixed seed and time taken from the clock, so every page shows the same landscape at the same moment
-   and switching between Daily and AntiFeed doesn't redraw it (the noise repeats every 256 in z, so the wrap is seamless) */
+   and switching between Today and Explore doesn't redraw it (the noise repeats every 256 in z, so the wrap is seamless) */
 const P=new Uint8Array(512);{let a=20261130;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)P[i]=p[i&255]}
 const fade=t=>t*t*t*(t*(t*6-15)+10),lerp=(a,b,t)=>a+t*(b-a);
@@ -65,7 +65,7 @@ try{
 let onScreen=true;
 function state(){send({state:{dark:darkQ.matches,run:settled&&!still.matches&&onScreen&&!document.hidden&&!(hub&&hub.classList.contains('away'))}})}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;send({size:[w,h,Math.min(2,devicePixelRatio||1)]})}
-state();size();   /* draw straight away, so the first frame of the page (and of a switch between Daily and AntiFeed) already has the lines */
+state();size();   /* draw straight away, so the first frame of the page (and of a switch between Today and Explore) already has the lines */
 new ResizeObserver(size).observe(cv);
 new IntersectionObserver(e=>{onScreen=e[0].isIntersecting;state()}).observe(cv);
 if(hub)new MutationObserver(state).observe(hub,{attributes:true,attributeFilter:['class']});

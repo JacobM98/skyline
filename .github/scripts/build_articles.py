@@ -137,7 +137,7 @@ def short_byline(meta):
 
 
 def render(meta, body, questions, src_items, credit):
-    # AntiFeed library pieces (content/library) have no Daily date: they're never in Daily, the email or the archive
+    # Explore library pieces (content/library) have no Daily date: they're never in Daily, the email or the archive
     library = not meta.get("date")
     d = date.fromisoformat(meta.get("date") or meta["original_date"])
     words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"^#+ .*$", "", body, flags=re.M)))
@@ -244,8 +244,8 @@ def render(meta, body, questions, src_items, credit):
     if library:
         next_section = """<section class="box next">
   <h2>Got more time?</h2>
-  <p class="lede" style="margin:0">Tell AntiFeed how long you’ve got and it picks reads and puzzles to fit.</p>
-  <a class="btn" href="../../antifeed/">Open AntiFeed →</a>
+  <p class="lede" style="margin:0">Pick an article, a puzzle or a poem – whatever suits the time you have.</p>
+  <a class="btn" href="../../explore/">Explore →</a>
 </section>"""
     else:
         p = PUZZLES["skyline" if d < ROTATION_FROM else ROTATION3[(d - WOOD_FROM).days % 3] if d >= WOOD_FROM
@@ -285,8 +285,8 @@ def render(meta, body, questions, src_items, credit):
 
 
 if __name__ == "__main__":
-  # content/articles -> the Daily list (articles/index.json); content/library -> AntiFeed's library (articles/library.json),
-  # older pieces that are never in Daily but top up AntiFeed once a reader has read the Daily back issues (Jacob, 15 Dec 2026)
+  # content/articles -> the Daily list (articles/index.json); content/library -> Explore's library (articles/library.json),
+  # older pieces that are never in Daily but top up Explore once a reader has read the Daily back issues (Jacob, 15 Dec 2026)
   for folder, out in (("articles", "index.json"), ("library", "library.json")):
     manifest = []
     for path in sorted((ROOT / "content" / folder).glob("*.md")):
@@ -295,7 +295,7 @@ if __name__ == "__main__":
         manifest.append({**({"date": meta["date"]} if folder == "articles" else {"library": True}), "slug": meta["slug"], "title": meta["title"],
                          "category": meta["category"], "cat_slug": meta["category"].lower(),
                          "author": meta.get("author", ""), "read_mins": max(1, math.ceil(words / 230)),
-                         "words": words,  # AntiFeed estimates reading time from each reader's own words-per-minute
+                         "words": words,  # Explore estimates reading time from each reader's own words-per-minute
                          "questions": len(parts[1]),
                          # one hooky question from the article, shown on the share card (falls back to the title)
                          **({"share_q": meta["share_question"]} if meta.get("share_question") else {}),
@@ -305,6 +305,6 @@ if __name__ == "__main__":
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page)
         print(f"{dest.relative_to(ROOT)}  ({words} words, {len(parts[1])} questions)")
-    # index.json is read by the home page, puzzles and email for "Today's read"; library.json only by AntiFeed and Settings
+    # index.json is read by the home page, puzzles and email for "Today's read"; library.json only by Explore and Settings
     (ROOT / "articles" / out).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
     print(f"articles/{out}  ({len(manifest)} articles)")
