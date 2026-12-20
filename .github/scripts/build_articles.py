@@ -245,7 +245,7 @@ def render(meta, body, questions, src_items, credit):
         next_section = """<section class="box next">
   <h2>Got more time?</h2>
   <p class="lede" style="margin:0">Pick an article, a puzzle or a poem – whatever suits the time you have.</p>
-  <a class="btn" href="../../explore/">Explore →</a>
+  <a class="btn" href="/">Choose what’s next →</a>
 </section>"""
     else:
         p = PUZZLES["skyline" if d < ROTATION_FROM else ROTATION3[(d - WOOD_FROM).days % 3] if d >= WOOD_FROM
