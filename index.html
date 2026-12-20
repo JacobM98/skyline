@@ -311,7 +311,8 @@ button:active:not(:disabled){transform:scale(.96)}
   <div class="lvrow" role="radiogroup" aria-labelledby="lvLabel"><span id="lvLabel">Puzzles</span><div class="lvseg" id="lvSeg"><button type="button" role="radio" data-lv="0">Normal</button><button type="button" role="radio" data-lv="1">Hard</button><button type="button" role="radio" data-lv="2">Harder</button></div></div>
 </div>
 <button class="go" id="fill" type="button">Fill it</button>
-<p class="fine" style="font-size:13px">Learns from what you open. Stays on this device · <a href="/settings/?data">Your data</a></p>
+<p class="fine" style="font-size:13px">Learns from what you open. <span id="afWhere">Stays on this device</span> · <a href="/settings/?data">Your data</a></p>
+<script>try{if(localStorage.getItem('strivium-account'))document.getElementById('afWhere').textContent='Kept in your account'}catch(e){}</script>
 </section>
 
 <section id="run" hidden>
@@ -345,7 +346,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=36"></script>
+<script src="/assets/session.js?v=37"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js?v=5"></script>
 <script>
