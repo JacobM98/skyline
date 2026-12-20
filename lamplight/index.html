@@ -101,7 +101,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .card .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .go{background:var(--amber);color:#1d1306}
 .card .linkb{display:inline-block;margin-top:10px;line-height:40px}
-.card .lamp{display:block;width:44px;height:44px;margin:0 auto 8px}
+.card .gicon{display:block;width:72px;height:72px;object-fit:contain;margin:-4px auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}  /* the game's 3D icon, as on Daily and AntiFeed (Jacob, 20 Dec 2026) */
 .tut{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(4,6,16,.7);padding:12px}
 .tut[hidden]{display:none}
 .tcard{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(500px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -234,7 +234,7 @@ button:active:not(:disabled){transform:scale(.96)}
       <button class="reopen" id="reopenWin" type="button" hidden>Your result</button>
       <div class="win" id="win" role="dialog" aria-live="polite">
         <div class="card">
-          <svg class="lamp" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="17" r="16" fill="#ffb54d" opacity=".18"/><path d="M15 10h14l-2 3H17z" fill="#3a3550"/><rect x="16.5" y="13" width="11" height="12" rx="1.5" fill="#ffd58a"/><path d="M14 25h16l-2 3H16z" fill="#3a3550"/><rect x="20.6" y="28" width="2.8" height="12" fill="#3a3550"/><rect x="17" y="39" width="10" height="3" rx="1" fill="#3a3550"/></svg>
+          <img class="gicon" src="/assets/icons/games/lamplight-256.webp" alt="" width="72" height="72">
           <h2 class="wlbl" id="winTitle">Lamplight</h2>
           <p id="winText"></p>
           <p class="lvup" id="winUp" hidden></p>

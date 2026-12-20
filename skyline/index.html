@@ -79,6 +79,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #win .afnext{background:#fff;border-color:#ebe2da;color:#221a20}#win .afnext .k{color:#6a5f66}#win .afnext .g{color:#d93d1b}
 .card h2{margin:0 0 6px;font:800 36px/1 'Big Shoulders Display',Impact,sans-serif}
 .card p{margin:0 0 16px;color:#5d4f56}
+.card .gicon{display:block;width:72px;height:72px;object-fit:contain;margin:-4px auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}  /* the game's 3D icon, as on Daily and AntiFeed (Jacob, 20 Dec 2026) */
 .card h2.wlbl{font:700 13px/1.3 Figtree,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a7b82;margin:0 0 10px}
 #winText span{display:block}
 #winText .wbig{font:800 96px/.9 'Big Shoulders Display',Impact,sans-serif;color:#221a20;font-variant-numeric:tabular-nums}
@@ -243,6 +244,7 @@ button:active:not(:disabled){transform:scale(.96)}
       <button class="reopen" id="reopenWin" type="button" hidden>Your result</button>
       <div class="win" id="win" role="dialog" aria-live="polite">
         <div class="card">
+          <img class="gicon" src="/assets/icons/games/skyline-256.webp" alt="" width="72" height="72">
           <h2 class="wlbl" id="winTitle">Skyline complete</h2>
           <p id="winText"></p>
           <p class="lvup" id="winUp" hidden></p>
