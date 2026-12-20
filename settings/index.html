@@ -122,7 +122,7 @@ a.row{color:inherit;text-decoration:none}
 <h2 id="acH">Account</h2>
 <div class="box" id="acOut">
   <div class="sign">
-    <span class="nm">Sign in</span><span class="ds">See everything you’ve read, on all your devices</span>
+    <span class="nm">Sign in</span><span class="ds">Your reading and puzzles, on all your devices</span>
     <div class="gbtn" id="gbtn"></div>
     <div class="or"><span>or use your email</span></div>
     <form id="emF"><input type="email" id="em" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required><button class="pill" id="emB">Send code</button></form>
@@ -198,7 +198,7 @@ a.row{color:inherit;text-decoration:none}
 <div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=35"></script>
+<script src="/assets/session.js?v=36"></script>
 <script>
 {
 const $=id=>document.getElementById(id),S=window.SESSION;
@@ -306,7 +306,7 @@ $('done').addEventListener('click',e=>{let r=null;try{r=new URL(document.referre
   if(r&&r.origin===location.origin&&r.pathname!==location.pathname&&history.length>1){e.preventDefault();history.back()}});
 }
 </script>
-<script src="/assets/account.js?v=1"></script>
+<script src="/assets/account.js?v=2"></script>
 <script>
 /* Account section (20 Dec 2026): Google button, or a 6-digit code by email; then Your reading, Sign out, Delete my account */
 {

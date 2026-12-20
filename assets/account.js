@@ -1,6 +1,6 @@
 /* Strivium accounts (Jacob, 20 Dec 2026): optional sign-in, so a reader's progress follows them across devices.
    Phase 1 syncs what articles you've read: recall:<slug> (your answers; {} for an article with no questions) and
-   recall-score:<slug>. Add prefixes to SYNC to sync more later (puzzle results, the AntiFeed diary).
+   recall-score:<slug>, and the puzzles' days solved, stats and daily boards. Add prefixes to SYNC to sync more (the AntiFeed diary).
 
    How it works
    - Sign-in and storage are Supabase (auth + one table, public.progress: user_id, key, value, updated_at; row-level security
@@ -25,7 +25,10 @@
   const READY=!/SUPABASE-PROJECT|SUPABASE-PUBLISHABLE/.test(URL_+KEY_),GOOGLE=!/GOOGLE-CLIENT-ID/.test(GOOGLE_CLIENT);
 
   const A='strivium-account',SENT='strivium-sync-sent';
-  const SYNC=[/^recall:/,/^recall-score:/,/^skyline-mail-signed$/];   /* the last: so the homepage doesn't offer the email again on another device */
+  const SYNC=[/^recall:/,/^recall-score:/,/^skyline-mail-signed$/,   /* the last: so the homepage doesn't offer the email again on another device */
+    /* puzzles: days solved (streak, homepage), stats, and each day's board so a puzzle finished on one device shows finished on the other.
+       The daily puzzles are generated from the date, so the boards match on every device. */
+    /^(skyline|lamplight|woodcut)-(solved|results)$/,/^(skyline|lamplight|woodcut)-(day|time)-\d/];
   const synced=k=>typeof k==='string'&&SYNC.some(r=>r.test(k));
   const raw=Storage.prototype.getItem,rawSet=Storage.prototype.setItem,rawDel=Storage.prototype.removeItem;
   const ls=window.localStorage;
@@ -70,6 +73,15 @@
 
   /* ---- sync ---- */
   const size=v=>v&&typeof v==='object'?Object.keys(v).length:(v==null?0:1);
+  const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+  /* both devices have the key: lists of days are joined, stats tables are joined, a finished board beats an unfinished one,
+     otherwise the fuller one wins */
+  function merge(k,here,there){
+    if(Array.isArray(here)&&Array.isArray(there))return [...new Set(here.concat(there))].sort();
+    if(/-results$/.test(k)&&isObj(here)&&isObj(there))return Object.assign({},there,here);
+    if(isObj(here)&&isObj(there)&&'solved' in here&&'solved' in there&&!!here.solved!==!!there.solved)return here.solved?here:there;
+    return size(there)>size(here)?there:here;
+  }
   async function pull(){
     const a=acct();if(!a)return [];
     let q='/rest/v1/progress?select=key,value,updated_at&order=updated_at.asc';
@@ -80,7 +92,8 @@
       if(!synced(r.key))continue;
       const here=jget(r.key),there=r.value;
       sent[r.key]=JSON.stringify(there);
-      if(here==null||size(there)>size(here)){rawSet.call(ls,r.key,JSON.stringify(there));changed.push(r.key)}
+      const m=here==null?there:merge(r.key,here,there);
+      if(JSON.stringify(m)!==JSON.stringify(here)){rawSet.call(ls,r.key,JSON.stringify(m));changed.push(r.key)}   /* if m isn't what the server has, push() sends it */
     }
     jput(SENT,sent);
     const b=acct();if(b&&rows.length){b.pulled=rows[rows.length-1].updated_at;jput(A,b)}
