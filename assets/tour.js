@@ -37,6 +37,9 @@
 .tour-nav .tour-turn{font-size:13px;font-weight:700;color:var(--soft,#6a5f66);padding:0 4px}
 .tour-extra{background:none;border:0;padding:6px 0 0;color:var(--soft,#6a5f66);font:500 13px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tour-bub.shake{animation:tourShake .35s}
+/* phones: a tighter note, with All controls tucked in the top corner, so it covers less of the board */
+@media(max-width:860px){.tour-bub{padding:12px 14px 8px;font-size:14px;line-height:1.42}.tour-bub h2{font-size:21px;padding-right:88px}
+  .tour-extra{position:absolute;top:12px;right:14px;padding:0;min-height:0;height:auto;line-height:23px}.tour-nav{margin-top:4px}.tour-nav button{min-height:36px}}
 @keyframes tourShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .tour-hidden{opacity:0}
 .tour-offer{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(34,26,32,.45);animation:tourIn .3s ease-out}
@@ -62,7 +65,7 @@
       d+=`M${l+q} ${t}H${R-q}A${q} ${q} 0 0 1 ${R} ${t+q}V${B-q}A${q} ${q} 0 0 1 ${R-q} ${B}H${l+q}A${q} ${q} 0 0 1 ${l} ${B-q}V${t+q}A${q} ${q} 0 0 1 ${l+q} ${t}Z`}
     return`path(evenodd,'${d}')`}
   function place(spot,keys,avoid){
-    const b=st.bub,W=innerWidth,H=innerHeight,m=12,bw=b.offsetWidth,bh=b.offsetHeight,g=14;
+    const b=st.bub;b.style.width='';const W=innerWidth,H=innerHeight,m=12,bw=b.offsetWidth,bh=b.offsetHeight,g=14;
     if(!spot){b.style.left=(W-bw)/2+'px';b.style.top=Math.max(m,H*.25)+'px';return}
     const cx=Math.min(W-bw-m,Math.max(m,(spot.l+spot.r)/2-bw/2)),cy=Math.min(H-bh-m,Math.max(m,(spot.t+spot.b)/2-bh/2));
     const c={below:[cx,spot.b+g],above:[cx,spot.t-g-bh],right:[spot.r+g,cy],left:[spot.l-g-bw,cy],top:[cx,m],bottom:[cx,H-bh-m]};
@@ -72,12 +75,18 @@
     /* never over the coral box or the keys; failing that, never over the keys (they're needed on your-turn steps) */
     /* a step's avoid (e.g. the whole board) is kept clear too when there's room */
     if(avoid){const ay=Math.min(H-bh-m,Math.max(m,cy));Object.assign(c,{avR:[avoid.r+g,ay],avRb:[avoid.r+g,avoid.b-bh],avRt:[avoid.r+g,avoid.t],avB:[cx,avoid.b+g],avL:[avoid.l-g-bw,ay]})}
-    for(const pass of[2,1,0])for(const k of(pass>1&&avoid?['avR','avRb','avRt','avB','avL'].concat(order):order)){const[x,y]=c[k];if(x>=m&&y>=m&&x+bw<=W-m&&y+bh<=H-m&&!hit(x,y,keys)&&!(pass&&hit(x,y,spot))&&!(pass>1&&hit(x,y,avoid))){b.style.left=x+'px';b.style.top=y+'px';return}}
+    for(const pass of[2,1,0]){
+      for(const k of(pass>1&&avoid?['avR','avRb','avRt','avB','avL'].concat(order):order)){const[x,y]=c[k];if(x>=m&&y>=m&&x+bw<=W-m&&y+bh<=H-m&&!hit(x,y,keys)&&!(pass&&hit(x,y,spot))&&!(pass>1&&hit(x,y,avoid))){b.style.left=x+'px';b.style.top=y+'px';return}}
+      /* no room above or below (a tall column on a phone): a narrower note beside the box, so nothing inside it is covered */
+      if(pass===1)for(const side of['right','left']){const aw=Math.min(bw,side==='right'?W-m-spot.r-g:spot.l-g-m);if(aw<170)continue;
+        b.style.width=aw+'px';const h=b.offsetHeight,x=side==='right'?spot.r+g:spot.l-g-aw,y=Math.min(H-h-m,Math.max(m,(spot.t+spot.b)/2-h/2));
+        if(y>=m&&!(keys&&x<keys.r&&x+aw>keys.l&&y<keys.b&&y+h>keys.t)){b.style.left=x+'px';b.style.top=y+'px';return}
+        b.style.width=''}}
     b.style.left=cx+'px';b.style.top=((spot.t+spot.b)/2>H/2?m:Math.max(m,H-bh-m))+'px'}
   function frame(){if(!st)return;st.raf=requestAnimationFrame(frame);
     const s=st.steps[st.i];if(performance.now()<st.showAt)return;
     const spot=union(s.hi?s.hi():[]),keys=s.act&&s.keys?union([s.keys()]):null,avoid=s.avoid?union([].concat(s.avoid())):null;
-    const sig=JSON.stringify([spot,keys,avoid,innerWidth,innerHeight,st.bub.offsetHeight]);if(sig===st.sig)return;st.sig=sig;
+    const sig=JSON.stringify([spot,keys,avoid,innerWidth,innerHeight,st.i,st.nudgeEl.textContent]);if(sig===st.sig)return;st.sig=sig;
     [st.dim,st.spot,st.bub].forEach(e=>e.classList.remove('tour-hidden'));
     box(st.spot,spot);box(st.keys,keys);st.spot.classList.toggle('act',!!s.act);
     const hs=[[spot,4,8],[keys,3,11]];  /* inset by each line's width; radius = its border radius minus that */
