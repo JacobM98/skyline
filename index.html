@@ -95,10 +95,11 @@ button:active:not(:disabled){transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .today{--ic:180px;--pl:14px;--cg:26px;display:grid;grid-template-columns:minmax(0,1fr);margin:18px 0 6px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:28px}
 .today[hidden],.hub.away,.day[hidden],.top[hidden]{display:none}
-/* contour lines across the whole screen, behind the homepage (the Today panel is frosted glass) */
+/* contour lines across the whole screen, behind the homepage. The boxes over them are nearly solid rather than frosted glass:
+   a backdrop blur has to be worked out again every time the lines move, and on computers that made the lines stutter (PR "smooth contours", 20 Dec 2026) */
 .hub{position:relative}
 #hubTop{position:relative;z-index:19}  /* above the footer, so the phone tab bar inside it stays tappable */
-.hub .today{position:relative;z-index:1;background:color-mix(in srgb,var(--panel) 76%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.hub .today{position:relative;z-index:1;background:color-mix(in srgb,var(--panel) 92%,transparent)}
 .dots{position:fixed;inset:0;z-index:0;pointer-events:none}
 .dots canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* each step is a row; a path runs down through the icons to the finish point */
@@ -141,7 +142,7 @@ button:active:not(:disabled){transform:scale(.96)}
 .quizlink .qk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
 @media (max-width:480px){.quizlink{font-size:15px;padding:10px 16px;gap:8px}.quizlink .qk{font-size:11px;letter-spacing:.08em}}
 /* daily email sign-up, under today's steps (frosted like the Today panel) */
-.signup{position:relative;z-index:1;margin:14px 0 6px;padding:22px 28px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--panel) 76%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.signup{position:relative;z-index:1;margin:14px 0 6px;padding:22px 28px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--panel) 92%,transparent)}
 .signup[hidden]{display:none}
 .signup h2{font:800 28px/1.05 'Big Shoulders Display',Impact,sans-serif;margin:0 0 6px}
 .signup p{margin:0 0 14px;color:var(--soft);max-width:36em}
@@ -156,7 +157,7 @@ button:active:not(:disabled){transform:scale(.96)}
 /* AntiFeed: the second view of this page, in the same frame as the Today panel (Jacob, 9 Dec 2026: one page, no reload when switching) */
 #af{position:relative;z-index:1;font-size:17px;line-height:1.6;--display:'Big Shoulders Display',Impact,sans-serif;--coral-ink:light-dark(#d93d1b,#ff7a5c)}
 #af[hidden]{display:none}
-#af>section{margin:18px 0 6px;padding:clamp(22px,3.5vw,40px) clamp(18px,4vw,48px);background:color-mix(in srgb,var(--panel) 76%,transparent);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border:1px solid var(--line);border-radius:28px}
+#af>section{margin:18px 0 6px;padding:clamp(22px,3.5vw,40px) clamp(18px,4vw,48px);background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:28px}
 #af>section[hidden]{display:none}
 #af>section>*{max-width:640px}
 #af h1{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(40px,8vw,56px);line-height:1;text-transform:uppercase;margin:0 0 24px}
