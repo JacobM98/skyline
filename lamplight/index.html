@@ -244,7 +244,7 @@ button:active:not(:disabled){transform:scale(.96)}
             <button id="closeWin">See the street</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
-          <a class="linkb" id="winNext" hidden href="/explore/"></a>
+          <a class="linkb" id="winNext" hidden href="/"></a>
         </div>
       </div>
     </div>
@@ -322,7 +322,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=40"></script>
+<script src="../assets/session.js?v=41"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
@@ -1018,7 +1018,7 @@ fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).the
 /* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, Explore (assets/session.js) */
 var dailyLink=null;
 function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(window.SESSION&&SESSION.dailyDone&&SESSION.dailyDone(a));
-  w.href=af?'/explore/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
+  w.href=af?'/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
   w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 /* ---------- go ---------- */
 startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily',false,true);prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);

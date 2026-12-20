@@ -150,7 +150,7 @@
   const poemPage=/^\/explore\/poem\/?/.test(path)?new URLSearchParams(location.search).get('p'):null;
 
   /* ---- one fluid session (Jacob, 14 Dec 2026: the items felt stitched together; he wants one experience) ----
-     A running session plays in /explore/play/, which shows each step in a frame of its own under one fixed bar.
+     A running session plays in the home page's player (/; it was /explore/play/ until 20 Dec 2026), which shows each step in a frame of its own under one fixed bar.
      A page shown there (window.name 'af-step') hides its own header, footer and finish card, its "what next" becomes
      a quiet "Carry on", and it tells the player what's happening: ready (with its background colour, so the bar
      can match it), how far down the page the reader is, and when to move on. Links leave the frame: our own pages open
@@ -253,7 +253,7 @@
     if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
     if(it.game==='woodcut')return (it.practice?'A new block to carve.':'Today’s block is ready to carve.')+' No luck, just logic.';
     return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
-  function goHref(n){return n?stepHref(n.it):'/explore/'}
+  function goHref(n){return n?stepHref(n.it):'/'}
   /* leaving for the next step: this one counts as finished, the next one as opened */
   function leave(me,n,secs){const s=session();if(!s)return;
     if(me>=0&&!s.items[me].done){s.items[me].done=true;s.items[me].secs=secs}if(n&&s.items[n.i])s.items[n.i].opened=true;put(S,s)}
@@ -326,7 +326,7 @@
     const n=nextFrom(s,me),h=box.querySelector('h2'),p=box.querySelector('.lede'),a=box.querySelector('a.btn');
     /* a single pick: the way on is back to Explore, to pick the next thing */
     if(s.pick){if(h)h.textContent='Got more time?';if(p)p.textContent=PICK_LINE;
-      if(a){a.href='/explore/';a.textContent='Explore →';a.addEventListener('click',()=>leave(me,null,onScreen()))}return}
+      if(a){a.href='/';a.textContent='Explore →';a.addEventListener('click',()=>leave(me,null,onScreen()))}return}
     /* the box becomes whatever's next: its icon, its name, its button */
     if(h)h.textContent=n?stepName(n.it):'That’s your list';
     if(p){p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.style.fontWeight='700'}
@@ -356,7 +356,7 @@
       '@media (max-width:520px){.afnext.big{padding:22px 16px 18px;margin-left:-6px;margin-right:-6px}}';  /* one way on from the finish card, not two */
       document.head.appendChild(st)}
     document.body.classList.add('af-on');el.textContent='';
-    if(s.pick){el.href='/explore/';el.onclick=()=>leave(me,null,0);
+    if(s.pick){el.href='/';el.onclick=()=>leave(me,null,0);
       if(!game){el.classList.add('big');const h=document.createElement('span'),p=document.createElement('span'),b=document.createElement('span');h.className='h';p.className='p';b.className='b';
         h.textContent='Got more time?';p.textContent=PICK_LINE;b.textContent='Explore →';el.append(h,p,b);return}
       const k=document.createElement('span'),t=document.createElement('span'),g=document.createElement('span');k.className='k';t.className='t';g.className='g';
@@ -386,7 +386,7 @@
   function mountJourneyHeader(){
     const s=session(),i=myStep(s);if(!s||!(art||quizPage||poemPage)||i<0)return;
     const top=document.querySelector('.bar .to-puzzle');if(!top)return;
-    top.hidden=false;top.href='/explore/';top.classList.add('af-left');
+    top.hidden=false;top.href='/';top.classList.add('af-left');
     /* one thing picked in Explore (Jacob, 20 Dec 2026): no "Item 1 of 1", just the way back to pick the next */
     if(s.pick){top.textContent='Explore →';top.setAttribute('aria-label','Back to Explore');return}
     top.textContent=stepOf(s,i);top.setAttribute('aria-label',stepOf(s,i)+' – back to your list')}
@@ -397,13 +397,13 @@
   function mountSessionStay(){
     const s=session();if(!s)return;
     if(game?myStep(s)<0&&!s.items.some(mine):!(art||quizPage||poemPage)||myStep(s)<0)return;
-    /* a single pick (s.pick) isn't a list: its puzzle keeps the level slider and the New City / New Street button, so
-       another one is a tap away, and only the wordmark leads back to Explore (Jacob, 20 Dec 2026) */
-    if(!s.pick)document.body.classList.add('af-step');
+    /* a thing picked for yourself (Choose) keeps the level slider and the New City / New Street button, so another one is a
+       tap away (Jacob, 20 Dec 2026); today's puzzle and a Fill my time puzzle are part of a run, so they don't */
+    {const i=myStep(s),it=i>=0?s.items[i]:null;if(!s.pick||(it&&it.from!=='pick'))document.body.classList.add('af-step')}
     if(!document.getElementById('afStepCss')){const st=document.createElement('style');st.id='afStepCss';
       st.textContent='body.af-step #modeBtn{display:none!important}';document.head.appendChild(st)}
     const wm=document.querySelector(game?'#backBtn':'a.brand');if(!wm)return;
-    wm.href='/explore/';const sr=wm.querySelector('.sr'),lb=s.pick?'Back to Explore':'Back to your Explore list';if(sr)sr.textContent=lb;
+    wm.href='/';const sr=wm.querySelector('.sr'),lb='Back to Strivium';if(sr)sr.textContent=lb;
     else wm.setAttribute('aria-label','Strivium – '+lb.toLowerCase())}
 
   /* Strivium Daily, outside a session (Jacob, 11 Dec 2026): the "what next" after an article or a puzzle points to the
@@ -431,7 +431,7 @@
       if(a.slug===art||articleRead(a)){
         if(h)h.textContent='Got more time?';
         if(p)p.textContent=PICK_LINE;
-        if(btn){btn.href='/explore/';btn.textContent='Explore →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
+        if(btn){btn.href='/';btn.textContent='Explore →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
       }else{
         if(h)h.textContent='Now for today’s read';
         if(p){p.textContent=cardTitle(a);p.style.fontWeight='700'}

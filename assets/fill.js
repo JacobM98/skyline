@@ -1,0 +1,97 @@
+/* Fill my time (Jacob, 9 Dec 2026; one of the three choices in the player since 20 Dec 2026): pick how many minutes you
+   have and Strivium fills them with a finite list of articles, puzzles and poems that fits. Moved here from the old
+   Explore tab (index.html) when the whole site became the player. Needs assets/session.js first.
+   FILL.items(mins) resolves to the list of items; the player adds them to the running session. */
+(function(){
+const S=window.SESSION,SESSION=S;if(!S)return;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const key=ymd(new Date());
+const todays=S.todaysGame();
+const {get,log}=S;
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const readDone=SESSION.wasRead,ratings=SESSION.ratings,affinity=SESSION.affinity;   /* assets/session.js */
+/* puzzle minutes: the player's own active solve times at the level they'll get, else the typical time for that game
+   and level (assets/session.js puzzleMins). Today's puzzle may already have a level of its own; new puzzles use the one picked. */
+const puzzleMins=(g,daily)=>toMin(SESSION.puzzleMins(g,SESSION.puzzleLevel(g,daily)));
+/* estimates are rounded to the nearest minute (7.4 → 7, 7.5 → 8), never below 1 (Jacob, 11 Dec 2026) */
+const toMin=m=>Math.max(1,Math.round(m));
+/* an article's minutes: its words at this reader's own reading speed, plus their usual time on the questions */
+const artMins=(a,m)=>toMin(SESSION.articleMins(a,m));
+const puzzleSolvedToday=g=>(get(g+'-solved')||[]).includes(key);
+
+/* a list may run a little over the time picked – 2 min, or a tenth of it for longer sessions – and the session
+   isn't cut off until that's used too; it doesn't need to be exact (Jacob, 11 Dec 2026) */
+const overFor=mins=>Math.max(2,Math.round(mins/10));
+/* ---- build the list ---- */
+function build(mins,list,bank,poemData){
+  /* topics switched off in Settings are left out of Explore altogether – reads and the quick quiz (Daily still shows today's) */
+  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)),r=ratings();
+  const daily=live.find(a=>a.date===key);
+  /* Explore's library (articles/library.json): older pieces that are never in Daily. They come after the Daily back
+     issues, so only readers who've read those reach them (Jacob, 15 Dec 2026); within the library, favourite topics
+     first, then a shuffle that changes each day so two sessions don't serve the same order */
+  const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
+  const unread=[...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
+    ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))];
+  const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
+  const again=[...live,...lib].filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||((a.date||'')>(b.date||'')?1:-1));
+  /* the light steps – poems and a quick quiz – are picked first so their minutes are kept free, then slotted in
+     between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about
+     articles they've already read, from earlier weeks; none until they've read an older article. */
+  const poems=SESSION.pickPoems(poemData,SESSION.poemsWanted(mins),Date.now()),quiz=SESSION.quizOn()?SESSION.pickQuiz(live,bank,Date.now()):null;  /* quizOn is always false now: no quizzes in Explore (Jacob, 18 Dec 2026) */
+  const lights=[...poems];if(quiz)lights.splice(Math.min(1,lights.length),0,quiz);  /* poem, quiz, poem, … */
+  const reserve=lights.reduce((t,x)=>t+x.est,0);
+  const items=[];let used=0;const room=m=>used+m+reserve<=mins+overFor(mins);
+  const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
+  const addPuz=(g,daily)=>{const m=puzzleMins(g,daily);items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
+  /* 1. whatever's left of today's Daily comes first */
+  /* today's puzzle leads if it's unsolved, then today's read – each only if it fits the time picked */
+  if(!puzzleSolvedToday(todays)&&room(puzzleMins(todays,true)))addPuz(todays,true);
+  if(daily&&!readDone(daily)&&room(artMins(daily,p)))addArt(daily,'today');
+  /* 2. then unread articles and new puzzles take turns. Readers aren't sent back to articles they've read (Jacob,
+     12 Dec 2026): once the unread ones run out, puzzles fill the rest, and an old article only comes back if nothing
+     else fits the time left. */
+  const GAMES=['woodcut','lamplight','skyline'],nextG=x=>GAMES[(GAMES.indexOf(x)+1)%3];  /* new puzzles take turns, after today's game */
+  let g=nextG(todays),wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
+  while(mins-reserve-used>=2&&guard++<40){
+    const a=unread.find(x=>room(artMins(x,p))),pm=puzzleMins(g);
+    if(wantArt&&a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
+    else if(room(pm)){addPuz(g,false);g=nextG(g)}
+    else if(a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
+    else if(again.find(x=>room(artMins(x,p)))){const b=again.find(x=>room(artMins(x,p)));addArt(b,'again');again.splice(again.indexOf(b),1)}
+    else break;
+    wantArt=!wantArt}
+  /* nothing fits? give the shortest thing there is */
+  if(!items.length){const a=[...unread,...again].sort((x,y)=>x.read_mins-y.read_mins)[0];
+    if(a&&artMins(a,p)<puzzleMins(g))addArt(a,unread.includes(a)?'new':'again');else addPuz(g,false)}
+  /* a list too short for a gap (one step) can end on the quiz, if there's time for it */
+  if(items.length<2){if(quiz&&used+quiz.est<=mins+overFor(mins))items.push(quiz);return items}
+  return withLights(items,lights)}
+/* light steps (poems, the quick quiz) are breathers between rounds (Jacob, 12 Dec 2026): each goes straight after an
+   article-and-puzzle pair, at least one full round apart, spread through the list. Never first, never last, never two
+   light steps together. When the reader has run out of unread articles, two puzzles make a round instead; a short list
+   without a round takes one in its middle. If there aren't enough
+   places, the quiz is kept and poems are dropped from the end. */
+function withLights(items,lights){
+  const L=items.length,pair=g=>g>=2&&items[g-1].type!==items[g-2].type;
+  const pick=(cands,gap,have)=>{const out=[...have];for(const g of cands)if(out.every(h=>Math.abs(h-g)>=gap))out.push(g);return out.sort((x,y)=>x-y)};
+  let gaps=[];for(let g=2;g<L;g++)if(pair(g))gaps.push(g);
+  gaps=pick(gaps,2,[]);
+  if(gaps.length<lights.length){const any=[];for(let g=2;g<L;g++)any.push(g);gaps=pick(any,2,gaps)}
+  if(gaps.length<lights.length){const rest=[];for(let g=1;g<L;g++)rest.push(g);
+    rest.sort((x,y)=>Math.abs(x-L/2)-Math.abs(y-L/2));gaps=pick(rest,2,gaps)}
+  /* more places than light steps: spread them out */
+  const k=Math.min(lights.length,gaps.length);if(k<1)return items;
+  const keep=[];for(let j=0;j<k;j++)keep.push(gaps[Math.round((j+.5)*gaps.length/k-.5)]);
+  const use=lights.length>k?[...lights.filter(x=>x.type==='quiz'),...lights.filter(x=>x.type!=='quiz')].slice(0,k):lights;
+  const order=lights.filter(x=>use.includes(x));
+  const out=[];items.forEach((it,i)=>{const j=keep.indexOf(i);if(j>=0)out.push(order[j]);out.push(it)});
+  return out}
+
+const j=u=>fetch(u,{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null);
+let LIBRARY=null,ready=null;
+function load(){return ready||(ready=Promise.all([j('/articles/index.json'),j('/articles/library.json'),j('/quiz/bank.json'),j('/poems/poems.json')]))}
+async function items(mins){const [list,lib,bank,poems]=await load();LIBRARY=lib||[];return build(mins,list||[],bank,poems)}
+window.FILL={items,load,overFor};
+})();
