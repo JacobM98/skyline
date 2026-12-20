@@ -362,10 +362,21 @@ function addItems(list,fresh){
 /* a choice on the home page opens the player (Jacob, 20 Dec 2026: "Today should open a separate player… the Strivium
    wordmark should take you back to the homepage") */
 function start(list){if(!list.length)return;addItems(list,true);location.assign('/?play')}
+const artItem=(a,from)=>({type:'article',slug:a.slug,kind:a.date===key?'today':'pick',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:Math.max(1,Math.round(SESSION.articleMins(a))),read_mins:a.read_mins,from});
+const puzItem=()=>({type:'puzzle',game:todays,practice:false,est:Math.max(1,Math.round(SESSION.puzzleMins(todays,SESSION.puzzleLevel(todays,true)))),from:'today'});
 function todayItems(){const a=todayArt(),list=[];
-  if(a&&!readDone())list.push({type:'article',slug:a.slug,kind:'today',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:Math.max(1,Math.round(SESSION.articleMins(a))),read_mins:a.read_mins,from:'today'});
-  if(!puzzleDone())list.push({type:'puzzle',game:todays,practice:false,est:Math.max(1,Math.round(SESSION.puzzleMins(todays,SESSION.puzzleLevel(todays,true)))),from:'today'});
+  if(a&&!readDone())list.push(artItem(a,'today'));
+  if(!puzzleDone())list.push(puzItem());
   return list}
+/* ---- links from outside (Substack Notes, writer emails): /?read=<slug> opens the player on that article, then today's
+   puzzle, so the reader lands in the same flow as Today (Jacob, 20 Dec 2026). Any article, Today's or the library's. ---- */
+{const r=new URLSearchParams(location.search).get('read');
+ if(r&&!PLAY){document.documentElement.style.visibility='hidden';
+  listReady.then(async()=>{let a=(LIST||[]).find(x=>x.slug===r);
+    if(!a)a=(await fetch('/articles/library.json').then(x=>x.ok?x.json():[]).catch(()=>[])).find(x=>x.slug===r);
+    if(!a){document.documentElement.style.visibility='';history.replaceState(null,'','/');return}
+    const list=[artItem(a,a.date===key?'today':'pick')];if(!puzzleDone())list.push(puzItem());
+    track('link-read');start(list)})}}
 
 /* ---- a step joins the page: its bridge (not for a thing you picked yourself), then the step itself below it ---- */
 function add(i,prev,resume){
