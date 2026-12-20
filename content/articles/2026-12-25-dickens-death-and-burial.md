@@ -80,18 +80,6 @@ photo_credit_url: https://dickensmuseum.com/
 
 <p>The private funeral occurred early in the morning of Tuesday June 14 1870, and was attended by 14 mourners. The grave was then left open for three days so that the public could pay their respects to one of the most famous figures of the age. Details of the authorised version of Dickens’s death and burial were carried by all the major and minor newspapers in the English-speaking world and beyond. Dickens’s estranged wife Catherine received a message of condolence from Queen Victoria, expressing “her deepest regret at the sad news of Charles Dickens’s death”.</p>
 
-<hr/>
-
-<figure class="inline">
-<img alt="" loading="lazy" src="https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=45&amp;auto=format&amp;w=237&amp;fit=clip" srcset="https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=45&amp;auto=format&amp;w=600&amp;h=600&amp;fit=crop&amp;dpr=1 600w, https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=30&amp;auto=format&amp;w=600&amp;h=600&amp;fit=crop&amp;dpr=2 1200w, https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=15&amp;auto=format&amp;w=600&amp;h=600&amp;fit=crop&amp;dpr=3 1800w, https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=45&amp;auto=format&amp;w=754&amp;h=754&amp;fit=crop&amp;dpr=1 754w, https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=30&amp;auto=format&amp;w=754&amp;h=754&amp;fit=crop&amp;dpr=2 1508w, https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=15&amp;auto=format&amp;w=754&amp;h=754&amp;fit=crop&amp;dpr=3 2262w"/>
-<figcaption>
-<span class="caption"></span>
-</figcaption>
-</figure>
-
-<p><strong><em>This article is part of Conversation Insights</em></strong> <br/><em>The Insights team generates <a href="https://theconversation.com/uk/topics/insights-series-71218">long-form journalism</a> derived from interdisciplinary research. The team is working with academics from different backgrounds who have been engaged in projects aimed at tackling societal and scientific challenges.</em> </p>
-
-<hr/>
 
 <p>The effect that Dickens’s death had on ordinary people may be appreciated from the reaction of a barrow girl who sold fruits and vegetables in Covent Garden Market. When she heard the news, she is reported to have said: “Dickens dead? Then will Father Christmas die too?”</p>
 
@@ -223,18 +211,6 @@ photo_credit_url: https://dickensmuseum.com/
 <blockquote>
 <p>Facing the grave, and on its left and right, are the monuments of Chaucer, Shakespeare, and Dryden, the three immortals who did most to create and settle the language to which Charles Dickens has given another undying name.</p>
 </blockquote>
-
-<hr/>
-
-<p><em>For you: more from our <a href="https://theconversation.com/uk/topics/insights-series-71218?utm_source=TCUK&amp;utm_medium=linkback&amp;utm_campaign=TCUKengagement&amp;utm_content=InsightsUK">Insights series</a>:</em></p>
-
-<ul>
-<li><p><em><a href="https://theconversation.com/they-put-a-few-coins-in-your-hands-to-drop-a-baby-in-you-265-stories-of-haitian-children-abandoned-by-un-fathers-114854?utm_source=TCUK&amp;utm_medium=linkback&amp;utm_campaign=TCUKengagement&amp;utm_content=InsightsUK">‘They put a few coins in your hands to drop a baby in you’ – 265 stories of Haitian children abandoned by UN fathers</a></em></p></li>
-<li><p><em><a href="https://theconversation.com/the-end-of-the-world-a-history-of-how-a-silent-cosmos-led-humans-to-fear-the-worst-120193?utm_source=TCUK&amp;utm_medium=linkback&amp;utm_campaign=TCUKengagement&amp;utm_content=InsightsUK">The end of the world: a history of how a silent cosmos led humans to fear the worst</a></em></p></li>
-<li><p><em><a href="https://theconversation.com/decades-neglecting-an-ancient-disease-has-triggered-a-health-emergency-around-the-world-121282?utm_source=TCUK&amp;utm_medium=linkback&amp;utm_campaign=TCUKengagement&amp;utm_content=InsightsUK">Decades neglecting an ancient disease has triggered a health emergency around the world</a></em></p></li>
-</ul>
-
-<p><em>To hear about new Insights articles, join the hundreds of thousands of people who value The Conversation’s evidence-based news. <a href="https://theconversation.com/uk/newsletters/the-daily-newsletter-2?utm_source=TCUK&amp;utm_medium=linkback&amp;utm_campaign=TCUKengagement&amp;utm_content=InsightsUK"><strong>Subscribe to our newsletter</strong></a>.</em><!-- Below is The Conversation's page counter tag. Please DO NOT REMOVE. --><!-- End of code. If you don't see any code above, please get new code from the Advanced tab after you click the republish button. The page counter does not collect any personal data. More info: https://theconversation.com/republishing-guidelines --></p>
 
 ## Recall questions
 

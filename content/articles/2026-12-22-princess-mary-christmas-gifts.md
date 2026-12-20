@@ -43,18 +43,6 @@ counter: https://counter.theconversation.com/content/173276/count.gif?distributo
 
 <p>I discovered how the executive committee that delivered the gift was not just made up of powerful men – it included senior women, who materially influenced its outcome.</p>
 
-<hr/>
-
-<figure class="inline">
-<img alt="" loading="lazy" src="https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=45&amp;auto=format&amp;w=237&amp;fit=clip" srcset="https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=45&amp;auto=format&amp;w=600&amp;h=600&amp;fit=crop&amp;dpr=1 600w, https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=30&amp;auto=format&amp;w=600&amp;h=600&amp;fit=crop&amp;dpr=2 1200w, https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=15&amp;auto=format&amp;w=600&amp;h=600&amp;fit=crop&amp;dpr=3 1800w, https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=45&amp;auto=format&amp;w=754&amp;h=754&amp;fit=crop&amp;dpr=1 754w, https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=30&amp;auto=format&amp;w=754&amp;h=754&amp;fit=crop&amp;dpr=2 1508w, https://images.theconversation.com/files/288776/original/file-20190820-170910-8bv1s7.png?ixlib=rb-4.1.1&amp;q=15&amp;auto=format&amp;w=754&amp;h=754&amp;fit=crop&amp;dpr=3 2262w"/>
-<figcaption>
-<span class="caption"></span>
-</figcaption>
-</figure>
-
-<p><strong><em>This story is part of Conversation Insights</em></strong> <br/><em>The Insights team generates <a href="https://theconversation.com/uk/topics/insights-series-71218">long-form journalism</a> and is working with academics from different backgrounds who have been engaged in projects to tackle societal and scientific challenges.</em> </p>
-
-<hr/>
 
 <p>I also found that although the scheme was designed to supply 500,000 gifts, in actual fact, the success of the fundraising meant it was extended – amounting to 2.6 million gifts worldwide, to be presented to all those in the “King’s uniform” on Christmas Day 1914. But assembling the gifts was a huge undertaking, and distributing them became a massive burden on the army. </p>
 
@@ -268,16 +256,6 @@ counter: https://counter.theconversation.com/content/173276/count.gif?distributo
 <p>Nevertheless, it was not forgotten. In 2014 – 100 years later – the famous London firm of Fortnum &amp; Mason contrived to supply its own <a href="https://collection.nam.ac.uk/detail.php?acc=2015-02-15-2">commemorative gift</a> in the spirit of the Princess Mary Tin to all service personnel on deployment at Christmas. </p>
 
 <p>And so, over 100 years later, this modest gift has left a legacy of care and respect for those who serve and are separated from their families and loved ones at Christmas. All those years ago, a 17-year-old princess understood that – and decided to make a difference. She achieved her aim, and the act, and her kindness, has never been forgotten.</p>
-
-<p><em>For you: more from our <a href="https://theconversation.com/uk/topics/insights-series-71218?utm_source=TCUK&amp;utm_medium=linkback&amp;utm_campaign=TCUKengagement&amp;utm_content=InsightsUK">Insights series</a>:</em></p>
-
-<ul>
-<li><p><em><a href="https://theconversation.com/witchtok-the-rise-of-the-occult-on-social-media-has-eerie-parallels-with-the-16th-century-168322?utm_source=TCUK&amp;utm_medium=linkback&amp;utm_campaign=TCUKengagement&amp;utm_content=InsightsUK">WitchTok: the rise of the occult on social media has eerie parallels with the 16th century</a></em></p></li>
-<li><p><em><a href="https://theconversation.com/the-prestige-the-real-life-warring-victorian-magicians-who-inspired-the-film-165707?utm_source=TCUK&amp;utm_medium=linkback&amp;utm_campaign=TCUKengagement&amp;utm_content=InsightsUK">The Prestige: the real-life warring Victorian magicians who inspired the film</a></em></p></li>
-<li><p><em><a href="https://theconversation.com/we-have-nothing-left-the-catastrophic-consequences-of-criminalising-livelihoods-in-west-africa-157454?utm_source=TCUK&amp;utm_medium=linkback&amp;utm_campaign=TCUKengagement&amp;utm_content=InsightsUK">‘We have nothing left’ – the catastrophic consequences of criminalising livelihoods in west Africa</a></em></p></li>
-</ul>
-
-<p><em>To hear about new Insights articles, join the hundreds of thousands of people who value The Conversation’s evidence-based news. <a href="https://theconversation.com/uk/newsletters/the-daily-newsletter-2?utm_source=TCUK&amp;utm_medium=linkback&amp;utm_campaign=TCUKengagement&amp;utm_content=InsightsUK"><strong>Subscribe to our newsletter</strong></a>.</em><!-- Below is The Conversation's page counter tag. Please DO NOT REMOVE. --><!-- End of code. If you don't see any code above, please get new code from the Advanced tab after you click the republish button. The page counter does not collect any personal data. More info: https://theconversation.com/republishing-guidelines --></p>
 
 ## Recall questions
 
