@@ -358,7 +358,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=41"></script>
+<script src="../assets/session.js?v=42"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
@@ -495,7 +495,7 @@ function renderLevel(){const r=$('lvlRange'),af=afLock(),lock=af||mode==='daily'
   [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
   const what=mode==='daily'?'Today’s block':'A new block';
   $('lvlNote').innerHTML=[what+' with 15 letters cut in.','The same block with fewer letters to start from.','The fewest letters that still leave only one answer.'][level]+
-    (af?'<small>Set for your Explore list.</small>':lock?'<small>Today’s block is carved.</small>':'');
+    (af?'<small>Set for this session.</small>':lock?'<small>Today’s block is carved.</small>':'');
   $('lvlBtnL').textContent=LV[level]}
 function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
 function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}

@@ -326,7 +326,7 @@
     const n=nextFrom(s,me),h=box.querySelector('h2'),p=box.querySelector('.lede'),a=box.querySelector('a.btn');
     /* a single pick: the way on is back to Explore, to pick the next thing */
     if(s.pick){if(h)h.textContent='Got more time?';if(p)p.textContent=PICK_LINE;
-      if(a){a.href='/';a.textContent='Explore →';a.addEventListener('click',()=>leave(me,null,onScreen()))}return}
+      if(a){a.href='/';a.textContent='Choose what’s next →';a.addEventListener('click',()=>leave(me,null,onScreen()))}return}
     /* the box becomes whatever's next: its icon, its name, its button */
     if(h)h.textContent=n?stepName(n.it):'That’s your list';
     if(p){p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.style.fontWeight='700'}
@@ -358,9 +358,9 @@
     document.body.classList.add('af-on');el.textContent='';
     if(s.pick){el.href='/';el.onclick=()=>leave(me,null,0);
       if(!game){el.classList.add('big');const h=document.createElement('span'),p=document.createElement('span'),b=document.createElement('span');h.className='h';p.className='p';b.className='b';
-        h.textContent='Got more time?';p.textContent=PICK_LINE;b.textContent='Explore →';el.append(h,p,b);return}
+        h.textContent='Got more time?';p.textContent=PICK_LINE;b.textContent='Choose what’s next →';el.append(h,p,b);return}
       const k=document.createElement('span'),t=document.createElement('span'),g=document.createElement('span');k.className='k';t.className='t';g.className='g';
-      k.textContent='Explore';t.textContent='Pick what’s next';g.textContent='Explore →';el.append(k,t,g);el.style.gridTemplateColumns='1fr';return}
+      k.textContent='Got more time?';t.textContent='Pick what’s next';g.textContent='Choose →';el.append(k,t,g);el.style.gridTemplateColumns='1fr';return}
     /* on a page of its own (a poem, a quick quiz) "Up next" is the same box as at the end of an article: icon centred
        above, what it is, then the button. Only a puzzle's finish card, a smaller box, keeps the compact card with the
        icon on the left (Jacob, 12 Dec 2026). */
@@ -388,7 +388,7 @@
     const top=document.querySelector('.bar .to-puzzle');if(!top)return;
     top.hidden=false;top.href='/';top.classList.add('af-left');
     /* one thing picked in Explore (Jacob, 20 Dec 2026): no "Item 1 of 1", just the way back to pick the next */
-    if(s.pick){top.textContent='Explore →';top.setAttribute('aria-label','Back to Explore');return}
+    if(s.pick){top.textContent='What’s next →';top.setAttribute('aria-label','Back to Strivium, to choose what’s next');return}
     top.textContent=stepOf(s,i);top.setAttribute('aria-label',stepOf(s,i)+' – back to your list')}
 
   /* once a session is running, its pages keep you in it (Jacob, 13 Dec 2026, replacing the 11 Dec "wordmark always goes to
@@ -418,7 +418,7 @@
   /* a = today's entry from /articles/index.json; read = all its questions answered */
   function articleRead(a){if(!a)return false;const r=get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions??3)}
   function dailyDone(a){return !!a&&puzzleSolvedToday()&&articleRead(a)}
-  const AF_LINE='Got more time? Explore →';
+  const AF_LINE='Got more time? Choose what’s next →';
   const PICK_LINE='Pick an article, a puzzle or a poem – whatever suits the time you have.';
   /* on an article, outside a session: once today's puzzle is solved, the closing "Now for the puzzle" box points on instead –
      to Explore on today's article (or on an older one once today's is read), else to today's article */
@@ -431,7 +431,7 @@
       if(a.slug===art||articleRead(a)){
         if(h)h.textContent='Got more time?';
         if(p)p.textContent=PICK_LINE;
-        if(btn){btn.href='/';btn.textContent='Explore →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
+        if(btn){btn.href='/';btn.textContent='Choose what’s next →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
       }else{
         if(h)h.textContent='Now for today’s read';
         if(p){p.textContent=cardTitle(a);p.style.fontWeight='700'}

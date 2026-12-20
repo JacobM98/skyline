@@ -84,7 +84,8 @@
   '@media(prefers-reduced-motion:reduce){.wl,.wl-body.go,.wl-body.back{animation:none}}';
 
   var sun='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="4.5"/><path d="M12 3v2.5M4.5 13H2.5M21.5 13h-2M6.3 7.3 5 6M17.7 7.3 19 6M3 20h18"/></svg>',
-  compass='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6Z"/></svg>';
+  compass='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6Z"/></svg>',
+  glass='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg>';
   function blob(r,s){var d='';for(var a=0;a<=64;a++){var t=a/64*Math.PI*2,k=r*(1+.08*Math.sin(3*t+s)+.05*Math.cos(5*t-s*1.3));d+=(a?'L':'M')+(k*Math.cos(t)).toFixed(1)+' '+(k*.72*Math.sin(t)).toFixed(1)}return d+'Z'}
   var rings='<svg viewBox="-106 -106 212 212" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true">'+[18,30,42,54,66,78,90].map(function(r,i){return '<path d="'+blob(r,i)+'"/>'}).join('')+'</svg>';
   var wmEl=document.querySelector('.wordmark'),WM='';
@@ -98,16 +99,16 @@
     p:'<p>Social media traps you with endless options and the illusion of endless time, steering you towards easy gratification. Strivium cuts the noise with finite, deliberate moments made for minds that want more.</p>'},
    {v:'<div class="wl-clue" aria-hidden="true"><img src="/assets/icons/categories/nature-256.webp" alt="" width="96" height="96"><div><small>TODAY’S READ · NATURE</small><b>On a bent wire, a hungry thinker and three moves ahead</b><span>Read →</span></div></div>',
     h:'A blind date with a better read.',
-    p:'<p>Every article starts as a clue, not a headline – a surprise until you open it. By taking away self-curation, Strivium nudges you past familiar picks and towards pieces genuinely worth your time.</p>'},
+    p:'<p>Today’s article starts as a clue, not a headline – a surprise until you open it. By taking away self-curation, it nudges you past familiar picks and towards pieces genuinely worth your time.</p>'},
    {v:'<div><div class="wl-icons">'+cats.map(function(c){return '<img src="/assets/icons/categories/'+c+'-256.webp" alt="" width="80" height="80">'}).join('')+'</div><div class="wl-games"><img src="/assets/icons/games/skyline-256.webp" alt="" width="96" height="96"><img src="/assets/icons/games/lamplight-256.webp" alt="" width="96" height="96"></div></div>',
     h:'Seven subjects. Puzzles that reward thought.',
     p:'<p>Read across nature, history, philosophy, places, people, science and culture. Pair it with rotating logic puzzles – starting with Skyline and Lamplight, with more ahead – designed for clean reasoning rather than lucky guesses.</p>'},
-   {v:'<div class="wl-ways"><div class="wl-way"><h3>'+sun+'Today</h3><p>One surprise article and one puzzle a day.</p></div><div class="wl-way"><h3>'+compass+'Explore</h3><p>Choose your next thing, one at a time.</p><div class="wl-picks" aria-hidden="true"><span>Article</span><span>Puzzle</span><span>Poem</span></div></div></div>',
-    h:'A daily ritual, or your own pick.',p:'<p>Start with one surprise article and one daily puzzle. Then explore: an article to fit your time, the puzzle you fancy, or a poem – or say how long you’ve got and let Strivium fill it.</p>'},
+   {v:'<div class="wl-ways"><div class="wl-way"><h3>'+sun+'Today</h3><p>One surprise article and one puzzle a day.</p></div><div class="wl-way"><h3>'+compass+'Choose</h3><p>Your next thing, one at a time.</p><div class="wl-picks" aria-hidden="true"><span>Article</span><span>Puzzle</span><span>Poem</span></div></div><div class="wl-way"><h3>'+glass+'Fill my time</h3><p>Say how long you’ve got, and Strivium picks.</p></div></div>',
+    h:'A daily ritual, or your own pick.',p:'<p>Start with one surprise article and one daily puzzle. Then choose an article to fit your time, the puzzle you fancy or a poem – or say how long you’ve got and let Strivium fill it.</p>'},
    {v:'<div class="wl-today" aria-hidden="true"><div class="wl-day"><img src="/assets/icons/categories/philosophy-256.webp" alt=""><div><small>TODAY’S READ · PHILOSOPHY</small><b>On a clockwork duck, a hidden player and minds of metal</b><em>Jessica Riskin · 12 min read</em><span>Read →</span></div></div><div class="wl-day"><img src="/assets/icons/games/lamplight-256.webp" alt=""><div><small>TODAY’S PUZZLE · LAMPLIGHT</small><b>Light today’s street</b><em>No luck, just logic</em><span>Play →</span></div></div></div>',
     h:'Your morning, on purpose.',
-    p:signed?'<p>Jump straight into today’s surprise article or pick your own in Explore. No feed to chase – just a clean place to begin.</p>'
-     :'<p>Jump straight into today’s surprise article, pick your own in Explore, or have it waiting in your inbox at 7:30am. No feed to chase – just a clean place to begin.</p>'+
+    p:signed?'<p>Jump straight into today’s surprise article or choose your own. No feed to chase – just a clean place to begin.</p>'
+     :'<p>Jump straight into today’s surprise article, choose your own, or have it waiting in your inbox at 7:30am. No feed to chase – just a clean place to begin.</p>'+
       '<form class="wl-mail" id="wlForm" method="post" target="_blank" action="https://buttondown.com/api/emails/embed-subscribe/strivium"><label for="wlEmail" class="sr">Your email address</label><input type="email" name="email" id="wlEmail" required autocomplete="email" placeholder="you@example.com"><input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="skyline-site"><button type="submit">Sign up</button></form>',
     last:1}
   ];
