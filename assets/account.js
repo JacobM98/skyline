@@ -21,7 +21,7 @@
   /* ---- config: public values (safe in a public repo); filled in once Jacob has set up Supabase and Google ---- */
   const URL_='https://nnajfzkeeskgaqifutzm.supabase.co';
   const KEY_='sb_publishable_B9EGyxA9WvHPQ60C5G3xqA_-V6Zadm2';
-  const GOOGLE_CLIENT='GOOGLE-CLIENT-ID.apps.googleusercontent.com';
+  const GOOGLE_CLIENT='674246364550-86m6kbuvn7jkb0m96ce7s4algpoonolk.apps.googleusercontent.com';
   const READY=!/SUPABASE-PROJECT|SUPABASE-PUBLISHABLE/.test(URL_+KEY_),GOOGLE=!/GOOGLE-CLIENT-ID/.test(GOOGLE_CLIENT);
 
   const A='strivium-account',SENT='strivium-sync-sent';
