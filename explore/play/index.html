@@ -115,6 +115,15 @@ body.over .frame{transform:translateY(-100%)}
 .steps .done,.steps .skipped{opacity:.55}
 .steps .done .m{color:light-dark(#d93d1b,#ff7a5c);font-weight:700}
 .sheet .back{display:flex;margin:0 auto;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;font-size:16px;align-items:center}
+/* picking for yourself (Jacob, 20 Dec 2026): each thing is chosen as you go, so there's no list to measure, just the choice
+   again underneath whatever you've finished */
+body.pick .bar{visibility:hidden}
+.chooser{min-height:calc(100svh - var(--fh));display:grid;align-content:center;justify-items:center;padding:40px 20px 48px;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.chooser .in2{width:100%;max-width:560px}
+.chooser h2{font:800 clamp(36px,8vw,52px)/1 var(--display);text-transform:uppercase;margin:0 0 20px}
+.chooser .xp{width:100%}
+.chooser .done{display:flex;gap:18px;align-items:center;margin-top:22px}
+.chooser.used{min-height:0;padding-bottom:28px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -143,7 +152,8 @@ body.over .frame{transform:translateY(-100%)}
   <ul class="recap" id="recap"></ul>
   <div class="row"><a class="go" href="/" id="toToday">Back to today</a><button class="linkb" id="again" type="button">Got more time?</button></div>
 </div></section></template>
-<script src="/assets/session.js?v=39"></script>
+<script src="/assets/session.js?v=40"></script>
+<script src="/assets/explore-pick.js?v=1"></script>
 <script>
 {
 const GOAT='jacobm';
@@ -165,6 +175,7 @@ function drawBar(){
   const st=steps.get(cur);let p=0;
   if(st&&s.items[cur]&&s.items[cur].type!=='puzzle'){const r=st.sec.getBoundingClientRect();p=Math.max(0,Math.min(.95,(innerHeight-r.top)/Math.max(1,r.height)))}
   [...bar.children].forEach((el,j)=>{const it=s.items[j];el.style.setProperty('--p',it.done||it.skipped?1:j===cur?p:0)});
+  if(s.pick){const n=s.items.filter(it=>it.done).length;$('where').textContent=n?n+' done':'';$('where').setAttribute('aria-label','What you’ve done so far');return}
   if(cur>=0){$('where').textContent=stepOf(s,cur);$('where').setAttribute('aria-label',stepOf(s,cur)+' – see your list')}}
 
 /* ---- the colour follows whatever is in the middle of the screen ---- */
@@ -258,18 +269,19 @@ function bridgeEl(w,t){
 function add(i,prev,resume){
   const s=session();if(!s){toList();return}
   cur=i;const it=s.items[i];it.opened=true;put(KEY,s);
-  const t=toneOf(it),br=bridgeEl(words(prev,it,s,resume),t);stream.appendChild(br);toneIO.observe(br);
+  /* a thing you picked yourself comes straight up, with no bridge line: you've just said what you want */
+  const t=toneOf(it),br=s.pick?null:bridgeEl(words(prev,it,s,resume),t);if(br){stream.appendChild(br);toneIO.observe(br)}
   const game=it.type==='puzzle',sec=document.createElement('section');sec.className='step wait'+(game?' game':'');sec.dataset.tone=t;
   sec.setAttribute('aria-label',stepOf(s,i));
   const f=document.createElement('iframe');f.name='af-step';f.title=game?NAMES[it.game]:it.type==='article'?'Article':it.type==='poem'?'Poem':'Quick quiz';
   f.setAttribute('scrolling',game?'auto':'no');f.setAttribute('allow','clipboard-write');f.src=stepHref(it);
   const ld=document.createElement('p');ld.className='load';ld.textContent='Loading…';
   sec.append(f,ld);stream.appendChild(sec);toneIO.observe(sec);
-  steps.set(i,{sec,f,it,game,br,at:Date.now()});
+  steps.set(i,{sec,f,it,game,br,at:Date.now(),pulled:!br});
   track('af-play-'+(game?it.game:it.type));
   setTimeout(()=>{const st=steps.get(i);if(st&&st.sec.classList.contains('wait'))shown(i)},9000);  /* never stuck loading */
   setTimeout(dwellCheck,STILL_MS);   /* the line may already be in view with nothing scrolling */
-  drawBar();return br}
+  drawBar();return br||sec}
 function shown(i){const st=steps.get(i);if(!st||!st.sec.classList.contains('wait'))return;st.sec.classList.remove('wait');if(!reduced)st.sec.classList.add('rise');sendViews();dwellCheck()}
 /* the page glides to a bridge or step and makes sure it gets there (Jacob, 18 Dec 2026: Skip on an article sometimes stopped
    short of the next bridge). The page above can still grow during the glide – a skipped article's photos loading as it
@@ -287,6 +299,7 @@ function advance(soft){
   closeList();if(over)return;const s=session();if(!s){if(get(KEY))ending('done',soft);else toList();return}   /* left too long: close it properly rather than drop the reader on a fresh list */
   const prev=s.items[cur],n=s.items.findIndex(it=>!it.done&&!it.skipped);
   retire(cur);
+  if(s.pick&&n<0){chooser(soft);setTimeout(()=>{busy=false},600);return}
   if(n<0){ending('done',soft);return}
   const br=add(n,prev,false);if(!soft)setTimeout(()=>glideTo(br),60);
   setTimeout(()=>{busy=false},600)}
@@ -298,6 +311,23 @@ function retire(i,now){const st=steps.get(i);if(!st||!st.game)return;   /* done/
     const b=document.createElement('b');b.textContent=it.done?(it.game==='lamplight'?'Street lit':it.game==='woodcut'?'Block carved':'City built'):'Skipped';tx.append(NAMES[it.game]+' · ',b);
     line.append(img,tx);const before=st.sec.offsetHeight;st.f.remove();st.f=null;st.sec.textContent='';st.sec.className='step';st.sec.appendChild(line);
     if(above)scrollBy(0,-(before-st.sec.offsetHeight))},now?0:reduced?200:1800)}
+
+/* ---- picking for yourself: Article | Puzzle | Poem, then the second row; the thing picked joins the page below and the
+   page glides down to it. When it's done, the choice comes back underneath (Jacob, 20 Dec 2026) ---- */
+function chooser(soft,first){
+  const s=session();if(!s){toList();return}
+  const sec=document.createElement('section');sec.className='chooser';sec.dataset.tone='paper';
+  const in2=document.createElement('div');in2.className='in2';sec.appendChild(in2);
+  const h=document.createElement('h2');h.textContent=first?'What do you fancy?':'What next?';
+  const box=document.createElement('div');
+  const row=document.createElement('div');row.className='done';
+  const fin=document.createElement('button');fin.type='button';fin.className='linkb';fin.textContent='That’s me done';
+  fin.addEventListener('click',()=>{if(!over)ending('done')});
+  row.appendChild(fin);in2.append(h,box,row);
+  stream.appendChild(sec);toneIO.observe(sec);cur=-1;drawBar();
+  PICK.mount(box,it=>{const r=PICK.add(it);sec.classList.add('used');row.remove();
+    const el=add(r.i,null,false);setTimeout(()=>glideTo(el),60)});
+  if(!soft)setTimeout(()=>glideTo(sec),60)}
 
 /* ---- what the step pages tell us (assets/session.js, EMBED) ---- */
 addEventListener('message',e=>{
@@ -311,14 +341,15 @@ addEventListener('message',e=>{
 
 /* Skip: this step is left (skipped if it wasn't finished), on to the next. End: the session ends here. */
 $('skip').addEventListener('click',()=>{if(busy||over)return;const s=session();if(!s){toList();return}
+  if(s.pick&&cur<0)return;   /* nothing to skip: the choice is on screen */
   busy=true;const it=s.items[cur];if(it&&!it.done){it.skipped=true;put(KEY,s)}advance(false)});
 $('stop').addEventListener('click',()=>{if(over)return;if(session())ending('stop');else toList()});
 function toList(){location.replace('/explore/')}
 
 /* ---- the list, inside the player ---- */
 const sheet=$('sheet');
-function openList(){const s=session();if(!s||over)return;
-  $('sheetKick').textContent='Your '+s.mins+' minutes';$('sheetTitle').textContent=stepOf(s,cur);
+function openList(){const s=session();if(!s||over||(s.pick&&!s.items.length))return;
+  $('sheetKick').textContent=s.pick?'Explore':'Your '+s.mins+' minutes';$('sheetTitle').textContent=s.pick?'So far':stepOf(s,cur);
   const ol=$('steps');ol.textContent='';
   s.items.forEach((it,i)=>{const li=document.createElement('li');li.className=it.done?'done':it.skipped?'skipped':i===cur?'now':'';
     li.innerHTML='<img alt="" width="60" height="60"><span class="k"></span><span class="t"></span><span class="m"></span>';
@@ -337,8 +368,9 @@ function ending(why,soft){
   SESSION.endSession(s,why);s=get(KEY)||s;if(!s.shown){s.shown=1;put(KEY,s)}drawBar();
   const fin=$('finaleT').content.firstElementChild.cloneNode(true);stream.appendChild(fin);toneIO.observe(fin);
   $('endKick').textContent=s.why==='stop'?'Stopped':'All done';
-  $('endTitle').textContent='That’s your '+s.mins+' minutes.';
+  $('endTitle').textContent=s.pick?'That’s you done.':'That’s your '+s.mins+' minutes.';
   $('endText').textContent=SESSION.endLine(s);
+  document.querySelectorAll('.chooser .done').forEach(e=>e.remove());
   const label={article:'Read',puzzle:'Puzzle',poem:'Poem',quiz:'Quiz'};
   const name=it=>it.type==='article'?it.title:it.type==='puzzle'?(it.game==='lamplight'?(it.practice?'A Lamplight street':'Today’s Lamplight street'):it.game==='woodcut'?(it.practice?'A Woodcut block':'Today’s Woodcut block'):(it.practice?'A Skyline city':'Today’s Skyline city')):it.type==='poem'?it.title+', '+it.poet:'Quick quiz'+(it.right!=null?' · '+it.right+' of '+it.qs.length:'');
   const ul=$('recap');s.items.filter(it=>it.done).forEach(it=>{const li=document.createElement('li'),sp=document.createElement('span'),b=document.createElement('b');
@@ -353,6 +385,9 @@ function ending(why,soft){
 /* ---- start: carry on where the session is, or show its ending if it has just ended ---- */
 const s=session();
 if(!s){const last=get(KEY);if(last&&last.ended&&!last.shown&&Date.now()-last.ended<15*6e4)ending(last.why||'done',true);else toList()}
+else if(s.pick){document.body.classList.add('pick');const n=s.items.findIndex(it=>!it.done&&!it.skipped);
+  /* a run of picks: carry on with the thing picked, or ask what's next */
+  if(n<0)chooser(true,!s.items.length);else add(n,null,false)}
 else{const n=s.items.findIndex(it=>!it.done&&!it.skipped);
   if(n<0)ending('done',true);
   else add(n,null,s.items.some(it=>it.done||it.skipped)||!!s.items[n].opened)}

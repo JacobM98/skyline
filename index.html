@@ -211,21 +211,8 @@ button:active:not(:disabled){transform:scale(.96)}
 /* Explore starts with a choice, one thing at a time (Jacob, 20 Dec 2026): Article, Puzzle or Poem, then a length or a game.
    "Fill my time" (the timed list) is still there, one tap away. */
 #af #choose h1{margin-bottom:20px}
-#af .kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}
-#af .kinds button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;padding:14px 8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
-#af .kinds button:hover{border-color:color-mix(in srgb,#ff5a36 50%,var(--line))}
-#af .kinds img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(20,16,30,.14))}
-#af .kinds button[aria-checked=true]{border:2px solid #ff5a36;padding:13px 7px 11px}
-#af .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px;margin-top:14px}
-#af .opts[hidden]{display:none}
-#af .opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-#af .opts button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px/1.1 Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-#af .opts button:hover{border-color:#ff5a36;color:var(--coral-ink)}
-#af .opts button img{width:28px;height:28px;object-fit:contain;margin:-4px 0}
-#af .opts button:disabled{opacity:.5;cursor:wait}
 #af .alt{margin:22px 0 0}
 #af #choose .fine{margin-top:18px}
-@media(max-width:480px){#af .kinds img{width:64px;height:64px}#af .kinds button{font-size:16px}#af .opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #af #run h1,#af #end h1{margin-bottom:8px}
 @media (max-width:480px){#af .card{grid-template-columns:60px minmax(0,1fr);column-gap:12px}#af .card img{width:60px;height:60px}#af .card .t{font-size:17px}#af .card .t.clue{font-size:15px}}
 
@@ -320,12 +307,7 @@ button:active:not(:disabled){transform:scale(.96)}
   <div id="af" hidden>
 <section id="choose">
 <h1>What do you fancy?</h1>
-<div class="kinds" id="kinds" role="radiogroup" aria-label="What to explore">
-  <button type="button" role="radio" aria-checked="false" data-kind="article"><img src="/assets/icons/categories/culture-256.webp" alt="" width="96" height="96"><span>Article</span></button>
-  <button type="button" role="radio" aria-checked="false" data-kind="puzzle"><img src="/assets/icons/games/woodcut-256.webp" alt="" width="96" height="96"><span>Puzzle</span></button>
-  <button type="button" role="radio" aria-checked="false" data-kind="poem"><img src="/assets/icons/antifeed/poem-256.webp?v=2" alt="" width="96" height="96"><span>Poem</span></button>
-</div>
-<div class="opts" id="opts" hidden></div>
+<div id="xp"></div>
 <p class="alt"><button class="linkb" id="toTimed" type="button">Don’t mind what? Fill my time →</button></p>
 <p class="fine" style="font-size:13px">Learns from what you open. <span class="afWhere">Stays on this device</span> · <a href="/settings/?data">Your data</a></p>
 </section>
@@ -376,7 +358,8 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=39"></script>
+<script src="/assets/session.js?v=40"></script>
+<script src="/assets/explore-pick.js?v=1"></script>
 <script src="/assets/icons/motion/geometry.js"></script>
 <script src="/assets/icon-motion.js?v=6"></script>
 <script>
@@ -487,7 +470,7 @@ function render(){
     startView();return}
   const next=s.items.findIndex(it=>!it.done&&!it.skipped);
   /* one thing picked: there's no list to come back to, so Explore just offers the next choice (and a finished pick is closed quietly) */
-  if(s.pick){if(next<0)SESSION.endSession(s,'done');startView();return}
+  if(s.pick){startView();return}
   if(next<0){finish(s,'done');return}   /* only when the list is done (or they stop it): never because the time has gone */
   $('pick').hidden=true;$('choose').hidden=true;$('end').hidden=true;$('run').hidden=false;
   $('runKick').textContent='Your '+s.mins+' minutes';
@@ -540,71 +523,15 @@ $('fill').addEventListener('click',async()=>{
   const mins=MINS[r.value];put('af-last-mins',mins);SESSION.setLevel(LV);track('af-level-'+LV);await listReady;const bank=await bankReady,poemData=await poemsReady;
   const items=build(mins,LIST||[],bank,poemData);put(SESSION.KEY,{v:1,mins,over:overFor(mins),start:Date.now(),items});track('time-fill-'+mins);track('time-fill-'+mins+'-'+partOfDay());
   location.assign(PLAYER)});   /* straight into the session: one page from here to the end (Jacob, 14 Dec 2026) */
-/* ---- pick it yourself (Jacob, 20 Dec 2026): Explore opens on Article | Puzzle | Poem, then a length or a game, and goes
-   straight to that one thing. "I've got 5 minutes and I want to choose which puzzle I play." The timed list ("Fill my
-   time") is still here for when you don't mind what. A pick is kept as a one-item session (s.pick), so the reading diary,
-   estimates and "back to Explore" links work as they do for a list. ---- */
+/* ---- pick it yourself (Jacob, 20 Dec 2026): Explore opens on Article | Puzzle | Poem, then a length or a game. The first
+   pick opens the player, and the same choice comes back underneath each finished thing there ("one player"). The timed
+   list ("Fill my time") is still here for when you don't mind what. ---- */
 let timed=false;   /* this visit is on "How long have you got?" */
 function startView(){$('run').hidden=true;$('end').hidden=true;$('choose').hidden=timed;$('pick').hidden=!timed}
-const OPTS={
-  article:[['5','~5 min'],['10','~10 min'],['15','~15 min'],['20','20+ min']],
-  puzzle:[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut'],['random','Random']],
-  poem:[['short','Shorter'],['long','Longer']]};
-let KIND=null;
-function showKind(k){KIND=k;
-  document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.kind===k)));
-  const o=$('opts');o.textContent='';o.hidden=!k;if(!k)return;o.classList.toggle('two',OPTS[k].length===2);
-  o.setAttribute('aria-label',k==='article'?'How long':k==='puzzle'?'Which puzzle':'How long a poem');
-  for(const [v,label] of OPTS[k]){const b=document.createElement('button');b.type='button';b.dataset.v=v;
-    if(k==='puzzle'&&v!=='random'){const i=document.createElement('img');i.src='/assets/icons/games/'+v+'-256.webp';i.alt='';b.appendChild(i)}
-    b.append(label);b.addEventListener('click',()=>choose(k,v,b));o.appendChild(b)}}
-document.querySelectorAll('#kinds button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.kind;showKind(KIND===k&&$('opts').children.length?null:k);if(KIND)put('af-last-kind',KIND)}));
-{const k=get('af-last-kind');if(OPTS[k])showKind(k)}
-$('toTimed').addEventListener('click',()=>{timed=true;startView();track('explore-to-timed')});
-$('toChoose').addEventListener('click',()=>{timed=false;startView()});
-/* an article of about the length picked: today's if it's unread, then unread ones (favourite topics first, as in the list),
-   then the library; an article of another length only when none of this length is left unread (one bucket either side),
-   then a re-read of this length, then the nearest of anything */
-const bucket=m=>m<=7?'5':m<=12?'10':m<=17?'15':'20';
-function pickArticle(b){
-  const p=SESSION.model(),list=LIST||[],aff=affinity(list),r=ratings();
-  const live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)),daily=live.find(a=>a.date===key);
-  const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
-  const unread=[...(daily&&!readDone(daily)?[daily]:[]),
-    ...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-    ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))];
-  const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
-  const again=[...live,...lib].filter(a=>readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b));
-  const T={'5':5,'10':10,'15':15,'20':24}[b],fits=a=>bucket(artMins(a,p))===b,off=a=>Math.abs(artMins(a,p)-T);
-  const near=x=>[...x].sort((y,z)=>off(y)-off(z))[0];
-  let a=unread.find(fits);
-  if(!a){const u=near(unread);if(u&&off(u)<=6)a=u}
-  if(!a)a=again.find(fits)||near(unread.length?unread:again);
-  if(!a)return null;
-  return {type:'article',slug:a.slug,kind:a===daily?'today':readDone(a)?'again':'new',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:artMins(a,p),read_mins:a.read_mins}}
-/* the game picked, or a random one (not the last one picked, if it can help it). Today's puzzle if it's that game and
-   still unsolved, so it counts for the streak; otherwise a new one at the reader's level */
-function pickPuzzle(g){
-  if(g==='random'){const last=get('af-last-game'),all=['skyline','lamplight','woodcut'].filter(x=>x!==last);g=all[Math.floor(Math.random()*all.length)]}
-  const daily=g===todays&&!puzzleSolvedToday(g);put('af-last-game',g);
-  return {type:'puzzle',game:g,practice:!daily,est:puzzleMins(g,daily)}}
-/* a poem: unread first (then the longest-unread), in season, none thumbed down; Shorter and Longer split the ones on offer by length */
-function pickPoem(len){
-  if(!POEMS||!POEMS.poems)return null;
-  const words={};POEMS.poems.forEach(p=>words[p.slug]=p.words);
-  const all=SESSION.pickPoems(POEMS,99,Date.now());if(!all.length)return null;
-  const w=all.map(x=>words[x.slug]).sort((a,b)=>a-b),mid=w[(w.length-1)>>1];
-  return all.find(x=>len==='short'?words[x.slug]<=mid:words[x.slug]>mid)||all[0]}
-async function choose(k,v,btn){
-  document.querySelectorAll('#opts button').forEach(b=>b.disabled=true);
-  await listReady;await poemsReady;
-  const it=k==='article'?pickArticle(v):k==='puzzle'?pickPuzzle(v):pickPoem(v);
-  if(!it){document.querySelectorAll('#opts button').forEach(b=>b.disabled=false);btn.textContent='Nothing yet';return}
-  const old=session();if(old)SESSION.endSession(old,old.items.every(x=>x.done||x.skipped)?'done':'stop');
-  put(SESSION.KEY,{v:1,pick:1,mins:it.est,over:0,start:Date.now(),items:[Object.assign(it,{opened:true})]});
-  track('explore-pick-'+k+'-'+v);
-  location.assign(SESSION.stepHref(it))}
-addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('#opts button').forEach(b=>b.disabled=false)});
+/* the choice itself (assets/explore-pick.js) is shared with the player, where it comes back after each thing is done;
+   a pick here starts (or carries on) a run of picks and opens the player on it (Jacob, 20 Dec 2026: "in one player") */
+const xp=PICK.mount($('xp'),it=>{PICK.add(it);location.assign(PLAYER)});
+addEventListener('pageshow',e=>{if(e.persisted)xp.reset()});
 
 $('stop').addEventListener('click',()=>{const s=session();if(s)finish(s,'stop')});
 $('again').addEventListener('click',()=>{try{localStorage.removeItem(SESSION.KEY)}catch(e){}render()});
