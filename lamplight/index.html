@@ -244,7 +244,7 @@ button:active:not(:disabled){transform:scale(.96)}
             <button id="closeWin">See the street</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
-          <a class="linkb" id="winNext" hidden href="/explore/"></a>
+          <a class="linkb" id="winNext" hidden href="/"></a>
         </div>
       </div>
     </div>
@@ -322,7 +322,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=40"></script>
+<script src="../assets/session.js?v=42"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
@@ -689,7 +689,7 @@ function renderLevel(){const r=$('lvlRange'),af=afLock(),lock=af||mode==='daily'
   [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
   const what=mode==='daily'?'Tonight’s street':'A new street';
   $('lvlNote').innerHTML=[what+' as it comes: one lamp in every row, column and block.','A street that needs more careful thinking: one lamp in every row, column and block.','The big street: 10 × 10, with <b>two</b> lamps in every row, column and block.'][level]+
-    (af?'<small>Set for your Explore list.</small>':lock?'<small>Tonight’s street is lit.</small>':waiting>=0?'<small>Laying it out – a moment…</small>':'');
+    (af?'<small>Set for this session.</small>':lock?'<small>Tonight’s street is lit.</small>':waiting>=0?'<small>Laying it out – a moment…</small>':'');
   $('lvlBtnL').textContent=LV[level]}
 function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
 function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}
@@ -1018,7 +1018,7 @@ fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).the
 /* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, Explore (assets/session.js) */
 var dailyLink=null;
 function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(window.SESSION&&SESSION.dailyDone&&SESSION.dailyDone(a));
-  w.href=af?'/explore/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
+  w.href=af?'/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
   w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 /* ---------- go ---------- */
 startPuzzle(window.SESSION&&SESSION.practice?'practice':'daily',false,true);prepPractice();setTimeout(()=>{prepDaily(1);prepDaily(2)},1500);resize();requestAnimationFrame(loop);

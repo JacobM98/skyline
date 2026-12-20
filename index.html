@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<base href="/">  <!-- this page is also shown at /explore/, so its links start from the site root -->
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strivium – one article, one puzzle, every day</title>
 <meta name="description" content="One curated article and a logic puzzle in your inbox every day.">
@@ -26,636 +26,466 @@
 <meta name="twitter:image" content="https://strivium.app/og.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm daily ritual – crisp, warm, a little bit of city glamour.
-   IDEA: a model city block on a planner's table at sunset; you zone each plot.
-   PICTURE: the live 3D block – towers rise as you place them, clues stand on the kerb.
-   COLOUR and TYPE: sunset coral sky, brick-to-plum towers, lit windows; Big Shoulders (city signage) with Figtree.
-   LAYOUT: modest title, city stage first, scorecard and building pad beside it on wide screens, below on narrow. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);--panel:light-dark(#faf6f2,#1a1c22);--line:light-dark(#ebe2da,#2b2e36);--key:light-dark(#f1e9e1,#262931);--coral:#ff5a36;--plum:#43303f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+  --paper:light-dark(#ffffff,#111318);--ink0:light-dark(#221a20,#f3eee8);--soft0:light-dark(#6a5f66,#a9a2a6);
+  --line:light-dark(#ebe2da,#2b2e36);--coral:#ff5a36;--panel:light-dark(#faf6f2,#1a1c22);--key:light-dark(#f1e9e1,#262931);   /* --panel, --key: the welcome pop-up (assets/welcome.js) */
+  /* one tone per kind of step; the page takes the tone of the step in the middle of the screen */
+  --t-paper:var(--paper);--t-night:#0b0e1a;--t-poem:light-dark(#f2eff6,#17151f);--t-quiz:light-dark(#fff3ee,#1c1514);
+  --bg:var(--t-paper);--ink:var(--ink0);--soft:var(--soft0);
+  --serif:"Newsreader",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--display:"Big Shoulders Display",Impact,sans-serif;
+  --fh:52px}
+body[data-tone=night]{--bg:var(--t-night);--ink:#f2ebdf;--soft:#9ea3bb;--line:#232a42}
+body[data-tone=poem]{--bg:var(--t-poem)}
+body[data-tone=quiz]{--bg:var(--t-quiz)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px);max-width:1240px;margin:0 auto}
-.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
-h1{font:800 clamp(40px,5.4vw,52px)/1 'Big Shoulders Display',Impact,sans-serif;margin:0;letter-spacing:.01em}
-.sub{margin:0;color:var(--soft);font-weight:500}
-.wm{line-height:0}.wmhome{display:inline-block;color:inherit;text-decoration:none}.wordmark{display:block;height:clamp(50px,6.4vw,66px);width:auto;color:var(--ink)}
-#hubTop{align-items:center}
-#hubTop .modes{margin-left:auto}
-/* TODAY / EXPLORE tabs: Strivium's two parts (Jacob chose option C, 9 Dec 2026). Same markup and style on the homepage and /explore/.
-   Computers: top right, opposite the wordmark. Phones: a bar pinned to the bottom, like an app. */
-.modes{display:flex;gap:6px;align-items:center}
-.modes a{display:flex;align-items:center;gap:8px;padding:9px 16px 8px;border-radius:999px;border:1px solid transparent;font:700 16px/1 Figtree,system-ui,sans-serif;color:var(--soft);text-decoration:none}
-.modes a:hover{color:var(--ink)}
-.modes svg{width:20px;height:20px;flex:none}
-.modes a[aria-current=page]{background:var(--panel);border-color:var(--line);color:var(--ink)}
-.modes a[aria-current=page] svg{color:#ff5a36}
-/* Settings (/settings/): a quiet sliders icon at the far right of the header – beside the tabs on computers, opposite the
-   wordmark on phones. Hidden while an Explore list is running, so the session doesn't lead out of itself. */
-.gear{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--soft);text-decoration:none;margin-left:4px}
-.gear:hover{color:var(--ink);background:var(--panel)}
-.gear svg{width:22px;height:22px}
-body:has(#af:not([hidden]) #run:not([hidden])) .gear{display:none}
-@media(max-width:860px){
-  .gear{margin-left:auto}
-  .modes{position:fixed;z-index:20;left:0;right:0;bottom:0;gap:0;justify-content:space-around;padding:8px 20px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
-  .modes a{flex-direction:column;gap:4px;padding:4px 24px;font-size:13px;border:0}
-  .modes a[aria-current=page]{background:none}
-  .modes svg{width:24px;height:24px}
-  body{padding-bottom:76px}  /* room for the tab bar */
-}
-
-button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border:0;border-radius:10px;background:var(--key);color:var(--ink);cursor:pointer;padding:0 12px}
-button:hover{filter:brightness(.97)}
-button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-button:disabled{opacity:.45;cursor:not-allowed}
-.linkb{background:transparent;color:var(--coral);text-decoration:underline;text-underline-offset:3px;padding:0;min-height:40px;font-size:15px}
-.mrow{display:flex;gap:8px;flex-wrap:wrap}
-.mrow input[type=email]{flex:1 1 220px;min-height:46px;font:16px Figtree,system-ui,sans-serif;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.mrow input:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
-.mrow .go{background:var(--coral);color:#fff}
-.fine{font-size:13px;color:var(--soft);margin:10px 0 4px}
-.fine a{color:inherit}
-.linkb.small{font-size:13px;min-height:0;color:var(--soft)}
-.tut{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(34,26,32,.55);padding:12px}
-.tut[hidden]{display:none}
-.tcard{background:var(--panel);color:var(--ink);border-radius:20px;width:min(500px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px 16px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
-.tnav{display:flex;align-items:center;gap:8px;margin-top:6px}
-.dots{display:flex;gap:6px;margin-right:auto}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
-.dots i.on{background:var(--coral)}
-.tnav .go{background:var(--coral);color:#fff}
-/* feel like an app on phones: no blue flash or text selection on tap, no double-tap zoom on buttons, a small press instead */
-html{-webkit-tap-highlight-color:transparent}
-button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .08s ease}
-button:active:not(:disabled){transform:scale(.96)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.today{--ic:180px;--pl:14px;--cg:26px;display:grid;grid-template-columns:minmax(0,1fr);margin:18px 0 6px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:28px}
-.today[hidden],.hub.away,.day[hidden],.top[hidden]{display:none}
-/* contour lines across the whole screen, behind the homepage. The boxes over them are nearly solid rather than frosted glass:
-   a backdrop blur has to be worked out again every time the lines move, and on computers that made the lines stutter (PR "smooth contours", 20 Dec 2026) */
-.hub{position:relative}
-#hubTop{position:relative;z-index:19}  /* above the footer, so the phone tab bar inside it stays tappable */
-.hub .today{position:relative;z-index:1;background:color-mix(in srgb,var(--panel) 92%,transparent)}
-.dots{position:fixed;inset:0;z-index:0;pointer-events:none}
-.dots canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* each step is a row; a path runs down through the icons to the finish point */
-.day{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"img ." "img k" "img t" "img m" "img go" "img .";grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr);column-gap:var(--cg);padding:18px 28px 18px var(--pl);min-height:196px;border-radius:20px;text-decoration:none;color:inherit;transition:background-color .15s}
-.day:hover{background:light-dark(#f3ebe3,#22252c)}
-.day .ic{grid-area:img;width:var(--ic);height:var(--ic);align-self:center;margin:-12px 0;position:relative;z-index:1;filter:drop-shadow(0 10px 14px rgba(20,16,30,.16))}
-.day::before,.day::after,.dayend::before{content:"";position:absolute;left:calc(var(--pl) + var(--ic) / 2 - 2px);width:4px;background:var(--line);transition:background-color .5s}
-/* --it/--ib: where the icon's artwork starts and ends on the path's line (share of the icon's height) */
-.day::before{top:0;height:calc(50% - var(--ic) / 2 + var(--ic) * var(--it,.2) + 4px)}
-.day::after{top:calc(50% - var(--ic) / 2 + var(--ic) * var(--ib,.85) - 4px);bottom:0}
-#read::before,.today.solo #play::before{display:none}
-#read.done::after,.today.r-done #play::before,#play.done::after,.today.p-done .dayend::before{background:var(--coral)}
-.day .k{grid-area:k;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
-.day .t{grid-area:t;font-weight:700;font-size:24px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.day .m{grid-area:m;font-size:15px;color:var(--soft);margin-top:6px}
-.day .go{grid-area:go;align-self:start;font-weight:700;font-size:17px;color:light-dark(#d93d1b,#ff7a5c);white-space:nowrap;padding-top:14px}
-@keyframes tickIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-/* the finish point */
-.dayend{position:relative;display:grid;grid-template-columns:var(--ic) minmax(0,1fr);column-gap:var(--cg);align-items:center;padding:4px 28px 10px var(--pl);min-height:56px}
-.dayend::before{top:0;height:50%}
-.node{justify-self:center;position:relative;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--panel);border:4px solid var(--line);display:grid;place-items:center;transition:background-color .4s,border-color .4s}
-.node svg{width:16px;height:16px;opacity:0;transition:opacity .3s}
-.endt{font-size:15px;font-weight:600;color:var(--soft)}
-/* share the whole day – a quiet text button at the finish point, once something is done */
-.endw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:20px;row-gap:2px}
-.shareday{font:inherit;font-size:15px;font-weight:700;color:light-dark(#d93d1b,#ff7a5c);background:none;border:0;padding:6px 0;cursor:pointer;white-space:nowrap}
-.shareday:hover{text-decoration:underline;text-underline-offset:3px}
-.shareday[hidden]{display:none}
-.today.all .node{background:var(--coral);border-color:var(--coral);animation:tickIn .4s ease-out}
-.today.all .node svg{opacity:1}
-.today.all .endt{color:var(--ink)}
-@media (max-width:700px){.today{--ic:136px;--pl:10px;--cg:18px}.day{padding-right:20px;min-height:160px}.day .ic{margin:-8px 0}.day .t{font-size:20px;-webkit-line-clamp:4}}
-@media (max-width:480px){.today{--ic:96px;--pl:4px;--cg:12px;padding:6px;border-radius:22px;margin-top:14px}.day{padding:14px 12px 14px var(--pl);min-height:0;border-radius:16px}.day .ic{margin:-6px 0;align-self:start}.day::before{height:calc(8px + var(--ic) * var(--it,.2) + 3px)}.day::after{top:calc(8px + var(--ic) * var(--ib,.85) - 3px)}.day .k{font-size:11px;letter-spacing:.08em}.day .t{font-size:17px;-webkit-line-clamp:5}.day .m{font-size:13px}.day .go{font-size:16px;padding-top:10px}.endt{font-size:14px}.shareday{font-size:14px;padding:2px 0 0}}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:var(--fh);scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;transition:color .6s ease}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* the weekly quiz: a small frosted-coral pill under today's steps, not full width (Jacob, 12 Dec 2026). /quiz/ always opens the newest quiz */
-.quizrow[hidden]{display:none}
-.quizrow{position:relative;z-index:1;display:flex;justify-content:center;margin:16px 0 4px}
-.quizlink{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--coral) 45%,transparent);background:color-mix(in srgb,var(--coral) 16%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:light-dark(#b8320f,#ff9a7e);font-weight:700;font-size:16px;text-decoration:none;transition:background-color .15s}
-.quizlink:hover{background:color-mix(in srgb,var(--coral) 26%,transparent)}
-.quizlink .qk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
-@media (max-width:480px){.quizlink{font-size:15px;padding:10px 16px;gap:8px}.quizlink .qk{font-size:11px;letter-spacing:.08em}}
-/* daily email sign-up, under today's steps (frosted like the Today panel) */
-.signup{position:relative;z-index:1;margin:14px 0 6px;padding:22px 28px;border:1px solid var(--line);border-radius:28px;background:color-mix(in srgb,var(--panel) 92%,transparent)}
-.signup[hidden]{display:none}
-.signup h2{font:800 28px/1.05 'Big Shoulders Display',Impact,sans-serif;margin:0 0 6px}
-.signup p{margin:0 0 14px;color:var(--soft);max-width:36em}
-.signup form{max-width:540px}
-.signup .fine{margin:10px 0 0}
-.signup .linkb.small{min-height:0;padding:0;vertical-align:baseline}
-@media (max-width:480px){.signup{padding:18px 16px;border-radius:22px}.signup h2{font-size:24px}}
-/* site footer: About · Privacy · Contact, small and quiet */
-.sitefoot{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--soft);padding:8px 22px 40px}
-.sitefoot a{color:inherit;text-decoration:none}
-.sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-/* Explore: the second view of this page, in the same frame as the Today panel (Jacob, 9 Dec 2026: one page, no reload when switching) */
-#af{position:relative;z-index:1;font-size:17px;line-height:1.6;--display:'Big Shoulders Display',Impact,sans-serif;--coral-ink:light-dark(#d93d1b,#ff7a5c)}
-#af[hidden]{display:none}
-#af>section{margin:18px 0 6px;padding:clamp(22px,3.5vw,40px) clamp(18px,4vw,48px);background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:28px}
-#af>section[hidden]{display:none}
-#af>section>*{max-width:640px}
-#af h1{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(40px,8vw,56px);line-height:1;text-transform:uppercase;margin:0 0 24px}
-#af h2{font-size:17px;font-weight:700;margin:30px 0 4px}
-#af p,#af ul{margin:0 0 14px}
-#af .fine{font-size:14px;color:var(--soft);margin-top:32px}
-#af .fine a{color:inherit}
-#af a{color:light-dark(#d93d1b,#ff7a5c)}
-#af .dial,#af .card{background:var(--bg)}
-#af .go{min-height:0}
-#af .linkb{text-decoration:none;min-height:0}
-@media(max-width:480px){#af>section{border-radius:22px;margin-top:14px}}
-/* Explore parts */
-#af .lede{font-size:19px;color:var(--soft);max-width:30em}
-#af .kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
-#af .dial{margin:30px 0 26px;padding:24px 22px 18px;background:var(--panel);border:1px solid var(--line);border-radius:24px}
-#af .dial output{display:block;font-size:18px;color:var(--soft);margin:0 0 14px}
-#af .dial output b{font:800 64px/1 var(--display);color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
-#af input[type=range]{--p:16.7%;-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0;cursor:pointer}
-#af input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#ff5a36 var(--p),var(--line) var(--p))}
-#af input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
-#af input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#ff5a36}
-#af input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid #ff5a36;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-#af input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #ff5a36}
-#af .ticks{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--soft);padding:2px 4px 0}
-#af .ticks span{width:2ch;text-align:center}
-/* puzzle level for the session, chosen before it starts so the estimates fit (Jacob, 12 Dec 2026) */
-#af .lvrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-#af .lvrow>span{font-size:15px;font-weight:700;color:var(--soft)}
-#af .lvseg{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
-#af .lvseg button{font:inherit;font-weight:700;font-size:14px;color:var(--soft);background:none;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:0}
-#af .lvseg button[aria-checked=true]{background:#ff5a36;color:#fff}
-#af .go{display:inline-block;text-decoration:none;font:inherit;font-weight:700;font-size:17px;color:#fff;background:#ff5a36;border:0;border-radius:999px;padding:12px 30px;cursor:pointer;transition:transform .1s}
-#af .go:active{transform:scale(.97)}
-#af .linkb{font:inherit;font-weight:700;font-size:16px;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer}
-#af .linkb:hover{color:var(--ink)}
-#af .steps{list-style:none;margin:22px 0 18px;padding:0;display:grid;gap:10px}
-#af .card{display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-areas:"img k" "img t" "img m" "img g";column-gap:16px;align-items:center;padding:12px 18px 12px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none}
-#af .card img{grid-area:img;width:72px;height:72px;align-self:center}
-#af .card .k{grid-area:k;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px}
-#af .card .t{grid-area:t;font-weight:700;font-size:18px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#af .card .t.clue{font-size:16px;-webkit-line-clamp:3}  /* an article's clue, in place of its title until it's read (13 Dec 2026) */
-#af .card .m{grid-area:m;font-size:14px;color:var(--soft)}
-#af .card .gt{grid-area:g;font-weight:700;color:var(--coral-ink);padding:6px 0 4px}
-#af .step.now .card{border-color:#ff5a36;border-width:2px}
-#af a.card:hover{background:light-dark(#f3ebe3,#22252c)}
-#af .step.done .card,#af .step.skipped .card{opacity:.55}
-#af .step.done .m{color:var(--coral-ink);font-weight:700}
-#af .skip{font-size:14px;padding:6px 0 0 18px}
-#af .row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-/* Explore starts with a choice, one thing at a time (Jacob, 20 Dec 2026): Article, Puzzle or Poem, then a length or a game.
-   "Fill my time" (the timed list) is still there, one tap away. */
-#af #choose h1{margin-bottom:20px}
-#af .alt{margin:22px 0 0}
-#af #choose .fine{margin-top:18px}
-#af #run h1,#af #end h1{margin-bottom:8px}
-@media (max-width:480px){#af .card{grid-template-columns:60px minmax(0,1fr);column-gap:12px}#af .card img{width:60px;height:60px}#af .card .t{font-size:17px}#af .card .t.clue{font-size:15px}}
 
-/* switching between Today and Explore happens on this page: the contours, wordmark and tabs stay put and the box changes shape
-   (a view transition where the browser has one; otherwise it just swaps) */
-#dots{view-transition-name:contours}
-#hubTop .wordmark{view-transition-name:wordmark}
-.modes{view-transition-name:modes}
-::view-transition-group(*){animation-duration:.22s}
-#hub:not([hidden]) #today,#af:not([hidden])>section:not([hidden]){view-transition-name:panel}
-::view-transition-old(panel),::view-transition-new(panel){height:100%;width:100%;object-fit:none;object-position:top left}
+/* the contour lines, behind everything (assets/contours.js) */
+.dots{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+.dots canvas{width:100%;height:100%;display:block}
+
+/* the bar that stays put */
+.frame{position:fixed;top:0;left:0;right:0;height:var(--fh);z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);transition:color .6s ease,transform .6s ease}
+.frame .row{display:flex;align-items:center;gap:16px;height:var(--fh);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.brand{display:block;line-height:0;color:inherit;text-decoration:none}
+.brand .wordmark{display:block;height:24px;width:auto}
+.fb{border:0;background:none;padding:6px 0;min-height:40px;font-size:14px;color:var(--soft)}
+.fb:hover{color:var(--ink)}
+
+/* the stream: bridges and steps, one after another */
+#stream{position:relative;z-index:1;padding-top:var(--fh)}
+.step{position:relative}
+.step:last-child{min-height:calc(100svh - var(--fh))}   /* the newest step can always be brought up to just under the bar, even a short poem */
+.step iframe{display:block;width:100%;border:0;background:transparent;height:70vh}
+.step.game iframe{height:calc(100svh - var(--fh));height:calc(100dvh - var(--fh))}  /* follows Chrome's address bar as it slides away and back, so the puzzle's tools stay on screen (Jacob, 15 Dec 2026) */
+.step[data-tone=night] iframe{color-scheme:dark}   /* must match Lamplight's own, or the browser paints an opaque black box behind the see-through page */
+/* a puzzle settles with its top just under the bar, so its title is never left half hidden (Jacob, 15 Dec 2026) */
+.step.game{scroll-snap-align:start;scroll-margin-top:var(--fh);opacity:var(--fade,1)}  /* a puzzle has no box of its own: it appears as the page turns to its colour (Jacob, 15 Dec 2026) */
+.step.wait iframe{opacity:0}
+.step.rise iframe{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.step .load{position:absolute;left:0;right:0;top:28vh;text-align:center;color:var(--soft);font-size:14px}
+.step:not(.wait) .load{display:none}
+/* a puzzle once it's solved and the page has moved on: one quiet line in its place (its 3D board is let go) */
+.solved{display:flex;align-items:center;justify-content:center;gap:12px;padding:26px 22px;color:var(--soft);font-size:15px}
+.solved img{width:44px;height:44px}
+.solved b{color:var(--ink)}
+
+/* the bridge: one written line between two steps */
+.bridge{min-height:58svh;display:grid;place-items:center;text-align:center;padding:40px 24px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.bridge .in2{max-width:600px}
+.bridge .a,.bridge .b{font:italic 400 clamp(25px,4.8vw,34px)/1.28 var(--serif);margin:0;text-wrap:balance}
+.bridge .arrow{display:block;width:22px;height:22px;margin:26px auto 0;color:var(--coral);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.bridge.end{min-height:30svh}
+.bridge.end .arrow{display:none}
+
+/* the top bar: the wordmark, Skip while something is on screen, and Sign in (or your initial) */
+.fb{border:0;background:none;padding:6px 0;min-height:40px;font-size:14px;color:var(--soft)}
+.fb:hover{color:var(--ink)}
+.frame .gap{flex:1}
+.me{display:inline-flex;align-items:center;justify-content:center;min-height:40px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.me:hover{text-decoration:underline;text-underline-offset:3px}
+.me.in{width:32px;height:32px;min-height:0;border-radius:50%;background:var(--coral);color:#fff;font-size:15px}
+.me.in:hover{text-decoration:none;filter:brightness(1.06)}
+
+/* the choice: Today, Choose or Fill my time. The page opens on it, and it comes back underneath whatever you finish
+   (Jacob, 20 Dec 2026: "the whole website is the player… simple, not too many buttons") */
+.hub{min-height:calc(100svh - var(--fh));display:grid;align-content:center;padding:36px max(5vw,18px) 48px;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hub .in2{width:100%;max-width:560px;margin:0 auto}
+.kick{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+.hub h1,.hub h2{font:800 clamp(44px,11vw,64px)/.95 var(--display);text-transform:uppercase;margin:0 0 24px;text-wrap:balance}
+.cards{display:grid;gap:10px}
+.card{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center;width:100%;text-align:left;padding:14px 18px 14px 14px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 92%,transparent);transition:opacity .3s ease,border-color .2s ease}
+.card:hover:not(:disabled){border-color:color-mix(in srgb,var(--coral) 55%,var(--line))}
+.card .ic{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:light-dark(#fff1ec,#2a1d1a);color:var(--coral)}
+.card .ic svg{width:22px;height:22px}
+.card .nm{font-weight:700;font-size:18px;line-height:1.25}
+.card .ds{font-size:14px;color:var(--soft);line-height:1.35}
+.card[aria-expanded=true]{border:2px solid var(--coral);padding:13px 17px 13px 13px}
+.card:disabled{cursor:default}
+.hub.open .card[aria-expanded=false]{opacity:.45}
+.hub.used .card:not([aria-expanded=true]){opacity:.45}
+.card.done{opacity:.55}
+.more{margin-top:16px}
+.more:empty{display:none}
+.mins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;animation:xpIn2 .35s cubic-bezier(.2,.7,.2,1) both}
+.mins button{min-height:50px;border-radius:999px;border:1px solid var(--line);background:light-dark(#ffffff,#1a1c22);font-weight:700;font-size:16px}
+.mins button:hover:not(:disabled){border-color:var(--coral);color:light-dark(#d93d1b,#ff7a5c)}
+.mins button[aria-pressed=true]{border:2px solid var(--coral);color:light-dark(#d93d1b,#ff7a5c)}
+.mins button:disabled{cursor:default}
+.hub.used .mins button:not([aria-pressed=true]){opacity:.45}
+@keyframes xpIn2{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.quiet{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0;border:0;background:none;color:var(--soft);font-size:15px;font-weight:600;text-decoration:none}
+.quiet:hover{color:var(--ink)}
+.hub.used .quiet{visibility:hidden}
+
+/* the end of today: one quiet stop before anything else (Jacob, 20 Dec 2026) */
+.dayend{min-height:60svh;display:grid;place-items:center;text-align:center;padding:48px 22px 20px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.dayend .box{max-width:520px}
+.dayend h2{font:800 clamp(44px,10vw,64px)/.95 var(--display);text-transform:uppercase;margin:0 0 12px}
+.dayend .lede{font-size:18px;color:var(--soft);margin:0 0 18px;text-wrap:balance}
+.linkb{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:15px}
+.linkb:hover{color:var(--ink)}
+.signup{margin:26px auto 0;max-width:480px;text-align:left;padding:20px 22px;border:1px solid var(--line);border-radius:24px;background:color-mix(in srgb,var(--paper) 92%,transparent)}
+.signup h3{font:800 24px/1.05 var(--display);text-transform:uppercase;margin:0 0 6px}
+.signup p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.mrow{display:flex;gap:8px;flex-wrap:wrap}
+.mrow input[type=email]{flex:1 1 200px;min-height:46px;font:16px var(--sans);padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.mrow button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--coral);color:#fff;font-weight:700}
+.signup .fine{font-size:13px;margin:10px 0 0}
+.signup .fine a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<main class="band">
-  <div class="dots" aria-hidden="true"><canvas id="dots"></canvas></div>
-  <script src="/assets/contours.js?v=4"></script>
-  <div class="top" id="hubTop">
-    <h1 class="wm"><a class="wmhome" href="/" data-view="daily"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium – back to Daily</span></a></h1>
-    <nav class="modes" aria-label="Strivium’s two parts"><a href="/" data-view="daily" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="4.5"/><path d="M12 3v2.5M4.5 13H2.5M21.5 13h-2M6.3 7.3 5 6M17.7 7.3 19 6M3 20h18"/></svg>Today</a><a href="/explore/" data-view="explore"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6Z"/></svg>Explore</a></nav>
-    <a class="gear" href="/settings/" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a>
+<body data-tone="paper">
+<div class="dots" aria-hidden="true"><canvas id="dots"></canvas></div>
+<header class="frame" id="frame">
+  <div class="row">
+    <a class="brand" href="/" id="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium</span></a>
+    <span class="gap"></span>
+    <button class="fb" id="skip" type="button" hidden>Skip</button>
+    <a class="me" id="me" href="/settings/">Sign in</a>
   </div>
-  <div class="hub" id="hub">
-  <div class="today" id="today" hidden>
-    <a class="day" id="read" href="#"><span class="ic" id="readIc"><img id="readIcon" class="still" alt="" width="180" height="180"></span><span class="k">Today’s read · <span id="readCat"></span></span><span class="t" id="readTitle"></span><span class="m" id="readMeta"></span><span class="go" id="readGo">Read →</span><span class="sr" id="readSr"></span></a>
-    <a class="day" id="play" href="/skyline/" style="--it:.142;--ib:.820"><span class="ic" id="playIc" data-icon="skyline"><img id="playIcon" class="still" src="/assets/icons/games/skyline-512.webp" alt="" width="180" height="180"></span><span class="k" id="playKicker">Today’s puzzle · Skyline</span><span class="t" id="playTitle">Build today’s city</span><span class="m" id="playMeta">No luck, just logic</span><span class="go" id="playGo">Play →</span><span class="sr" id="playSr"></span></a>
-    <div class="dayend" aria-live="polite"><span class="node"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="endw"><span class="endt" id="endT"></span><button type="button" class="shareday" id="shareDay" hidden>Share today’s Strivium</button></span></div>
+</header>
+<main id="stream"></main>
+<template id="hubT"><section class="hub" data-tone="paper"><div class="in2">
+  <p class="kick"></p><h2></h2>
+  <div class="cards">
+    <button class="card" type="button" data-k="today" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="4.5"/><path d="M12 3v2.5M4.5 13H2.5M21.5 13h-2M6.3 7.3 5 6M17.7 7.3 19 6M3 21h18"/></svg></span><span class="nm">Today</span><span class="ds"></span></button>
+    <button class="card" type="button" data-k="choose" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6Z"/></svg></span><span class="nm">Choose</span><span class="ds">An article, a puzzle or a poem</span></button>
+    <button class="card" type="button" data-k="fill" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg></span><span class="nm">Fill my time</span><span class="ds">Say how long, and Strivium picks</span></button>
   </div>
-  <script>/* paint today's two cards at once, from the copy of the article list this device saved last time, so the box doesn't wait
-     for the 3D puzzle code; the full script below checks the list again and fills in the rest */
-  var DAY=(()=>{
-    const d=new Date(),ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'),key=ymd(d);
-    const dayNo=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,10,29))/864e5)+1;
-    /* the daily puzzle alternates: odd-numbered days Skyline, even-numbered days Lamplight (No. 6 = 4 Dec 2026 is Lamplight).
-       Keep in step with ROTATION in .github/scripts/send_daily_email.py, build_articles.py, assets/session.js and woodcut/. */
-    /* Woodcut joins on No. 22 (Sun 20 Dec 2026): from then on Woodcut, Lamplight, Skyline, in turn (Jacob, 19 Dec 2026) */
-    const ROTATION=['skyline','lamplight'],WOOD_FROM=22;
-    const todays=dayNo>=WOOD_FROM?['woodcut','lamplight','skyline'][(dayNo-WOOD_FROM)%3]:ROTATION[((dayNo-1)%ROTATION.length+ROTATION.length)%ROTATION.length];
-    /* old links: the Skyline puzzle used to live on this page (/#play, ?utm_source=email or article, ?mode=practice): send them on to today's puzzle page */
-    {const q=new URLSearchParams(location.search),u=q.get('utm_source'),pr=q.get('mode')==='practice';
-     if(location.hash==='#play'||u==='email'||u==='article'||pr)location.replace('/'+(pr?'skyline':todays)+'/'+location.search);
-     /* /explore/ sends visitors here with ?view=explore; show its address again */
-     if(/^(explore|antifeed)$/.test(q.get('view'))&&q.has('data'))location.replace('/settings/?data');
-     if(/^(explore|antifeed)$/.test(q.get('view'))){q.delete('view');const r=q.toString().replace(/=(?=&|$)/g,'');history.replaceState(null,'','/explore/'+(r?'?'+r:''))}}
-    const $=id=>document.getElementById(id),get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-    /* where each icon's artwork starts and ends on the path's line – measured from the 512px PNGs */
-    const EDGES={nature:[.180,.890],history:[.113,.887],philosophy:[.073,.927],places:[.162,.837],people:[.060,.939],science:[.135,.895],culture:[.246,.749]};
-    /* each icon is a still plus, once icon-motion.js has loaded, a small animation */
-    function setIc(id,name,dir){const w=$(id);if(w.dataset.icon===name)return;w.dataset.icon=name;
-      w.querySelector('img').src='/assets/icons/'+dir+'/'+name+'-512.webp';window.SIcon&&SIcon.mount(w)}
-    /* the card shows the article's clue, not its title, even once read: opening it is the reveal (Jacob, 13 & 14 Dec 2026: "blind date with a book") */
-    function readTitle(a){const t=$('readTitle'),c=!!a.clue;t.textContent=c?a.clue:a.title;t.classList.toggle('clue',c)}
-    function fillRead(a,read){const r=$('read');
-      $('readCat').textContent=a.category;readTitle(a,read);
-      $('readMeta').textContent=(a.author?a.author+' · ':'')+a.read_mins+' min read';
-      setIc('readIc',a.cat_slug,'categories');
-      const ed=EDGES[a.cat_slug];if(ed){r.style.setProperty('--it',ed[0]);r.style.setProperty('--ib',ed[1])}
-      r.href='articles/'+a.slug+'/'}
-    if(todays==='lamplight'){const pl=$('play');pl.href='lamplight/';pl.style.setProperty('--it',.091);pl.style.setProperty('--ib',.909);
-      setIc('playIc','lamplight','games');$('playKicker').textContent='Today’s puzzle · Lamplight';$('playTitle').textContent='Light today’s street'}
-    if(todays==='woodcut'){const pl=$('play');pl.href='woodcut/';pl.style.setProperty('--it',.186);pl.style.setProperty('--ib',.804);
-      setIc('playIc','woodcut','games');$('playKicker').textContent='Today’s puzzle · Woodcut';$('playTitle').textContent='Carve today’s block'}
-    const saved=get('strivium-index'),early=Array.isArray(saved)&&saved.find(x=>x.date===key)||null;
-    if(early){const rc=get('recall:'+early.slug),rd=!!rc&&Object.keys(rc).length>=(early.questions??3);fillRead(early,rd);
-      const pd=(get(todays+'-solved')||[]).includes(key);
-      $('read').classList.toggle('done',rd);$('play').classList.toggle('done',pd);$('readGo').textContent=rd?'Read again →':'Read →';
-      const t=$('today');t.classList.toggle('r-done',rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',rd&&pd);t.hidden=false}
-    const idx=fetch('articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
-      try{localStorage.setItem('strivium-index',JSON.stringify(list.filter(x=>x.date>=key)))}catch(e){}return list});
-    return{key,dayNo,todays,fillRead,readTitle,idx};
-  })();
-  </script>
-  <div class="quizrow" id="quizRow" hidden><a class="quizlink" id="quizLink" href="/quiz/"><span class="qk">Saturday quiz</span><span>Can you get all 15? →</span></a></div>
-  <script>/* the weekly quiz link shows on Saturdays only (Jacob, 12 Dec 2026) */
-  if(new Date().getDay()===6)document.getElementById('quizRow').hidden=false;</script>
-  <section class="signup" id="signup" aria-labelledby="signupTitle" hidden>
-    <div id="mailForm">
-      <h2 id="signupTitle">Get it in your inbox</h2>
+  <div class="more"></div>
+</div></section></template>
+<template id="dayendT"><section class="dayend" data-tone="paper"><div class="box">
+  <p class="kick"></p>
+  <h2>That’s today.</h2>
+  <p class="lede"></p>
+  <button class="linkb share" type="button">Share today’s Strivium</button>
+  <section class="signup" hidden>
+    <div class="mf">
+      <h3>Get it in your inbox</h3>
       <p>One article and one puzzle, every morning at 7:30.</p>
-      <form id="bdForm" method="post" target="_blank">
-        <label for="bdEmail" class="sr">Your email address</label>
-        <div class="mrow"><input type="email" name="email" id="bdEmail" required autocomplete="email" placeholder="you@example.com"><input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="skyline-site"><button class="go" type="submit">Sign up</button></div>
+      <form method="post" target="_blank">
+        <div class="mrow"><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Your email address"><input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="skyline-site"><button type="submit">Sign up</button></div>
       </form>
-      <p class="fine">Your address is kept by Buttondown, our email service, and only used for this email · <button class="linkb small" id="privBtnHub">Privacy</button></p>
+      <p class="fine">Your address is kept by Buttondown, our email service, and only used for this email · <a href="/privacy/">Privacy</a></p>
     </div>
-    <div id="mailDone" hidden>
-      <h2>Nearly there</h2>
-      <p>A Buttondown page has opened in a new tab – finish any check it asks for, then look for a confirmation email and click the link inside. Not seeing it? Check your spam or promotions folder.</p>
-    </div>
+    <div class="md" hidden><h3>Nearly there</h3><p>A Buttondown page has opened in a new tab – finish any check it asks for, then look for a confirmation email and click the link inside. Not seeing it? Check your spam or promotions folder.</p></div>
   </section>
-  </div>
-  <div id="af" hidden>
-<section id="choose">
-<h1>What do you fancy?</h1>
-<div id="xp"></div>
-<p class="alt"><button class="linkb" id="toTimed" type="button">Don’t mind what? Fill my time →</button></p>
-<p class="fine" style="font-size:13px">Learns from what you open. <span class="afWhere">Stays on this device</span> · <a href="/settings/?data">Your data</a></p>
-</section>
-
-<section id="pick" hidden>
-<h1>How long have you got?</h1>
-<p class="lede">Pick a time and Strivium fills it with things worth your attention.</p>
-<div class="dial">
-  <output id="minsOut" for="mins"><b id="minsN">10</b> minutes</output>
-  <label for="mins" class="sr">Minutes you have</label>
-  <input type="range" id="mins" min="0" max="6" step="1" value="1" aria-valuetext="10 minutes">
-  <div class="ticks" aria-hidden="true"><span>5</span><span>10</span><span>15</span><span>20</span><span>30</span><span>45</span><span>60</span></div>
-  <div class="lvrow" role="radiogroup" aria-labelledby="lvLabel"><span id="lvLabel">Puzzles</span><div class="lvseg" id="lvSeg"><button type="button" role="radio" data-lv="0">Normal</button><button type="button" role="radio" data-lv="1">Hard</button><button type="button" role="radio" data-lv="2">Harder</button></div></div>
-</div>
-<div class="row"><button class="go" id="fill" type="button">Fill it</button><button class="linkb" id="toChoose" type="button">Pick it myself</button></div>
-<p class="fine" style="font-size:13px">Learns from what you open. <span class="afWhere">Stays on this device</span> · <a href="/settings/?data">Your data</a></p>
-<script>try{if(localStorage.getItem('strivium-account'))document.querySelectorAll('.afWhere').forEach(e=>e.textContent='Kept in your account')}catch(e){}</script>
-</section>
-
-<section id="run" hidden>
-<p class="kick" id="runKick">Your 10 minutes</p>
-<h1 id="runLeft">Item 1 of 4</h1>
-<ol class="steps" id="steps"></ol>
-<div class="row"><button class="linkb" id="stop" type="button">End it here</button></div>
-</section>
-
-
-<section id="end" hidden>
-<p class="kick" id="endKick"></p>
-<h1 id="endTitle">That’s your 10 minutes.</h1>
-<p class="lede" id="endText"></p>
-<div class="row"><a class="go" href="/" data-view="daily">Back to today</a><button class="linkb" id="again" type="button">Got more time?</button></div>
-</section>
-  </div>
-</main>
-<footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<div class="tut" id="privDlg" role="dialog" aria-modal="true" aria-labelledby="privTitle" hidden>
-  <div class="tcard">
-    <h2 id="privTitle">Privacy</h2>
-    <p>Strivium doesn’t use cookies, adverts or log-ins.</p>
-    <ul class="plist">
-      <li><b>Your progress</b> – today’s board, your streak and your stats are saved only in your own browser. Nothing is sent anywhere.</li>
-      <li><b>Visitor counts</b> – visits, solves and shares are counted with GoatCounter, which doesn’t use cookies or follow you across other sites.</li>
-      <li><b>Daily email</b> – if you sign up, your address is kept by Buttondown and used only to send the daily email. Every email has an unsubscribe link, and you can ask for your address to be deleted at any time.</li>
-    </ul>
-    <p class="fine">Questions? Email <a href="mailto:hello@strivium.app">hello@strivium.app</a>.</p>
-    <div class="tnav"><span class="dots"></span><button id="privClose">Close</button></div>
-  </div>
-</div>
+</div></section></template>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=40"></script>
+<script src="/assets/session.js?v=42"></script>
 <script src="/assets/explore-pick.js?v=1"></script>
-<script src="/assets/icons/motion/geometry.js"></script>
-<script src="/assets/icon-motion.js?v=6"></script>
+<script src="/assets/fill.js?v=1"></script>
 <script>
-/* Strivium Explore – the first version of the anti-feed idea (spec: Anti Feed v1, 9 Dec 2026).
-   Builds a finite list of articles and puzzles that fits the time picked; state lives in assets/session.js's af-session.
-   It is the Explore view of the home page; the home page's script calls AF.show() when the view opens. */
+/* Strivium is one player (Jacob, 20 Dec 2026: "Strivium should start in a player… the whole website is the player, but I
+   want that to be simple"). The page opens on three choices – Today (today's read and puzzle), Choose (an article, a puzzle
+   or a poem) and Fill my time (say how long, Strivium picks) – and whatever is picked joins the page underneath, in the
+   player that Explore used to open (14 Dec 2026): one fixed bar, steps stacked in one long scroll, each the site's own page
+   in a frame (assets/session.js, EMBED), a short written bridge between them, the page gliding down as things are finished.
+   When a thing is done, the choice comes back underneath it: after Choose, straight to Article | Puzzle | Poem again
+   ("Something else →" brings back all three); after Today, "That's today." and then the choice; after Fill my time,
+   "That's your N minutes." and the choice.
+
+   Everything picked in one sitting is one session in af-session (pick:1, as Explore's picks were): each item says where it
+   came from – from:'today', 'pick' or 'fill' (with fill: the minutes asked for) – so the reading diary, time estimates and
+   recaps work as before. */
 {
-const $=id=>document.getElementById(id);
-const MINS=[5,10,15,20,30,45,60];
-const today=new Date();
-const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const key=ymd(today);
-const dayNo=DAY.dayNo,todays=DAY.todays;   /* worked out at the top of the page */
-const {get,put,session,log}=SESSION;
-function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
+/* ---- old links: the puzzle used to live on this page (/#play, ?utm_source=email or article, ?mode=practice); Explore's
+   ?view= and its data view moved ---- */
+{const q=new URLSearchParams(location.search),u=q.get('utm_source'),pr=q.get('mode')==='practice',g=SESSION.todaysGame();
+ if(location.hash==='#play'||u==='email'||u==='article'||pr){location.replace('/'+(pr?'skyline':g)+'/'+location.search);throw 0}
+ if(/^(explore|antifeed)$/.test(q.get('view'))&&q.has('data')){location.replace('/settings/?data');throw 0}
+ if(q.has('view')){q.delete('view');const r=q.toString();history.replaceState(null,'','/'+(r?'?'+r:''))}}
 
-/* ---- what we know about this reader (all from localStorage) ---- */
-const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const readDone=SESSION.wasRead,ratings=SESSION.ratings,affinity=SESSION.affinity;   /* assets/session.js */
-/* puzzle minutes: the player's own active solve times at the level they'll get, else the typical time for that game
-   and level (assets/session.js puzzleMins). Today's puzzle may already have a level of its own; new puzzles use the one picked. */
-const puzzleMins=(g,daily)=>toMin(SESSION.puzzleMins(g,SESSION.puzzleLevel(g,daily)));
-/* estimates are rounded to the nearest minute (7.4 → 7, 7.5 → 8), never below 1 (Jacob, 11 Dec 2026) */
-const toMin=m=>Math.max(1,Math.round(m));
-/* an article's minutes: its words at this reader's own reading speed, plus their usual time on the questions */
-const artMins=(a,m)=>toMin(SESSION.articleMins(a,m));
-const puzzleSolvedToday=g=>(get(g+'-solved')||[]).includes(key);
-
-/* a list may run a little over the time picked – 2 min, or a tenth of it for longer sessions – and the session
-   isn't cut off until that's used too; it doesn't need to be exact (Jacob, 11 Dec 2026) */
-const overFor=mins=>Math.max(2,Math.round(mins/10));
-/* ---- build the list ---- */
-function build(mins,list,bank,poemData){
-  /* topics switched off in Settings are left out of Explore altogether – reads and the quick quiz (Daily still shows today's) */
-  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)),r=ratings();
-  const daily=live.find(a=>a.date===key);
-  /* Explore's library (articles/library.json): older pieces that are never in Daily. They come after the Daily back
-     issues, so only readers who've read those reach them (Jacob, 15 Dec 2026); within the library, favourite topics
-     first, then a shuffle that changes each day so two sessions don't serve the same order */
-  const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
-  const unread=[...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-    ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))];
-  const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
-  const again=[...live,...lib].filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||((a.date||'')>(b.date||'')?1:-1));
-  /* the light steps – poems and a quick quiz – are picked first so their minutes are kept free, then slotted in
-     between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about
-     articles they've already read, from earlier weeks; none until they've read an older article. */
-  const poems=SESSION.pickPoems(poemData,SESSION.poemsWanted(mins),Date.now()),quiz=SESSION.quizOn()?SESSION.pickQuiz(live,bank,Date.now()):null;  /* quizOn is always false now: no quizzes in Explore (Jacob, 18 Dec 2026) */
-  const lights=[...poems];if(quiz)lights.splice(Math.min(1,lights.length),0,quiz);  /* poem, quiz, poem, … */
-  const reserve=lights.reduce((t,x)=>t+x.est,0);
-  const items=[];let used=0;const room=m=>used+m+reserve<=mins+overFor(mins);
-  const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
-  const addPuz=(g,daily)=>{const m=puzzleMins(g,daily);items.push({type:'puzzle',game:g,practice:!daily,est:m});used+=m};
-  /* 1. whatever's left of today's Daily comes first */
-  /* today's puzzle leads if it's unsolved, then today's read – each only if it fits the time picked */
-  if(!puzzleSolvedToday(todays)&&room(puzzleMins(todays,true)))addPuz(todays,true);
-  if(daily&&!readDone(daily)&&room(artMins(daily,p)))addArt(daily,'today');
-  /* 2. then unread articles and new puzzles take turns. Readers aren't sent back to articles they've read (Jacob,
-     12 Dec 2026): once the unread ones run out, puzzles fill the rest, and an old article only comes back if nothing
-     else fits the time left. */
-  const GAMES=['woodcut','lamplight','skyline'],nextG=x=>GAMES[(GAMES.indexOf(x)+1)%3];  /* new puzzles take turns, after today's game */
-  let g=nextG(todays),wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
-  while(mins-reserve-used>=2&&guard++<40){
-    const a=unread.find(x=>room(artMins(x,p))),pm=puzzleMins(g);
-    if(wantArt&&a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
-    else if(room(pm)){addPuz(g,false);g=nextG(g)}
-    else if(a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
-    else if(again.find(x=>room(artMins(x,p)))){const b=again.find(x=>room(artMins(x,p)));addArt(b,'again');again.splice(again.indexOf(b),1)}
-    else break;
-    wantArt=!wantArt}
-  /* nothing fits? give the shortest thing there is */
-  if(!items.length){const a=[...unread,...again].sort((x,y)=>x.read_mins-y.read_mins)[0];
-    if(a&&artMins(a,p)<puzzleMins(g))addArt(a,unread.includes(a)?'new':'again');else addPuz(g,false)}
-  /* a list too short for a gap (one step) can end on the quiz, if there's time for it */
-  if(items.length<2){if(quiz&&used+quiz.est<=mins+overFor(mins))items.push(quiz);return items}
-  return withLights(items,lights)}
-/* light steps (poems, the quick quiz) are breathers between rounds (Jacob, 12 Dec 2026): each goes straight after an
-   article-and-puzzle pair, at least one full round apart, spread through the list. Never first, never last, never two
-   light steps together. When the reader has run out of unread articles, two puzzles make a round instead; a short list
-   without a round takes one in its middle. If there aren't enough
-   places, the quiz is kept and poems are dropped from the end. */
-function withLights(items,lights){
-  const L=items.length,pair=g=>g>=2&&items[g-1].type!==items[g-2].type;
-  const pick=(cands,gap,have)=>{const out=[...have];for(const g of cands)if(out.every(h=>Math.abs(h-g)>=gap))out.push(g);return out.sort((x,y)=>x-y)};
-  let gaps=[];for(let g=2;g<L;g++)if(pair(g))gaps.push(g);
-  gaps=pick(gaps,2,[]);
-  if(gaps.length<lights.length){const any=[];for(let g=2;g<L;g++)any.push(g);gaps=pick(any,2,gaps)}
-  if(gaps.length<lights.length){const rest=[];for(let g=1;g<L;g++)rest.push(g);
-    rest.sort((x,y)=>Math.abs(x-L/2)-Math.abs(y-L/2));gaps=pick(rest,2,gaps)}
-  /* more places than light steps: spread them out */
-  const k=Math.min(lights.length,gaps.length);if(k<1)return items;
-  const keep=[];for(let j=0;j<k;j++)keep.push(gaps[Math.round((j+.5)*gaps.length/k-.5)]);
-  const use=lights.length>k?[...lights.filter(x=>x.type==='quiz'),...lights.filter(x=>x.type!=='quiz')].slice(0,k):lights;
-  const order=lights.filter(x=>use.includes(x));
-  const out=[];items.forEach((it,i)=>{const j=keep.indexOf(i);if(j>=0)out.push(order[j]);out.push(it)});
-  return out}
-
-/* ---- views ---- */
-const {stepKicker,stepTitle}=SESSION;
-/* a session plays as one piece in /explore/play/ (Jacob, 14 Dec 2026); this list is where its wordmark comes back to */
-const PLAYER='/explore/play/';
-function render(){
-  const s=session();
-  if(!s){const last=get(SESSION.KEY),reload=(performance.getEntriesByType('navigation')[0]||{}).type==='reload';
-    /* the end screen shows once (and on a refresh, for a while); coming back to Explore later starts afresh at "How long have you got?" (Jacob, 9 Dec) */
-    if(last&&last.ended&&!last.pick&&Date.now()-last.ended<15*6e4&&(!last.shown||reload||endHere)){finish(last,last.why);return}
-    startView();return}
-  const next=s.items.findIndex(it=>!it.done&&!it.skipped);
-  /* one thing picked: there's no list to come back to, so Explore just offers the next choice (and a finished pick is closed quietly) */
-  if(s.pick){startView();return}
-  if(next<0){finish(s,'done');return}   /* only when the list is done (or they stop it): never because the time has gone */
-  $('pick').hidden=true;$('choose').hidden=true;$('end').hidden=true;$('run').hidden=false;
-  $('runKick').textContent='Your '+s.mins+' minutes';
-  /* progress counts steps, not minutes: no countdown once a session starts – it's not a race (Jacob, 12 Dec 2026) */
-  $('runLeft').textContent=SESSION.stepOf(s,next);
-  const ol=$('steps');ol.textContent='';
-  /* while a session runs, this tab is just the way back in: the step it's on, as one card (Jacob, 14 Dec 2026).
-     The whole list lives inside the player now (tap "Item N of M" there), so the session never has to be left to see it. */
-  s.items.forEach((it,i)=>{
-    if(i!==next)return;
-    const li=document.createElement('li');li.className='step'+(it.done?' done':'')+(it.skipped?' skipped':'')+(i===next?' now':'');
-    const icon=SESSION.stepIcon(it);
-    const a=document.createElement(i===next?'a':'div');a.className='card';if(i===next)a.href=PLAYER;
-    a.innerHTML='<img alt="" width="96" height="96"><span class="k"></span><span class="t"></span><span class="m"></span>'+(i===next?'<span class="gt">Start →</span>':'');
-    a.querySelector('img').src=icon;a.querySelector('.k').textContent=stepKicker(it);a.querySelector('.t').textContent=stepTitle(it);if(SESSION.stepClued(it))a.querySelector('.t').classList.add('clue');
-    a.querySelector('.m').textContent=it.done?'Done':it.skipped?'Skipped':'About '+it.est+' min';
-    if(i===next){it.opened&&(a.querySelector('.gt').textContent='Carry on →');a.addEventListener('click',()=>{const t=session();if(t){t.items[i].opened=true;put(SESSION.KEY,t)}track('time-start-'+(it.slug||it.game))})}
-    li.appendChild(a);
-    ol.appendChild(li)})}
-var endHere=false;   /* this page has shown the end screen, so it keeps it */
-function finish(s,why){
-  SESSION.endSession(s,why);   /* assets/session.js: marks it ended and writes it to the reading diary */
-  endHere=true;if(!s.shown){s.shown=1;put(SESSION.KEY,s)}
-  $('pick').hidden=true;$('choose').hidden=true;$('run').hidden=true;$('end').hidden=false;
-  $('endKick').textContent=s.why==='time'?'Time’s up':s.why==='stop'?'Stopped':'All done';
-  $('endTitle').textContent='That’s your '+s.mins+' minutes.';
-  $('endText').textContent=SESSION.endLine(s)}
-
-const partOfDay=()=>{const h=new Date().getHours();return h<5?'night':h<12?'morning':h<17?'afternoon':h<22?'evening':'night'};
-
-
-/* ---- wiring ---- */
-const r=$('mins');
-function dial(){const m=MINS[r.value];$('minsN').textContent=m;r.setAttribute('aria-valuetext',m+' minutes');r.style.setProperty('--p',(r.value/6*100)+'%')}
-r.addEventListener('input',dial);
-{const last=get('af-last-mins');if(last&&MINS.includes(last))r.value=MINS.indexOf(last)}dial();
-let LIST=null,LIBRARY=null;
-const listReady=Promise.all([fetch('/articles/index.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(l=>LIST=l),
-  fetch('/articles/library.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]).then(l=>LIBRARY=l)]);
-const bankReady=fetch('/quiz/bank.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null);
-let POEMS=null;
-const poemsReady=fetch('/poems/poems.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null).then(d=>POEMS=d);
-/* the puzzle level for this session: it becomes the level both games open at, so the puzzles match their estimates.
-   Starts on the last one picked here, else the player's Skyline level (Normal for someone new) */
-let LV=SESSION.level();   /* the same saved level as Settings and the games */
-function showLv(){document.querySelectorAll('#lvSeg button').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.lv===LV)))}
-document.querySelectorAll('#lvSeg button').forEach(b=>b.addEventListener('click',()=>{LV=+b.dataset.lv;showLv()}));showLv();
-addEventListener('pageshow',e=>{if(e.persisted){LV=SESSION.level();showLv()}});  /* back from Settings */
-$('fill').addEventListener('click',async()=>{
-  const mins=MINS[r.value];put('af-last-mins',mins);SESSION.setLevel(LV);track('af-level-'+LV);await listReady;const bank=await bankReady,poemData=await poemsReady;
-  const items=build(mins,LIST||[],bank,poemData);put(SESSION.KEY,{v:1,mins,over:overFor(mins),start:Date.now(),items});track('time-fill-'+mins);track('time-fill-'+mins+'-'+partOfDay());
-  location.assign(PLAYER)});   /* straight into the session: one page from here to the end (Jacob, 14 Dec 2026) */
-/* ---- pick it yourself (Jacob, 20 Dec 2026): Explore opens on Article | Puzzle | Poem, then a length or a game. The first
-   pick opens the player, and the same choice comes back underneath each finished thing there ("one player"). The timed
-   list ("Fill my time") is still here for when you don't mind what. ---- */
-let timed=false;   /* this visit is on "How long have you got?" */
-function startView(){$('run').hidden=true;$('end').hidden=true;$('choose').hidden=timed;$('pick').hidden=!timed}
-/* the choice itself (assets/explore-pick.js) is shared with the player, where it comes back after each thing is done;
-   a pick here starts (or carries on) a run of picks and opens the player on it (Jacob, 20 Dec 2026: "in one player") */
-const xp=PICK.mount($('xp'),it=>{PICK.add(it);location.assign(PLAYER)});
-addEventListener('pageshow',e=>{if(e.persisted)xp.reset()});
-
-$('stop').addEventListener('click',()=>{const s=session();if(s)finish(s,'stop')});
-$('again').addEventListener('click',()=>{try{localStorage.removeItem(SESSION.KEY)}catch(e){}render()});
-/* the view opens: the list or "How long have you got?" (a finished session's end screen shows once) */
-const afOn=()=>!$('af').hidden;
-function show(){endHere=false;timed=false;render()}
-window.AF={show};
-/* the clock keeps running while the list is open, and the list catches up when you come back to it */
-setInterval(()=>{if(afOn()&&!$('run').hidden)render()},20000);
-addEventListener('pageshow',e=>{if(afOn()&&e.persisted)render()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&afOn())render()});
-}
-</script>
-<script>
-/* Strivium home: Daily (today's read and puzzle) and Explore are two views of this one page, so the tabs swap them without
-   loading a new page (Jacob, 9 Dec 2026). The puzzles have their own pages: /skyline/ and /lamplight/. */
-{
-const $=id=>document.getElementById(id);
-const today=new Date();
-const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const key=DAY.key,dayNo=DAY.dayNo,todays=DAY.todays;   /* worked out at the top of the page */
-let store=null;try{store=window.localStorage;store.getItem('x')}catch(e){store=null}
-const load=k=>{try{return store?JSON.parse(store.getItem(k)||'null'):null}catch(e){return null}};
-const save=(k,v)=>{try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}};
-const movesLine=(m,min)=>m==null?'':m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
-function solvedDays(){return load('skyline-solved')||[]}
-/* the streak counts days you solved that day's puzzle, whichever game it was (Skyline, Lamplight or Woodcut) */
-function puzzleDays(){return [...new Set(solvedDays().concat(load('lamplight-solved')||[],load('woodcut-solved')||[]))]}
-function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
-/* visitor counting (GoatCounter) – set GOAT to the site code to switch on */
 const GOAT='jacobm';
 if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc)}
-function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
-const SITE='https://strivium.app/';
+const $=id=>document.getElementById(id);
+const {session,get,put,KEY,stepHref,track}=SESSION;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const key=ymd(new Date()),todays=SESSION.todaysGame();
+const dayNo=Math.round((Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-Date.UTC(2026,10,29))/864e5)+1;
+const toneOf=it=>it.type==='puzzle'?(it.game==='lamplight'?'night':'paper'):it.type==='poem'?'poem':it.type==='quiz'?'quiz':'paper';
+const stream=$('stream');
+const FH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fh'))||52;
+let cur=-1,busy=false;
+const steps=new Map();   /* item index → {sec, f, it} for the steps on the page */
+
+/* ---- today: the day's article (articles/index.json) and the day's puzzle ---- */
+let LIST=null;
+const listReady=fetch('/articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{LIST=l||[];
+  try{localStorage.setItem('strivium-index',JSON.stringify(LIST.filter(x=>x.date>=key)))}catch(e){}return LIST});
+const todayArt=()=>{const l=LIST||get('strivium-index')||[];return l.find(x=>x.date===key)||null};
+const readDone=()=>{const a=todayArt(),r=a&&get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions??3)};
+const puzzleDone=()=>(get(todays+'-solved')||[]).includes(key);
+const todayLeft=()=>(todayArt()&&!readDone()?1:0)+(puzzleDone()?0:1);
+const todayTotal=()=>todayArt()?2:1;
+function streak(){const set=new Set([...(get('skyline-solved')||[]),...(get('lamplight-solved')||[]),...(get('woodcut-solved')||[])]);
+  const d=new Date();if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ---- the top bar: Sign in, or your initial once you're signed in (both open Settings, where the account lives) ---- */
+function drawMe(){const a=get('strivium-account'),me=$('me');
+  if(a&&(a.name||a.email)){const n=(a.name||a.email).trim();me.textContent=n[0].toUpperCase();me.className='me in';me.setAttribute('aria-label','Settings and your account');me.title=n}
+  else{me.textContent='Sign in';me.className='me';me.removeAttribute('aria-label');me.removeAttribute('title')}}
+drawMe();addEventListener('strivium:account',drawMe);addEventListener('pageshow',drawMe);
+function drawSkip(){$('skip').hidden=cur<0}
+
+/* ---- the colour follows whatever is in the middle of the screen (Jacob, 15 Dec 2026) ---- */
+let toneNow='';
+function paint(){
+  const els=[...stream.children],vh=innerHeight;if(!els.length)return;
+  let from=els[0].dataset.tone||'paper',to=from,t=1;
+  let run=1;
+  for(let i=1;i<els.length;i++){const e=els[i],a=els[i-1].dataset.tone||'paper',b=e.dataset.tone||'paper';
+    if(a!==b){const r=e.getBoundingClientRect(),tt=(vh*.85-r.top)/Math.max(1,Math.min(r.height,vh)-vh*.15);
+      run=Math.max(0,Math.min(1,tt));if(tt>0){from=a;to=b;t=Math.min(1,tt)}}
+    if(e.classList.contains('game'))e.style.setProperty('--fade',run.toFixed(3))}
+  const body=document.body;
+  body.style.setProperty('--bg',t>=1?'var(--t-'+to+')':'color-mix(in oklab,var(--t-'+to+') '+(t*100).toFixed(1)+'%,var(--t-'+from+'))');
+  const tone=t>.5?to:from;if(tone!==toneNow){toneNow=tone;body.dataset.tone=tone;
+    document.querySelector('meta[name=theme-color]').content=tone==='night'?'#0b0e1a':matchMedia('(prefers-color-scheme: dark)').matches?'#111318':'#ffffff'}}
+const repaint=()=>requestAnimationFrame(paint);
+
+/* ---- the reading pages can't scroll themselves, so they're told which part of them is on screen ---- */
+let viewQ=0;
+function sendViews(){viewQ=0;paint();
+  for(const [i,st] of steps){if(!st.f||!st.f.contentWindow||st.game)continue;const r=st.f.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight)continue;
+    try{st.f.contentWindow.postMessage({afView:{t:Math.max(0,FH()-r.top),b:Math.max(0,innerHeight-r.top)}},location.origin)}catch(e){}}}
+addEventListener('scroll',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)},{passive:true});
+/* a puzzle left part-way under the bar settles into place once scrolling stops, when it's the thing on screen */
+let settleT=0;
+function settle(){settleT=0;
+  const fh=FH(),vh=innerHeight;
+  const now=steps.get(cur),ln=now&&now.br&&(now.br.querySelector('.in2')||now.br).getBoundingClientRect();
+  const waiting=now&&now.game&&!now.pulled&&ln&&ln.top>=fh&&ln.bottom<=vh?now.sec:null;
+  for(const sec of document.querySelectorAll('.step.game')){if(!sec.querySelector('iframe')||sec===waiting)continue;
+    const d=sec.getBoundingClientRect().top-fh;
+    if(Math.abs(d)>2&&Math.abs(d)<vh*.4){glideTo(sec);return}}}
+/* the next step comes up by itself once its bridge has been on screen for a moment (Jacob, 15 & 18 Dec 2026): every bridge
+   holds for the same time, BRIDGE_MS after it joined the page. Once per step. */
+const BRIDGE_MS=2200,STILL_MS=400;
+let dwellT=0;
+function dwellCheck(){clearTimeout(dwellT);
+  const st=steps.get(cur);if(!st||st.pulled||!st.br||!st.f||(!st.game&&st.sec.classList.contains('wait')))return;
+  const fh=FH(),vh=innerHeight,line=(st.br.querySelector('.in2')||st.br).getBoundingClientRect();
+  if(line.top<fh||line.bottom>vh||Math.abs(st.sec.getBoundingClientRect().top-fh)<=2)return;
+  const now=Date.now();
+  dwellT=setTimeout(()=>{const l=(st.br.querySelector('.in2')||st.br).getBoundingClientRect();
+    if(steps.get(cur)!==st||l.top<fh||l.bottom>innerHeight)return;
+    st.pulled=true;glideTo(st.sec)},Math.max(STILL_MS,st.at+BRIDGE_MS-now))}
+addEventListener('scroll',()=>clearTimeout(dwellT),{passive:true});
+const afterScroll=()=>{clearTimeout(settleT);settleT=setTimeout(()=>{checkAim();settle();dwellCheck()},60)};
+if('onscrollend' in window)addEventListener('scrollend',afterScroll);
+else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(()=>{checkAim();settle();dwellCheck()},220)},{passive:true});
+addEventListener('resize',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)});
+
+/* ---- the bridge's words: what just happened, what's next (no article name or clue: Jacob, 18 Dec 2026) ---- */
+function verb(it){const today=!it.practice;return it.game==='skyline'?(today?'build today’s city':'build a city'):it.game==='woodcut'?(today?'carve today’s block':'carve a block'):(today?'light today’s street':'light a street')}
+function words(prev,it,resume){
+  let a='',b='';
+  if(prev&&prev.from!==it.from)prev=null;   /* a new choice starts its own run of bridges */
+  if(resume)a='Welcome back.';
+  else if(!prev)a=it.from==='today'?'Your day starts':'Your '+it.fill+' minutes.';
+  else if(it.type==='poem')a='Time for a breather.';
+  else if(it.type==='quiz')a='A quick look back.';
+  else if(prev.type==='puzzle'&&prev.done)a=prev.game==='lamplight'?'Street lit.':prev.game==='woodcut'?'Block carved.':'City built.';
+  else if(prev.type==='article'&&it.type==='puzzle')a='Put the reading down for a moment.';
+  else if(prev.type==='article'&&it.type==='article')a='One more read.';
+  else a=it.type==='article'?'Back to reading.':'Something for your hands now.';
+  if(!prev&&!resume&&it.from==='today')b=it.type==='article'?'with something to read.':'with '+verb(it).replace(/^\w+ /,'')+'.';
+  else if(it.type==='article')b=!prev||resume?(resume?'Next, something to read.':'First, something to read.'):prev.type==='puzzle'?'Now, something to read.':'';
+  else if(it.type==='puzzle')b=(!prev||resume?'First, ':prev.type==='puzzle'?'Now another: ':prev.type==='article'?'Now ':'')+verb(it)+'.';
+  else if(it.type==='poem')b='A short poem by '+it.poet+'.';
+  else b=it.qs.length+' questions on things you’ve read before.';
+  if(!(!prev&&!resume&&it.from==='today'))b=b.replace(/^./,x=>x.toUpperCase());
+  return {a,b}}
+function bridgeEl(w,t,end){
+  const d=document.createElement('section');d.className='bridge'+(end?' end':'');d.dataset.tone=t;d.setAttribute('aria-live','polite');
+  const in2=document.createElement('div');in2.className='in2';d.appendChild(in2);
+  const pa=document.createElement('p');pa.className='a';pa.textContent=w.a;in2.appendChild(pa);
+  if(w.b){const pb=document.createElement('p');pb.className='b';pb.textContent=w.b;in2.appendChild(pb)}
+  in2.insertAdjacentHTML('beforeend','<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>');
+  return d}
+
+/* ---- the session: one per sitting, everything picked is added to it ---- */
+function addItems(list){
+  let s=session();
+  if(s&&!s.pick){s.pick=1;s.items.forEach(x=>{x.from=x.from||'fill';x.fill=x.fill||s.mins})}   /* a list from before the change */
+  if(!s){const old=get(KEY);if(old&&!old.ended)SESSION.endSession(old,'done');s={v:1,pick:1,mins:0,over:0,start:Date.now(),items:[]}}
+  s.items.forEach(x=>{if(!x.done&&!x.skipped)x.skipped=true});
+  const first=s.items.length;s.items.push(...list);s.mins=Math.round(s.items.reduce((t,x)=>t+(x.est||0),0));put(KEY,s);
+  return first}
+
+/* ---- a step joins the page: its bridge (not for a thing you picked yourself), then the step itself below it ---- */
+function add(i,prev,resume){
+  const s=session();if(!s)return null;
+  cur=i;const it=s.items[i];it.opened=true;put(KEY,s);drawSkip();
+  const t=toneOf(it),br=it.from==='pick'&&!resume?null:bridgeEl(words(prev,it,resume),t);if(br){stream.appendChild(br);repaint()}
+  const game=it.type==='puzzle',sec=document.createElement('section');sec.className='step wait'+(game?' game':'');sec.dataset.tone=t;
+  sec.setAttribute('aria-label',game?NAMES[it.game]:it.type==='article'?'Article':it.type==='poem'?'Poem':'Quiz');
+  const f=document.createElement('iframe');f.name='af-step';f.title=sec.getAttribute('aria-label');
+  f.setAttribute('scrolling',game?'auto':'no');f.setAttribute('allow','clipboard-write');f.src=stepHref(it);
+  const ld=document.createElement('p');ld.className='load';ld.textContent='Loading…';
+  sec.append(f,ld);stream.appendChild(sec);repaint();
+  steps.set(i,{sec,f,it,game,br,at:Date.now(),pulled:!br});
+  track('play-'+it.from+'-'+(game?it.game:it.type));
+  setTimeout(()=>{const st=steps.get(i);if(st&&st.sec.classList.contains('wait'))shown(i)},9000);  /* never stuck loading */
+  setTimeout(dwellCheck,STILL_MS);
+  return br||sec}
+function shown(i){const st=steps.get(i);if(!st||!st.sec.classList.contains('wait'))return;st.sec.classList.remove('wait');if(!reduced)st.sec.classList.add('rise');sendViews();dwellCheck()}
+/* the page glides to a bridge or step and makes sure it gets there (Jacob, 18 Dec 2026); any touch, wheel or key drops it */
+let aim=null;
+function glideTo(el,tries){aim={el,left:tries==null?3:tries};const y=el.getBoundingClientRect().top+scrollY-FH();scrollTo({top:y,behavior:reduced?'auto':'smooth'})}
+function checkAim(){if(!aim)return;const a=aim;aim=null;if(!a.el.isConnected)return;
+  const d=a.el.getBoundingClientRect().top-FH(),max=document.documentElement.scrollHeight-innerHeight;
+  if(Math.abs(d)>2&&a.left>0&&!(d>0&&scrollY>=max-1))glideTo(a.el,a.left-1)}
+for(const ev of ['touchstart','wheel','keydown'])addEventListener(ev,()=>{aim=null},{passive:true});
+const later=(el,soft)=>{if(el&&!soft)setTimeout(()=>glideTo(el),60)};
+
+/* the next thing that isn't done or skipped; or, when there's none, the end of that choice and the choice again */
+function advance(soft){
+  const s=session();
+  const prev=s&&s.items[cur];retire(cur);
+  const n=s?s.items.findIndex(it=>!it.done&&!it.skipped):-1;
+  if(n>=0){later(add(n,prev,false),soft);setTimeout(()=>{busy=false},600);return}
+  cur=-1;drawSkip();
+  const from=prev&&prev.from;
+  if(from==='today'&&todayLeft()===0){const e=dayEnd();const h=hub('Got more time?');later(e,soft)}
+  else if(from==='fill'){const e=bridgeEl({a:'That’s your '+prev.fill+' minutes.',b:''},'paper',true);stream.appendChild(e);repaint();hub('Still got time?');later(e,soft)}
+  else if(from==='pick')later(chooser(),soft);
+  else later(hub('What next?'),soft);
+  setTimeout(()=>{busy=false},600)}
+/* a finished puzzle gives up its 3D board once the page has moved past it: one line stays in its place */
+function retire(i,now){const st=steps.get(i);if(!st||!st.game)return;
+  setTimeout(()=>{if(!st.f)return;const it=(session()||get(KEY)||{items:[]}).items[i]||st.it,h0=st.sec.getBoundingClientRect(),above=h0.bottom<FH();
+    const line=document.createElement('div');line.className='solved';
+    const img=document.createElement('img');img.alt='';img.src=SESSION.stepIcon(it);const tx=document.createElement('span');
+    const b=document.createElement('b');b.textContent=it.done?(it.game==='lamplight'?'Street lit':it.game==='woodcut'?'Block carved':'City built'):'Skipped';tx.append(NAMES[it.game]+' · ',b);
+    line.append(img,tx);const before=st.sec.offsetHeight;st.f.remove();st.f=null;st.sec.textContent='';st.sec.className='step';st.sec.appendChild(line);
+    if(above)scrollBy(0,-(before-st.sec.offsetHeight))},now?0:reduced?200:1800)}
+
+/* ---- the choice ---- */
+const partOfDay=()=>{const h=new Date().getHours();return h<5?'evening':h<12?'morning':h<17?'afternoon':'evening'};
+function greeting(){const a=get('strivium-account'),n=a&&a.name?a.name.trim().split(/\s+/)[0]:'';return 'Good '+partOfDay()+(n?', '+n:'')+'.'}
+function todayLine(){const left=todayLeft(),tot=todayTotal();
+  return left===0?'Done – back tomorrow':(tot===2?'Today’s read and puzzle':'Today’s puzzle')+' · '+(tot-left)+' of '+tot}
+const MINS=[5,10,15,20,30,60];
+function hub(title){
+  const sec=$('hubT').content.firstElementChild.cloneNode(true),first=!title;
+  const h=sec.querySelector('h2');
+  if(first){const h1=document.createElement('h1');h.replaceWith(h1);h1.textContent=greeting();
+    sec.querySelector('.kick').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
+  else{h.textContent=title;sec.querySelector('.kick').remove()}
+  const more=sec.querySelector('.more'),cards=[...sec.querySelectorAll('.card')];
+  let used=false;
+  const tc=cards[0],drawToday=()=>{tc.querySelector('.ds').textContent=todayLine();tc.classList.toggle('done',todayLeft()===0)};
+  drawToday();listReady.then(()=>{if(!used)drawToday()});
+  /* the Saturday quiz, on Saturdays (Jacob, 12 Dec 2026) */
+  if(new Date().getDay()===6){const q=document.createElement('a');q.className='quiet';q.href='/quiz/';q.textContent='Saturday quiz: can you get all 15? →';sec.querySelector('.in2').appendChild(q)}
+  function open(k){
+    cards.forEach(c=>c.setAttribute('aria-expanded',String(c.dataset.k===k)));sec.classList.toggle('open',!!k);more.textContent='';
+    if(k==='choose'){const box=document.createElement('div');more.appendChild(box);
+      PICK.mount(box,it=>{used=true;sec.classList.add('used');cards.forEach(c=>c.disabled=true);pick(it)})}
+    if(k==='fill'){const row=document.createElement('div');row.className='mins';row.setAttribute('aria-label','How many minutes');
+      for(const m of MINS){const b=document.createElement('button');b.type='button';b.textContent=m+' min';
+        b.addEventListener('click',async()=>{if(used)return;used=true;sec.classList.add('used');cards.forEach(c=>c.disabled=true);
+          row.querySelectorAll('button').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');put('af-last-mins',m);
+          const items=await FILL.items(m);items.forEach(x=>{x.from='fill';x.fill=m});track('fill-'+m);
+          const i=addItems(items);later(add(i,null,false))});
+        row.appendChild(b)}
+      more.appendChild(row)}}
+  cards.forEach(c=>c.addEventListener('click',async()=>{if(used)return;const k=c.dataset.k;
+    if(k==='today'){if(todayLeft()===0)return;used=true;sec.classList.add('used');c.setAttribute('aria-expanded','true');cards.forEach(x=>x.disabled=true);more.textContent='';
+      await listReady;const a=todayArt(),list=[];
+      if(a&&!readDone())list.push({type:'article',slug:a.slug,kind:'today',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:Math.max(1,Math.round(SESSION.articleMins(a))),read_mins:a.read_mins,from:'today'});
+      if(!puzzleDone())list.push({type:'puzzle',game:todays,practice:false,est:Math.max(1,Math.round(SESSION.puzzleMins(todays,SESSION.puzzleLevel(todays,true)))),from:'today'});
+      track('today');const i=addItems(list);later(add(i,null,false));return}
+    open(c.getAttribute('aria-expanded')==='true'?null:k)}));
+  stream.appendChild(sec);repaint();return sec}
+/* after something you picked yourself: Article | Puzzle | Poem again straight away, and "Something else →" for the rest
+   (Jacob, 20 Dec 2026) */
+function chooser(){
+  const sec=$('hubT').content.firstElementChild.cloneNode(true);
+  sec.querySelector('.kick').remove();sec.querySelector('h2').textContent='What next?';sec.querySelector('.cards').remove();
+  const more=sec.querySelector('.more'),box=document.createElement('div');more.appendChild(box);
+  let used=false;
+  PICK.mount(box,it=>{used=true;sec.classList.add('used');pick(it)});
+  const o=document.createElement('button');o.type='button';o.className='quiet';o.textContent='Something else →';
+  o.addEventListener('click',()=>{if(used)return;used=true;sec.classList.add('used');later(hub('Something else?'))});
+  sec.querySelector('.in2').appendChild(o);
+  stream.appendChild(sec);repaint();return sec}
+function pick(it){it.from='pick';const i=addItems([it]);later(add(i,null,false))}
+
+/* ---- "That's today." ---- */
+function dayEnd(){
+  const sec=$('dayendT').content.firstElementChild.cloneNode(true),st=streak();
+  sec.querySelector('.kick').textContent='Strivium No. '+dayNo;
+  sec.querySelector('.lede').textContent=(st>1?st+' days in a row. ':'')+'See you tomorrow.';
+  const btn=sec.querySelector('.share');btn.addEventListener('click',()=>shareDay(btn));
+  const su=sec.querySelector('.signup');
+  if(!get('skyline-mail-signed')){su.hidden=false;const f=su.querySelector('form');f.action='https://buttondown.com/api/emails/embed-subscribe/strivium';
+    f.addEventListener('submit',()=>{setTimeout(()=>{su.querySelector('.mf').hidden=true;su.querySelector('.md').hidden=false;put('skyline-mail-signed',1);track('email-signup')},50)})}
+  stream.appendChild(sec);repaint();
+  if(window.StriviumCard){const s=StriviumCard.today({no:dayNo,key,art:todayArt(),game:todays});s&&StriviumCard.prepare(s)}
+  return sec}
+const movesLine=(m,min)=>m==null?'':m+' move'+(m===1?'':'s')+(m<=min?' – the fewest possible':' (fewest possible: '+min+')');
 function dayText(){
-  const lines=['Strivium No. '+dayNo];
-  if(todayArt&&readDone()){const sc=load('recall-score:'+todayArt.slug);
-    lines.push('📖 Read today’s '+todayArt.category.toLowerCase()+' piece'+(sc&&sc.of?' · '+sc.n+'/'+sc.of+' on the questions':''))}
-  if(puzzleDone()){const rec=load(todays+'-time-'+key)||{},st=streak();
+  const a=todayArt(),lines=['Strivium No. '+dayNo];
+  if(a&&readDone()){const sc=get('recall-score:'+a.slug);lines.push('📖 Read today’s '+a.category.toLowerCase()+' piece'+(sc&&sc.of?' · '+sc.n+'/'+sc.of+' on the questions':''))}
+  if(puzzleDone()){const rec=get(todays+'-time-'+key)||{},st=streak();
     lines.push(({lamplight:'🌃 Lamplight',skyline:'🏙️ Skyline',woodcut:'🪵 Woodcut'})[todays]+(rec.lv!=null?' ('+['Normal','Hard','Harder'][rec.lv]+')':'')+({lamplight:' · lit',skyline:' · built',woodcut:' · carved'})[todays]+(rec.moves!=null?' in '+movesLine(rec.moves,rec.min||rec.moves):'')+(st>1?' · '+st+'-day streak':''))}
-  return lines.join('\n')+'\n'+SITE}
-/* "Share today's Strivium" and the daily result share the picture card from assets/share-card.js */
-const cardToday=()=>window.StriviumCard?StriviumCard.today({no:dayNo,key,art:todayArt,game:todays}):null;
-function prepareCard(){const s=cardToday();return s&&StriviumCard.prepare(s)}
-const shareCaption=()=>'Strivium No. '+dayNo+' '+SITE;
-async function shareText(btn,label,txt){
-  try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}
-  catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied – paste it anywhere':'Couldn’t copy'}
+  return lines.join('\n')+'\nhttps://strivium.app/'}
+async function shareDay(btn){const label='Share today’s Strivium',s=window.StriviumCard?StriviumCard.today({no:dayNo,key,art:todayArt(),game:todays}):null;track('shared-day');
+  if(s&&(s.read||s.solved)){StriviumCard.share({state:s,caption:'Strivium No. '+dayNo+' https://strivium.app/',text:dayText(),btn,label});return}
+  const txt=dayText();
+  try{if(navigator.share&&matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}catch(e){btn.textContent='Couldn’t copy'}
   setTimeout(()=>{btn.textContent=label},2400)}
-$('shareDay').onclick=()=>{const btn=$('shareDay'),label='Share today’s Strivium',s=cardToday();track('shared-day');
-  if(s&&(s.read||s.solved))StriviumCard.share({state:s,caption:shareCaption(),text:dayText(),btn,label});else shareText(btn,label,dayText())};
 
-/* daily email sign-up (Buttondown) – set BD_USER to the Buttondown username to switch on */
-const BD_USER='strivium';
-/* the sign-up sits on the homepage, under today's steps; it isn't shown again once someone has signed up on this device */
-const mailSigned=!!load('skyline-mail-signed');
-if(BD_USER)$('bdForm').action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(BD_USER);
-function showSignup(){if(BD_USER&&!mailSigned)$('signup').hidden=false}
-let privOpen=false;
-function closePriv(){privOpen=false;$('privDlg').hidden=true}
-function openPriv(){privOpen=true;$('privDlg').hidden=false;$('privClose').focus()}
-$('privBtnHub').onclick=openPriv;$('privClose').onclick=closePriv;
-$('privDlg').addEventListener('click',e=>{if(e.target===$('privDlg'))closePriv()});
-$('bdForm').addEventListener('submit',()=>{setTimeout(()=>{$('mailForm').hidden=true;$('mailDone').hidden=false;save('skyline-mail-signed',1);track('email-signup')},50)});
+/* ---- what the step pages tell us (assets/session.js, EMBED) ---- */
+addEventListener('message',e=>{
+  if(e.origin!==location.origin||!e.data||!e.data.af)return;const d=e.data;
+  let i=-1;for(const [k,st] of steps)if(st.f&&e.source===st.f.contentWindow){i=k;break}
+  if(i<0)return;const st=steps.get(i);
+  if(d.h&&!st.game){st.f.style.height=d.h+'px';sendViews()}
+  if(d.ready)shown(i);
+  if(d.next&&i===cur&&!busy){busy=true;const s=session();if(s){const it=s.items[cur];if(it&&!it.done){it.done=true;put(KEY,s)}}
+    setTimeout(()=>advance(!!d.soft),reduced?0:(d.wait||300))}});
 
-addEventListener('keydown',e=>{if(privOpen&&e.key==='Escape')closePriv()});
+/* Skip: this thing is left (skipped if it wasn't finished), on to the next */
+$('skip').addEventListener('click',()=>{if(busy||cur<0)return;const s=session();if(!s)return;
+  busy=true;const it=s.items[cur];if(it&&!it.done){it.skipped=true;put(KEY,s)}advance(false)});
+/* the wordmark takes you back to the top of the page */
+$('brand').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();scrollTo({top:0,behavior:reduced?'auto':'smooth'})});
 
-/* ---------- Daily: today's read and puzzle ---------- */
-var todayArt=null;
-function noArticle(){$('read').hidden=true;$('today').classList.add('solo');$('today').hidden=false;showSignup();updateToday()}
-function readDone(){if(!todayArt)return false;const s=load('recall:'+todayArt.slug);return !!s&&Object.keys(s).length>=(todayArt.questions??3)}
-function puzzleDone(){return (load(todays+'-solved')||[]).includes(key)}
-function updateToday(){
-  const rd=readDone(),pd=puzzleDone();
-  if(todayArt){$('read').classList.toggle('done',rd);DAY.readTitle(todayArt,rd)}$('readGo').textContent=rd?'Read again →':'Read →';$('readSr').textContent=rd?' – completed':'';
-  $('play').classList.toggle('done',pd);$('playSr').textContent=pd?' – completed':'';
-  let started;
-  if(todays==='lamplight'){const l=load('lamplight-lv-'+key),s=load('lamplight-day-'+key+(l?'-'+l:''));started=!pd&&s&&Array.isArray(s.st)&&s.st.some(Boolean)}
-  else if(todays==='woodcut'){const l=load('woodcut-lv-'+key),s=load('woodcut-day-'+key+(l?'-'+l:''));started=!pd&&s&&(s.moves>0||s.hints>0)}
-  else{const s=load('skyline-day-'+key);started=!pd&&s&&(s.moves>0||s.hints>0)}
-  const lamp=todays==='lamplight';
-  $('playMeta').textContent=pd?'Solved – a new puzzle arrives at midnight':started?'In progress – pick up where you left off':'No luck, just logic';
-  $('playGo').textContent=pd?(lamp?'See your street →':todays==='woodcut'?'See your block →':'See your city →'):started?'Carry on →':'Play →';
-  const t=$('today'),total=todayArt?2:1,n=(todayArt&&rd?1:0)+(pd?1:0),all=n===total;
-  t.classList.toggle('r-done',!!todayArt&&rd);t.classList.toggle('p-done',pd);t.classList.toggle('all',all);
-  $('shareDay').hidden=!n;if(n)prepareCard();
-  $('endT').textContent=all?'You’re done for today. See you tomorrow.':n?'1 of '+total+' done – one to go':'0 of '+total+' done';
-}
-$('play').addEventListener('click',()=>track('play-card'));
-$('quizLink').addEventListener('click',()=>track('quiz-card'));
-DAY.idx.then(list=>{
-  const a=list.find(x=>x.date===key);if(!a){noArticle();return}
-  todayArt=a;DAY.fillRead(a);
-  $('read').addEventListener('click',()=>track('read-'+a.slug));
-  $('today').hidden=false;showSignup();updateToday();
-}).catch(noArticle);
-
-/* ---------- the two views ---------- */
-const HUB_TITLE=document.title,AF_TITLE='Strivium Explore';
-function setView(v){
-  const af=v==='explore';
-  $('hub').hidden=af;$('af').hidden=!af;
-  document.querySelectorAll('.modes a').forEach(a=>{if(a.dataset.view===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  document.title=af?AF_TITLE:HUB_TITLE;
-  /* the wordmark keeps you in the part you're in: on Explore it goes to Explore's start (or your list), not Daily (Jacob, 13 Dec 2026) */
-  const wm=document.querySelector('.wmhome');if(wm){wm.href=af?'/explore/':'/';wm.dataset.view=v}
-  if(af)window.AF&&AF.show();else updateToday()}
-const viewOf=()=>/^\/explore\/?$/.test(location.pathname)?'explore':'daily';
-function go(v,url){
-  const swap=()=>{setView(v);scrollTo(0,0)};
-  if(url!==location.pathname+location.search)history.pushState({v},'',url);
-  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(swap);else swap();
-  if(window.goatcounter&&goatcounter.count)try{goatcounter.count({path:url.split('?')[0]})}catch(e){}}
-/* the tabs, and links marked data-view (Back to today, Back to How long have you got?), switch view here */
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-view]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
-  e.preventDefault();const u=new URL(a.href);go(a.dataset.view,u.pathname+u.search)});
-addEventListener('popstate',()=>setView(viewOf()));
-setView(viewOf());
-addEventListener('pageshow',()=>{if(viewOf()==='daily')updateToday()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&viewOf()==='daily')updateToday()});
-addEventListener('strivium:synced',()=>{if(viewOf()==='daily')updateToday()});  /* reading synced from another device (assets/account.js) */
+/* ---- start: the choice; or, in the middle of something, carry on with it under the choice. The page is built afresh each
+   time, so the browser isn't left to put back an old scroll position on a refresh ---- */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+{const s=session();
+  hub();
+  if(s){if(!s.pick){s.pick=1;s.items.forEach(x=>{x.from=x.from||'fill';x.fill=x.fill||s.mins});put(KEY,s)}
+    const n=s.items.findIndex(it=>!it.done&&!it.skipped);
+    if(n>=0){const sec=stream.lastElementChild;sec.classList.add('used');sec.querySelectorAll('.card').forEach(c=>c.disabled=true);
+      later(add(n,null,true))}}}
+/* back from the browser's cache: things may have moved on in another tab */
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 }
 </script>
-<script src="/assets/welcome.js?v=9" defer></script>
+<script src="/assets/contours.js?v=4"></script>
+<script src="/assets/welcome.js?v=10" defer></script>
 </body>
 </html>

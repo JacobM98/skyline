@@ -254,7 +254,7 @@ button:active:not(:disabled){transform:scale(.96)}
             <button id="closeWin">See the city</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
-          <a class="linkb" id="winNext" hidden href="/explore/"></a>
+          <a class="linkb" id="winNext" hidden href="/"></a>
         </div>
       </div>
     </div>
@@ -314,7 +314,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=40"></script>
+<script src="../assets/session.js?v=42"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
@@ -532,7 +532,7 @@ function renderLevel(){const r=$('lvlRange'),af=afLock();r.value=level;r.disable
   [...document.querySelectorAll('.lvlticks span')].forEach((t,i)=>t.classList.toggle('on',i===level));
   const what=mode==='daily'?'today’s city':'this city';
   $('lvlNote').innerHTML=(level===2?'No help: '+what+' as it comes.':GIFTS[level]+' towers are already built for you.')+
-    (af?'<small>Set for your Explore list.</small>':solved?'<small>This city is built.</small>':started()&&level<2?'<small>You’ve started, so it can only get easier now.</small>':started()?'<small>You’ve started – slide left if you’d like some help.</small>':'');
+    (af?'<small>Set for this session.</small>':solved?'<small>This city is built.</small>':started()&&level<2?'<small>You’ve started, so it can only get easier now.</small>':started()?'<small>You’ve started – slide left if you’d like some help.</small>':'');
   $('lvlBtnL').textContent=LV[level]}
 function openLevel(){lvlOpen=true;renderLevel();$('lvlDlg').hidden=false;$('lvlRange').focus()}
 function closeLevel(){lvlOpen=false;$('lvlDlg').hidden=true}
@@ -879,7 +879,7 @@ fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).the
 /* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, Explore (assets/session.js) */
 var dailyLink=null;
 function setWinRead(){const a=dailyLink;if(!a)return;const w=$('winRead'),af=!!(window.SESSION&&SESSION.dailyDone&&SESSION.dailyDone(a));
-  w.href=af?'/explore/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
+  w.href=af?'/':'../articles/'+a.slug+'/';w.textContent=af?SESSION.AF_LINE:'Now read today’s article →';w.hidden=false;
   w.onclick=()=>track(af?'antifeed-after-daily':'read-after-solve-'+a.slug)}
 
 }
