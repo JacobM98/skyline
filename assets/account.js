@@ -1,0 +1,169 @@
+/* Strivium accounts (Jacob, 20 Dec 2026): optional sign-in, so a reader's progress follows them across devices.
+   Phase 1 syncs what articles you've read: recall:<slug> (your answers; {} for an article with no questions) and
+   recall-score:<slug>. Add prefixes to SYNC to sync more later (puzzle results, the AntiFeed diary).
+
+   How it works
+   - Sign-in and storage are Supabase (auth + one table, public.progress: user_id, key, value, updated_at; row-level security
+     so each reader only ever sees their own rows). See /mnt/project-files/accounts/setup.sql in the project files.
+   - No Supabase library: a few fetch calls to its REST endpoints keep this file small. Readers who never sign in never load it
+     (session.js only adds it when 'strivium-account' is in localStorage; Settings and /reading/ load it directly).
+   - Sync is additive and works on the same localStorage keys the pages already use, so no page needs to know about accounts:
+       pull: rows changed on the server since the last pull are merged in (a key this device hasn't got is copied in; if both
+             have it, the fuller one wins). Pages listen for the 'strivium:synced' event to redraw.
+       push: any synced key whose value differs from what was last sent is upserted. Checked on load, shortly after any
+             localStorage write, and when the page is hidden.
+   localStorage
+     strivium-account    {at, rt, exp, email, name, pulled}  (access token, refresh token, expiry in ms, server time of the last pull)
+     strivium-sync-sent  {key: value-as-sent}  what the server is known to hold, so only changes are pushed
+*/
+(function(){
+  if(window.ACCOUNT)return;
+  /* ---- config: public values (safe in a public repo); filled in once Jacob has set up Supabase and Google ---- */
+  const URL_='https://nnajfzkeeskgaqifutzm.supabase.co';
+  const KEY_='sb_publishable_B9EGyxA9WvHPQ60C5G3xqA_-V6Zadm2';
+  const GOOGLE_CLIENT='674246364550-86m6kbuvn7jkb0m96ce7s4algpoonolk.apps.googleusercontent.com';
+  const READY=!/SUPABASE-PROJECT|SUPABASE-PUBLISHABLE/.test(URL_+KEY_),GOOGLE=!/GOOGLE-CLIENT-ID/.test(GOOGLE_CLIENT);
+
+  const A='strivium-account',SENT='strivium-sync-sent';
+  const SYNC=[/^recall:/,/^recall-score:/,/^skyline-mail-signed$/];   /* the last: so the homepage doesn't offer the email again on another device */
+  const synced=k=>typeof k==='string'&&SYNC.some(r=>r.test(k));
+  const raw=Storage.prototype.getItem,rawSet=Storage.prototype.setItem,rawDel=Storage.prototype.removeItem;
+  const ls=window.localStorage;
+  const jget=k=>{try{return JSON.parse(raw.call(ls,k)||'null')}catch(e){return null}};
+  const jput=(k,v)=>{try{rawSet.call(ls,k,JSON.stringify(v))}catch(e){}};
+  const acct=()=>jget(A);
+  const fire=(name,detail)=>{try{window.dispatchEvent(new CustomEvent(name,{detail}))}catch(e){}};
+
+  /* ---- talking to Supabase ---- */
+  async function call(path,{method='GET',body,auth=true,prefer,keepalive}={}){
+    const h={'apikey':KEY_,'Content-Type':'application/json'};
+    if(auth){const t=await token();if(!t)throw new Error('signed-out');h.Authorization='Bearer '+t}
+    if(prefer)h.Prefer=prefer;
+    const r=await fetch(URL_+path,{method,headers:h,body:body==null?undefined:JSON.stringify(body),keepalive});
+    const txt=await r.text();let data=null;try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
+    if(!r.ok){const err=new Error((data&&(data.msg||data.message||data.error_description||data.error))||('HTTP '+r.status));err.status=r.status;throw err}
+    return data;
+  }
+  function keep(s){
+    if(!s||!s.access_token)throw new Error('No session');
+    const u=s.user||{},m=u.user_metadata||{},old=acct()||{};
+    const a={at:s.access_token,rt:s.refresh_token,exp:Date.now()+((s.expires_in||3600)-60)*1000,
+      email:u.email||old.email||'',name:m.full_name||m.name||old.name||'',pulled:old.pulled||null};
+    jput(A,a);return a;
+  }
+  let refreshing=null;
+  async function token(){
+    const a=acct();if(!a)return null;
+    if(Date.now()<a.exp)return a.at;
+    if(!refreshing)refreshing=(async()=>{
+      try{const s=await call('/auth/v1/token?grant_type=refresh_token',{method:'POST',auth:false,body:{refresh_token:a.rt}});return keep(s).at}
+      catch(e){
+        /* another tab may have refreshed (and rotated the token) a moment ago */
+        const b=acct();if(b&&b.rt!==a.rt&&Date.now()<b.exp)return b.at;
+        if(e.status===400||e.status===401){forget();fire('strivium:account',{signedIn:false,expired:true})}
+        return null}
+      finally{setTimeout(()=>{refreshing=null},0)}
+    })();
+    return refreshing;
+  }
+  function forget(){try{rawDel.call(ls,A);rawDel.call(ls,SENT)}catch(e){}}
+
+  /* ---- sync ---- */
+  const size=v=>v&&typeof v==='object'?Object.keys(v).length:(v==null?0:1);
+  async function pull(){
+    const a=acct();if(!a)return [];
+    let q='/rest/v1/progress?select=key,value,updated_at&order=updated_at.asc';
+    if(a.pulled)q+='&updated_at=gt.'+encodeURIComponent(a.pulled);
+    const rows=await call(q)||[];
+    const sent=jget(SENT)||{},changed=[];
+    for(const r of rows){
+      if(!synced(r.key))continue;
+      const here=jget(r.key),there=r.value;
+      sent[r.key]=JSON.stringify(there);
+      if(here==null||size(there)>size(here)){rawSet.call(ls,r.key,JSON.stringify(there));changed.push(r.key)}
+    }
+    jput(SENT,sent);
+    const b=acct();if(b&&rows.length){b.pulled=rows[rows.length-1].updated_at;jput(A,b)}
+    if(changed.length)fire('strivium:synced',{keys:changed});
+    return changed;
+  }
+  let pushing=false;
+  async function push(keepalive){
+    if(!acct()||pushing)return;
+    const sent=jget(SENT)||{},rows=[];
+    for(let i=0;i<ls.length;i++){const k=ls.key(i);if(!synced(k))continue;
+      const v=raw.call(ls,k);if(v==null||sent[k]===v)continue;
+      try{rows.push({key:k,value:JSON.parse(v)})}catch(e){}}
+    if(!rows.length)return;
+    pushing=true;
+    try{
+      await call('/rest/v1/progress?on_conflict=user_id,key',{method:'POST',body:rows,prefer:'resolution=merge-duplicates,return=minimal',keepalive});
+      const s=jget(SENT)||{};for(const r of rows)s[r.key]=JSON.stringify(r.value);jput(SENT,s);
+    }catch(e){/* offline or signed out: tried again on the next change or page load */}
+    finally{pushing=false}
+  }
+  let t=null;
+  const soon=()=>{clearTimeout(t);t=setTimeout(()=>push(false),1500)};
+  /* catch the pages' own writes without changing them */
+  Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===ls&&synced(k)&&acct())soon()};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)push(true);else if(acct())sync()});
+  addEventListener('pagehide',()=>push(true));
+
+  let syncing=null;
+  function sync(){
+    if(!READY||!acct())return Promise.resolve([]);
+    if(!syncing)syncing=pull().then(c=>push(false).then(()=>c)).catch(()=>[]).finally(()=>{syncing=null});
+    return syncing;
+  }
+
+  /* ---- signing in ---- */
+  async function signedIn(s){
+    const a=keep(s);
+    a.pulled=null;jput(A,a);try{rawDel.call(ls,SENT)}catch(e){}   /* first sync on this device: take everything, then send ours */
+    await sync();
+    fire('strivium:account',{signedIn:true});
+    return a;
+  }
+  async function sha256hex(str){
+    const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+  /* Google's own button (Google Identity Services), so Google shows strivium.app rather than the Supabase address.
+     The ID token it returns is swapped for a Supabase session; the nonce stops a token being replayed. */
+  async function googleButton(el,{onError}={}){
+    if(!READY||!GOOGLE){el.hidden=true;return false}
+    await loadScript('https://accounts.google.com/gsi/client');
+    const nonce=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    const hashed=await sha256hex(nonce);
+    google.accounts.id.initialize({client_id:GOOGLE_CLIENT,nonce:hashed,use_fedcm_for_button:true,itp_support:true,
+      callback:async r=>{
+        try{await signedIn(await call('/auth/v1/token?grant_type=id_token',{method:'POST',auth:false,body:{provider:'google',id_token:r.credential,nonce}}))}
+        catch(e){onError&&onError(e)}
+      }});
+    const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+    google.accounts.id.renderButton(el,{type:'standard',theme:dark?'filled_black':'outline',size:'large',shape:'pill',text:'continue_with',
+      logo_alignment:'center',width:Math.min(400,Math.max(200,el.clientWidth||320))});
+    return true;
+  }
+  /* email: a 6-digit code (not a link: on phones a link opens in the mail app's own browser, signing in the wrong place) */
+  const sendCode=email=>call('/auth/v1/otp',{method:'POST',auth:false,body:{email,create_user:true}});
+  const verifyCode=async(email,code)=>signedIn(await call('/auth/v1/verify',{method:'POST',auth:false,body:{type:'email',email,token:String(code).replace(/\D/g,'')}}));
+
+  async function signOut(){
+    await push(false);
+    try{await call('/auth/v1/logout',{method:'POST'})}catch(e){}
+    forget();fire('strivium:account',{signedIn:false});
+  }
+  /* deletes the sign-in and every saved row on the server (public.delete_me); what's in this browser stays */
+  async function deleteAccount(){
+    await call('/rest/v1/rpc/delete_me',{method:'POST',body:{}});
+    forget();fire('strivium:account',{signedIn:false});
+  }
+  /* every saved row with its server time, for /reading/ (dates you read things on any device) */
+  const rows=()=>call('/rest/v1/progress?select=key,updated_at&order=updated_at.desc');
+
+  window.ACCOUNT={ready:READY,get user(){const a=acct();return a?{email:a.email,name:a.name}:null},
+    sync,googleButton,sendCode,verifyCode,signOut,deleteAccount,rows};
+  sync();
+})();
