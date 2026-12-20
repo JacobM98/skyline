@@ -1,6 +1,6 @@
 /* Strivium accounts (Jacob, 20 Dec 2026): optional sign-in, so a reader's progress follows them across devices.
-   Phase 1 syncs what articles you've read: recall:<slug> (your answers; {} for an article with no questions) and
-   recall-score:<slug>, and the puzzles' days solved, stats and daily boards. Add prefixes to SYNC to sync more (the AntiFeed diary).
+   Everything the site saves for a reader in localStorage is synced (see LOCAL for the few exceptions), so a new feature's
+   data is kept in the account without any change here.
 
    How it works
    - Sign-in and storage are Supabase (auth + one table, public.progress: user_id, key, value, updated_at; row-level security
@@ -9,7 +9,7 @@
      (session.js only adds it when 'strivium-account' is in localStorage; Settings and /reading/ load it directly).
    - Sync is additive and works on the same localStorage keys the pages already use, so no page needs to know about accounts:
        pull: rows changed on the server since the last pull are merged in (a key this device hasn't got is copied in; if both
-             have it, the fuller one wins). Pages listen for the 'strivium:synced' event to redraw.
+             have it, merge() joins them). Pages listen for the 'strivium:synced' event to redraw.
        push: any synced key whose value differs from what was last sent is upserted. Checked on load, shortly after any
              localStorage write, and when the page is hidden.
    localStorage
@@ -25,11 +25,15 @@
   const READY=!/SUPABASE-PROJECT|SUPABASE-PUBLISHABLE/.test(URL_+KEY_),GOOGLE=!/GOOGLE-CLIENT-ID/.test(GOOGLE_CLIENT);
 
   const A='strivium-account',SENT='strivium-sync-sent';
-  const SYNC=[/^recall:/,/^recall-score:/,/^skyline-mail-signed$/,   /* the last: so the homepage doesn't offer the email again on another device */
-    /* puzzles: days solved (streak, homepage), stats, and each day's board so a puzzle finished on one device shows finished on the other.
-       The daily puzzles are generated from the date, so the boards match on every device. */
-    /^(skyline|lamplight|woodcut)-(solved|results)$/,/^(skyline|lamplight|woodcut)-(day|time)-\d/];
-  const synced=k=>typeof k==='string'&&SYNC.some(r=>r.test(k));
+  /* Everything a reader builds up is kept in their account (Jacob, 20 Dec 2026: "all your data needs to be held in the account"):
+     reading and answers, puzzles (days solved, stats, boards, best scores, levels), the AntiFeed diary, ratings, log and
+     settings, which tours and welcome screens you've seen. So this lists what is NOT synced: this file's own keys, caches that
+     each device rebuilds, and things that only make sense on one device (a session in progress, an extra puzzle being played). */
+  const LOCAL=[/^strivium-account$/,/^strivium-sync-/,/^strivium-index$/,/^af-session$/,
+    /^(skyline|lamplight|woodcut)-new(-|$)/,/-practice-/,/^lamplight-puzzle-/];
+  /* settings: the newest choice wins outright rather than being merged */
+  const SETTING=[/-level$/,/^af-prefs$/];
+  const synced=k=>typeof k==='string'&&!LOCAL.some(r=>r.test(k));
   const raw=Storage.prototype.getItem,rawSet=Storage.prototype.setItem,rawDel=Storage.prototype.removeItem;
   const ls=window.localStorage;
   const jget=k=>{try{return JSON.parse(raw.call(ls,k)||'null')}catch(e){return null}};
@@ -74,13 +78,26 @@
   /* ---- sync ---- */
   const size=v=>v&&typeof v==='object'?Object.keys(v).length:(v==null?0:1);
   const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
-  /* both devices have the key: lists of days are joined, stats tables are joined, a finished board beats an unfinished one,
-     otherwise the fuller one wins */
+  const GONE={'$gone':1},isGone=v=>isObj(v)&&v.$gone===1;   /* what the server keeps for a key deleted on a device */
+  /* both devices have the key. Nothing is thrown away: lists are joined (days solved, diary lines by id, in time order),
+     tables are joined key by key, best scores keep the higher, a finished board beats an unfinished one. Settings: the
+     server's copy is the newer (pull only sees rows changed elsewhere since this device last looked), so it wins. */
   function merge(k,here,there){
-    if(Array.isArray(here)&&Array.isArray(there))return [...new Set(here.concat(there))].sort();
-    if(/-results$/.test(k)&&isObj(here)&&isObj(there))return Object.assign({},there,here);
+    if(SETTING.some(r=>r.test(k)))return there;
     if(isObj(here)&&isObj(there)&&'solved' in here&&'solved' in there&&!!here.solved!==!!there.solved)return here.solved?here:there;
-    return size(there)>size(here)?there:here;
+    if(/^recall:/.test(k)||/-day-/.test(k))return size(there)>size(here)?there:here;   /* one answer sheet / one board: don't mix two */
+    return deep(here,there);
+  }
+  function deep(h,t){
+    if(Array.isArray(h)&&Array.isArray(t)){
+      if(h.length===t.length&&h.concat(t).every(x=>typeof x==='number'))return h.map((x,i)=>Math.max(x,t[i]));   /* best scores */
+      if(h.concat(t).every(x=>isObj(x)&&x.id!=null)){const m=new Map();for(const x of t.concat(h))m.set(x.id,x);
+        return [...m.values()].sort((x,y)=>(x.at||0)-(y.at||0)).slice(-4000)}   /* diary lines */
+      const seen=new Set(),out=[];for(const x of h.concat(t)){const j=JSON.stringify(x);if(!seen.has(j)){seen.add(j);out.push(x)}}
+      return out.every(x=>typeof x==='string')?out.sort():out;
+    }
+    if(isObj(h)&&isObj(t)){const o=Object.assign({},h);for(const k in t)o[k]=k in h?deep(h[k],t[k]):t[k];return o}
+    return h==null?t:h;   /* a single value inside a table: this device's (e.g. the diary's device id) */
   }
   async function pull(){
     const a=acct();if(!a)return [];
@@ -92,6 +109,7 @@
       if(!synced(r.key))continue;
       const here=jget(r.key),there=r.value;
       sent[r.key]=JSON.stringify(there);
+      if(isGone(there)){if(here!=null){rawDel.call(ls,r.key);changed.push(r.key)}continue}
       const m=here==null?there:merge(r.key,here,there);
       if(JSON.stringify(m)!==JSON.stringify(here)){rawSet.call(ls,r.key,JSON.stringify(m));changed.push(r.key)}   /* if m isn't what the server has, push() sends it */
     }
@@ -119,6 +137,10 @@
   const soon=()=>{clearTimeout(t);t=setTimeout(()=>push(false),1500)};
   /* catch the pages' own writes without changing them */
   Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===ls&&synced(k)&&acct())soon()};
+  /* a page deleting something (e.g. Settings' Clear my data) deletes it everywhere: the server keeps a marker that other devices act on */
+  Storage.prototype.removeItem=function(k){const had=this===ls&&raw.call(ls,k)!=null;rawDel.call(this,k);
+    if(had&&synced(k)&&acct()){const s=jget(SENT)||{};s[k]=JSON.stringify(GONE);jput(SENT,s);
+      call('/rest/v1/progress?on_conflict=user_id,key',{method:'POST',body:[{key:k,value:GONE}],prefer:'resolution=merge-duplicates,return=minimal'}).catch(()=>{})}};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)push(true);else if(acct())sync()});
   addEventListener('pagehide',()=>push(true));
 
