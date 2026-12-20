@@ -161,7 +161,8 @@
     window.goatcounter=Object.assign(window.goatcounter||{},{allow_frame:true});  /* GoatCounter skips pages in frames unless told */
     const h=document.documentElement;h.classList.add('af-embed');if(!game)h.classList.add('af-flow');
     const st=document.createElement('style');st.textContent=
-      'html.af-embed header.bar,html.af-embed #backBtn,html.af-embed footer,html.af-embed .sitefoot,html.af-embed .suggest,html.af-embed #win,html.af-embed #reopenWin,html.af-embed #back{display:none!important}'+
+      'html.af-embed header.bar,html.af-embed #backBtn,html.af-embed footer,html.af-embed .sitefoot,html.af-embed .suggest,html.af-embed #back,html.af-embed #winRead,html.af-embed #winUp{display:none!important}'+
+      'html.af-embed #win .afcarry{margin:18px auto 0;background:var(--coral,#ff5a36);border-color:var(--coral,#ff5a36);color:#fff}html.af-embed #win .afcarry span{color:#fff}'+
       /* reading pages (articles, poems, the quiz) sit in the player's one long scroll (Jacob, 14 Dec 2026: "all on one player",
          like the preview): the frame is as tall as the page, so the page never scrolls itself, and it's see-through, so the
          player's colour and contour lines show behind it */
@@ -234,9 +235,9 @@
     addEventListener('scroll',measure,{passive:true});viewers.push(measure);measure();
     const box=document.getElementById('rate');if(box)mountRating(box)}
 
-  function finishStep(secs){
+  function finishStep(secs,extra){
     const s=session(),i=myStep(s);if(i<0)return false;
-    s.items[i].done=true;s.items[i].secs=secs;put(S,s);return true}
+    Object.assign(s.items[i],extra||{});s.items[i].done=true;s.items[i].secs=secs;put(S,s);return true}
   /* the step after this page's one, or null when the list is done */
   function nextFrom(s,me){if(!s)return null;
     const i=s.items.findIndex((it,j)=>j!==me&&!it.done&&!it.skipped);return i<0?null:{i,it:s.items[i]}}
@@ -279,9 +280,12 @@
     if(secs>0)note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved'},info));
     if(info.est)trackAccuracy(info.est,act||secs);
     leftSig='';
-    const s=session(),me=myStep(s);if(me<0){if(EMBED)tell({next:1,wait:2200});return false}   /* the player still moves on (to its ending, if the list has gone stale) */
-    finishStep(Math.round(secs));
-    if(EMBED){tell({next:1,wait:2200});return true}  /* the player moves on once the street or city has had its moment */
+    const s=session(),me=myStep(s);
+    if(me>=0)finishStep(Math.round(secs),o.score!=null?{score:o.score,cap:o.cap,lv:o.level||0}:{lv:o.level||0});
+    /* in the player the finish card stays up with its score (Jacob, 20 Dec 2026: "your puzzle score should be shown to you once
+       you've finished a puzzle before moving on"); its Carry on button moves the player on */
+    if(EMBED){showGameNext(me);tell({solved:1});return me>=0}
+    if(me<0)return false;
     showGameNext(me);return true}
   /* a puzzle left unsolved: the game page is closed, or a new puzzle started, with moves made. Games expose
      SESSION.gameState = () => ({daily, moves, secs, hints, level, solved}). */
@@ -336,8 +340,8 @@
   /* on a puzzle's finish card, #winNext does the same */
   function showGameNext(me){
     const el=document.getElementById('winNext');if(!el)return;
-    const s=session();if(!s){el.hidden=true;return}
-    if(EMBED){if(game)el.hidden=true;else carry(el,me);return}  /* in the player: no finish card, just the way on */
+    const s=session();if(!s&&!EMBED){el.hidden=true;return}
+    if(EMBED){carry(el,me);return}  /* in the player: just the way on, under the puzzle's score */
     /* the finish card shows the next step as a small card of its own: icon, what it is, its button */
     const n=nextFrom(s,me);el.href=goHref(n);el.className='afnext';el.hidden=false;
     if(!document.getElementById('afNextCss')){const st=document.createElement('style');st.id='afNextCss';st.textContent=
