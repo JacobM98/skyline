@@ -664,6 +664,207 @@
      "a": 1
     }
    ]
+  },
+  "mistletoe": {
+   "topic": "Mistletoe",
+   "week": 3,
+   "qs": [
+    {
+     "id": "mistletoe-1",
+     "q": "The word “mistletoe” comes from Anglo-Saxon words meaning what?",
+     "opts": [
+      "Kiss under the bough",
+      "Thief of the oak",
+      "Dung on a twig",
+      "Winter’s gift"
+     ],
+     "a": 2
+    },
+    {
+     "id": "mistletoe-2",
+     "q": "In Norse myth, which god was killed by a dart made of mistletoe?",
+     "opts": [
+      "Baldur",
+      "Thor",
+      "Loki",
+      "Odin"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  "princess-mary-christmas-gifts": {
+   "topic": "Princess Mary’s gift",
+   "week": 3,
+   "qs": [
+    {
+     "id": "princess-mary-christmas-gifts-1",
+     "q": "Princess Mary, who sent a Christmas gift to the troops in 1914, was the daughter of which king?",
+     "opts": [
+      "Edward VII",
+      "George VI",
+      "Edward VIII",
+      "George V"
+     ],
+     "a": 3
+    },
+    {
+     "id": "princess-mary-christmas-gifts-2",
+     "q": "Princess Mary’s 1914 Christmas gift box for the troops was made of what?",
+     "opts": [
+      "Tin",
+      "Brass",
+      "Silver",
+      "Copper"
+     ],
+     "a": 1
+    },
+    {
+     "id": "princess-mary-christmas-gifts-3",
+     "q": "At Christmas 1914, British and German soldiers in some places stopped fighting and met in no man’s land. What is this known as?",
+     "opts": [
+      "The Silent Night Pact",
+      "The Armistice",
+      "The Christmas Truce",
+      "The Yule Ceasefire"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "chesterton-christmas-and-the-aesthetes": {
+   "topic": "Chesterton",
+   "week": 3,
+   "qs": [
+    {
+     "id": "chesterton-christmas-and-the-aesthetes-1",
+     "q": "Which Christian charity, founded by William and Catherine Booth, is famous for its brass bands?",
+     "opts": [
+      "The Salvation Army",
+      "The YMCA",
+      "Barnardo’s",
+      "The Church Army"
+     ],
+     "a": 0
+    },
+    {
+     "id": "chesterton-christmas-and-the-aesthetes-2",
+     "q": "G. K. Chesterton created which crime-solving priest?",
+     "opts": [
+      "Brother Cadfael",
+      "Father Brown",
+      "Father Ted",
+      "Father Dowling"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  "winter-solstice-celebrations": {
+   "topic": "Winter solstice",
+   "week": 3,
+   "qs": [
+    {
+     "id": "winter-solstice-celebrations-1",
+     "q": "In the Northern Hemisphere, the winter solstice falls on or around which date?",
+     "opts": [
+      "1 December",
+      "25 December",
+      "21 December",
+      "31 December"
+     ],
+     "a": 2
+    },
+    {
+     "id": "winter-solstice-celebrations-2",
+     "q": "Which civilisation built the pyramid of El Castillo at Chichén Itzá?",
+     "opts": [
+      "The Aztecs",
+      "The Incas",
+      "The Olmecs",
+      "The Maya"
+     ],
+     "a": 3
+    },
+    {
+     "id": "winter-solstice-celebrations-3",
+     "q": "Newgrange is a 5,000-year-old tomb whose passage is lit by the midwinter sunrise. Which country is it in?",
+     "opts": [
+      "Ireland",
+      "Scotland",
+      "Wales",
+      "France"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  "dickens-death-and-burial": {
+   "topic": "Dickens",
+   "week": 3,
+   "qs": [
+    {
+     "id": "dickens-death-and-burial-1",
+     "q": "Where was Charles Dickens buried in 1870?",
+     "opts": [
+      "St Paul’s Cathedral",
+      "Rochester Cathedral",
+      "Highgate Cemetery",
+      "Westminster Abbey"
+     ],
+     "a": 3
+    },
+    {
+     "id": "dickens-death-and-burial-2",
+     "q": "In A Christmas Carol, what is the name of Scrooge’s dead business partner?",
+     "opts": [
+      "Bob Cratchit",
+      "Mr Fezziwig",
+      "Jacob Marley",
+      "Fred Holywell"
+     ],
+     "a": 2
+    },
+    {
+     "id": "dickens-death-and-burial-3",
+     "q": "As a 12-year-old, Dickens was sent to work in a warehouse that made what?",
+     "opts": [
+      "Boot blacking",
+      "Matches",
+      "Hats",
+      "Candles"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  "snowflake-man": {
+   "topic": "Snowflakes",
+   "week": 3,
+   "qs": [
+    {
+     "id": "snowflake-man-1",
+     "q": "How many arms does a typical snow-crystal star have?",
+     "opts": [
+      "Four",
+      "Five",
+      "Eight",
+      "Six"
+     ],
+     "a": 3
+    },
+    {
+     "id": "snowflake-man-2",
+     "q": "Wilson “Snowflake” Bentley, the first person to photograph a single snow crystal, lived in which US state?",
+     "opts": [
+      "Alaska",
+      "Vermont",
+      "Minnesota",
+      "Colorado"
+     ],
+     "a": 1
+    }
+   ]
   }
  }
 }
