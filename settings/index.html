@@ -126,7 +126,7 @@ a.row{color:inherit;text-decoration:none}
     <div class="gbtn" id="gbtn"></div>
     <div class="or"><span>or use your email</span></div>
     <form id="emF"><input type="email" id="em" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required><button class="pill" id="emB">Send code</button></form>
-    <form id="cdF" hidden><input id="cd" inputmode="numeric" pattern="[0-9 ]*" autocomplete="one-time-code" maxlength="7" placeholder="123456" aria-label="6-digit code" required><button class="pill" id="cdB">Sign in</button></form>
+    <form id="cdF" hidden><input id="cd" inputmode="numeric" pattern="[0-9 ]*" autocomplete="one-time-code" maxlength="10" placeholder="Code from the email" aria-label="Code from the email" required><button class="pill" id="cdB">Sign in</button></form>
     <p class="sent" id="cdNote" hidden></p>
     <p class="err" id="acErr" aria-live="polite"></p>
   </div>
@@ -311,7 +311,7 @@ $('done').addEventListener('click',e=>{let r=null;try{r=new URL(document.referre
 </script>
 <script src="/assets/account.js?v=4"></script>
 <script>
-/* Account section (20 Dec 2026): Google button, or a 6-digit code by email; then Your reading, Sign out, Delete my account */
+/* Account section (20 Dec 2026): Google button, or a code by email (Supabase sends 8 digits; the box takes any length); then Your reading, Sign out, Delete my account */
 {
 const $=id=>document.getElementById(id),AC=window.ACCOUNT;
 if(AC&&AC.ready){
@@ -331,7 +331,7 @@ if(AC&&AC.ready){
     $('emB').disabled=true;
     try{await AC.sendCode(email);$('emF').hidden=true;$('cdF').hidden=false;
       const n=$('cdNote');n.hidden=false;n.textContent='';
-      n.append('We’ve sent a 6-digit code to '+email+'. It can take a minute to arrive. ');
+      n.append('We’ve sent a code to '+email+'. It can take a minute to arrive. ');
       const b=document.createElement('button');b.type='button';b.className='link';b.textContent='Use a different email';
       b.addEventListener('click',()=>{draw();$('em').focus()});n.append(b);$('cd').focus()}
     catch(x){err(nice(x))}
