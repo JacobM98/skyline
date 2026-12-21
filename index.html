@@ -68,8 +68,10 @@ button:active{transform:scale(.97)}
 .step iframe{display:block;width:100%;border:0;background:transparent;height:70vh}
 .step.game iframe{height:calc(100svh - var(--fh));height:calc(100dvh - var(--fh))}  /* follows Chrome's address bar as it slides away and back, so the puzzle's tools stay on screen (Jacob, 15 Dec 2026) */
 .step[data-tone=night] iframe{color-scheme:dark}   /* must match Lamplight's own, or the browser paints an opaque black box behind the see-through page */
-/* a puzzle settles with its top just under the bar, so its title is never left half hidden (Jacob, 15 Dec 2026) */
-.step.game{scroll-snap-align:start;scroll-margin-top:var(--fh);opacity:var(--fade,1)}  /* a puzzle has no box of its own: it appears as the page turns to its colour (Jacob, 15 Dec 2026) */
+/* a puzzle settles with its top just under the bar, so its title is never left half hidden (Jacob, 15 Dec 2026).
+   The bar is already counted in html's scroll-padding-top; adding a scroll-margin-top here as well made iPhones hold the
+   puzzle a bar too low, with its tools off the bottom of the screen (21 Dec 2026) */
+.step.game{scroll-snap-align:start;opacity:var(--fade,1)}  /* a puzzle has no box of its own: it appears as the page turns to its colour (Jacob, 15 Dec 2026) */
 .step.wait iframe{opacity:0}
 .step.rise iframe{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
