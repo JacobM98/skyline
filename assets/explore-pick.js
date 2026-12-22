@@ -24,7 +24,7 @@
     short:[['poem','Poem'],['painting','Painting']]};
   const ROW={article:'How long',puzzle:'Which puzzle',short:'A poem or a painting'};
   const ICON={skyline:'games/skyline-256.webp',lamplight:'games/lamplight-256.webp',woodcut:'games/woodcut-256.webp',poem:'antifeed/poem-256.webp?v=2',painting:'antifeed/painting-256.webp'};
-  const KINDS=[['article','Article','/assets/icons/categories/culture-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['short','Vignette','/assets/icons/antifeed/poem-painting-256.webp']];
+  const KINDS=[['article','Article','/assets/icons/antifeed/article-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['short','Vignette','/assets/icons/antifeed/poem-painting-256.webp']];
 
   /* things already in this run of picks aren't offered again */
   function taken(){const s=S.session();return s&&s.pick?s.items:[]}
