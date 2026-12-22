@@ -1,4 +1,4 @@
-/* Explore, pick it yourself (Jacob, 20 Dec 2026): Article | Puzzle | Interlude, then a second row (a length, a game, or
+/* Explore, pick it yourself (Jacob, 20 Dec 2026): Article | Puzzle | Vignette, then a second row (a length, a game, or
    Poem/Painting). Poems and paintings share one button, as the short things (Jacob, 22 Dec 2026). Shared by the Explore tab (index.html, the first choice) and the player (/explore/play/), where the same
    choice comes back underneath each finished thing ("once you've completed that, it scrolls down again and asks what you
    want to do next"). Needs assets/session.js first. Bump ?v=N wherever it's loaded when this file changes.
@@ -21,10 +21,10 @@
   const OPTS={
     article:[['5','~5 min'],['10','~10 min'],['15','~15 min'],['20','20+ min']],
     puzzle:[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut'],['random','Random']],
-    interlude:[['poem','Poem'],['painting','Painting']]};
-  const ROW={article:'How long',puzzle:'Which puzzle',interlude:'A poem or a painting'};
+    short:[['poem','Poem'],['painting','Painting']]};
+  const ROW={article:'How long',puzzle:'Which puzzle',short:'A poem or a painting'};
   const ICON={skyline:'games/skyline-256.webp',lamplight:'games/lamplight-256.webp',woodcut:'games/woodcut-256.webp',poem:'antifeed/poem-256.webp?v=2',painting:'antifeed/painting-256.webp'};
-  const KINDS=[['article','Article','/assets/icons/categories/culture-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['interlude','Interlude','/assets/icons/antifeed/interlude-256.webp']];
+  const KINDS=[['article','Article','/assets/icons/categories/culture-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['short','Vignette','/assets/icons/antifeed/poem-painting-256.webp']];
 
   /* things already in this run of picks aren't offered again */
   function taken(){const s=S.session();return s&&s.pick?s.items:[]}
@@ -115,7 +115,7 @@
       btn.setAttribute('aria-pressed','true');el.classList.add('used');
       onPick(it,k,v)}
     el.append(kinds,opts);
-    {let k=get('af-last-kind');if(k==='poem'||k==='painting')k='interlude';if(OPTS[k])show(k)}
+    {let k=get('af-last-kind');if(k==='poem'||k==='painting')k='short';if(OPTS[k])show(k)}
     load();
     return {reset(){done=false;el.classList.remove('used');el.querySelectorAll('button').forEach(b=>{b.disabled=false;b.removeAttribute('aria-pressed')})}}}
 
