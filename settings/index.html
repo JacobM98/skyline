@@ -270,14 +270,14 @@ function renderData(){
 $('learn').addEventListener('change',e=>{const on=e.target.checked;SESSION.setPref('learn',on?undefined:false);track(on?'af-learn-on':'af-learn-off');flash();renderData()});
 $('dlBtn').addEventListener('click',()=>{
   const out={exported:new Date().toISOString(),note:'Everything Strivium keeps about your reading, from this browser only.'};
-  for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.PREFS,SESSION.LOG,'af-last-mins','af-poems','af-paintings',...Object.keys(localStorage).filter(k=>/^(af-place|read|saved-painting|saved-quote):/.test(k))])out[k]=get(k);
+  for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.PREFS,SESSION.LOG,'af-last-mins','af-offered','af-poems','af-paintings',...Object.keys(localStorage).filter(k=>/^(af-place|read|saved-painting|saved-quote):/.test(k))])out[k]=get(k);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));
   a.download='strivium-my-data.json';document.body.appendChild(a);a.click();a.remove()});
 /* two taps to clear, so it can't happen by accident (no pop-up dialogs) */
 let clearArmed=0;
 $('clearBtn').addEventListener('click',()=>{const b=$('clearBtn');
   if(Date.now()-clearArmed>4000){clearArmed=Date.now();b.querySelector('.nm').textContent='Tap again to clear it all';setTimeout(()=>{if(Date.now()-clearArmed>=4000)b.querySelector('.nm').textContent='Clear my data'},4100);return}
-  for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.LOG,SESSION.KEY,'af-last-mins','af-left-last','af-poems','af-paintings',...Object.keys(localStorage).filter(k=>/^(af-place|read|saved-painting|saved-quote):/.test(k))])try{localStorage.removeItem(k)}catch(e){}
+  for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.LOG,SESSION.KEY,'af-last-mins','af-offered','af-left-last','af-poems','af-paintings',...Object.keys(localStorage).filter(k=>/^(af-place|read|saved-painting|saved-quote):/.test(k))])try{localStorage.removeItem(k)}catch(e){}
   clearArmed=0;b.querySelector('.nm').textContent='Cleared';renderData()});
 
 function show(){showLv();showTopics();$('poems').checked=S.poemsOn();$('paintings').checked=S.paintingsOn();$('learn').checked=S.learning();if($('learned').open)ready.then(renderData)}

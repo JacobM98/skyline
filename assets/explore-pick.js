@@ -38,9 +38,9 @@
     const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>!had.has(a.slug)&&!S.partRead(a);   /* articles in progress wait in Settings → My data (Jacob, 22 Dec 2026) */
     const live=list.filter(a=>a.date<=key&&S.topicOn(a.cat_slug)&&ok(a)),daily=live.find(a=>a.date===key);
     const lib=(LIBRARY||[]).filter(a=>S.topicOn(a.cat_slug)&&ok(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
-    const unread=[...(daily&&!readDone(daily)?[daily]:[]),
+    const unread=S.byOffered([...(daily&&!readDone(daily)?[daily]:[]),
       ...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-      ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))];
+      ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))]);
     const l=S.log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
     const again=[...live,...lib].filter(a=>readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b));
     const T={'5':5,'10':10,'15':15,'20':24}[b],fits=a=>bucket(artMins(a,p))===b,off=a=>Math.abs(artMins(a,p)-T);
