@@ -16,9 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
 <style>
-/* My profile (Jacob, 22 Dec 2026): one page for everything you've done. Your level, with points to collect and the level that's
-   next; three big numbers, no boxes: articles, words read as 300-page books, and the puzzle score out of 300 (articles and
-   puzzles unfold); one quote and one painting, which change every 8 seconds; and every article with its thumbs.
+/* My profile (Jacob, 22 Dec 2026): one page for everything you've done. Your level, with points to collect; three big numbers, no boxes: articles, words read as 300-page books, and the puzzle score out of 300 (articles and
+   puzzles unfold); one quote, which changes every 8 seconds; the last painting saved, in its frame; and every article with its thumbs.
    It took over from /level/ and /reading/, which now lead here. Opened from the emblem in the top bar and from Settings.
    Nothing is stored by this page: it only reads what the other pages keep. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);--panel:light-dark(#faf6f2,#1a1c22);--line:light-dark(#ebe2da,#2b2e36);
@@ -39,7 +38,7 @@ a,button{touch-action:manipulation}
 main{max-width:1080px;margin:0 auto;padding:4px 20px 56px;display:flex;flex-direction:column;gap:44px}
 h1,h2{font-family:var(--display);font-weight:800;line-height:1;text-transform:uppercase;margin:0;text-wrap:balance}
 h2{font-size:clamp(34px,5vw,44px)}
-/* level, down the middle, with the next one faded below it */
+/* level, down the middle */
 .me{width:100%;max-width:440px;margin:0 auto;text-align:center}
 .me .em{display:block;width:188px;height:188px;margin:0 auto 4px;filter:drop-shadow(0 12px 12px rgba(30,15,10,.28))}
 .me .line{color:var(--soft);font-weight:600}
@@ -47,22 +46,11 @@ h2{font-size:clamp(34px,5vw,44px)}
 .prog{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
 .prog i{display:block;height:100%;border-radius:8px;background:var(--coral)}
 .me .pts-n{font-size:15px;color:var(--soft);margin-top:6px;font-variant-numeric:tabular-nums}
-.next{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0 0;text-align:left;line-height:1.2}
-.next img{display:block;width:64px;height:64px;filter:grayscale(1);opacity:.55}
-@media(prefers-color-scheme:dark){.next img{opacity:.8}}
-.next small{display:block;font-size:14px;color:var(--soft)}
-.next b{font:800 26px/1.1 var(--display);text-transform:uppercase}
 .won{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--soft);font-size:15px;margin:14px 0 0}
 .won img{display:block;width:44px;height:44px}
-.me details{margin-top:8px}
-.me table,.me details p{text-align:left}
 summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--soft);font-weight:700;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:20px}details[open] summary::after{content:"–"}
-table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 18px}
-td{padding:10px 0;border-top:1px solid var(--line);vertical-align:top}
-td:last-child{text-align:right;color:var(--soft);padding-left:16px;font-variant-numeric:tabular-nums}
-details p{color:var(--soft);font-size:15px;margin:0}
 /* the three numbers: rows on a phone, side by side on a computer. --w = how wide the number is in digits, so a longer one shrinks to fit */
 .stats{--big:112px;--room:158px;--label:25px;border-block:2px solid var(--ink)}
 .stats>*+*{border-top:1px solid var(--line)}
@@ -97,7 +85,7 @@ details p{color:var(--soft);font-size:15px;margin:0}
 .games small{display:block;font-size:14px;color:var(--soft)}
 .games .best{text-align:right}
 .games .best strong{display:block;font:800 38px/1 var(--display)}
-/* one quote and one painting at a time. They're all laid on the same spot, so the page never moves when they change */
+/* one quote at a time. They're all laid on the same spot, so the page never moves when they change */
 #saved{display:flex;flex-direction:column;gap:40px}
 .turn{display:grid;align-items:center;margin-bottom:6px}
 .turn figure{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
@@ -105,11 +93,15 @@ details p{color:var(--soft);font-size:15px;margin:0}
 #saved>section{text-align:center}
 blockquote{margin:0;font:400 29px/1.4 var(--serif);font-optical-sizing:auto;white-space:pre-line;overflow-wrap:break-word;text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}
 blockquote.long{font-size:22px}
-#gallery .turn{align-items:start;margin-inline:-20px}   /* edge to edge on a phone */
-#gallery figcaption{padding:0 20px}
-.turn img{display:block;width:100%;height:340px;object-fit:cover;object-position:50% 25%}   /* a tall one keeps the top, where the face is */
+/* the last painting saved, whole and in its frame: as big as the column and --tall allow. The heights are worked out here, not
+   left to aspect-ratio, which stretches a framed picture in Safari. The frames are the ones in /gallery/ */
+#gallery{--tall:400px;--b:calc(var(--f)*var(--k));--f:clamp(17px,2vw,24px);container-type:inline-size}
+.pic{display:block;box-sizing:content-box;position:relative;--wd:min(100cqw - 2*var(--b) - 12px,(var(--tall) - 2*var(--b))*var(--ar));width:calc(var(--wd));height:calc(var(--wd)/var(--ar));margin:0 auto 16px;
+  border:var(--b) solid transparent;border-image:var(--frame) var(--s) / 1 var(--rp);filter:drop-shadow(0 10px 12px rgba(30,15,10,.3))}
+.pic img{display:block;width:100%;height:100%}
+.pic::after{content:"";position:absolute;inset:0;box-shadow:inset 2px 3px 6px rgba(0,0,0,.4),inset -1px -1px 2px rgba(0,0,0,.2)}   /* the frame's lip shades the canvas a touch */
 @media(min-width:860px){#saved{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center}
-#gallery .turn{margin-inline:0}.turn img{height:440px}}
+#gallery{--tall:500px}}
 figcaption{margin-top:12px;font-size:14.5px;color:var(--soft)}
 figcaption b{color:var(--ink)}
 .hint{color:var(--soft);margin:14px auto 0;max-width:340px}
@@ -152,21 +144,7 @@ figcaption b{color:var(--ink)}
 <img class="em" id="em" alt="">
 <div class="line" id="line">&nbsp;</div><div class="name" id="name">&nbsp;</div>
 <div class="prog"><i id="prog" style="width:0"></i></div><div class="pts-n" id="ptsN">&nbsp;</div>
-<div class="next" id="next" hidden><img id="nextE" alt=""><div><small id="nextL"></small><b id="nextN"></b></div></div>
 <p class="won" id="won" hidden></p>
-<details><summary>What earns points</summary>
-<table>
-<tr><td>Article, once its questions are answered</td><td>1 for every 230 words</td></tr>
-<tr><td>Puzzle on Normal</td><td>a tenth of your score</td></tr>
-<tr><td>Puzzle on Hard</td><td>half as much again</td></tr>
-<tr><td>Puzzle on Harder</td><td>double</td></tr>
-<tr><td>Poem, by its length</td><td>1 to 4</td></tr>
-<tr><td>Paintings</td><td>3</td></tr>
-<tr><td>Both of today’s, on the day</td><td>5 extra</td></tr>
-</table>
-<table id="steps"></table>
-<p>After Polymath the seven levels start again in silver, then gold, then coral. Points are never lost, and there’s nothing to keep up.</p>
-</details>
 </div>
 </section>
 
@@ -222,11 +200,9 @@ function drawLevel(){
   $('level').hidden=false;
   $('em').src=st.img;$('line').textContent=st.line;$('name').textContent=st.name;$('prog').style.width=P.part(n,st)*100+'%';
   $('ptsN').textContent=fmt(n)+(n===1?' point':' points')+(x?' · '+P.toGo(n,st):'');
-  $('next').hidden=!x;if(x){$('nextE').src=x.small;$('nextL').textContent='Next · '+x.line;$('nextN').textContent=x.name}
   /* the seven-ring emblems already earned in earlier rounds */
   const won=P.STEPS.filter(s=>s.j===6&&s.r<st.r);$('won').hidden=!won.length;
   $('won').replaceChildren('Finished',...won.map(s=>pic(s.small,s.full)))}
-for(const s of P.STEPS.slice(0,7)){const tr=$('steps').insertRow();tr.insertCell().textContent=s.name;tr.insertCell().textContent=fmt(s.at)}
 
 /* ---- words read, as 300-page books of 82,500 words (Jacob, 22 Dec 2026) ---- */
 const BOOK=82500;
@@ -272,27 +248,33 @@ function drawPuzzles(){
     return li}));
   big('pzN',sum);$('pzOf').textContent=GAMES.length*100;return sum}
 
-/* ---- one quote and one painting, changing together every 8 seconds (Jacob, 22 Dec 2026), latest first ----
-   They wait while the pointer or the keyboard is on them, while the tab is hidden, and for readers who ask for less motion. */
-const TURN=8000,turns={},BIGPIC=Math.min(innerWidth,500)*devicePixelRatio>700;   /* the small copies are 640px wide: too soft on a sharp screen */
+/* ---- one quote, changing every 8 seconds (Jacob, 22 Dec 2026), latest first ----
+   It waits while the pointer or the keyboard is on it, while the tab is hidden, and for readers who ask for less motion. */
+const TURN=8000,turns={};
 function turn(id,key,figs){
   const t=turns[id];if(t&&t.key===key)return;   /* nothing new: leave the one showing where it is */
   const box=el('div','turn',...figs);turns[id]={key,figs,i:0};$(id).replaceChildren(box);show(id,0)}
-function show(id,i){const t=turns[id];t.i=i;t.figs.forEach((f,n)=>{f.classList.toggle('on',n===i);f.setAttribute('aria-hidden',String(n!==i))});
-  for(const f of [t.figs[i],t.figs[(i+1)%t.figs.length]]){const m=f.querySelector('img[data-src]');if(m){m.src=m.dataset.src;m.removeAttribute('data-src')}}}   /* the next one is fetched ahead */
-setInterval(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||(matchMedia('(hover: hover)').matches&&$('saved').matches(':hover'))||$('saved').querySelector(':focus-visible'))return;
+function show(id,i){const t=turns[id];t.i=i;t.figs.forEach((f,n)=>{f.classList.toggle('on',n===i);f.setAttribute('aria-hidden',String(n!==i))})}
+setInterval(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||(matchMedia('(hover: hover)').matches&&$('quotes').matches(':hover'))||$('quotes').querySelector(':focus-visible'))return;
   for(const id in turns)if(turns[id].figs.length>1)show(id,(turns[id].i+1)%turns[id].figs.length)},TURN);
+/* the painting saved last, in its frame, as on /gallery/ (Jacob, 22 Dec 2026) */
+let hung='';
+function hang(id){
+  if(!ART||hung===id)return;
+  const [g,slug]=id.split('/'),G=ART.galleries.find(x=>x.slug===g),w=G&&G.works.find(x=>x.slug===slug);hung=id;
+  if(!w){$('gallery').replaceChildren();return}
+  const fr=w.frame||G.frame,[cutAt,k,rp]=ART.frames[fr],a=el('a','pic');a.href='/gallery/';
+  a.style.cssText='--ar:'+w.w/w.h+';--s:'+cutAt+';--rp:'+rp+';--frame:url(/paintings/frames/'+fr+'.webp)';$('gallery').style.setProperty('--k',k);
+  a.append(pic('/paintings/img/'+g+'/'+slug+(devicePixelRatio>1.3?'':'-small')+'.webp',w.title+' by '+(w.by||G.painter)));   /* the small copies are too soft on a sharp screen */
+  $('gallery').replaceChildren(a)}
 function drawSaved(){
   const q=QUOTES.list(),ids=S.savedPaintings(),more=(id,href,t)=>{const a=$(id);a.hidden=!t;a.href=href;a.textContent=t};
   const none=(id,t)=>{delete turns[id];$(id).replaceChildren(el('p','hint',t))};
   if(q.length)turn('quotes',q.map(x=>x.id).join(),q.map(x=>el('figure','',el('blockquote',x.text.length>140?'long':'',x.text),el('figcaption','',el('b','',x.title||''),x.by?' by '+x.by.replace(/^by /i,''):''))));
   else none('quotes','Highlight a line in an article or a poem to keep it here.');
-  if(ids.length)turn('gallery',(ART?'':'-')+ids.join(),ids.map(id=>{const [g,slug]=id.split('/'),G=ART&&ART.galleries.find(x=>x.slug===g),k=G&&G.works.find(x=>x.slug===slug),i=el('img');
-    i.alt='';i.dataset.src='/paintings/img/'+g+'/'+slug+(BIGPIC?'':'-small')+'.webp';
-    return el('figure','',i,el('figcaption','',...(k?[el('b','',k.title),' by '+(k.by||G.painter)]:['\u00a0'])))}));
-  else none('gallery','Tap the heart on a painting to hang it here.');
+  if(ids.length)hang(ids[0]);else{hung='';none('gallery','Tap the heart on a painting to hang it here.')}
   more('quA','/quotes/',q.length>1?'All '+q.length+' quotes':q.length?'Open my quotes':'');
-  more('gaA','/gallery/',ids.length>1?'All '+ids.length+' paintings':ids.length?'Open my gallery':'');
+  more('gaA','/gallery/',ids.length?'Enter your gallery':'');
   return q.length+ids.length}
 
 /* ---- every article read, latest first, with the ones left part-way on top ---- */
