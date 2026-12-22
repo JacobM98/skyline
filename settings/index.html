@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Settings – Strivium</title>
-<meta name="description" content="Choose your puzzle level and what Strivium brings you, and see what Strivium has learned on this device.">
+<meta name="description" content="Your account, your puzzle level and what Strivium brings you.">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://strivium.app/settings/">
@@ -14,10 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script>if(window!==top&&/[?&]panel\b/.test(location.search))document.documentElement.className='panel'</script>
+<base id="base">
 <style>
 /* Settings (Jacob, 13 Dec 2026): puzzle level, Explore topics, poems. In the About page's frame, laid out like an app's
    settings screen: grouped rows, switches, saved the moment they change. Everything is kept in this browser
-   (assets/session.js: af-prefs for topics and poems, the games' own saved level for puzzles). */
+   (assets/session.js: af-prefs for topics and poems, the games' own saved level for puzzles).
+   Settings is only how Strivium behaves; what you've done is on /profile/, whose gear opens this page as a panel over it
+   (/settings/?panel, in a frame: class "panel"). It's a page of its own too (Jacob, 22 Dec 2026). */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);--panel:light-dark(#faf6f2,#1a1c22);--line:light-dark(#ebe2da,#2b2e36);--coral:#ff5a36;--coral-ink:light-dark(#d93d1b,#ff7a5c);--display:"Big Shoulders Display",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -25,6 +29,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system
 a{color:var(--coral-ink)}
 a,button,label{touch-action:manipulation}
 .bar{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px)}  /* same spot as the wordmark on articles, Skyline and Lamplight */
+.bar{display:flex;align-items:center;justify-content:space-between}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+.back:hover{text-decoration:underline;text-underline-offset:3px}
 .brand{display:inline-block;line-height:0;color:var(--ink)}
 .brand .wordmark{display:block;height:38px;width:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -72,6 +79,9 @@ label.row{cursor:pointer}
 #learned summary::-webkit-details-marker{display:none}
 #learned summary::after{content:"+";font-size:20px}#learned[open] summary::after{content:"–"}
 [hidden]{display:none!important}
+/* inside the profile's panel, which has its own heading and close button */
+.panel .bar,.panel h1,.panel .foot,.panel .sitefoot{display:none}
+.panel main{max-width:none;padding:6px 18px calc(32px + env(safe-area-inset-bottom))}
 /* My data */
 .lede{color:var(--soft);margin:0 0 16px;font-size:16px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 26px}
@@ -84,10 +94,6 @@ table.topics{width:100%;border-collapse:collapse;font-size:15px}
 .topics tr:last-child td{border-bottom:0}
 .topics th:first-child,.topics td:first-child{text-align:left}
 .topics th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-ol.diary{list-style:none;padding:0;margin:0;font-size:14px;color:var(--soft)}
-ol.diary li{padding:10px 16px;border-bottom:1px solid var(--line);line-height:1.45}
-ol.diary li:last-child{border-bottom:0}
-ol.diary b{color:var(--ink);font-weight:500}
 button.row{width:100%;font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer}
 button.row:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 .row .chev{color:var(--soft);font-weight:700}
@@ -116,7 +122,7 @@ a.row{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
-<header class="bar"><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium – today’s article and puzzle</span></a></header>
+<header class="bar"><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium – today’s article and puzzle</span></a><a class="back" href="/profile/">← My profile</a></header>
 <main>
 <h1>Settings</h1>
 <section class="grp" id="acct" aria-labelledby="acH" hidden>
@@ -140,10 +146,6 @@ a.row{color:inherit;text-decoration:none}
 </div>
 <form id="bdF" method="post" target="_blank" action="https://buttondown.com/api/emails/embed-subscribe/strivium" hidden><input type="hidden" name="email"></form>
 <p class="note" id="acNote">Optional – Strivium works just the same without one.</p>
-</section>
-
-<section class="grp" aria-label="My profile">
-<div class="box"><a class="row" href="/profile/"><img id="lvE" alt=""><span class="txt"><span class="nm">My profile</span><span class="ds">Your level, reading, puzzles, quotes and paintings</span></span><span class="chev" aria-hidden="true">→</span></a></div>
 </section>
 
 <section class="grp" aria-labelledby="pzH">
@@ -188,10 +190,6 @@ a.row{color:inherit;text-decoration:none}
 <div class="box"><table class="topics" id="topics"></table></div>
 <p class="note" id="topicsNote">Articles you finish, enjoy or leave part-way shape which topics come first when you choose or fill your time.</p>
 </section>
-<section class="grp" aria-labelledby="drH">
-<h2 id="drH">Recently</h2>
-<div class="box"><ol class="diary" id="diaryList"></ol></div>
-</section>
 </details>
 </section>
 
@@ -199,7 +197,6 @@ a.row{color:inherit;text-decoration:none}
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
 <script src="/assets/session.js?v=51"></script>
-<script src="/assets/points.js?v=7"></script>
 <script>
 {
 const $=id=>document.getElementById(id),S=window.SESSION;
@@ -208,9 +205,9 @@ function flash(){const e=$('saved');e.textContent='Saved';clearTimeout(flash.t);
 function savedWhere(){try{if(localStorage.getItem('strivium-account'))return 'Saved to your account as you go'}catch(e){}return 'Saved on this device as you go'}
 $('saved').textContent=savedWhere();
 
-/* my profile, with the emblem you're on */
-function showMe(){$('lvE').src=POINTS.at(POINTS.total()).small}
-addEventListener('strivium:synced',showMe);
+/* in the profile's panel: links leave it, and Escape closes it */
+if(document.documentElement.className==='panel'){$('base').target='_top';
+  addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('strivium:close-settings',location.origin)})}
 
 /* puzzle level */
 const LVD=['A good place to start.','Puzzles that need more careful thinking.','Puzzles that need the most careful thinking.'];
@@ -241,15 +238,11 @@ $('poems').addEventListener('change',e=>{S.setPref('poems',e.target.checked?unde
 
 /* ---- your data ---- */
 const SESSION=S,get=S.get,put=S.put,toMin=m=>Math.max(1,Math.round(m)),readDone=S.answered,ratings=S.ratings,affinity=S.affinity;
-let LIST=null,POEMS=null,ART=null;
+let LIST=null;
 /* Daily's articles plus Explore's library (articles/library.json), so library reads show in the data view too */
-const ready=Promise.all([Promise.all(['index','library'].map(f=>fetch('/articles/'+f+'.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]))).then(([d,l])=>LIST=[...d,...l]),
-  fetch('/poems/poems.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null).then(d=>POEMS=d),
-  fetch('/paintings/paintings.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null).then(d=>ART=d)]);
+const ready=Promise.all([Promise.all(['index','library'].map(f=>fetch('/articles/'+f+'.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]))).then(([d,l])=>LIST=[...d,...l])]);
 $('learned').addEventListener('toggle',()=>{if($('learned').open)ready.then(renderData)});
 /* ---- what this browser has learned (moved here from /explore/?data, Jacob 13 Dec 2026) ---- */
-const ago=t=>{const m=(Date.now()-t)/6e4;return m<60?Math.max(1,Math.round(m))+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
-const mm=s=>s<90?Math.round(s)+' sec':Math.round(s/60)+' min';
 function renderData(){
   const on=SESSION.learning(),L=SESSION.lines(),m=SESSION.model(),list=LIST||[];
   $('learn').checked=on;
@@ -273,24 +266,7 @@ function renderData(){
   const aff=affinity(list),keys=Object.keys(T).sort((a,b)=>(aff[b]||0)-(aff[a]||0));
   $('topics').innerHTML=keys.length?'<tr><th>Topic</th><th>Read</th><th>Liked</th><th>Not</th><th>Left</th></tr>':'';
   for(const k of keys){const tr=document.createElement('tr');for(const v of [name[k]||k,T[k].fin,T[k].up,T[k].down,T[k].left]){const td=document.createElement('td');td.textContent=v;tr.appendChild(td)}$('topics').appendChild(tr)}
-  if(!keys.length)$('topicsNote').textContent='Nothing yet. Finish or rate an article and its topic shows here.';
-  /* the latest diary lines, in words */
-  const title={};for(const a of list)title[a.slug]=a.title;
-  const poemTitle={};for(const x of (POEMS&&POEMS.poems)||[])poemTitle[x.slug]=x.title;
-  const painter={};for(const x of (ART&&ART.galleries)||[])painter[x.slug]=x.painter;
-  const say=l=>l.kind==='article'?[(l.end==='finished'?'Read ':l.end==='reread'?'Read again ':'Left part-way ('+Math.round(l.depth*100)+'%) '),title[l.slug]||l.slug,' · '+mm(l.readSecs)+' reading'+(l.qSecs?', '+mm(l.qSecs)+' questions':'')+(l.est?' · estimate '+l.est+' min':'')]
-    :l.kind==='puzzle'?[(l.end==='solved'?'Solved ':'Left unsolved ')+(l.daily?'today’s ':'a new ')+(({skyline:'city',woodcut:'block'})[l.game]||'street'),'',' · '+mm(l.act||l.secs)+(l.est?' · estimate '+l.est+' min':'')]
-    :l.kind==='quiz'?['Quick quiz: '+l.right+' out of '+l.n+' right','',' · '+mm(l.secs)+(l.est?' · estimate '+l.est+' min':'')]
-    :l.kind==='poem'?['Read a poem: ',poemTitle[l.slug]||l.slug,' · '+mm(l.secs)+(l.est?' · estimate '+l.est+' min':'')]
-    :l.kind==='painting'?['Saw paintings by ',painter[l.slug]||l.slug,' · '+mm(l.secs)]
-    :l.kind==='rate'&&l.poem?[l.v>0?'Thumbs up for the poem ':l.v<0?'Thumbs down for the poem ':'Took back a rating for the poem ',poemTitle[l.poem]||l.poem,'']
-    :l.kind==='rate'?[l.v>0?'Thumbs up for ':l.v<0?'Thumbs down for ':'Took back a rating for ',title[l.slug]||l.slug,'']
-    :l.pick?['A session: '+(n=>n+' thing'+(n===1?'':'s')+' done')((l.items||[]).filter(x=>x.state==='done').length),'','']
-    :['Fill my time: '+l.mins+' min picked, '+Math.round(l.used)+' used, '+({done:'all done',time:'time ran out',stop:'stopped'}[l.why]||l.why),'',''];
-  $('diaryList').innerHTML='';
-  const recent=L.slice(-20).reverse();
-  if(!recent.length){const li=document.createElement('li');li.textContent=on?'Nothing yet.':'Learning is off.';$('diaryList').appendChild(li)}
-  for(const l of recent){const [a,b,c]=say(l),li=document.createElement('li');li.append(a);if(b){const e=document.createElement('b');e.textContent=b;li.append(e)}li.append(c+' · '+ago(l.at));$('diaryList').appendChild(li)}}
+  if(!keys.length)$('topicsNote').textContent='Nothing yet. Finish or rate an article and its topic shows here.'}
 $('learn').addEventListener('change',e=>{const on=e.target.checked;SESSION.setPref('learn',on?undefined:false);track(on?'af-learn-on':'af-learn-off');flash();renderData()});
 $('dlBtn').addEventListener('click',()=>{
   const out={exported:new Date().toISOString(),note:'Everything Strivium keeps about your reading, from this browser only.'};
@@ -302,9 +278,9 @@ let clearArmed=0;
 $('clearBtn').addEventListener('click',()=>{const b=$('clearBtn');
   if(Date.now()-clearArmed>4000){clearArmed=Date.now();b.querySelector('.nm').textContent='Tap again to clear it all';setTimeout(()=>{if(Date.now()-clearArmed>=4000)b.querySelector('.nm').textContent='Clear my data'},4100);return}
   for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.LOG,SESSION.KEY,'af-last-mins','af-left-last','af-poems','af-paintings',...Object.keys(localStorage).filter(k=>/^(af-place|saved-painting|saved-quote):/.test(k))])try{localStorage.removeItem(k)}catch(e){}
-  clearArmed=0;b.querySelector('.nm').textContent='Cleared';showMe();renderData()});
+  clearArmed=0;b.querySelector('.nm').textContent='Cleared';renderData()});
 
-function show(){showMe();showLv();showTopics();$('poems').checked=S.poemsOn();$('paintings').checked=S.paintingsOn();$('learn').checked=S.learning();if($('learned').open)ready.then(renderData)}
+function show(){showLv();showTopics();$('poems').checked=S.poemsOn();$('paintings').checked=S.paintingsOn();$('learn').checked=S.learning();if($('learned').open)ready.then(renderData)}
 if(new URLSearchParams(location.search).has('data')){$('learned').open=true;requestAnimationFrame(()=>$('data').scrollIntoView())}
 show();addEventListener('pageshow',e=>{if(e.persisted)show()});
 

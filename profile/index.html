@@ -35,6 +35,19 @@ a,button{touch-action:manipulation}
 .brand .wordmark{display:block;height:38px;width:auto}
 .more{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
 .more:hover{text-decoration:underline;text-underline-offset:3px}
+.right{display:flex;align-items:center;gap:10px}
+.gear,.x{display:inline-grid;place-items:center;width:44px;height:44px;margin-right:-9px;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.gear svg{transition:transform .3s}
+@media(hover:hover){.gear:hover svg{transform:rotate(45deg)}}
+/* Settings slides over the profile from the right (Jacob, 22 Dec 2026): /settings/?panel in a frame */
+#settings{position:fixed;inset:0 0 0 auto;width:min(480px,100%);height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);box-shadow:-12px 0 40px rgba(20,10,8,.22)}
+#settings[open]{display:flex;flex-direction:column;animation:slide .28s cubic-bezier(.2,.8,.25,1)}
+#settings::backdrop{background:rgba(20,12,16,.45);animation:dim .28s}
+#settings .top{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 18px 10px}
+#settings h2{font-size:36px}
+#settings iframe{flex:1;width:100%;border:0;display:block}
+@keyframes slide{from{transform:translateX(100%)}}@keyframes dim{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#settings,#settings::backdrop{animation:none!important}.gear svg{transition:none}}
 main{max-width:1080px;margin:0 auto;padding:4px 20px 56px;display:flex;flex-direction:column;gap:44px}
 h1,h2{font-family:var(--display);font-weight:800;line-height:1;text-transform:uppercase;margin:0;text-wrap:balance}
 h2{font-size:clamp(34px,5vw,44px)}
@@ -131,6 +144,12 @@ figcaption b{color:var(--ink)}
 .box .th.up{color:var(--coral-ink)}
 .box .th.down svg{transform:rotate(180deg)}
 .box .none{padding:18px 0;color:var(--soft)}
+.recent{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.recent ol{list-style:none;margin:0;padding:0}
+.recent li{display:flex;gap:16px;justify-content:space-between;padding:9px 0;font-size:15px;color:var(--soft);line-height:1.4}
+.recent li+li{border-top:1px solid var(--line)}
+.recent b{color:var(--ink);font-weight:600}
+.recent time{flex:none}
 .all{display:block;margin:16px auto 0;font:inherit;font-weight:700;color:inherit;background:none;border:1px solid var(--line);border-radius:999px;min-height:48px;padding:0 24px;cursor:pointer}
 .where{color:var(--soft);font-size:14px;margin:16px 0 0;text-align:center}
 .fresh{text-align:center}
@@ -143,7 +162,8 @@ figcaption b{color:var(--ink)}
 </head>
 <body>
 <div class="dots" aria-hidden="true"><canvas id="dots"></canvas></div>
-<header class="bar"><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium – today’s article and puzzle</span></a><a class="more" href="/settings/">Settings</a></header>
+<header class="bar"><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium – today’s article and puzzle</span></a><span class="right"><a class="more" id="signin" href="/settings/" hidden>Sign in</a><a class="gear" href="/settings/" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.650 1.650 0 0 0 .33 1.820l.06.06a2 2 0 1 1-2.830 2.830l-.06-.06a1.650 1.650 0 0 0-2.800 1.170V21a2 2 0 1 1-4 0v-.09a1.650 1.650 0 0 0-2.880-1.110l-.06.06a2 2 0 1 1-2.830-2.830l.06-.06A1.650 1.650 0 0 0 3.090 14H3a2 2 0 1 1 0-4h.09a1.650 1.650 0 0 0 1.110-2.880l-.06-.06a2 2 0 1 1 2.830-2.830l.06.06A1.650 1.650 0 0 0 10 3.090V3a2 2 0 1 1 4 0v.09a1.650 1.650 0 0 0 2.880 1.110l.06-.06a2 2 0 1 1 2.830 2.830l-.06.06A1.650 1.650 0 0 0 20.910 10H21a2 2 0 1 1 0 4h-.09a1.650 1.650 0 0 0-1.510 1z"/></svg></a></span></header>
+<dialog id="settings" aria-labelledby="seH"><div class="top"><h2 id="seH">Settings</h2><button class="x" type="button" aria-label="Close settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></dialog>
 <main>
 <section class="me" aria-labelledby="h1">
 <h1 class="sr" id="h1">My profile</h1>
@@ -170,6 +190,7 @@ figcaption b{color:var(--ink)}
 <div class="head"><h2 id="reH">What I’ve read</h2><div class="seg" id="seg" role="group" aria-label="Which articles"></div></div>
 <ul class="box" id="list"></ul>
 <button class="all" id="all" type="button" hidden></button>
+<details class="recent" id="recent" hidden><summary>Recent activity</summary><ol id="diary"></ol></details>
 <p class="where" id="where" hidden>Kept on this device. <a href="/settings/">Sign in</a> to bring in your others.</p>
 </section>
 
@@ -179,7 +200,7 @@ figcaption b{color:var(--ink)}
 <script src="/assets/contours.js?v=4"></script>
 <script src="/assets/session.js?v=51"></script>
 <script src="/assets/score.js?v=2"></script>
-<script src="/assets/points.js?v=7"></script>
+<script src="/assets/points.js?v=8"></script>
 <script src="/assets/quotes.js?v=1"></script>
 <script src="/assets/account.js?v=7"></script>
 <script>
@@ -305,6 +326,7 @@ const whenRead=a=>READ[a.slug]||SYNCED[a.slug]||0;
 const latest=(x,y)=>whenRead(y)-whenRead(x)||(y.date?noon(y.date):0)-(x.date?noon(x.date):0);
 
 function draw(){
+  $('signin').hidden=!(AC&&AC.ready&&!AC.user);
   drawLevel();const sum=drawPuzzles(),kept=drawSaved();if(!LIST)return;
   READ={};const log=S.log().articles;for(const s in log)READ[s]=log[s].at;
   for(const l of S.diary().lines)if(l.kind==='article'&&l.end==='finished')READ[l.slug]=l.at;
@@ -313,7 +335,39 @@ function draw(){
   const any=read.length||part.length||LIST.some(a=>rate[a.slug]);
   $('read').hidden=!any;if(any)drawRead(read,part,rate);
   $('saved').hidden=!(any||kept);$('fresh').hidden=!!(any||kept||sum);
-  $('where').hidden=!(AC&&AC.ready&&!AC.user)}
+  $('where').hidden=$('signin').hidden=!(AC&&AC.ready&&!AC.user);drawRecent()}
+
+/* ---- the last 20 things done, folded away (moved here from Settings, Jacob 22 Dec 2026). Read from the diary, so it's empty with learning off ---- */
+let POEMS=null;
+function drawRecent(){
+  const L=[...S.lines()].sort((a,b)=>b.at-a.at).slice(0,20),box=$('recent');box.hidden=!L.length;
+  if(!L.length||!box.open)return;
+  if(!POEMS){POEMS={};json('/poems/poems.json',null).then(d=>{for(const x of (d&&d.poems)||[])POEMS[x.slug]=x.title;drawRecent()})}
+  const title=s=>(LIST.find(a=>a.slug===s)||{}).title||'an article',poem=s=>POEMS[s]||'a poem',by=s=>((ART&&ART.galleries.find(g=>g.slug===s))||{}).painter||'one painter';
+  const GAME={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'},thumb=v=>v>0?'Liked ':v<0?'Disliked ':'Took back a thumb for ';
+  const say=l=>l.kind==='article'?[l.end==='finished'?'Read ':l.end==='reread'?'Read again: ':'Left part-way: ',title(l.slug)]
+    :l.kind==='puzzle'?[l.end==='solved'?'Solved ':'Left unsolved: ',(l.daily?'today’s ':'')+(GAME[l.game]||'puzzle')]
+    :l.kind==='poem'?['Read the poem ',poem(l.slug)]
+    :l.kind==='painting'?['Saw paintings by ',by(l.slug)]
+    :l.kind==='quiz'?['Quick quiz: ',l.right+' out of '+l.n]
+    :l.kind==='rate'?[thumb(l.v),l.poem?poem(l.poem):title(l.slug)]
+    :l.pick?['Finished a session of ',(n=>n+(n===1?' thing':' things'))((l.items||[]).filter(x=>x.state==='done').length)]
+    :['Filled ',Math.round(l.used)+' minutes'];
+  $('diary').replaceChildren(...L.map(l=>{const [a,b]=say(l);return el('li','',el('span','',a,el('b','',b)),el('time','',when(l.at)))}))}
+$('recent').addEventListener('toggle',drawRecent);
+
+/* ---- Settings, as a panel over this page. Without this script the links open /settings/ itself. Back closes it, as on a phone ---- */
+{const d=$('settings'),who=()=>JSON.stringify(AC&&AC.user);let was='';
+  const openIt=()=>{if(d.open)return;was=who();const f=el('iframe');f.title='Settings';f.src='/settings/?panel';d.append(f);d.showModal();document.documentElement.style.overflow='hidden';history.pushState({settings:1},'')};
+  const shut=()=>{if(!d.open)return;d.close();d.querySelector('iframe').remove();document.documentElement.style.overflow='';
+    if(who()!==was)location.reload();else draw()};   /* signed in or out: start afresh, so the account's own things come in */
+  const close=()=>{if(history.state&&history.state.settings)history.back();else shut()};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href="/settings/"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();openIt()});
+  addEventListener('popstate',shut);
+  d.addEventListener('cancel',e=>{e.preventDefault();close()});
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))close()});   /* the dimmed page counts as the dialog itself */
+  addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='strivium:close-settings')close()});
+  if(history.state&&history.state.settings)history.replaceState(null,'')}
 
 const json=(u,none)=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():none).catch(()=>none);
 draw();
