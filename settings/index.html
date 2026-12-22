@@ -174,6 +174,7 @@ a.row{color:inherit;text-decoration:none}
 <h2 id="pmH">Extras</h2>
 <div class="box">
   <label class="row"><span class="txt"><span class="nm">Poems</span><span class="ds">A short poem between steps, in sessions of 10 minutes or more</span></span><span class="sw"><input type="checkbox" id="poems"><i></i></span></label>
+  <label class="row"><span class="txt"><span class="nm">Paintings</span><span class="ds">A few works by one painter, in sessions of 10 minutes or more</span></span><span class="sw"><input type="checkbox" id="paintings"><i></i></span></label>
 </div>
 </section>
 </div>
@@ -209,7 +210,7 @@ a.row{color:inherit;text-decoration:none}
 <div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=47"></script>
+<script src="/assets/session.js?v=48"></script>
 <script src="/assets/quotes.js?v=1"></script>
 <script>
 {
@@ -247,6 +248,7 @@ function showTopics(){
   $('tpNote').textContent=on===1?'Keep at least one topic on. The Today tab always has today’s article, whatever the topic.':'The Today tab always has today’s article, whatever the topic.'}
 
 /* poems */
+$('paintings').addEventListener('change',e=>{S.setPref('paintings',e.target.checked?undefined:false);track('set-paintings-'+(e.target.checked?'on':'off'));flash()});
 $('poems').addEventListener('change',e=>{S.setPref('poems',e.target.checked?undefined:false);track('set-poems-'+(e.target.checked?'on':'off'));flash()});
 
 
@@ -334,7 +336,7 @@ $('clearBtn').addEventListener('click',()=>{const b=$('clearBtn');
   for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.LOG,SESSION.KEY,'af-last-mins','af-left-last','af-poems','af-paintings',...Object.keys(localStorage).filter(k=>/^(af-place|saved-painting|saved-quote):/.test(k))])try{localStorage.removeItem(k)}catch(e){}
   clearArmed=0;b.querySelector('.nm').textContent='Cleared';showGal();renderData()});
 
-function show(){showGal();showLv();showTopics();$('poems').checked=S.poemsOn();tab(tabNow())}
+function show(){showGal();showLv();showTopics();$('poems').checked=S.poemsOn();$('paintings').checked=S.paintingsOn();tab(tabNow())}
 show();addEventListener('pageshow',e=>{if(e.persisted)show()});
 
 /* Done goes back to where you came from on Strivium (Today or Explore), else to Daily */
