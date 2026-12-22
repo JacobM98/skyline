@@ -36,8 +36,8 @@
   /* your place in an article: the latest wins. It changes as you scroll, so it doesn't set off a sync of its own; it goes
      with the next one, and always when you leave the page. */
   const PLACE=/^af-place:/;
-  /* the latest change wins, by its own time: your place, and the paintings you've saved or taken down */
-  const NEWEST=/^(af-place|saved-painting):/;
+  /* the latest change wins, by its own time: your place, and the paintings and quotes you've saved or taken down */
+  const NEWEST=/^(af-place|saved-painting|saved-quote):/;
   const synced=k=>typeof k==='string'&&!LOCAL.some(r=>r.test(k));
   const raw=Storage.prototype.getItem,rawSet=Storage.prototype.setItem,rawDel=Storage.prototype.removeItem;
   const ls=window.localStorage;
