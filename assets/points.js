@@ -27,7 +27,7 @@
   const waitingIds=()=>{const t=table();return Object.keys(t).filter(id=>!t[id].c)};
   function collect(ids){const t=table();for(const id of ids)if(t[id])t[id].c=1;put(KEY,t)}
   const changed=()=>dispatchEvent(new CustomEvent('strivium:points'));
-  const KINDS={a:['article','articles','/assets/icons/categories/history-256.webp'],p:['puzzle','puzzles','/assets/icons/games/skyline-256.webp'],x:['puzzle','puzzles','/assets/icons/games/skyline-256.webp'],
+  const KINDS={a:['article','articles','/assets/icons/antifeed/article-256.webp'],p:['puzzle','puzzles','/assets/icons/games/skyline-256.webp'],x:['puzzle','puzzles','/assets/icons/games/skyline-256.webp'],
     v:['poem','poems','/assets/icons/antifeed/poem-256.webp?v=2'],g:['gallery','galleries','/assets/icons/antifeed/painting-256.webp'],d:['daily bonus','daily bonuses',null]};
   /* what the points are made of: [{n, pts, one, many, icon}], x (any puzzle) counted with p (a day's puzzle) */
   function madeOf(ids){const t=table(),g={};for(const id of ids){if(!t[id])continue;const k=id[0]==='x'?'p':id[0];if(!KINDS[k])continue;(g[k]=g[k]||{k,n:0,pts:0,ids:[]}).n++;g[k].pts+=t[id].n;g[k].ids.push(id)}

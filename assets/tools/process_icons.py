@@ -270,8 +270,8 @@ with open(f"{OUT}/motion/geometry.js", "w") as f:
     f.write("/* made by assets/tools/process_icons.py – don't edit by hand */\nwindow.STRIVIUM_ICON_GEO=" + json.dumps(geo, separators=(",", ":")) + ";\n")
 print(json.dumps(geo, indent=1))
 
-# Explore-only icons (quiz, poem): stills only, no animation, in icons/antifeed/
-for name in ["quiz", "poem"]:
+# Explore-only icons (quiz, poem, article): stills only, no animation, in icons/antifeed/
+for name in ["quiz", "poem", "article"]:
     if os.path.exists(f"{SRC}/{name}-gemini.webp"):
         im = load(name)
         save_still(place(im, *frame([im])), "antifeed", name)
