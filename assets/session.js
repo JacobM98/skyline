@@ -346,11 +346,24 @@
     finishStep(secs,{pid});
     /* in the player: the last answer opens the way on. An essay with no questions just lets the next step follow below. */
     if(EMBED){const box=document.querySelector('section.next');if(box)box.textContent='';tell({next:1,wait:900,soft:!document.querySelectorAll('.q').length})}}
+  /* puzzles solved from Choose or Fill my time, for each game's Stats (Jacob, 22 Dec 2026: Stats only counted the day's puzzle).
+     '<game>-extra' = {id: {t ms, h hints, m moves, p fewest possible, l level}}, the same fields as '<game>-results', which holds the
+     days' puzzles. Kept apart from the diary, so it doesn't depend on the learning switch; solves from before it existed are
+     filled in from the diary, whose line ids it shares. Those lines have no fewest possible, so it's given only where the level
+     fixes it: Woodcut on Normal (always 15 letters given) and Lamplight since one lamp per block (19 Dec 2026). */
+  const oldPar=l=>l.game==='woodcut'&&!l.level?21:l.game==='lamplight'&&l.at>=Date.UTC(2026,11,20)?(l.level===2?20:8):undefined;
+  function extraSolves(g){
+    const x=get(g+'-extra')||{};let added=false;
+    for(const l of diary().lines)if(l.kind==='puzzle'&&l.game===g&&!l.daily&&l.end==='solved'&&!x[l.id]){
+      x[l.id]={t:(l.secs||0)*1000,h:l.hints||0,m:l.moves,p:l.par??oldPar(l),l:l.level||0};added=true}
+    if(added)put(g+'-extra',x);
+    return x}
   /* a puzzle was solved (daily or practice); secs is the game's own play time */
   function puzzleDone(g,secs,o){
     o=o||{};const l=log();const act=o.act>0?Math.round(o.act):undefined;if(secs>0&&learning()){l.puzzles.push({game:g,secs:Math.round(secs),act,at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
     const info=stepInfo();
-    const line=secs>0?note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved',score:o.score},info)):null;
+    const line=secs>0?note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved',score:o.score,par:o.par},info)):null;
+    if(!o.daily){const x=extraSolves(g);x[line?line.id:uid()]={t:Math.round((secs||0)*1000),h:o.hints||0,m:o.moves||0,p:o.par,l:o.level||0};put(g+'-extra',x)}
     /* the game has just added its own day to its solved list, which is right even if midnight has passed since it was opened */
     const pid=o.daily?'p:'+g+':'+((get(g+'-solved')||[]).slice(-1)[0]||todayKey()):'x:'+(line?line.id:uid());
     earn([[pid,pointsFor.puzzle(o.score,o.level)]]);if(o.daily)dayBonus();
@@ -673,7 +686,7 @@
     const pt=s.items.filter(i=>i.done&&i.type==='painting').length;if(pt)bits.push(pt>1?pt+' painters':'a painter');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
