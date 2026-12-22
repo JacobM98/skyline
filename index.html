@@ -139,7 +139,7 @@ button:active{transform:scale(.97)}
 @keyframes xpIn2{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .quiet{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0;border:0;background:none;color:var(--soft);font-size:15px;font-weight:600;text-decoration:none}
 .quiet:hover{color:var(--ink)}
-.hub.used .quiet{visibility:hidden}
+.hub.used .quiet,.hub.used .go{visibility:hidden}
 
 /* the end of today: one quiet stop before anything else (Jacob, 20 Dec 2026) */
 .dayend{min-height:60svh;display:grid;place-items:center;text-align:center;padding:48px 22px 20px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
@@ -235,7 +235,7 @@ button:active{transform:scale(.97)}
 <script src="/assets/share-card.js"></script>
 <script src="/assets/session.js?v=49"></script>
 <script src="/assets/score.js"></script>
-<script src="/assets/points.js?v=1"></script>
+<script src="/assets/points.js?v=2"></script>
 <script src="/assets/explore-pick.js?v=4"></script>
 <script src="/assets/fill.js?v=4"></script>
 <script>
@@ -533,7 +533,10 @@ function chooser(title){
   const more=sec.querySelector('.more'),box=document.createElement('div');more.appendChild(box);
   let used=false;
   PICK.mount(box,it=>{used=true;sec.classList.add('used');it.from='pick';const i=addItems([it]);later(add(i,null,false))});
-  const o=document.createElement('button');o.type='button';o.className='quiet';o.textContent='Finish';
+  const o=document.createElement('button');o.type='button';
+  /* with points to collect, finishing is collecting them (Jacob, 22 Dec 2026); with none it's just "Finish" */
+  const label=()=>{const n=POINTS.waiting();o.className=n?'go collect':'quiet';o.textContent=n?'Collect '+POINTS.fmt(n)+(n===1?' point':' points'):'Finish'};
+  label();addEventListener('strivium:points',label);addEventListener('strivium:synced',label);
   o.addEventListener('click',()=>{if(used)return;used=true;sec.classList.add('used');finale()});
   sec.querySelector('.in2').appendChild(o);
   stream.appendChild(sec);repaint();return sec}
@@ -562,7 +565,7 @@ function finale(){
     t.appendChild(small);li.append(img,t,sc);ul.appendChild(li)}
   ul.hidden=!done.length;
   /* points still to collect: the same list, with what each thing earned (Jacob, 22 Dec 2026) */
-  const pts=POINTS.panel(done.map(ptRow));
+  const pts=POINTS.panel(done.map(ptRow),true);
   if(pts){ul.replaceWith(pts);const go=sec.querySelector('.go');go.classList.add('later');pts.addEventListener('collected',()=>go.classList.remove('later'))}
   sec.querySelector('.go').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}});
   stream.appendChild(sec);repaint();later(sec);return sec}

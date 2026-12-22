@@ -84,7 +84,7 @@
 .pts .g i{font-style:normal;color:var(--soft);opacity:0;transition:opacity .3s ease .25s}
 .pts .g b{position:absolute;right:0;top:0;color:light-dark(#d93d1b,#ff7a5c);white-space:nowrap}
 .pts li.off .g i{opacity:1}.pts li.off .g b{opacity:0}
-.pts li.fly .g b{transform:translate(-140px,var(--up)) scale(1.5);transition:transform .6s cubic-bezier(.5,0,.7,1),opacity .15s ease .45s}
+.pts li.fly .g b{transform:translate(var(--across),var(--up)) scale(1.4);transition:transform 1.1s cubic-bezier(.45,.05,.55,.95),opacity .25s ease .85s}
 .pts .get{position:sticky;bottom:16px;z-index:2;display:block;width:100%;min-height:52px;margin:16px 0 0;border:0;border-radius:999px;background:#ff5a36;color:#fff;font:700 17px/1 Figtree,system-ui,sans-serif;cursor:pointer;transition:opacity .2s ease}
 .pts .get:disabled{opacity:0}
 .ptsup{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:var(--paper,var(--bg));color:var(--ink);overflow:auto}
@@ -102,11 +102,18 @@
 @keyframes ptsWas{from{opacity:1}to{opacity:0;transform:scale(1.06)}}
 @keyframes ptsNow{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:none}}
 @keyframes ptsSay{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lvb{position:relative;display:block;flex:none;width:40px;height:40px}
+.lvb img,.lvb svg{position:absolute;inset:0;width:100%!important;height:100%!important}
+.lvb svg{overflow:visible;fill:none;stroke-width:24;stroke-linecap:round}
+.lvb .bg{stroke:var(--line)}.lvb .fg{stroke:#ff5a36}
 @media(prefers-reduced-motion:reduce){.pts *,.ptsup *{animation:none!important;transition:none!important}}`;
   document.head.appendChild(css);
 
-  /* the top bar: the emblem, with the level's name on the home page (small emblems are hard to tell apart: Jacob, 22 Dec 2026) */
-  function bar(a,name){const draw=()=>{const st=at(total());a.textContent='';a.append(pic(st.small));if(name)a.append(el('span','',st.name));a.setAttribute('aria-label','Your level: '+st.full);a.hidden=false};
+  /* the top bar: the emblem, with the level's name on the home page (small emblems are hard to tell apart: Jacob, 22 Dec 2026),
+     and the coral line round it showing how far the next level is */
+  function badge(st,n){const b=el('span','lvb');b.append(pic(st.small));
+    b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 440 440" aria-hidden="true"><path class="bg" d="'+RING[st.j]+'"/>'+(part(n,st)>0?'<path class="fg" pathLength="100" stroke-dasharray="'+(part(n,st)*100).toFixed(1)+' 200" d="'+RING[st.j]+'"/>':'')+'</svg>');return b}
+  function bar(a,name){const draw=()=>{const st=at(total());a.textContent='';a.append(badge(st,total()));if(name)a.append(el('span','',st.name));a.setAttribute('aria-label','Your level: '+st.full);a.hidden=false};
     draw();for(const e of ['strivium:points','strivium:synced','pageshow'])addEventListener(e,draw)}
 
   /* the moment a level is reached: the old emblem becomes the new one */
@@ -121,9 +128,10 @@
 
   /* ---- the panel: your emblem, what you finished and what each earned, and the button that collects it (Jacob, 22 Dec 2026).
      rows = [{icon, title, sub, id}] for what's just been finished; anything else still waiting is added underneath, so nothing is
-     left behind. Each number flies into the emblem as the total counts up, and the line round it grows towards the next ring.
+     left behind. auto = no button, because the tap that opened the summary was "Collect points" (Jacob, 22 Dec 2026): it starts by
+     itself once the emblem is on screen and the page is still. Each number drifts into the emblem as the total counts up, and the line round it grows towards the next ring.
      Points are banked at the tap; the rest is only the counting. Nothing to collect: null, and no panel. ---- */
-  function panel(rows){
+  function panel(rows,auto){
     const t=table(),left=waitingIds();if(!left.length)return null;
     const mine=new Set(),list=[];
     for(const r of rows||[]){const on=r.id&&t[r.id]&&!t[r.id].c&&!mine.has(r.id);if(on)mine.add(r.id);list.push({icon:r.icon,title:r.title,sub:r.sub,pts:on?t[r.id].n:0,none:!(r.id&&t[r.id])})}
@@ -135,9 +143,9 @@
     root.setAttribute('aria-label','Your points');btn.type='button';em.setAttribute('aria-hidden','true');
     em.append(img);em.insertAdjacentHTML('beforeend','<svg viewBox="0 0 440 440"><path class="bg"/><path class="fg" pathLength="100"/></svg>');
     const [bg,fg]=em.querySelectorAll('path');
-    list.forEach((r,i)=>{const li=el('li',r.pts?'':'off'),tx=el('span','t',r.title),g=el('span','g'),tick=el('i','',r.none?'':'✓');
+    list.forEach(r=>{const li=el('li',r.pts?'':'off'),tx=el('span','t',r.title),g=el('span','g'),tick=el('i','',r.none?'':'✓');
       if(r.sub)tx.append(el('small','',r.sub));if(r.pts){const b=el('b','','+'+fmt(r.pts));g.append(b)}tick.setAttribute('aria-hidden','true');g.append(tick);
-      li.style.setProperty('--up',-(200+i*56)+'px');li.append(icon(r.icon),tx,g);ul.append(li);r.li=li});
+      li.append(icon(r.icon),tx,g);ul.append(li);r.li=li});
     let shown=null;
     function draw(n){const st=at(n);if(st!==shown){shown=st;img.src=st.img;bg.setAttribute('d',RING[st.j]);fg.setAttribute('d',RING[st.j])}
       fg.style.visibility=part(n,st)?'':'hidden';fg.style.strokeDasharray=(part(n,st)*100).toFixed(1)+' 200';   /* hidden at nothing: its round end would leave a dot */
@@ -148,13 +156,16 @@
     /* collected somewhere else (another panel further up, another device) */
     const other=()=>{if(state==='ready'&&!waitingIds().some(id=>left.includes(id))){draw(total());settle()}};
     addEventListener('strivium:points',other);addEventListener('strivium:synced',other);
-    btn.onclick=()=>{if(state!=='ready')return;state='counting';btn.disabled=true;
+    const start=()=>{if(state!=='ready')return;state='counting';btn.disabled=true;
       const from=at(base),to=at(base+all),bank=()=>{collect(left)};bank();SESSION.track('points-collected');
       const end=()=>{draw(base+all);settle();changed();if(to!==from)setTimeout(()=>levelUp(from,to),reduced()?0:700)};
       if(reduced()){end();return}
       const away=root.getBoundingClientRect().top<0;if(away)root.scrollIntoView({block:'start',behavior:'smooth'});
+      /* where each number has to go to reach the middle of the emblem */
+      {const c=em.getBoundingClientRect();for(const r of list)if(r.pts){const b=r.li.querySelector('.g b').getBoundingClientRect();
+        r.li.style.setProperty('--across',Math.round(c.left+c.width/2-b.left-b.width/2)+'px');r.li.style.setProperty('--up',Math.round(c.top+c.height/2-b.top-b.height/2)+'px')}}
       /* about a second and a half for a normal day; never more than about three */
-      const long=Math.min(3000,Math.max(900,all*75)),n0=performance.now()+(away?650:250),lift=600;let beat=0;
+      const long=Math.min(3000,Math.max(900,all*75)),n0=performance.now()+(away?650:250),lift=950;let beat=0;
       const starts=[];{let b=0;for(const r of list){starts.push(b);b+=r.pts}}
       const frame=now=>{
         const e=now-n0;
@@ -163,6 +174,14 @@
         const bt=Math.floor(e/300);if(got>0&&got<all&&bt!==beat){beat=bt;em.style.transform='scale('+(bt%2?1.035:1)+')'}
         if(got<all)requestAnimationFrame(frame);else{em.style.transform='';end()}};
       requestAnimationFrame(frame)};
+    btn.onclick=start;
+    if(auto){btn.remove();let y=null,still=0;
+      const look=setInterval(()=>{
+        if(state!=='ready'){clearInterval(look);return}
+        if(!root.isConnected||document.hidden)return;
+        const t=em.getBoundingClientRect(),on=t.top>=0&&t.bottom<=innerHeight;
+        still=on&&scrollY===y?still+1:0;y=scrollY;
+        if(still>=4){clearInterval(look);start()}},150)}
     return root}
 
   window.POINTS={STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,panel,icon};
