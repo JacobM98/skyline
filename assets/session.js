@@ -444,16 +444,13 @@
     top.textContent=stepOf(s,i);top.setAttribute('aria-label',stepOf(s,i)+' – back to your list')}
 
   /* once a session is running, its pages keep you in it (Jacob, 13 Dec 2026, replacing the 11 Dec "wordmark always goes to
-     Daily"): on a page that's a session step, the Strivium wordmark goes back to the list, and a puzzle hides its
-     "New City" / "New Street" button so it can't lead off to puzzles outside the session */
+     Daily"): on a page that's a session step, the Strivium wordmark goes back to the list */
   function mountSessionStay(){
     const s=session();if(!s)return;
     if(game?myStep(s)<0&&!s.items.some(mine):!(art||quizPage||poemPage)||myStep(s)<0)return;
-    /* a thing picked for yourself (Choose) keeps the level slider and the New City / New Street button, so another one is a
-       tap away (Jacob, 20 Dec 2026); today's puzzle and a Fill my time puzzle are part of a run, so they don't */
+    /* a thing picked for yourself (Choose) keeps the level slider (Jacob, 20 Dec 2026); today's puzzle
+       and a Fill my time puzzle are part of a run, so they don't */
     {const i=myStep(s),it=i>=0?s.items[i]:null;if(!s.pick||(it&&it.from!=='pick'))document.body.classList.add('af-step')}
-    if(!document.getElementById('afStepCss')){const st=document.createElement('style');st.id='afStepCss';
-      st.textContent='body.af-step #modeBtn{display:none!important}';document.head.appendChild(st)}
     const wm=document.querySelector(game?'#backBtn':'a.brand');if(!wm)return;
     wm.href='/';const sr=wm.querySelector('.sr'),lb='Back to Strivium';if(sr)sr.textContent=lb;
     else wm.setAttribute('aria-label','Strivium – '+lb.toLowerCase())}
