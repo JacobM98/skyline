@@ -232,7 +232,6 @@ button:active:not(:disabled){transform:scale(.96)}
           <p class="lvup" id="winUp" hidden></p>
           <div class="btns">
             <button class="go" id="copyBtn">Share result</button>
-            <button id="winStats">Stats</button>
             <button id="closeWin">See the street</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
@@ -310,7 +309,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="../assets/share-card.js"></script>
+<script src="../assets/share-card.js?v=3"></script>
 <script src="../assets/session.js?v=51"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
@@ -757,7 +756,7 @@ function checkWin(){
   sync();winAt=0;status('Every block is lit. Well done, lamplighter.');
   setTimeout(()=>showWin(true),reduced?0:1700)}
 function showWin(){
-  setWinRead();
+  setWinRead();prepareCard();
   const rec=mode==='daily'?load('lamplight-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Lamplight No. '+dayNo:'Lamplight')+' · '+LV[P.lv];
   {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextText()]:[]).join(' · ');
@@ -855,18 +854,22 @@ window.addEventListener('keydown',e=>{
 });
 function nextText(){const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const mins=Math.max(1,Math.round((m-n)/60000));const h=Math.floor(mins/60),mm=mins%60;return 'Next puzzle in '+(h?h+' h ':'')+mm+' min'}
 function resultText(){
-  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I lit a Lamplight street in '+movesLine(moves,minMoves())+'. Can you do it in fewer?\n'+SITE;return 'Can you light tonight’s street? No luck, just logic.\n'+SITE}
+  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I lit a Lamplight street in '+movesLine(moves,minMoves())+(moves<=minMoves()?'.':'. Can you do it in fewer?')+'\n'+SITE;return 'Can you light tonight’s street? No luck, just logic.\n'+SITE}
   const rec=load('lamplight-time-'+key)||{t:elapsed,hints},h=rec.hints||0,s=streak();
   const m=rec.moves,mn=rec.min||minMoves();
   return 'Lamplight No. '+dayNo+' 🌃'+(rec.lv!=null?' · '+LV[rec.lv]:'')+'\n'+(m!=null?'Lit in '+movesLine(m,mn):'Lit')+(h?', '+h+' hint'+(h>1?'s':''):', no hints')+(s>1?' · '+s+'-day streak':'')+'\n'+SITE}
-/* today's daily result shares the Strivium picture card (assets/share-card.js); practice streets share text */
-var lampArt=null;
-const cardToday=()=>window.StriviumCard?StriviumCard.today({no:dayNo,key,art:lampArt,game:'lamplight'}):null;
-function prepareCard(){const s=cardToday();return s&&StriviumCard.prepare(s)}
+/* sharing sends a picture (assets/share-card.js) */
+/* the picture for the puzzle on screen, once it's solved: score, time, level and moves. The day's puzzle uses its saved record */
+function shareCard(){if(!window.StriviumCard||!window.PSCORE||mode==='tour')return null;
+  const rec=mode==='daily'&&solvedDays().includes(key)?load('lamplight-time-'+key):null;if(!rec&&!solved||rec&&rec.moves==null)return null;
+  const o=rec?{lv:rec.lv??0,moves:rec.moves,par:rec.min??minMoves(),ms:rec.t,hints:rec.hints}:{lv:P.lv||0,moves,par:minMoves(),ms:elapsed,hints,rating:P.rate};
+  const sc=!rec&&scoreNow||PSCORE.calc({game:'lamplight',...o});
+  return StriviumCard.puzzle({game:'lamplight',no:rec?dayNo:undefined,score:rec&&rec.s!=null?rec.s:sc.score,cap:sc.cap,ms:o.ms,lv:o.lv,moves:o.moves})}
+function prepareCard(){const s=shareCard();return s&&StriviumCard.prepare(s)}
 async function shareResult(btn,label){
   const txt=resultText();track('lamplight-shared');
-  const cs=mode==='daily'&&solvedDays().includes(key)?cardToday():null;
-  if(cs&&cs.solved){StriviumCard.share({state:cs,caption:'Strivium No. '+dayNo+' https://strivium.app/',text:txt,btn,label});return}
+  const cs=shareCard();
+  if(cs){StriviumCard.share({state:cs,caption:!cs.no?'https://strivium.app/':'Strivium No. '+dayNo+' https://strivium.app/',text:txt,btn,label});return}
   try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}
   catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied – paste it anywhere':'Couldn’t copy'}
@@ -893,7 +896,7 @@ function renderStats(){
 function openStats(){statsOpen=true;renderStats();$('statsDlg').hidden=false;$('statsClose').focus()}
 function closeStats(){statsOpen=false;$('statsDlg').hidden=true}
 $('lvlBtn').onclick=openLevel;$('lvlClose').onclick=closeLevel;$('lvlDlg').addEventListener('click',e=>{if(e.target===$('lvlDlg'))closeLevel()});
-$('statsBtn').onclick=openStats;$('winStats').onclick=()=>{$('win').classList.remove('on');openStats()};$('statsClose').onclick=closeStats;
+$('statsBtn').onclick=openStats;$('statsClose').onclick=closeStats;
 $('statsDlg').addEventListener('click',e=>{if(e.target===$('statsDlg'))closeStats()});
 let privOpen=false;
 function openPriv(){privOpen=true;$('privDlg').hidden=false;$('privClose').focus()}
@@ -1001,7 +1004,7 @@ function maybeTut(){if(tutAsked||load('lamplight-tutorial-seen-2')||load('lampli
     onYes:()=>startTour(true),onNo:()=>{save('lamplight-tour-seen',1);save('lamplight-tutorial-seen-2',1);track('tour-lamplight-declined')}})}
 
 /* today's article, for the link on the finish card (articles/index.json is written by build_articles.py) */
-fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;lampArt=a;prepareCard();
+fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;
   dailyLink=a;setWinRead()}).catch(()=>{});
 /* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, Explore (assets/session.js) */
 var dailyLink=null;
