@@ -117,7 +117,7 @@
      and the coral line round it showing how far the next level is. big = the full picture, for the profile (Jacob, 22 Dec 2026) */
   function badge(st,n,big){const b=el('span','lvb');b.append(pic(big?st.img:st.small));
     b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 440 440" aria-hidden="true"><path class="bg" d="'+RING[st.j]+'"/>'+(part(n,st)>0?'<path class="fg" pathLength="100" stroke-dasharray="'+(part(n,st)*100).toFixed(1)+' 200" d="'+RING[st.j]+'"/>':'')+'</svg>');return b}
-  function bar(a,name){const draw=()=>{const st=at(total());a.textContent='';a.append(badge(st,total()));if(name)a.append(el('span','',st.name));a.setAttribute('aria-label','Your level: '+st.full);a.hidden=false};
+  function bar(a,name){const draw=()=>{const st=at(total());a.textContent='';a.append(badge(st,total()));if(name)a.append(el('span','',st.name));a.setAttribute('aria-label','My profile. Your level: '+st.full);a.hidden=false};
     draw();for(const e of ['strivium:points','strivium:synced','pageshow'])addEventListener(e,draw)}
 
   /* the moment a level is reached: the old emblem becomes the new one */

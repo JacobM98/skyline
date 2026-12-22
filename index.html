@@ -95,14 +95,10 @@ button:active{transform:scale(.97)}
 .bridge.end{min-height:30svh}
 .bridge.end .arrow{display:none}
 
-/* the top bar: the wordmark, Skip while something is on screen, and Sign in (or your initial) */
+/* the top bar: the wordmark, Skip while something is on screen, and your emblem, which opens your profile (Settings and Sign in are there: Jacob, 22 Dec 2026) */
 .fb{border:0;background:none;padding:6px 0;min-height:40px;font-size:14px;color:var(--soft)}
 .fb:hover{color:var(--ink)}
 .frame .gap{flex:1}
-.me{display:inline-flex;align-items:center;justify-content:center;min-height:40px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
-.me:hover{text-decoration:underline;text-underline-offset:3px}
-.me.in{width:32px;height:32px;min-height:0;border-radius:50%;background:var(--coral);color:#fff;font-size:15px}
-.me.in:hover{text-decoration:none;filter:brightness(1.06)}
 
 /* the choice: Today, Choose or Fill my time. The page opens on it, and it comes back underneath whatever you finish
    (Jacob, 20 Dec 2026: "the whole website is the player… simple, not too many buttons") */
@@ -174,7 +170,6 @@ button:active{transform:scale(.97)}
 .lvl img{display:block;width:36px;height:36px}
 .lvl:hover span{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:400px){.frame .row{gap:11px}}
-@media(max-width:350px){.lvl span{display:none}}
 .go.collect{width:100%;margin-top:14px}
 .go.later{background:none;border:1px solid var(--line);color:var(--ink)}
 .dayend .pts,.finale .pts{margin-bottom:22px}
@@ -194,7 +189,6 @@ button:active{transform:scale(.97)}
     <button class="fb" id="skip" type="button" hidden>Skip</button>
     <button class="fb" id="end" type="button" hidden>End</button>
     <a class="lvl" id="lvl" href="/profile/" hidden></a>
-    <a class="me" id="me" href="/settings/">Sign in</a>
   </div>
   <div class="bar" id="bar" aria-hidden="true" hidden></div>
 </header>
@@ -235,7 +229,7 @@ button:active{transform:scale(.97)}
 <script src="/assets/share-card.js?v=3"></script>
 <script src="/assets/session.js?v=51"></script>
 <script src="/assets/score.js"></script>
-<script src="/assets/points.js?v=7"></script>
+<script src="/assets/points.js?v=8"></script>
 <script src="/assets/explore-pick.js?v=4"></script>
 <script src="/assets/fill.js?v=4"></script>
 <script>
@@ -290,11 +284,7 @@ const todayTotal=()=>todayArt()?2:1;
 function streak(){const set=new Set([...(get('skyline-solved')||[]),...(get('lamplight-solved')||[]),...(get('woodcut-solved')||[])]);
   const d=new Date();if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
 
-/* ---- the top bar: Sign in, or your initial once you're signed in (both open Settings, where the account lives) ---- */
-function drawMe(){const a=get('strivium-account'),me=$('me');
-  if(a&&(a.name||a.email)){const n=(a.name||a.email).trim();me.textContent=n[0].toUpperCase();me.className='me in';me.setAttribute('aria-label','Settings and your account');me.title=n}
-  else{me.textContent='Sign in';me.className='me';me.removeAttribute('aria-label');me.removeAttribute('title')}}
-drawMe();POINTS.bar($('lvl'),!/(^|&)play(=|&|$)/.test(location.search.slice(1)));addEventListener('strivium:account',drawMe);addEventListener('pageshow',drawMe);
+POINTS.bar($('lvl'),!/(^|&)play(=|&|$)/.test(location.search.slice(1)));   /* the top bar: your emblem, which opens your profile */
 function drawBar(){$('skip').hidden=cur<0;$('end').hidden=!PLAY||over||!session();drawProgress()}
 /* Fill my time keeps its progress line (Jacob, 21 Dec 2026, as the timed list had it): one segment per thing in the list, as
    wide as its minutes, filling as you go down the one you're on. Not for Today or Choose. */
