@@ -100,11 +100,11 @@
    {"id":11117,"slug":"eagle-head","title":"Eagle Head, Manchester, Massachusetts (High Tide)","year":"1870","crop":[0.013,0.013,0.013,0.016],"w":3711,"h":2550},
    {"id":11140,"slug":"snap-the-whip","title":"Snap the Whip","year":"1872","crop":[0.016,0.025,0.017,0.028],"w":3685,"h":2200},
    {"id":11130,"slug":"northeaster","title":"Northeaster","year":"1895","w":3719,"h":2551}]},
-  {"slug":"cezanne","painter":"Paul Cézanne","frame":"impressionist","works":[
+  {"slug":"cezanne","painter":"Paul Cezanne","frame":"impressionist","works":[
    {"id":435868,"slug":"the-card-players","title":"The Card Players","year":"1890–92","crop":[0.018,0.018,0.022,0.018],"w":3753,"h":3000},
    {"id":435869,"slug":"the-artists-uncle-as-a-monk","title":"The Artist’s Uncle, as a Monk","year":"1866","crop":[0.028,0.016,0.029,0.017],"w":2992,"h":3582},
    {"id":435877,"slug":"mont-sainte-victoire","title":"Mont Sainte-Victoire and the Viaduct of the Arc River Valley","year":"1882–85","crop":[0.02,0.023,0.02,0.027],"w":3657,"h":2922},
-   {"id":435876,"slug":"madame-cezanne-in-a-red-dress","title":"Madame Cézanne in a Red Dress","year":"1888–90","crop":[0.021,0.02,0.024,0.018],"w":2843,"h":3729}]},
+   {"id":435876,"slug":"madame-cezanne-in-a-red-dress","title":"Madame Cezanne in a Red Dress","year":"1888–90","crop":[0.021,0.02,0.024,0.018],"w":2843,"h":3729}]},
   {"slug":"renoir","painter":"Auguste Renoir","frame":"impressionist","works":[
    {"id":459112,"slug":"two-young-girls-at-the-piano","title":"Two Young Girls at the Piano","year":"1892","crop":[0.027,0.018,0.027,0.016],"w":2765,"h":3595},
    {"id":437424,"slug":"madame-edouard-bernier","title":"Madame Édouard Bernier","year":"1871","crop":[0.019,0.016,0.026,0.016],"w":2866,"h":3599},
