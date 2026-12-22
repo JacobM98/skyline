@@ -54,7 +54,8 @@ h2{font-size:clamp(34px,5vw,44px)}
 summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--soft);font-weight:700;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:20px}details[open] summary::after{content:"–"}
-/* the three numbers: rows on a phone, side by side on a computer. --w = how wide the number is in digits, so a longer one shrinks to fit */
+/* the big numbers: what you've read, as articles and as books beneath (one fact told two ways: Jacob, 22 Dec 2026), then the puzzle score.
+   Rows on a phone, side by side on a computer. --w = how wide the number is in digits, so a longer one shrinks to fit */
 .stats{--big:102px;--room:146px;--label:25px;border-block:2px solid var(--ink)}
 .stats>*+*{border-top:1px solid var(--line)}
 .stat{display:flex;align-items:center;gap:14px;width:100%;padding:20px 0;color:inherit;font-weight:400}
@@ -63,13 +64,18 @@ summary::after{content:"+";font-size:20px}details[open] summary::after{content:"
 .stat .l{flex:1;color:var(--soft)}
 .stat h2{font-size:var(--label);line-height:1.05;color:var(--ink)}
 .stats details>:last-child{padding-bottom:24px}
+.books{margin:-4px 0 0;padding-bottom:22px;font:800 var(--books,min(47px,12.6vw))/1 var(--display);text-transform:uppercase;font-variant-numeric:tabular-nums}
+.books b{color:var(--coral)}
 @media(max-width:374px){.stats{--big:84px;--room:122px;--label:22px}}
 @media(min-width:860px){main{gap:72px}
-.stats{--big:160px;--room:auto;--label:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats{--big:160px;--room:auto;--label:34px;--books:min(70px,6.3vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .stats>*{padding:0 16px}
 .stats>*+*{border-top:0;border-left:1px solid var(--line)}
 .stat{flex-direction:column;gap:14px;padding:32px 0 20px;text-align:center}
-.stat::after{margin-top:-4px}}
+.stat::after{margin-top:-4px}
+.reading{display:flex;align-items:center;justify-content:center}
+.reading .stat{--room:250px;flex-direction:row;padding:32px 0 24px;text-align:left}
+.books{margin:0;padding-bottom:32px}}
 /* puzzles */
 .games{list-style:none;margin:0;padding:0}
 .games li{display:flex;align-items:center;gap:14px;padding:14px 0}
@@ -145,8 +151,7 @@ figcaption b{color:var(--ink)}
 </section>
 
 <section class="stats" aria-label="What you’ve done">
-<div><div class="stat"><span class="n" id="artN">&nbsp;</span><span class="l"><h2>Articles</h2>read out of <span id="artOf"></span></span></div></div>
-<div><div class="stat"><span class="n" id="bookN">&nbsp;</span><span class="l"><h2>Books</h2>at 300 pages each</span></div></div>
+<div class="reading"><div class="in"><div class="stat"><span class="n" id="artN">&nbsp;</span><span class="l"><h2>Articles</h2>read out of <span id="artOf"></span></span></div><p class="books" id="books" hidden></p></div></div>
 <details><summary class="stat"><span class="n" id="pzN">&nbsp;</span><span class="l"><h2>Puzzle score</h2>out of <span id="pzOf">300</span></span></summary><ul class="games" id="games"></ul></details>
 </section>
 
@@ -206,7 +211,8 @@ const BOOK=82500;
 /* in numbers, never words (Jacob): 0.7, 2.5 */
 function booksRead(read){
   const words=read.reduce((t,a)=>t+wordsIn(a),0),n=words?Math.max(.1,Math.round(words/BOOK*10)/10):0;
-  big('bookN',n)}
+  /* nothing read, nothing to say */
+  const e=$('books'),b=document.createElement('b');e.hidden=!n;b.textContent=n;e.replaceChildren('That’s ',b,n===1?' book':' books')}
 /* a big number, and its width in digits (a point takes about half of one) */
 const big=(id,n)=>{const e=$(id),t=e.textContent=String(n);e.style.setProperty('--w',t.length-(t.includes('.')?.5:0))};
 const wordsIn=a=>a.words||(a.read_mins||1)*230;
