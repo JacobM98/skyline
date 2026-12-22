@@ -220,7 +220,7 @@ button:active{transform:scale(.97)}
 <script src="/assets/share-card.js"></script>
 <script src="/assets/session.js?v=44"></script>
 <script src="/assets/explore-pick.js?v=1"></script>
-<script src="/assets/fill.js?v=2"></script>
+<script src="/assets/fill.js?v=3"></script>
 <script>
 /* Strivium is one player (Jacob, 20 Dec 2026: "Strivium should start in a player… the whole website is the player, but I
    want that to be simple"). The page opens on three choices – Today (today's read and puzzle), Choose (an article, a puzzle
@@ -392,8 +392,9 @@ function todayItems(){const a=todayArt(),list=[];
   listReady.then(async()=>{let a=(LIST||[]).find(x=>x.slug===r);
     if(!a)a=(await fetch('/articles/library.json').then(x=>x.ok?x.json():[]).catch(()=>[])).find(x=>x.slug===r);
     if(!a){document.documentElement.style.visibility='';history.replaceState(null,'','/');return}
-    const list=[artItem(a,a.date===key?'today':'pick')];if(!puzzleDone())list.push(puzItem());
-    track('link-read');start(list)})}}
+    const list=[artItem(a,a.date===key?'today':'pick')];const only=new URLSearchParams(location.search).has('only');   /* picked up again from Settings → My data: just the article */
+    if(!only&&!puzzleDone())list.push(puzItem());
+    track(only?'pick-up':'link-read');start(list)})}}
 
 /* ---- a step joins the page: its bridge (not for a thing you picked yourself), then the step itself below it ---- */
 function add(i,prev,resume){

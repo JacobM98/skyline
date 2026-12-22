@@ -245,6 +245,9 @@
      player where to go (place). Until the page has got there nothing is saved over it. */
   const PL='af-place:';
   const placeOf=slug=>{const p=get(PL+slug);return p&&p.i>=0?p:null};
+  /* started but not finished (index.json entry): kept out of Fill my time and listed under Settings → My data, to pick up
+     again when the reader wants (Jacob, 22 Dec 2026). A glance at the first lines doesn't count. */
+  function partRead(a){const p=placeOf(a.slug);return !!p&&(p.d||0)>=.05&&!answered(a)}
   let placeOn=false,back=null,placeT=0;
   const marks=()=>[...document.querySelectorAll('.body>*,.q')];
   function placeY(){const el=back&&marks()[back.i];if(!el)return null;const r=el.getBoundingClientRect();return Math.round(r.top+scrollY+r.height*(back.f||0))}
@@ -603,7 +606,7 @@
     if(pm)bits.push(pm>1?pm+' poems':'a poem');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={placeOf,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={placeOf,partRead,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
