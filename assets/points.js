@@ -53,12 +53,16 @@
         /* that day's article read on the day too */
         const a=(list||[]).find(x=>x.date===day);
         if(a&&SESSION.answered(a)&&(ymd((log[a.slug]||{}).at||0)===day||lines.some(l=>l.kind==='article'&&l.slug===a.slug&&l.end==='finished'&&ymd(l.at)===day)))out.push(['d:'+day,P.bonus])}}
+    /* poems go by their length; the list is only fetched when one hasn't been credited yet, and if it can't be, they wait for next time */
+    const seenPoems=get('af-poems')||{},poemIds=lines.filter(l=>l.kind==='poem').map(l=>[l.slug,l.at]).concat(Object.keys(seenPoems).filter(s=>seenPoems[s].at).map(s=>[s,seenPoems[s].at]))
+      .map(([s,t])=>[s,'v:'+s+':'+ymd(t)]).filter(([,id])=>!have[id]);
+    if(poemIds.length){const poems=await fetch('/poems/poems.json').then(r=>r.ok?r.json():null).catch(()=>null);
+      if(poems)for(const [s,id] of poemIds)out.push([id,P.poem((poems.poems.find(p=>p.slug===s)||{}).words)])}
     for(const l of lines){
       if(l.kind==='puzzle'&&!l.daily&&l.end==='solved')out.push(['x:'+l.id,P.puzzle(l.score,l.level)]);
-      if(l.kind==='poem')out.push(['v:'+l.slug+':'+ymd(l.at),P.each]);
       if(l.kind==='painting')out.push(['g:'+l.slug+':'+ymd(l.at),P.each])}
     /* finished with learning switched off: no diary line, but the last time is kept */
-    for(const [k,v] of [['v','af-poems'],['g','af-paintings']]){const seen=get(v)||{};for(const s in seen)if(seen[s].at)out.push([k+':'+s+':'+ymd(seen[s].at),P.each])}
+    {const seen=get('af-paintings')||{};for(const s in seen)if(seen[s].at)out.push(['g:'+s+':'+ymd(seen[s].at),P.each])}
     if(SESSION.earn(out))changed()}
 
   /* ---- drawing ---- */
