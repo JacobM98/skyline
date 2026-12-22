@@ -83,8 +83,8 @@
     return {wpm:wpms.length?Math.round(clamp(median(wpms),100,550)):WPM,reads:wpms.length,
             qMins:qs.length?clamp(median(qs),.5,6):QMINS}}
   /* minutes an article should take this reader: its words at their speed, plus their usual time on the questions */
-  /* one left part-way only counts what's left of it (Jacob, 22 Dec 2026) */
-  function articleMins(a,m){m=m||model();const words=a.words||(a.read_mins||3)*WPM,p=a.slug&&placeOf(a.slug);return words*(1-clamp(p&&p.d||0,0,1))/m.wpm+m.qMins}
+  /* one in progress only counts what's left of it (Jacob, 22 Dec 2026) */
+  function articleMins(a,m){m=m||model();const words=a.words||(a.read_mins||3)*WPM,p=a.slug&&placeOf(a.slug),d=p&&p.d>=PART?p.d:0;return words*(1-clamp(d,0,1))/m.wpm+m.qMins}
 
   /* ---- puzzle times (Jacob, 12 Dec 2026: Explore should get very good at how long things take) ----
      The games' own clocks run while the page is on screen, even when nobody's playing, so a board left open on a
@@ -245,10 +245,14 @@
      player where to go (place). Until the page has got there nothing is saved over it. */
   const PL='af-place:';
   const placeOf=slug=>{const p=get(PL+slug);return p&&p.i>=0?p:null};
-  /* started but not finished (index.json entry): kept out of Fill my time and listed under Settings → My data, to pick up
+  /* started but not finished (index.json entry): kept out of Choose and Fill my time, and listed under Settings → My data, to pick up
      again when the reader wants (Jacob, 22 Dec 2026). Only from a fifth of the way in: less than that is
      quickly covered again, or was just a scroll, so the article still counts as unread (Jacob). */
-  function partRead(a){const p=placeOf(a.slug);return !!p&&(p.d||0)>=.2&&!answered(a)}
+  const PART=.2;
+  function partRead(a){const p=placeOf(a.slug);return !!p&&(p.d||0)>=PART&&!answered(a)}
+  /* a new session starts an article from the beginning unless it's in progress; only Carry on (or a refresh) goes back to a
+     place earlier than that (Jacob, 22 Dec 2026: people don't expect to continue unless they pressed Carry on) */
+  function freshStart(slug){const p=placeOf(slug);if(p&&(p.d||0)<PART)try{localStorage.removeItem(PL+slug)}catch(e){}}
   let placeOn=false,back=null,placeT=0;
   const marks=()=>[...document.querySelectorAll('.body>*,.q')];
   function placeY(){const el=back&&marks()[back.i];if(!el)return null;const r=el.getBoundingClientRect();return Math.round(r.top+scrollY+r.height*(back.f||0))}
@@ -607,7 +611,7 @@
     if(pm)bits.push(pm>1?pm+' poems':'a poem');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={placeOf,partRead,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */

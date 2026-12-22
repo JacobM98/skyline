@@ -33,7 +33,7 @@
   const bucket=m=>m<=7?'5':m<=12?'10':m<=17?'15':'20';
   function pickArticle(b){
     const key=ymd(new Date()),p=S.model(),list=LIST||[],aff=S.affinity(list),r=S.ratings(),readDone=S.wasRead;
-    const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>!had.has(a.slug);
+    const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>!had.has(a.slug)&&!S.partRead(a);   /* articles in progress wait in Settings → My data (Jacob, 22 Dec 2026) */
     const live=list.filter(a=>a.date<=key&&S.topicOn(a.cat_slug)&&ok(a)),daily=live.find(a=>a.date===key);
     const lib=(LIBRARY||[]).filter(a=>S.topicOn(a.cat_slug)&&ok(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
     const unread=[...(daily&&!readDone(daily)?[daily]:[]),
