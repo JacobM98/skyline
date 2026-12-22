@@ -83,7 +83,8 @@
     return {wpm:wpms.length?Math.round(clamp(median(wpms),100,550)):WPM,reads:wpms.length,
             qMins:qs.length?clamp(median(qs),.5,6):QMINS}}
   /* minutes an article should take this reader: its words at their speed, plus their usual time on the questions */
-  function articleMins(a,m){m=m||model();const words=a.words||(a.read_mins||3)*WPM;return words/m.wpm+m.qMins}
+  /* one left part-way only counts what's left of it (Jacob, 22 Dec 2026) */
+  function articleMins(a,m){m=m||model();const words=a.words||(a.read_mins||3)*WPM,p=a.slug&&placeOf(a.slug);return words*(1-clamp(p&&p.d||0,0,1))/m.wpm+m.qMins}
 
   /* ---- puzzle times (Jacob, 12 Dec 2026: Explore should get very good at how long things take) ----
      The games' own clocks run while the page is on screen, even when nobody's playing, so a board left open on a
@@ -237,8 +238,8 @@
     const box=document.getElementById('rate');if(box)mountRating(box)}
 
   /* ---- your place in an article (Jacob, 22 Dec 2026: leave part-way, come back, and it opens where you were) ----
-     af-place:<slug> = {i, f, at, act, read}: which paragraph (or question) was at the top of the screen and how far through
-     it, not a number of pixels, so it holds on another screen size. act and read are the seconds spent so far, so reading
+     af-place:<slug> = {i, f, d, at, act, read}: which paragraph (or question) was at the top of the screen and how far through
+     it, not a number of pixels, so it holds on another screen size. d is how much of the article is behind you (0–1). act and read are the seconds spent so far, so reading
      speed is still right when an article is read in two sittings. Forgotten once the article is finished, or when you go
      back to its top; a finished article opens at the top. In the player the page can't scroll itself, so it tells the
      player where to go (place). Until the page has got there nothing is saved over it. */
@@ -254,7 +255,8 @@
     const top=view().top+1,m=marks().map(el=>el.getBoundingClientRect());let i=-1;
     m.forEach((r,j)=>{if(r.top+scrollY<=top)i=j});
     if(i<0){dropPlace();return}
-    put(PL+art,{i,f:+clamp((top-m[i].top-scrollY)/Math.max(1,m[i].height),0,1).toFixed(3),at:Date.now(),act:onScreen(),read:actRead+before.read})}
+    const b=document.querySelector('.body').getBoundingClientRect(),d=+clamp((top-b.top-scrollY)/Math.max(1,b.height),0,1).toFixed(3);
+    put(PL+art,{i,d,f:+clamp((top-m[i].top-scrollY)/Math.max(1,m[i].height),0,1).toFixed(3),at:Date.now(),act:onScreen(),read:actRead+before.read})}
   function watchPlace(){
     const n=document.querySelectorAll('.q').length,r=get('recall:'+art);
     if(r&&Object.keys(r).length>=n){dropPlace();return}   /* finished already */
@@ -304,6 +306,7 @@
   /* an article was finished (all three questions answered) */
   function articleDone(est){
     if(!art)return;const secs=onScreen(),read=actRead+before.read,l=log(),info=stepInfo();forgetPlace();
+    if(info.est&&before.act)info.est=Math.max(1,Math.round(articleMins({words:artInfo().words})));   /* read in two sittings: the whole time against the whole article */
     if(secs>=20&&learning()){l.articles[art]={secs,est:est||0,at:Date.now()};put(L,l)}  /* skip accidental instant finishes */
     if(secs>=20){note('article',Object.assign(artInfo(),{readSecs:read,qSecs:secs-read,depth:+depth.toFixed(2),end:'finished'},info));artNoted=true}
     if(info.est)trackAccuracy(info.est,secs);
@@ -503,6 +506,7 @@
     return c}
   function wasRead(a){
     const r=get('recall:'+a.slug);if(r&&Object.keys(r).length>=(a.questions??3))return true;
+    const p=placeOf(a.slug);if(p&&(p.d||0)<.95)return false;   /* left part-way: still to finish, so it can come up again */
     return diary().lines.some(l=>l.kind==='article'&&l.slug===a.slug&&(l.end==='finished'||l.depth>=.6))}
   function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));
     return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
