@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strivium – one article, one puzzle, every day</title>
-<meta name="description" content="One curated article and a logic puzzle in your inbox every day.">
+<title>Strivium</title>
+<meta name="description" content="Something worth your time, every day.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
@@ -15,14 +15,14 @@
 <meta property="og:url" content="https://strivium.app/">
 <link rel="canonical" href="https://strivium.app/">
 <meta property="og:title" content="Strivium – feed your mind, not the feed">
-<meta property="og:description" content="One curated article and a logic puzzle in your inbox every day.">
+<meta property="og:description" content="Something worth your time, every day.">
 <meta property="og:image" content="https://strivium.app/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Strivium wordmark over faint contour lines, with the line: Feed your mind, not the feed.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Strivium – feed your mind, not the feed">
-<meta name="twitter:description" content="One curated article and a logic puzzle in your inbox every day.">
+<meta name="twitter:description" content="Something worth your time, every day.">
 <meta name="twitter:image" content="https://strivium.app/og.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,8 +73,10 @@ html.home .brand .wordmark{height:38px}
 .step iframe{display:block;width:100%;border:0;background:transparent;height:70vh}
 .step.game iframe{height:calc(100svh - var(--fh));height:calc(100dvh - var(--fh))}  /* follows Chrome's address bar as it slides away and back, so the puzzle's tools stay on screen (Jacob, 15 Dec 2026) */
 .step[data-tone=night] iframe{color-scheme:dark}   /* must match Lamplight's own, or the browser paints an opaque black box behind the see-through page */
-/* a puzzle settles with its top just under the bar, so its title is never left half hidden (Jacob, 15 Dec 2026) */
-.step.game{scroll-snap-align:start;scroll-margin-top:var(--fh);opacity:var(--fade,1)}  /* a puzzle has no box of its own: it appears as the page turns to its colour (Jacob, 15 Dec 2026) */
+/* a puzzle settles with its top just under the bar, so its title is never left half hidden (Jacob, 15 Dec 2026).
+   The bar is already counted in html's scroll-padding-top; adding a scroll-margin-top here as well made iPhones hold the
+   puzzle a bar too low, with its tools off the bottom of the screen (21 Dec 2026) */
+.step.game{scroll-snap-align:start;opacity:var(--fade,1)}  /* a puzzle has no box of its own: it appears as the page turns to its colour (Jacob, 15 Dec 2026) */
 .step.wait iframe{opacity:0}
 .step.rise iframe{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
@@ -168,6 +170,9 @@ html.home .brand .wordmark{height:38px}
 .recap .sc{font:800 26px/1 var(--display);color:light-dark(#d93d1b,#ff7a5c);text-align:right}
 .recap .sc small{display:block;font:600 11px/1.2 var(--sans);color:var(--soft)}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:4px;height:3px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.bar i{position:relative;overflow:hidden;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.bar i::after{content:"";position:absolute;inset:0;background:var(--coral);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .35s ease}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -181,6 +186,7 @@ html.home .brand .wordmark{height:38px}
     <button class="fb" id="end" type="button" hidden>End</button>
     <a class="me" id="me" href="/settings/">Sign in</a>
   </div>
+  <div class="bar" id="bar" aria-hidden="true" hidden></div>
 </header>
 <main id="stream"></main>
 <template id="hubT"><section class="hub" data-tone="paper"><div class="in2">
@@ -217,9 +223,9 @@ html.home .brand .wordmark{height:38px}
   <a class="go" href="/">Back to homepage</a>
 </div></section></template>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=43"></script>
-<script src="/assets/explore-pick.js?v=1"></script>
-<script src="/assets/fill.js?v=1"></script>
+<script src="/assets/session.js?v=44"></script>
+<script src="/assets/explore-pick.js?v=2"></script>
+<script src="/assets/fill.js?v=3"></script>
 <script>
 /* Strivium is one player (Jacob, 20 Dec 2026: "Strivium should start in a player… the whole website is the player, but I
    want that to be simple"). The page opens on three choices – Today (today's read and puzzle), Choose (an article, a puzzle
@@ -273,7 +279,19 @@ function drawMe(){const a=get('strivium-account'),me=$('me');
   if(a&&(a.name||a.email)){const n=(a.name||a.email).trim();me.textContent=n[0].toUpperCase();me.className='me in';me.setAttribute('aria-label','Settings and your account');me.title=n}
   else{me.textContent='Sign in';me.className='me';me.removeAttribute('aria-label');me.removeAttribute('title')}}
 drawMe();addEventListener('strivium:account',drawMe);addEventListener('pageshow',drawMe);
-function drawBar(){$('skip').hidden=cur<0;$('end').hidden=!PLAY||over||!session()}
+function drawBar(){$('skip').hidden=cur<0;$('end').hidden=!PLAY||over||!session();drawProgress()}
+/* Fill my time keeps its progress line (Jacob, 21 Dec 2026, as the timed list had it): one segment per thing in the list, as
+   wide as its minutes, filling as you go down the one you're on. Not for Today or Choose. */
+/* the progress line shows for Fill my time and for Today (Jacob, 22 Dec 2026), not for things you choose */
+function fillRun(s){if(!s||cur<0)return null;const it=s.items[cur];if(!it||(it.from!=='fill'&&it.from!=='today'))return null;
+  let a=cur,b=cur;const same=x=>x&&x.from===it.from&&x.fill===it.fill&&(x.batch||0)===(it.batch||0);
+  while(same(s.items[a-1]))a--;while(same(s.items[b+1]))b++;return {a,b}}
+function drawProgress(){const bar=$('bar'),s=session(),run=over?null:fillRun(s);bar.hidden=!run;if(!run)return;
+  const list=s.items.slice(run.a,run.b+1);
+  if(bar.children.length!==list.length||bar.dataset.a!==String(run.a)){bar.dataset.a=run.a;bar.innerHTML=list.map(it=>'<i style="flex:'+Math.max(1,it.est||1)+'"></i>').join('')}
+  const st=steps.get(cur);let p=0;
+  if(st&&s.items[cur].type!=='puzzle'){const r=st.sec.getBoundingClientRect();p=Math.max(0,Math.min(.95,(innerHeight-r.top)/Math.max(1,r.height)))}
+  [...bar.children].forEach((el,j)=>{const i=run.a+j,it=s.items[i];el.style.setProperty('--p',it.done||it.skipped?1:i===cur?p:0)})}
 
 /* ---- the colour follows whatever is in the middle of the screen (Jacob, 15 Dec 2026) ---- */
 let toneNow='';
@@ -293,7 +311,7 @@ const repaint=()=>requestAnimationFrame(paint);
 
 /* ---- the reading pages can't scroll themselves, so they're told which part of them is on screen ---- */
 let viewQ=0;
-function sendViews(){viewQ=0;paint();
+function sendViews(){viewQ=0;paint();drawProgress();
   for(const [i,st] of steps){if(!st.f||!st.f.contentWindow||st.game||st.left)continue;   /* a skipped article isn't told it's being scrolled past, so it doesn't count as read */const r=st.f.getBoundingClientRect();
     if(r.bottom<0||r.top>innerHeight)continue;
     try{st.f.contentWindow.postMessage({afView:{t:Math.max(0,FH()-r.top),b:Math.max(0,innerHeight-r.top)}},location.origin)}catch(e){}}}
@@ -367,16 +385,34 @@ function addItems(list,fresh){
 /* a choice on the home page opens the player (Jacob, 20 Dec 2026: "Today should open a separate player… the Strivium
    wordmark should take you back to the homepage") */
 function start(list){if(!list.length)return;addItems(list,true);location.assign('/?play')}
+const artItem=(a,from)=>({type:'article',slug:a.slug,kind:a.date===key?'today':'pick',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:Math.max(1,Math.round(SESSION.articleMins(a))),read_mins:a.read_mins,from});
+const puzItem=()=>({type:'puzzle',game:todays,practice:false,est:Math.max(1,Math.round(SESSION.puzzleMins(todays,SESSION.puzzleLevel(todays,true)))),from:'today'});
 function todayItems(){const a=todayArt(),list=[];
-  if(a&&!readDone())list.push({type:'article',slug:a.slug,kind:'today',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:Math.max(1,Math.round(SESSION.articleMins(a))),read_mins:a.read_mins,from:'today'});
-  if(!puzzleDone())list.push({type:'puzzle',game:todays,practice:false,est:Math.max(1,Math.round(SESSION.puzzleMins(todays,SESSION.puzzleLevel(todays,true)))),from:'today'});
+  if(a&&!readDone())list.push(artItem(a,'today'));
+  if(!puzzleDone())list.push(puzItem());
+  {const t=Date.now();list.forEach(x=>x.batch=t)}
   return list}
+/* ---- links from outside (Substack Notes, writer emails): /?read=<slug> opens the player on that article, then today's
+   puzzle, so the reader lands in the same flow as Today (Jacob, 20 Dec 2026). Any article, Today's or the library's. ---- */
+{const r=new URLSearchParams(location.search).get('read');
+ if(r&&!PLAY){document.documentElement.style.visibility='hidden';
+  listReady.then(async()=>{let a=(LIST||[]).find(x=>x.slug===r);
+    if(!a)a=(await fetch('/articles/library.json').then(x=>x.ok?x.json():[]).catch(()=>[])).find(x=>x.slug===r);
+    if(!a){document.documentElement.style.visibility='';history.replaceState(null,'','/');return}
+    const list=[artItem(a,a.date===key?'today':'pick')];const only=new URLSearchParams(location.search).has('only');   /* picked up again from Settings → My data: just the article */
+    if(!only&&!puzzleDone())list.push(puzItem());
+    track(only?'pick-up':'link-read');start(list)})}}
 
 /* ---- a step joins the page: its bridge (not for a thing you picked yourself), then the step itself below it ---- */
 function add(i,prev,resume){
   const s=session();if(!s)return null;
-  cur=i;const it=s.items[i];it.opened=true;put(KEY,s);drawBar();
-  const t=toneOf(it),br=it.from==='pick'&&!resume?null:bridgeEl(words(prev,it,resume),t);if(br){stream.appendChild(br);repaint()}
+  cur=i;const it=s.items[i];
+  /* the first time an article comes up in a session it starts from the beginning, unless it's in progress (a fifth read or
+     more); leave and carry on with the same session, and it opens where you were (Jacob, 22 Dec 2026) */
+  if(it.type==='article'&&!it.begun)SESSION.freshStart(it.slug);
+  it.begun=true;it.opened=true;put(KEY,s);drawBar();
+  const t=toneOf(it),place=it.type==='article'&&SESSION.placeOf(it.slug);   /* an article you'd started opens where you were, with no bridge first (Jacob, 22 Dec 2026) */
+  const br=(it.from==='pick'&&!resume)||place?null:bridgeEl(words(prev,it,resume),t);if(br){stream.appendChild(br);repaint()}
   const game=it.type==='puzzle',sec=document.createElement('section');sec.className='step wait'+(game?' game':'');sec.dataset.tone=t;
   sec.setAttribute('aria-label',game?NAMES[it.game]:it.type==='article'?'Article':it.type==='poem'?'Poem':'Quiz');
   const f=document.createElement('iframe');f.name='af-step';f.title=sec.getAttribute('aria-label');
@@ -395,7 +431,7 @@ function glideTo(el,tries){aim={el,left:tries==null?3:tries};const y=el.getBound
 function checkAim(){if(!aim)return;const a=aim;aim=null;if(!a.el.isConnected)return;
   const d=a.el.getBoundingClientRect().top-FH(),max=document.documentElement.scrollHeight-innerHeight;
   if(Math.abs(d)>2&&a.left>0&&!(d>0&&scrollY>=max-1))glideTo(a.el,a.left-1)}
-for(const ev of ['touchstart','wheel','keydown'])addEventListener(ev,()=>{aim=null},{passive:true});
+for(const ev of ['touchstart','wheel','keydown'])addEventListener(ev,()=>{aim=null;const st=steps.get(cur);if(st&&st.placed)st.moved=true},{passive:true});
 const later=(el,soft)=>{if(el&&!soft)setTimeout(()=>glideTo(el),60)};
 
 /* the next thing that isn't done or skipped; or, when there's none, the end of that choice and the choice again.
@@ -457,7 +493,7 @@ function hub(){
       for(const m of MINS){const b=document.createElement('button');b.type='button';b.textContent=m+' min';
         b.addEventListener('click',async()=>{if(used)return;lock();
           row.querySelectorAll('button').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');put('af-last-mins',m);
-          const items=await FILL.items(m);items.forEach(x=>{x.from='fill';x.fill=m});track('fill-'+m);start(items)});
+          const items=await FILL.items(m);{const t=Date.now();items.forEach(x=>{x.from='fill';x.fill=m;x.batch=t})}track('fill-'+m);start(items)});
         row.appendChild(b)}
       more.appendChild(row)}}
   cards.forEach(c=>c.addEventListener('click',async()=>{if(used)return;const k=c.dataset.k;
@@ -479,7 +515,7 @@ function chooser(title){
 /* ---- Finish (or End): what you did, with puzzle scores, and the way back to a fresh home page ---- */
 let over=false;
 function finale(){
-  if(over)return;over=true;const s0=session()||get(KEY);
+  if(over)return;over=true;{const st=steps.get(cur);if(st)st.left=true}const s0=session()||get(KEY);
   if(s0){const it=s0.items[cur];if(it&&!it.done&&!it.skipped){it.skipped=true;put(KEY,s0)}}
   retire(cur,true);
   for(const [k,st] of steps)if(st.f&&st.game)retire(k,true);
@@ -534,6 +570,8 @@ addEventListener('message',e=>{
   let i=-1;for(const [k,st] of steps)if(st.f&&e.source===st.f.contentWindow){i=k;break}
   if(i<0)return;const st=steps.get(i);
   if(d.h&&!st.game){st.f.style.height=d.h+'px';sendViews()}
+  if(d.place!=null&&i===cur&&!busy&&!over&&!st.moved){st.placed=true;aim=null;
+    scrollTo({top:st.sec.getBoundingClientRect().top+scrollY-FH()+d.place,behavior:'instant'});sendViews()}
   if(d.ready)shown(i);
   if(d.next&&i===cur&&!busy){busy=true;const s=session();if(s){const it=s.items[cur];if(it&&!it.done){it.done=true;put(KEY,s)}}
     setTimeout(()=>advance(!!d.soft),reduced?0:(d.wait||300))}});
@@ -558,6 +596,6 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 }
 </script>
 <script src="/assets/contours.js?v=4"></script>
-<script src="/assets/welcome.js?v=10" defer></script>
+<!-- welcome pop-up (assets/welcome.js) switched off 21 Dec 2026 until it is reworked (Jacob); add the script tag back to turn it on -->
 </body>
 </html>

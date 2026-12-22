@@ -176,8 +176,40 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
   <p class="attribution">This essay was first published in <em>The Nation and Athenaeum</em> on 3 July 1926 and is now in the public domain. The text is from <a href="https://www.sabzian.be/text/the-cinema" rel="noopener">Sabzian</a>.</p>
 </article>
 
-<section class="box" id="recall" aria-label="Rate this article">
-  <div class="rate" id="rate" style="margin-top:0"><span>Enjoy this one?</span><button type="button" data-v="1" aria-label="Yes, more like this" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Zm0 0 4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7"/></svg></button><button type="button" data-v="-1" aria-label="No, less like this" aria-pressed="false" style="transform:scaleY(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Zm0 0 4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7"/></svg></button></div>
+<section class="box" id="recall" aria-labelledby="recall-h">
+  <h2 id="recall-h">What stuck?</h2>
+  <div class="q">
+    <p>1. Why does Woolf think the film of Anna Karenina fails?</p>
+    <div class="opts">
+      <button class="opt" type="button"><span class="l">A</span><span>Its actors never look like Tolstoy’s people</span></button>
+      <button class="opt" type="button"><span class="l">B</span><span>A gardener mowing the lawn spoils each scene</span></button>
+      <button class="opt" type="button"><span class="l">C</span><span>They show her pearls, not her inner life</span></button>
+      <button class="opt" type="button"><span class="l">D</span><span>Silent films leave no room for the dialogue</span></button>
+    </div>
+    <div class="verdict" aria-live="polite"></div>
+  </div>
+  <div class="q">
+    <p>2. What moment in Dr. Caligari hinted at what films could do?</p>
+    <div class="opts">
+      <button class="opt" type="button"><span class="l">A</span><span>A shadow like a tadpole swelled and shrank</span></button>
+      <button class="opt" type="button"><span class="l">B</span><span>A black line wriggled across a white sheet</span></button>
+      <button class="opt" type="button"><span class="l">C</span><span>A red rose slowly opened in close-up</span></button>
+      <button class="opt" type="button"><span class="l">D</span><span>Smoke poured from a volcano on screen</span></button>
+    </div>
+    <div class="verdict" aria-live="polite"></div>
+  </div>
+  <div class="q">
+    <p>3. What does Woolf mean when she says cinema was “born fully-clothed”?</p>
+    <div class="opts">
+      <button class="opt" type="button"><span class="l">A</span><span>It began by filming kings, yachts and races</span></button>
+      <button class="opt" type="button"><span class="l">B</span><span>It borrowed its costumes from the theatre</span></button>
+      <button class="opt" type="button"><span class="l">C</span><span>It was censored before it found a voice</span></button>
+      <button class="opt" type="button"><span class="l">D</span><span>It had great skill before it had anything to say</span></button>
+    </div>
+    <div class="verdict" aria-live="polite"></div>
+  </div>
+  <div class="score" id="score" aria-live="polite"><b></b><span></span></div>
+  <div class="rate" id="rate" hidden><span>Enjoy this one?</span><button type="button" data-v="1" aria-label="Yes, more like this" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Zm0 0 4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7"/></svg></button><button type="button" data-v="-1" aria-label="No, less like this" aria-pressed="false" style="transform:scaleY(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Zm0 0 4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8a2 2 0 0 1-2 1.7H7"/></svg></button></div>
 </section>
 
 <section class="box next">
@@ -190,9 +222,9 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
 <p class="suggest"><a href="/suggest/">What should Strivium cover next? Suggest a topic</a></p>
 </main>
 <footer><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=43"></script>
+<script src="/assets/session.js?v=44"></script>
 <script>
-const GOAT="jacobm", KEY="recall:woolf-the-cinema", ANSWERS=[];
+const GOAT="jacobm", KEY="recall:woolf-the-cinema", ANSWERS=[2, 0, 3];
 if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}
 function track(name){try{if(GOAT&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}

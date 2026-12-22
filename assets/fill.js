@@ -26,12 +26,13 @@ const overFor=mins=>Math.max(2,Math.round(mins/10));
 /* ---- build the list ---- */
 function build(mins,list,bank,poemData){
   /* topics switched off in Settings are left out of Explore altogether – reads and the quick quiz (Daily still shows today's) */
-  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)),r=ratings();
+  /* articles left part-way stay out too, today's included: they wait in Settings → My data (Jacob, 22 Dec 2026) */
+  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)),r=ratings();
   const daily=live.find(a=>a.date===key);
   /* Explore's library (articles/library.json): older pieces that are never in Daily. They come after the Daily back
      issues, so only readers who've read those reach them (Jacob, 15 Dec 2026); within the library, favourite topics
      first, then a shuffle that changes each day so two sessions don't serve the same order */
-  const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
+  const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
   const unread=[...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
     ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))];
   const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
@@ -52,12 +53,18 @@ function build(mins,list,bank,poemData){
   /* 2. then unread articles and new puzzles take turns. Readers aren't sent back to articles they've read (Jacob,
      12 Dec 2026): once the unread ones run out, puzzles fill the rest, and an old article only comes back if nothing
      else fits the time left. */
-  const GAMES=['woodcut','lamplight','skyline'],nextG=x=>GAMES[(GAMES.indexOf(x)+1)%3];  /* new puzzles take turns, after today's game */
-  let g=nextG(todays),wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
+  /* new puzzles take turns, starting with the game you've had least recently in Fill my time, so someone who always asks
+     for 5 minutes doesn't always get the same puzzle (Jacob, 21 Dec 2026: "it always gives me a city to build"). The order
+     is kept in af-fill-games (most recent last). Where the next game doesn't fit the time left, the next one that does. */
+  const recent=get('af-fill-games')||[],GAMES=['woodcut','lamplight','skyline'].filter(x=>x!==todays).concat(todays)
+    .sort((a,b)=>recent.lastIndexOf(a)-recent.lastIndexOf(b));
+  const nextG=x=>GAMES[(GAMES.indexOf(x)+1)%GAMES.length];
+  const fitG=x=>{for(let k=0;k<GAMES.length;k++){if(room(puzzleMins(x)))return x;x=nextG(x)}return null};
+  let g=GAMES[0],wantArt=!items.length||items[items.length-1].type==='puzzle',guard=0;
   while(mins-reserve-used>=2&&guard++<40){
-    const a=unread.find(x=>room(artMins(x,p))),pm=puzzleMins(g);
+    const a=unread.find(x=>room(artMins(x,p))),fg=fitG(g);
     if(wantArt&&a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
-    else if(room(pm)){addPuz(g,false);g=nextG(g)}
+    else if(fg){addPuz(fg,false);g=nextG(fg)}
     else if(a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
     else if(again.find(x=>room(artMins(x,p)))){const b=again.find(x=>room(artMins(x,p)));addArt(b,'again');again.splice(again.indexOf(b),1)}
     else break;
@@ -66,8 +73,11 @@ function build(mins,list,bank,poemData){
   if(!items.length){const a=[...unread,...again].sort((x,y)=>x.read_mins-y.read_mins)[0];
     if(a&&artMins(a,p)<puzzleMins(g))addArt(a,unread.includes(a)?'new':'again');else addPuz(g,false)}
   /* a list too short for a gap (one step) can end on the quiz, if there's time for it */
+  remember(items);
   if(items.length<2){if(quiz&&used+quiz.est<=mins+overFor(mins))items.push(quiz);return items}
   return withLights(items,lights)}
+function remember(items){const r=(get('af-fill-games')||[]).concat(items.filter(x=>x.type==='puzzle'&&x.practice).map(x=>x.game));
+  try{localStorage.setItem('af-fill-games',JSON.stringify(r.slice(-9)))}catch(e){}}
 /* light steps (poems, the quick quiz) are breathers between rounds (Jacob, 12 Dec 2026): each goes straight after an
    article-and-puzzle pair, at least one full round apart, spread through the list. Never first, never last, never two
    light steps together. When the reader has run out of unread articles, two puzzles make a round instead; a short list

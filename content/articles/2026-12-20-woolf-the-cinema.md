@@ -29,3 +29,26 @@ attribution_html: This essay was first published in <em>The Nation and Athenaeum
 <p>Yet if so much of our thinking and feeling is connected with seeing, some residue of visual emotion which is of no use either to painter or to poet may still await the cinema. That such symbols will be quite unlike the real objects which we see before us seems highly probable. Something abstract, something which moves with controlled and conscious art, something which calls for the very slightest help from words or music to make itself intelligible, yet justly uses them subserviently – of such movements and abstractions the films may in time to come be composed. Then indeed when some new symbol for expressing thought is found, the film-maker has enormous riches at his command. The exactitude of reality and its surprising power of suggestion are to be had for the asking. Annas and Vronskys – there they are in the flesh. If into this reality he could breathe emotion, could animate the perfect form with thought, then his booty could be hauled in hand over hand. Then, as smoke pours from Vesuvius, we should be able to see thought in its wildness, in its beauty, in its oddity, pouring from men with their elbows on a table; from women with their little handbags slipping to the floor. We should see these emotions mingling together and affecting each other. We should see violent changes of emotion produced by their collision. The most fantastic contrasts could be flashed before us with a speed which the writer can only toil after in vain; the dream architecture of arches and battlements, of cascades falling and fountains rising, which sometimes visits us in sleep or shapes itself in half-darkened rooms, could be realized before our waking eyes. No fantasy could be too far-fetched or insubstantial. The past could be unrolled, distances annihilated, and the gulfs which dislocate novels (when, for instance, Tolstoy has to pass from Levin to Anna and in doing so jars his story and wrenches and arrests our sympathies) could by the sameness of the background, by the repetition of some scene, be smoothed away.</p>
 
 <p>How all this is to be attempted, much less achieved, no one at the moment can tell us. We get intimations only in the chaos of the streets, perhaps, when some momentary assembly of colour, sound, movement, suggests that here is a scene waiting a new art to be transfixed. And sometimes at the cinema in the midst of its immense dexterity and enormous technical proficiency, the curtain parts and we behold, far off, some unknown and unexpected beauty. But it is for a moment only. For a strange thing has happened – while all the other arts were born naked, this, the youngest, has been born fully-clothed. It can say everything before it has anything to say. It is as if the savage tribe, instead of finding two bars of iron to play with, had found scattering the seashore fiddles, flutes, saxophones, trumpets, grand pianos by Erard and Bechstein, and had begun with incredible energy, but without knowing a note of music, to hammer and thump upon them all at the same time.</p>
+
+## Recall questions
+
+**1. Why does Woolf think the film of Anna Karenina fails?**
+
+- Its actors never look like Tolstoy's people
+- A gardener mowing the lawn spoils each scene
+- They show her pearls, not her inner life ✅
+- Silent films leave no room for the dialogue
+
+**2. What moment in Dr. Caligari hinted at what films could do?**
+
+- A shadow like a tadpole swelled and shrank ✅
+- A black line wriggled across a white sheet
+- A red rose slowly opened in close-up
+- Smoke poured from a volcano on screen
+
+**3. What does Woolf mean when she says cinema was "born fully-clothed"?**
+
+- It began by filming kings, yachts and races
+- It borrowed its costumes from the theatre
+- It was censored before it found a voice
+- It had great skill before it had anything to say ✅
