@@ -185,9 +185,9 @@
       const href=a.getAttribute('href');if(!href||href[0]==='#'||/^(mailto|tel):/i.test(href))return;
       if(new URL(a.href,location.href).origin===location.origin)a.target='_top';else{a.target='_blank';a.rel='noopener'}},true);
     const tall=()=>Math.ceil(document.body.getBoundingClientRect().height);
-    const ready=()=>setTimeout(()=>tell({ready:1,bg:getComputedStyle(document.body).backgroundColor,h:game?0:tall()}),80);
+    const ready=()=>setTimeout(()=>tell({ready:1,bg:getComputedStyle(document.body).backgroundColor,h:game?0:tall(),place:placeY()}),80);
     if(document.readyState==='complete')ready();else addEventListener('load',ready,{once:true});
-    if(!game){let last=0;const ro=new ResizeObserver(()=>{const t=tall();if(t!==last){last=t;tell({h:t})}});
+    if(!game){let last=0;const ro=new ResizeObserver(()=>{const t=tall();if(t!==last){last=t;tell({h:t,place:placeY()})}});
       const watch=()=>ro.observe(document.body);if(document.body)watch();else document.addEventListener('DOMContentLoaded',watch)}
     /* the player tells a reading page which part of it is on screen (it can't scroll itself): that counts as the reader
        scrolling, for the active clock, and it's what "how far down" and "reached the end" are measured against */
@@ -223,10 +223,11 @@
      so a phone left on the table stops counting. Articles split it into reading and the questions. */
   const IDLE=60000;  /* a minute without a scroll, tap or key and the clock stops */
   let lastInput=performance.now(),act=0,actRead=0,inQs=false,depth=0;
+  const before={act:0,read:0};   /* the time already spent on this article on earlier visits (see "your place") */
   ['scroll','pointerdown','keydown','touchstart','wheel','mousemove'].forEach(e=>addEventListener(e,()=>{lastInput=performance.now()},{passive:true,capture:true}));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)lastInput=performance.now()});
   setInterval(()=>{if(!document.hidden&&performance.now()-lastInput<IDLE){act++;if(!inQs)actRead++}},1000);
-  const onScreen=()=>act;
+  const onScreen=()=>act+before.act;
   /* how far down the article they got (0–1), and whether they've reached the questions */
   function watchArticle(){
     const body=document.querySelector('.body'),recall=document.getElementById('recall');
@@ -234,6 +235,42 @@
       if(recall&&recall.getBoundingClientRect().top+scrollY<v.top+(v.bottom-v.top)*.6)inQs=true};
     addEventListener('scroll',measure,{passive:true});viewers.push(measure);measure();
     const box=document.getElementById('rate');if(box)mountRating(box)}
+
+  /* ---- your place in an article (Jacob, 22 Dec 2026: leave part-way, come back, and it opens where you were) ----
+     af-place:<slug> = {i, f, at, act, read}: which paragraph (or question) was at the top of the screen and how far through
+     it, not a number of pixels, so it holds on another screen size. act and read are the seconds spent so far, so reading
+     speed is still right when an article is read in two sittings. Forgotten once the article is finished, or when you go
+     back to its top; a finished article opens at the top. In the player the page can't scroll itself, so it tells the
+     player where to go (place). Until the page has got there nothing is saved over it. */
+  const PL='af-place:';
+  const placeOf=slug=>{const p=get(PL+slug);return p&&p.i>=0?p:null};
+  let placeOn=false,back=null,placeT=0;
+  const marks=()=>[...document.querySelectorAll('.body>*,.q')];
+  function placeY(){const el=back&&marks()[back.i];if(!el)return null;const r=el.getBoundingClientRect();return Math.round(r.top+scrollY+r.height*(back.f||0))}
+  function dropPlace(){try{if(localStorage.getItem(PL+art)!=null)localStorage.removeItem(PL+art)}catch(e){}}
+  function forgetPlace(){placeOn=false;back=null;clearTimeout(placeT);dropPlace()}
+  function savePlace(){clearTimeout(placeT);placeT=0;
+    if(!placeOn||back||(EMBED&&!VIEW))return;
+    const top=view().top+1,m=marks().map(el=>el.getBoundingClientRect());let i=-1;
+    m.forEach((r,j)=>{if(r.top+scrollY<=top)i=j});
+    if(i<0){dropPlace();return}
+    put(PL+art,{i,f:+clamp((top-m[i].top-scrollY)/Math.max(1,m[i].height),0,1).toFixed(3),at:Date.now(),act:onScreen(),read:actRead+before.read})}
+  function watchPlace(){
+    const n=document.querySelectorAll('.q').length,r=get('recall:'+art);
+    if(r&&Object.keys(r).length>=n){dropPlace();return}   /* finished already */
+    placeOn=true;back=placeOf(art);
+    if(back&&!marks()[back.i])back=null;
+    if(back){before.act=back.act||0;before.read=back.read||0;
+      /* pictures above the place load first, so they don't push it down the page once you're there */
+      const el=marks()[back.i];document.querySelectorAll('img[loading=lazy]').forEach(im=>{if(im.compareDocumentPosition(el)&4)im.loading='eager'});
+      const go=()=>{if(back&&!EMBED&&!location.hash)scrollTo({top:placeY(),behavior:'instant'})};
+      const there=()=>{go();
+        /* it's held there while the page settles, until the reader moves */
+        const free=()=>{back=null};['touchstart','pointerdown','wheel','keydown'].forEach(e=>addEventListener(e,free,{once:true,passive:true,capture:true}));setTimeout(free,8000)};
+      go();if(document.readyState==='complete')there();else addEventListener('load',()=>setTimeout(there,150),{once:true})}
+    const soon=()=>{if(!placeT)placeT=setTimeout(savePlace,500)};
+    addEventListener('scroll',soon,{passive:true});viewers.push(soon);
+    addEventListener('pagehide',savePlace);document.addEventListener('visibilitychange',()=>{if(document.hidden)savePlace()})}
 
   function finishStep(secs,extra){
     const s=session(),i=myStep(s);if(i<0)return false;
@@ -256,7 +293,7 @@
     return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
   function goHref(n){return n?stepHref(n.it):'/'}
   /* leaving for the next step: this one counts as finished, the next one as opened */
-  function leave(me,n,secs){const s=session();if(!s)return;
+  function leave(me,n,secs){if(art)forgetPlace();const s=session();if(!s)return;
     if(me>=0&&!s.items[me].done){s.items[me].done=true;s.items[me].secs=secs}if(n&&s.items[n.i])s.items[n.i].opened=true;put(S,s)}
 
   /* the running session's step for this page, for the diary: its estimate and the session it belongs to */
@@ -266,9 +303,9 @@
   let artNoted=false;
   /* an article was finished (all three questions answered) */
   function articleDone(est){
-    if(!art)return;const secs=onScreen(),l=log(),info=stepInfo();
+    if(!art)return;const secs=onScreen(),read=actRead+before.read,l=log(),info=stepInfo();forgetPlace();
     if(secs>=20&&learning()){l.articles[art]={secs,est:est||0,at:Date.now()};put(L,l)}  /* skip accidental instant finishes */
-    if(secs>=20){note('article',Object.assign(artInfo(),{readSecs:actRead,qSecs:act-actRead,depth:+depth.toFixed(2),end:'finished'},info));artNoted=true}
+    if(secs>=20){note('article',Object.assign(artInfo(),{readSecs:read,qSecs:secs-read,depth:+depth.toFixed(2),end:'finished'},info));artNoted=true}
     if(info.est)trackAccuracy(info.est,secs);
     const me=myStep(session());finishStep(secs);
     /* in the player: the last answer opens the way on. An essay with no questions just lets the next step follow below. */
@@ -305,7 +342,7 @@
     if(!again)track('af-left-'+(document.body.dataset.cat||'article'))}
   addEventListener('pagehide',()=>{articleLeft();puzzleLeft()});
   /* coming back to the same page (from the back/forward cache) starts a fresh visit */
-  addEventListener('pageshow',e=>{if(e.persisted){artNoted=false;act=actRead=0}});
+  addEventListener('pageshow',e=>{if(e.persisted){artNoted=false;before.act+=act;before.read+=actRead;act=actRead=0}});
 
   /* thumbs up or down under an article's questions: stored per article, changeable, tapping again clears it */
   function mountRating(box){
@@ -562,7 +599,7 @@
     if(pm)bits.push(pm>1?pm+' poems':'a poem');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={placeOf,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
@@ -570,8 +607,8 @@
   {const go=mountSessionStay;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(game){const go=mountGameNext;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(quizPage||poemPage){const go=mountJourneyHeader;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
-  if(art){const go=()=>{mountArticleNext();mountDailyNext();mountJourneyHeader();watchArticle()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
+  if(art){const go=()=>{mountArticleNext();mountDailyNext();mountJourneyHeader();watchArticle();watchPlace()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
 })();
 /* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,
    so everyone else's pages stay exactly as light as before. Bump its ?v=N here (and on /settings/ and /reading/) when it changes. */
-(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=4';s.async=true;document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=5';s.async=true;document.head.appendChild(s)}}catch(e){}})();

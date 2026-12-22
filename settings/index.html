@@ -198,7 +198,7 @@ a.row{color:inherit;text-decoration:none}
 <div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=43"></script>
+<script src="/assets/session.js?v=44"></script>
 <script>
 {
 const $=id=>document.getElementById(id),S=window.SESSION;
@@ -298,7 +298,7 @@ $('dlBtn').addEventListener('click',()=>{
 let clearArmed=0;
 $('clearBtn').addEventListener('click',()=>{const b=$('clearBtn');
   if(Date.now()-clearArmed>4000){clearArmed=Date.now();b.querySelector('.nm').textContent='Tap again to clear it all';setTimeout(()=>{if(Date.now()-clearArmed>=4000)b.querySelector('.nm').textContent='Clear my data'},4100);return}
-  for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.LOG,SESSION.KEY,'af-last-mins','af-left-last','af-poems'])try{localStorage.removeItem(k)}catch(e){}
+  for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.LOG,SESSION.KEY,'af-last-mins','af-left-last','af-poems',...Object.keys(localStorage).filter(k=>k.startsWith('af-place:'))])try{localStorage.removeItem(k)}catch(e){}
   clearArmed=0;b.querySelector('.nm').textContent='Cleared';renderData()});
 
 function show(){showLv();showTopics();$('poems').checked=S.poemsOn();tab(tabNow())}
@@ -309,7 +309,7 @@ $('done').addEventListener('click',e=>{let r=null;try{r=new URL(document.referre
   if(r&&r.origin===location.origin&&r.pathname!==location.pathname&&history.length>1){e.preventDefault();history.back()}});
 }
 </script>
-<script src="/assets/account.js?v=4"></script>
+<script src="/assets/account.js?v=5"></script>
 <script>
 /* Account section (20 Dec 2026): Google button, or a code by email (Supabase sends 8 digits; the box takes any length); then Your reading, Sign out, Delete my account */
 {
