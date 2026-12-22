@@ -1,8 +1,8 @@
 /* Strivium share card: a square picture (1080\u00d71080) of the day, drawn on a canvas so the result can't be edited
    like text can. Coral contour field, white card: wordmark, the day's number, a tick for the article with one question
    from it, a tick for the puzzle with the move count. Never the board (spoiler). Only the steps done today appear.
-   Used by "Share today's Strivium" on the homepage, the Skyline and Lamplight finish/stats buttons, and the weekly quiz's
-   "Share your score" (its own layout, drawQuizCard).
+   Used by "Share today's Strivium" on the homepage, the day's puzzle's finish/stats buttons, a puzzle from Choose or
+   Fill my time (its own layout, drawPuzzleCard), and the weekly quiz's "Share your score" (drawQuizCard).
    The card is drawn ahead of time (prepare) so the share sheet opens straight from the tap \u2013
    iPhones refuse to open it if the tap is followed by a slow wait. */
 {
@@ -37,6 +37,7 @@ function cardWrap(ctx,text,w,max){
   return lines}
 async function drawCard(s){
   if(s.kind==='quiz')return drawQuizCard(s);
+  if(s.kind==='puzzle')return drawPuzzleCard(s);
   try{await Promise.all(['800 120px "Big Shoulders Display"','700 34px Figtree','500 32px Figtree','italic 500 38px Figtree'].map(f=>document.fonts.load(f)))}catch(e){}
   const cv=document.createElement('canvas');cv.width=cv.height=1080;const ctx=cv.getContext('2d');
   const CORAL='#ff5a36',INK='#221a20',SOFT='#5d4b55',RULE='#f1e6d6';
@@ -103,26 +104,56 @@ async function drawQuizCard(s){
     ctx.textBaseline='alphabetic';ry+=rowH});
   ctx.fillStyle='#fff';ctx.font='700 38px Figtree,sans-serif';ctx.textAlign='center';ctx.fillText('strivium.app/quiz',540,1018);ctx.textAlign='left';
   return new Promise(r=>cv.toBlob(r,'image/png'))}
+/* one puzzle that isn't the day's: the game's icon, its name and level, the move count and how that compares with the fewest
+   possible. Never the board or Woodcut's word (spoilers). s = {kind:'puzzle', game id, moves, min, hints, lv} */
+const GAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'};
+async function drawPuzzleCard(s){
+  const icon=new Image();icon.src='/assets/icons/games/'+s.game+'-512.webp';
+  const [hasIcon]=await Promise.all([icon.decode().then(()=>true,()=>false),
+    ...['800 240px "Big Shoulders Display"','700 34px Figtree','500 32px Figtree'].map(f=>document.fonts.load(f).catch(()=>{}))]);
+  const cv=document.createElement('canvas');cv.width=cv.height=1080;const ctx=cv.getContext('2d');
+  const CORAL='#ff5a36',INK='#221a20',SOFT='#5d4b55';
+  ctx.fillStyle=CORAL;ctx.fillRect(0,0,1080,1080);cardContours(ctx,700+Object.keys(GAMES).indexOf(s.game)*40+s.moves);
+  const X=72,Y=72,CW=936,CH=858;
+  ctx.save();ctx.shadowColor='rgba(120,30,10,.22)';ctx.shadowBlur=50;ctx.shadowOffsetY=18;ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.roundRect?ctx.roundRect(X,Y,CW,CH,40):ctx.rect(X,Y,CW,CH);ctx.fill();ctx.restore();
+  const wmH=92,sc=wmH/2340,top=Y+64,wmX=540-(58+6432)/2*sc;  /* the wordmark's outline runs from 58 to 6432 */
+  ctx.save();ctx.translate(wmX,top+2280*sc);ctx.scale(sc,sc);ctx.fillStyle=INK;ctx.fill(new Path2D(CARD_WM));ctx.fillStyle=CORAL;ctx.fill(new Path2D(CARD_DOTS));ctx.restore();
+  if(hasIcon)ctx.drawImage(icon,540-140,236,280,280);
+  ctx.textAlign='center';
+  ctx.fillStyle=SOFT;ctx.font='700 34px Figtree,sans-serif';ctx.fillText(GAMES[s.game]+' \u00b7 '+['Normal','Hard','Harder'][s.lv|0],540,566);
+  /* the count and its unit, centred together */
+  const big='800 240px "Big Shoulders Display",Impact,sans-serif',unit='700 48px Figtree,sans-serif',n=String(s.moves),u=s.moves===1?'move':'moves';
+  ctx.font=big;const nw=ctx.measureText(n).width;ctx.font=unit;const uw=ctx.measureText(u).width,x=540-(nw+18+uw)/2;
+  ctx.textAlign='left';ctx.fillStyle=CORAL;ctx.font=big;ctx.fillText(n,x,780);ctx.fillStyle=INK;ctx.font=unit;ctx.fillText(u,x+nw+18,780);
+  ctx.textAlign='center';
+  const h=s.hints||0,least=s.moves<=s.min;
+  ctx.fillStyle=INK;ctx.font='700 38px Figtree,sans-serif';ctx.fillText(least&&!h?'\u2713 The fewest possible':least?'With '+h+' hint'+(h>1?'s':''):'The fewest possible is '+s.min,540,860);
+  ctx.fillStyle='#fff';ctx.fillText('strivium.app',540,1018);
+  return new Promise(r=>cv.toBlob(r,'image/png'))}
 let cardSig='',cardBlob=null,cardJob=null;
 /* s = {no, read, q, solved, game, moves, lv}. Draws ahead of time and caches by content, so a tap can share at once. */
 function prepare(s){
-  if(!s||(s.kind!=='quiz'&&!s.read&&!s.solved))return null;
+  if(!s||(!s.kind&&!s.read&&!s.solved))return null;
   const sig=JSON.stringify(s);if(sig===cardSig&&cardJob)return cardJob;
   cardSig=sig;cardBlob=null;cardJob=drawCard(s).then(b=>{if(cardSig===sig)cardBlob=b;return b}).catch(()=>null);return cardJob}
 /* opts: {state, caption, text (fallback words), btn, label} */
+const fileName=s=>'strivium-'+(s.kind==='quiz'?'quiz-'+s.no:s.kind==='puzzle'?s.game:s.no)+'.png';
 async function share(o){
   const btn=o.btn,flash=t=>{if(!btn)return;btn.textContent=t;setTimeout(()=>{btn.textContent=o.label},2400)};
-  prepare(o.state);
-  const file=cardBlob&&new File([cardBlob],'strivium-'+(o.state.kind==='quiz'?'quiz-':'')+o.state.no+'.png',{type:'image/png'});
-  /* phones: the share sheet, with the picture and the link */
+  const drawn=prepare(o.state);
+  /* phones: the share sheet, with the picture and the link. The picture is normally drawn already; on a slow phone a quick
+     tap can beat it, so give it a moment rather than fall back to words */
   if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){
+    if(!cardBlob&&drawn)await Promise.race([drawn,new Promise(r=>setTimeout(r,2500))]);
+    const file=cardBlob&&new File([cardBlob],fileName(o.state),{type:'image/png'});
     try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:o.caption});return}
       await navigator.share({text:o.text});return}
     catch(e){if(e&&e.name==='AbortError')return}}
   /* computers: copy the picture to paste into a chat; if that isn't allowed, download it */
   const job=cardJob||prepare(o.state);
   try{if(!window.ClipboardItem||!job)throw 0;await navigator.clipboard.write([new ClipboardItem({'image/png':job.then(b=>{if(!b)throw 0;return b})})]);flash('Picture copied \u2013 paste it anywhere');return}catch(e){}
-  try{const b=await job;if(!b)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='strivium-'+(o.state.kind==='quiz'?'quiz-':'')+o.state.no+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);flash('Picture saved');return}catch(e){}
+  try{const b=await job;if(!b)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fileName(o.state);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);flash('Picture saved');return}catch(e){}
   try{await navigator.clipboard.writeText(o.text);flash('Copied \u2013 paste it anywhere')}catch(e){flash('Couldn\u2019t share')}}
 /* what today's card shows, from what this browser has stored. art = today's entry in articles/index.json (or null) */
 function today(o){
@@ -132,5 +163,7 @@ function today(o){
   if(s.read)s.q=art.share_q||art.title;
   if(s.solved){const rec=load(o.game+'-time-'+o.key)||{};s.game=({lamplight:'Lamplight',woodcut:'Woodcut'})[o.game]||'Skyline';s.moves=rec.moves;s.lv=rec.lv!=null?['Normal','Hard','Harder'][rec.lv]:null}
   return s}
-window.StriviumCard={prepare,share,today};
+/* a finished puzzle that isn't the day's: r = {game, moves, min, hints, lv}; opts as for share */
+const puzzle=r=>Object.assign({kind:'puzzle'},r);
+window.StriviumCard={prepare,share,today,puzzle};
 }

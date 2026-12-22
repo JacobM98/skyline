@@ -242,7 +242,6 @@ button:active:not(:disabled){transform:scale(.96)}
           <p class="lvup" id="winUp" hidden></p>
           <div class="btns">
             <button class="go" id="copyBtn">Share result</button>
-            <button id="winStats">Stats</button>
             <button id="closeWin">See the city</button>
           </div>
           <a class="linkb" id="winRead" hidden href="#">Now read today’s article →</a>
@@ -577,7 +576,7 @@ function checkWin(){
   sync();showWin(true);
 }
 function showWin(fresh){
-  setWinRead();
+  setWinRead();prepareCard();
   const rec=mode==='daily'?load('skyline-time-'+key):null,h=rec?rec.hints:hints,m=rec?rec.moves:moves;
   $('winTitle').textContent=(mode==='daily'?'Skyline No. '+dayNo:'Skyline')+' · '+LV[level];
   {const mn=minMoves(),meta=[h?h+' hint'+(h>1?'s':''):'No hints'].concat(mode==='daily'?[streak()+'-day streak',nextCityText()]:[]).join(' · ');
@@ -633,14 +632,14 @@ new MutationObserver(syncReopen).observe($('win'),{attributes:true,attributeFilt
 $('reopenWin').onclick=()=>$('win').classList.add('on');
 const SITE='https://strivium.app/';
 function resultText(){
-  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I built a Skyline city in '+movesLine(moves,minMoves())+'. Can you do it in fewer?\n'+SITE;return 'Can you build today’s Skyline? No luck, just logic.\n'+SITE}
+  if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I built a Skyline city in '+movesLine(moves,minMoves())+(moves<=minMoves()?'.':'. Can you do it in fewer?')+'\n'+SITE;return 'Can you build today’s Skyline? No luck, just logic.\n'+SITE}
   const rec=load('skyline-time-'+key)||{t:elapsed,hints},h=rec.hints||0,st=streak();
   const m=rec.moves,mn=rec.min||minMoves();
   return 'Skyline No. '+dayNo+' 🏙️'+(rec.lv!=null?' · '+LV[rec.lv]:'')+'\n'+(m!=null?'Built in '+m+' move'+(m===1?'':'s')+(m<=mn?' – the fewest possible':' (fewest possible: '+mn+')'):'Built')+(h?', '+h+' hint'+(h>1?'s':''):', no hints')+(st>1?' · '+st+'-day streak':'')+'\n'+SITE}
 async function shareResult(btn,label){
   const txt=resultText();track('shared');
-  const cs=mode==='daily'&&solvedDays().includes(key)&&todays==='skyline'?cardToday():null;
-  if(cs&&cs.solved){StriviumCard.share({state:cs,caption:shareCaption(),text:txt,btn,label});return}
+  const cs=shareCard();
+  if(cs){StriviumCard.share({state:cs,caption:cs.kind==='puzzle'?'https://strivium.app/':shareCaption(),text:txt,btn,label});return}
   try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}
   catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied – paste it anywhere':'Couldn’t copy'}
@@ -653,9 +652,13 @@ function dayText(){
   if(puzzleDone()){const rec=load(todays+'-time-'+key)||{},st=streak();
     lines.push(({lamplight:'🌃 Lamplight',skyline:'🏙️ Skyline',woodcut:'🪵 Woodcut'})[todays]+(rec.lv!=null?' ('+['Normal','Hard','Harder'][rec.lv]+')':'')+({lamplight:' · lit',skyline:' · built',woodcut:' · carved'})[todays]+(rec.moves!=null?' in '+movesLine(rec.moves,rec.min||rec.moves):'')+(st>1?' · '+st+'-day streak':''))}
   return lines.join('\n')+'\n'+SITE}
-/* "Share today's Strivium" and the daily result share the picture card from assets/share-card.js */
+/* "Share today's Strivium" and every puzzle result share a picture from assets/share-card.js */
 const cardToday=()=>window.StriviumCard?StriviumCard.today({no:dayNo,key,art:todayArt,game:todays}):null;
-function prepareCard(){const s=cardToday();return s&&StriviumCard.prepare(s)}
+/* the picture for the puzzle on screen: the day's card for the day's puzzle, a card of its own for any other solved one */
+function shareCard(){if(!window.StriviumCard)return null;
+  if(mode==='daily'&&solvedDays().includes(key)&&todays==='skyline')return cardToday();
+  return solved&&mode!=='tour'&&StriviumCard.puzzle?StriviumCard.puzzle({game:'skyline',moves,min:minMoves(),hints,lv:level}):null}
+function prepareCard(){const s=shareCard();return s&&StriviumCard.prepare(s)}
 const shareCaption=()=>'Strivium No. '+dayNo+' '+SITE;
 async function shareText(btn,label,txt){
   try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -684,7 +687,7 @@ function renderStats(){
 function openStats(){statsOpen=true;renderStats();$('statsDlg').hidden=false;$('statsClose').focus()}
 function closeStats(){statsOpen=false;$('statsDlg').hidden=true}
 $('lvlBtn').onclick=openLevel;$('lvlClose').onclick=closeLevel;$('lvlDlg').addEventListener('click',e=>{if(e.target===$('lvlDlg'))closeLevel()});
-$('statsBtn').onclick=openStats;$('winStats').onclick=()=>{$('win').classList.remove('on');openStats()};$('statsClose').onclick=closeStats;
+$('statsBtn').onclick=openStats;$('statsClose').onclick=closeStats;
 $('statsDlg').addEventListener('click',e=>{if(e.target===$('statsDlg'))closeStats()});
 /* visitor counting (GoatCounter) – set GOAT to the site code to switch on */
 const GOAT='jacobm';
