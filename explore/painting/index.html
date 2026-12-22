@@ -45,7 +45,8 @@ h1{flex:none;font:800 clamp(32px,6vmin,48px)/1 "Big Shoulders Display",Impact,sa
 .wall:focus-visible{outline-offset:-4px}
 figure{flex:none;margin:0;padding:0 clamp(9px,2.4vw,44px) 22px;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always}
 figure:first-child{margin-left:50vw}figure:last-child{margin-right:50vw}
-.pic{--b:calc(var(--f)*var(--k));--h:calc(var(--room,50vh) - 62px - 2*var(--b));--w:calc(min(80vw,900px) - 2*var(--b));box-sizing:content-box;position:relative;width:min(var(--w),calc(var(--h)*var(--ar)));aspect-ratio:var(--ar);
+.pic{--b:calc(var(--f)*var(--k));--h:calc(var(--room,50vh) - 62px - 2*var(--b));--w:calc(min(80vw,900px) - 2*var(--b));box-sizing:content-box;position:relative;--wd:min(var(--w),calc(var(--h)*var(--ar)));width:var(--wd);height:calc(var(--wd)/var(--ar));   /* not aspect-ratio: Safari's adds the frame to the height and stretches the painting */
+ 
   border:var(--b) solid transparent;border-image:var(--frame) var(--s) / 1 var(--rp);cursor:zoom-in;
   filter:drop-shadow(0 2px 2px var(--shade)) drop-shadow(0 12px 14px var(--shade))}
 .pic img{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
@@ -117,7 +118,7 @@ function hang(){
     d.append(im);f.append(d);wall.append(f);
     d.addEventListener('click',e=>{if(i!==at)go(i);else look(e.clientX,e.clientY)})});   /* the one peeking in at the edge comes over; the one in front of you comes closer */
   figs=[...wall.children];$('under').hidden=false;show(0);room();wall.scrollLeft=place(0)}
-/* the wall's height, for the paintings' size (measured here: Safari kept an old value for CSS's own container units) */
+/* the wall's height, for the paintings' size */
 const room=()=>wall.style.setProperty('--room',wall.clientHeight+'px');
 const place=i=>figs[i].offsetLeft+figs[i].offsetWidth/2-wall.clientWidth/2;
 function show(i){if(i===at)return;const first=at<0;at=i;
