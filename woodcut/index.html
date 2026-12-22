@@ -505,8 +505,7 @@ function sync(){
   if(mode==='tour')return;  /* the guided tour's sample block is never saved */
   const rec={v:GEN,g,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level};
   if(mode==='daily')save(dKey(level),rec);else save(NEW_KEY,Object.assign(rec,{sess:stepTag(),word:P.word,seed:P.seed,at:Date.now()}))}
-function drawWord(){const h=$('hidlab');h.classList.toggle('word',solved);
-  h.innerHTML=solved?(mode==='daily'?'Today’s word: ':'The word: ')+'<b>'+P.word+'</b>':''}  /* no label while you play (Jacob, 19 Dec 2026); the word shows here once it's carved */
+function drawWord(){const h=$('hidlab');h.classList.remove('word');h.innerHTML=''}  /* no label under the board, even once solved: the inked row already shows the word (Jacob, 22 Dec 2026) */
 let inkN=0,tourTint=new Set();
 function fit(){const s=$('stage'),w=s.clientWidth,h=s.clientHeight;document.documentElement.style.setProperty('--bh',Math.max(220,Math.min(w,h))+'px')}
 new ResizeObserver(fit).observe($('stage'));
@@ -714,7 +713,7 @@ function tourPut(v){const s=window.TOUR&&TOUR.step;if(!s||!s.targets||!v||tourBu
   sel=-1;sync();tourBusy=true;
   if(i===20||s.targets.includes(20)){  /* the word inks in, left to right, as at a real finish */
     for(let c=0;c<N;c++)setTimeout(()=>{inkN=c+1;const e=document.querySelector('#grid .c[data-i="'+(P.row*N+c)+'"]');if(e){e.classList.add('ink','in');setTimeout(()=>e.classList.remove('in'),180)}},reduced?0:200+c*160);
-    setTimeout(()=>{$('hidlab').classList.add('word');$('hidlab').innerHTML='The word: <b>'+P.word+'</b>';tourBusy=false;TOUR.advance()},reduced?50:200+N*160+500)}
+    setTimeout(()=>{tourBusy=false;TOUR.advance()},reduced?50:200+N*160+500)}
   else setTimeout(()=>{tourBusy=false;TOUR.advance()},700)}
 function startTour(auto){
   if(!window.TOUR||TOUR.active||!P)return;
