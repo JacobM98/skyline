@@ -59,6 +59,61 @@
    {"id":436535,"slug":"wheat-field-with-cypresses","title":"Wheat Field with Cypresses","year":"1889","crop":[0.022,0.016,0.018,0.022],"w":3658,"h":2902},
    {"id":436528,"slug":"irises","title":"Irises","year":"1890","crop":[0.004,0.006,0.008,0.012],"w":3952,"h":3115},
    {"id":436529,"slug":"larlesienne","title":"L’Arlésienne: Madame Joseph-Michel Ginoux","year":"1888–89","crop":[0.022,0.024,0.026,0.032],"w":2815,"h":3514},
-   {"id":436536,"slug":"women-picking-olives","title":"Women Picking Olives","year":"1889","w":3718,"h":2983}]}
+   {"id":436536,"slug":"women-picking-olives","title":"Women Picking Olives","year":"1889","w":3718,"h":2983}]},
+  {"slug":"titian","painter":"Titian","frame":"renaissance","works":[
+   {"id":437826,"slug":"venus-and-adonis","title":"Venus and Adonis","year":"1550s","crop":[0.015,0.013,0.017,0.013],"w":3689,"h":2969},
+   {"id":437824,"slug":"madonna-and-child","title":"Madonna and Child","year":"about 1508","crop":[0.017,0.034,0.027,0.032],"w":3639,"h":2906},
+   {"id":437825,"slug":"portrait-of-a-man","title":"Portrait of a Man","year":"about 1515","crop":[0.021,0.018,0.018,0.021],"w":3166,"h":3548},
+   {"id":437823,"slug":"filippo-archinto","title":"Filippo Archinto, Archbishop of Milan","year":"mid-1550s","crop":[0.019,0.023,0.019,0.016],"w":2835,"h":3576}]},
+  {"slug":"frans-hals","painter":"Frans Hals","frame":"dutch","works":[
+   {"id":436616,"slug":"young-man-and-woman-in-an-inn","title":"Young Man and Woman in an Inn","year":"1623","crop":[0.021,0.015,0.03,0.013],"w":2673,"h":3618},
+   {"id":436622,"slug":"merrymakers-at-shrovetide","title":"Merrymakers at Shrovetide","year":"about 1616–17","crop":[0.018,0.015,0.021,0.013],"w":2745,"h":3618},
+   {"id":436626,"slug":"boy-with-a-lute","title":"Boy with a Lute","year":"about 1625","crop":[0.015,0.013,0.018,0.013],"w":3038,"h":3728},
+   {"id":436623,"slug":"portrait-of-a-man","title":"Portrait of a Man","year":"early 1650s","crop":[0.021,0.013,0.014,0.013],"w":2934,"h":3754}]},
+  {"slug":"rubens","painter":"Peter Paul Rubens","frame":"baroque","works":[
+   {"id":437532,"slug":"rubens-helena-fourment-and-their-son","title":"Rubens, Helena Fourment and Their Son Frans","year":"about 1635","crop":[0.015,0.013,0.013,0.012],"w":2834,"h":3629},
+   {"id":437530,"slug":"portrait-of-a-man","title":"Portrait of a Man, Possibly an Architect or Geographer","year":"1597","crop":[0.036,0.016,0.032,0.024],"w":2316,"h":3573},
+   {"id":437536,"slug":"wolf-and-fox-hunt","title":"Wolf and Fox Hunt","year":"about 1616","w":3719,"h":2402},
+   {"id":437526,"slug":"a-forest-at-dawn","title":"A Forest at Dawn with a Deer Hunt","year":"about 1635","crop":[0.015,0.012,0.013,0.012],"w":3701,"h":2562}]},
+  {"slug":"van-dyck","painter":"Anthony van Dyck","frame":"baroque","works":[
+   {"id":436258,"slug":"self-portrait","title":"Self-Portrait","year":"about 1620–21","crop":[0.014,0.013,0.023,0.013],"w":2680,"h":3696},
+   {"id":436253,"slug":"lucas-van-uffel","title":"Lucas van Uffel","year":"about 1622","crop":[0.02,0.013,0.013,0.013],"w":2911,"h":3623},
+   {"id":436257,"slug":"saint-rosalie","title":"Saint Rosalie Interceding for the Plague-Stricken of Palermo","year":"1624","crop":[0.016,0.019,0.018,0.019],"w":2661,"h":3580},
+   {"id":436252,"slug":"james-stuart","title":"James Stuart, Duke of Richmond and Lennox","year":"about 1633–35","w":2158,"h":3632}]},
+  {"slug":"ingres","painter":"Jean-Auguste-Dominique Ingres","frame":"neoclassical","works":[
+   {"id":459106,"slug":"princesse-de-broglie","title":"Princesse de Broglie","year":"1851–53","crop":[0.014,0.013,0.021,0.013],"w":2700,"h":3626},
+   {"id":438818,"slug":"joseph-antoine-moltedo","title":"Joseph-Antoine Moltedo","year":"about 1810","crop":[0.029,0.025,0.031,0.024],"w":2836,"h":3656},
+   {"id":436703,"slug":"madame-leblanc","title":"Madame Jacques-Louis Leblanc","year":"1823","crop":[0.017,0.013,0.013,0.013],"w":2831,"h":3626},
+   {"id":436708,"slug":"odalisque-in-grisaille","title":"Odalisque in Grisaille","year":"about 1824–34","crop":[0.019,0.025,0.018,0.022],"w":3670,"h":2787}]},
+  {"slug":"delacroix","painter":"Eugène Delacroix","frame":"romantic","works":[
+   {"id":438814,"slug":"the-abduction-of-rebecca","title":"The Abduction of Rebecca","year":"1846","crop":[0.02,0.013,0.018,0.013],"w":2922,"h":3620},
+   {"id":436180,"slug":"the-natchez","title":"The Natchez","year":"1823–24 and 1835","crop":[0.015,0.017,0.014,0.014],"w":3701,"h":2865},
+   {"id":436175,"slug":"basket-of-flowers","title":"Basket of Flowers","year":"1848–49","crop":[0.034,0.044,0.032,0.042],"w":3736,"h":2776},
+   {"id":439631,"slug":"ovid-among-the-scythians","title":"Ovid among the Scythians","year":"1862","w":3723,"h":2326}]},
+  {"slug":"manet","painter":"Édouard Manet","frame":"impressionist","works":[
+   {"id":436947,"slug":"boating","title":"Boating","year":"1874","crop":[0.016,0.026,0.016,0.018],"w":3689,"h":2751},
+   {"id":436944,"slug":"the-spanish-singer","title":"The Spanish Singer","year":"1860","crop":[0.016,0.013,0.014,0.012],"w":2904,"h":3715},
+   {"id":436964,"slug":"young-lady-in-1866","title":"Young Lady in 1866","year":"1866","w":2545,"h":3703},
+   {"id":438002,"slug":"madame-manet-at-bellevue","title":"Madame Manet at Bellevue","year":"1880","crop":[0.016,0.013,0.016,0.015],"w":2866,"h":3618}]},
+  {"slug":"homer","painter":"Winslow Homer","frame":"romantic","works":[
+   {"id":11122,"slug":"the-gulf-stream","title":"The Gulf Stream","year":"1899","w":3787,"h":2316},
+   {"id":11117,"slug":"eagle-head","title":"Eagle Head, Manchester, Massachusetts (High Tide)","year":"1870","crop":[0.013,0.013,0.013,0.016],"w":3711,"h":2550},
+   {"id":11140,"slug":"snap-the-whip","title":"Snap the Whip","year":"1872","crop":[0.016,0.025,0.017,0.028],"w":3685,"h":2200},
+   {"id":11130,"slug":"northeaster","title":"Northeaster","year":"1895","w":3719,"h":2551}]},
+  {"slug":"cezanne","painter":"Paul Cézanne","frame":"impressionist","works":[
+   {"id":435868,"slug":"the-card-players","title":"The Card Players","year":"1890–92","crop":[0.018,0.018,0.022,0.018],"w":3753,"h":3000},
+   {"id":435869,"slug":"the-artists-uncle-as-a-monk","title":"The Artist’s Uncle, as a Monk","year":"1866","crop":[0.028,0.016,0.029,0.017],"w":2992,"h":3582},
+   {"id":435877,"slug":"mont-sainte-victoire","title":"Mont Sainte-Victoire and the Viaduct of the Arc River Valley","year":"1882–85","crop":[0.02,0.023,0.02,0.027],"w":3657,"h":2922},
+   {"id":435876,"slug":"madame-cezanne-in-a-red-dress","title":"Madame Cézanne in a Red Dress","year":"1888–90","crop":[0.021,0.02,0.024,0.018],"w":2843,"h":3729}]},
+  {"slug":"renoir","painter":"Auguste Renoir","frame":"impressionist","works":[
+   {"id":459112,"slug":"two-young-girls-at-the-piano","title":"Two Young Girls at the Piano","year":"1892","crop":[0.027,0.018,0.027,0.016],"w":2765,"h":3595},
+   {"id":437424,"slug":"madame-edouard-bernier","title":"Madame Édouard Bernier","year":"1871","crop":[0.019,0.016,0.026,0.016],"w":2866,"h":3599},
+   {"id":437430,"slug":"by-the-seashore","title":"By the Seashore","year":"1883","crop":[0.016,0.015,0.02,0.015],"w":2859,"h":3610},
+   {"id":437432,"slug":"tilla-durieux","title":"Tilla Durieux","year":"1914","w":2922,"h":3630}]},
+  {"slug":"sargent","painter":"John Singer Sargent","frame":"impressionist","works":[
+   {"id":12127,"slug":"madame-x","title":"Madame X","year":"1883–84","crop":[0.025,0.014,0.027,0.014],"w":1865,"h":3618},
+   {"id":12447,"slug":"two-girls-with-parasols","title":"Two Girls with Parasols","year":"1888 or 1889","crop":[0.013,0.013,0.013,0.016],"w":3128,"h":3736},
+   {"id":12108,"slug":"henry-g-marquand","title":"Henry G. Marquand","year":"1897","crop":[0.017,0.013,0.015,0.014],"w":2884,"h":3622},
+   {"id":12110,"slug":"the-hermit","title":"The Hermit","year":"1908","crop":[0.013,0.014,0.013,0.016],"w":3567,"h":3548}]}
  ]
 }
