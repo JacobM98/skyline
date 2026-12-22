@@ -15,6 +15,7 @@
                    session  {mins, hour, dow, used, why, items:[{type, slug|game, cat, est, secs, state}]}
      af-quiz     quick-quiz questions answered, so they aren't asked again: {id: {at, ok}}
      af-poems    poems read and how they went down: {slug: {at, v?}} (v = thumbs, 1 | -1)
+     points      what each finished thing earned: {id: {n, c?}} – see "points" below
      af-ratings  thumbs up/down per article: {slug: 1|-1}
      af-prefs    {learn:false} when the reader has switched learning off (Settings → My data, /settings/?data), and the reader's settings
                  (/settings/): {hide:[topic slugs left out of Explore], poems:false, paintings:false, quiz:false}
@@ -42,6 +43,22 @@
   /* Jacob, 12 Dec 2026: it's not a race. A session never ends or stops anyone because the time has gone: if steps take
      longer than we guessed, the list carries on to the end, and it's our job to guess better. timeUp is only information now. */
   function timeUp(s){return (Date.now()-s.start)/6e4>=s.mins+(s.over||0)}
+
+  /* ---- points (Jacob, 22 Dec 2026) ----
+     Finishing something earns points, which only ever add up to a level (assets/points.js); skipping earns nothing.
+       article  1 for every 230 words, by its length and never by the time taken, once its questions are answered
+       puzzle   a tenth of its score, half as much again on Hard, double on Harder
+       poem, paintings  3 each
+       today    5 more for finishing both the article and the puzzle on the day
+     'points' = {id: {n, c?}}: n = points, c:1 = collected (the reader taps to collect them). Each id names the thing itself, so nothing
+     can count twice, and two devices' tables join key by key (account.js):
+       a:<slug>   p:<game>:<date> a day's puzzle   x:<diary line> any other puzzle   v:<slug>:<date> poem   g:<slug>:<date> paintings   d:<date> today's bonus */
+  const PT_KEY='points',EACH=3,BONUS=5;
+  const pointsFor={article:words=>Math.max(1,Math.ceil((words||0)/230)),puzzle:(score,lv)=>{lv=clamp(lv|0,0,2);return Math.round((score??[60,68,75][lv])/10*[1,1.5,2][lv])},each:EACH,bonus:BONUS};
+  function earn(list){const t=get(PT_KEY)||{};let n=0;for(const [id,pts] of list)if(!t[id]&&pts>0){t[id]={n:pts};n++}if(n)put(PT_KEY,t);return n}
+  /* both of today's done: the bonus. a = today's article (the home page's saved list has it when a page is open on its own) */
+  function dayBonus(a){a=a||(get('strivium-index')||[]).find(x=>x.date===todayKey());
+    if(a&&a.date===todayKey()&&dailyDone(a))earn([['d:'+todayKey(),BONUS]])}
 
   /* ---- the reading diary ---- */
   const D='af-diary',R='af-ratings',PR='af-prefs',MAXL=4000;  /* about a year of daily use; oldest lines go first */
@@ -325,18 +342,22 @@
     if(secs>=20&&learning()){l.articles[art]={secs,est:est||0,at:Date.now()};put(L,l)}  /* skip accidental instant finishes */
     if(secs>=20){note('article',Object.assign(artInfo(),{readSecs:read,qSecs:secs-read,depth:+depth.toFixed(2),end:'finished'},info));artNoted=true}
     if(info.est)trackAccuracy(info.est,secs);
-    const me=myStep(session());finishStep(secs);
+    const pid='a:'+art;earn([[pid,pointsFor.article(artInfo().words)]]);dayBonus();
+    finishStep(secs,{pid});
     /* in the player: the last answer opens the way on. An essay with no questions just lets the next step follow below. */
     if(EMBED){const box=document.querySelector('section.next');if(box)box.textContent='';tell({next:1,wait:900,soft:!document.querySelectorAll('.q').length})}}
   /* a puzzle was solved (daily or practice); secs is the game's own play time */
   function puzzleDone(g,secs,o){
     o=o||{};const l=log();const act=o.act>0?Math.round(o.act):undefined;if(secs>0&&learning()){l.puzzles.push({game:g,secs:Math.round(secs),act,at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
     const info=stepInfo();
-    if(secs>0)note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved'},info));
+    const line=secs>0?note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved',score:o.score},info)):null;
+    /* the game has just added its own day to its solved list, which is right even if midnight has passed since it was opened */
+    const pid=o.daily?'p:'+g+':'+((get(g+'-solved')||[]).slice(-1)[0]||todayKey()):'x:'+(line?line.id:uid());
+    earn([[pid,pointsFor.puzzle(o.score,o.level)]]);if(o.daily)dayBonus();
     if(info.est)trackAccuracy(info.est,act||secs);
     leftSig='';
     const s=session(),me=myStep(s);
-    if(me>=0)finishStep(Math.round(secs),o.score!=null?{score:o.score,cap:o.cap,lv:o.level||0}:{lv:o.level||0});
+    if(me>=0)finishStep(Math.round(secs),o.score!=null?{pid,score:o.score,cap:o.cap,lv:o.level||0}:{pid,lv:o.level||0});
     /* in the player the finish card stays up with its score (Jacob, 20 Dec 2026: "your puzzle score should be shown to you once
        you've finished a puzzle before moving on"); its Carry on button moves the player on */
     if(EMBED){showGameNext(me);tell({solved:1});return me>=0}
@@ -590,7 +611,7 @@
     const secs=onScreen(),info=stepInfo(),seen=poemSeen();
     seen[slug]=Object.assign(seen[slug]||{},{at:Date.now()});put(PM,seen);
     note('poem',Object.assign({slug,secs},info));track('af-poem-'+slug);
-    return finishStep(secs)}
+    const pid='v:'+slug+':'+todayKey();earn([[pid,EACH]]);return finishStep(secs,{pid})}
   function poemRate(slug,v){const seen=poemSeen(),p=seen[slug]||{at:Date.now()};if(v)p.v=v;else delete p.v;seen[slug]=p;put(PM,seen);
     note('rate',{poem:slug,v});track('rate-'+(v>0?'up':v<0?'down':'clear')+'-poem-'+slug)}
   function poemStep(){const s=session();if(!s)return null;let i=myStep(s);if(i<0)for(let j=s.items.length-1;j>=0;j--)if(mine(s.items[j])){i=j;break}
@@ -620,7 +641,7 @@
   function galleryDone(slug){
     const secs=onScreen(),info=stepInfo(),seen=gallerySeen();seen[slug]={at:Date.now()};put(PT,seen);
     note('painting',Object.assign({slug,secs},info));track('af-painting-'+slug);
-    return finishStep(secs)}
+    const pid='g:'+slug+':'+todayKey();earn([[pid,EACH]]);return finishStep(secs,{pid})}
   /* a reader's own gallery (Jacob, 22 Dec 2026): each painting they save is a key of its own, saved-painting:<gallery>/<work> =
      {at, on}. Taking one down keeps the key with on:0, so the newest choice reaches their other devices (account.js, NEWEST). */
   const SP='saved-painting:';
@@ -652,7 +673,7 @@
     const pt=s.items.filter(i=>i.done&&i.type==='painting').length;if(pt)bits.push(pt>1?pt+' painters':'a painter');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
