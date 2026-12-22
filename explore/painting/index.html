@@ -57,6 +57,13 @@ figure:first-child{margin-left:50vw}figure:last-child{margin-right:50vw}
 .label p{margin:0;font:italic 400 clamp(20px,5.2vw,26px)/1.18 "Newsreader",Georgia,serif;text-wrap:balance}
 .near{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:0;background:none;color:var(--soft);font-weight:500}
 .near svg{width:18px;height:18px}
+.line{display:flex;align-items:center;justify-content:center;gap:2px}
+/* the heart hangs a painting in your own gallery */
+.keep{width:44px;height:44px;margin:-4px 0;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--soft)}
+.keep svg{width:22px;height:22px;fill:none;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.keep[aria-pressed=true]{color:var(--coral)}.keep[aria-pressed=true] svg{fill:currentColor;transform:scale(1.08)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,12px);padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--wall);font-size:15px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 .arrow{width:52px;height:52px;padding:0;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);background:none;transition:border-color .2s,opacity .3s,transform .1s}
 .arrow svg{width:22px;height:22px}
 .arrow:active:not(:disabled){transform:scale(.94)}
@@ -76,6 +83,8 @@ figure:first-child{margin-left:50vw}figure:last-child{margin-right:50vw}
 .close-up .art img{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
 .close-up .x{position:absolute;top:12px;right:max(12px,env(safe-area-inset-right));width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(20,15,18,.62);color:#fff}
 .close-up .x svg{width:22px;height:22px}
+.close-up .keep{position:absolute;top:12px;right:calc(max(12px,env(safe-area-inset-right)) + 58px);width:48px;height:48px;margin:0;background:rgba(20,15,18,.62);color:#fff}
+.close-up .keep[aria-pressed=true]{color:var(--coral)}
 /* a phone on its side: everything but the paintings gets out of the way */
 @media(max-height:480px){:root{--f:13px}h1{font-size:24px;margin-top:0}.bar{padding-block:8px}.under{max-width:min(440px,60vw)}.label{min-height:58px}.label p{font-size:18px}.near{min-height:28px}.go{position:absolute;right:max(3vw,12px);bottom:4px;height:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -90,43 +99,47 @@ figure:first-child{margin-left:50vw}figure:last-child{margin-right:50vw}
 <div class="wall" id="wall" tabindex="0" role="region" aria-label="Paintings"></div>
 <div class="under" id="under" hidden>
   <button class="arrow" id="prev" type="button" aria-label="Previous painting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10.500 5.500 4 12l6.500 6.500"/></svg></button>
-  <div class="label" id="label"><p id="title" aria-live="polite"></p><button class="near" id="near" type="button" aria-label="Look closer"><span id="year"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5M10.500 8v5M8 10.500h5"/></svg></button></div>
+  <div class="label" id="label"><p id="title" aria-live="polite"></p><div class="line"><button class="keep" type="button"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.300S3.500 15.200 3.500 9.100A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.400c0 6.100-8.500 11.200-8.500 11.200Z"/></svg></button><button class="near" id="near" type="button" aria-label="Look closer"><span id="year"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5M10.500 8v5M8 10.500h5"/></svg></button></div></div>
   <button class="arrow" id="next" type="button" aria-label="Next painting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13.500 5.500 20 12l-6.500 6.500"/></svg></button>
 </div>
 <div class="go wait" id="go"><a id="winNext" href="/" hidden></a><a class="btn" id="back" href="/">Back to Strivium</a></div>
 <section class="none" id="none" hidden><p>These paintings aren’t here any more.</p><a class="btn" href="/">Back to Strivium</a></section>
-<div class="close-up" id="closeUp" role="dialog" aria-modal="true" hidden><div class="art" id="art"></div><button class="x" id="x" type="button" aria-label="Back to the wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<script src="/assets/session.js?v=45"></script>
+<div class="close-up" id="closeUp" role="dialog" aria-modal="true" hidden><div class="art" id="art"></div><button class="keep" type="button"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.300S3.500 15.200 3.500 9.100A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.400c0 6.100-8.500 11.200-8.500 11.200Z"/></svg></button><button class="x" id="x" type="button" aria-label="Back to the wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/session.js?v=46"></script>
 <script>
 {
 const GOAT="jacobm";
 if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}
-const $=id=>document.getElementById(id),wall=$('wall'),slug=new URLSearchParams(location.search).get('g');
+const $=id=>document.getElementById(id),wall=$('wall'),Q=new URLSearchParams(location.search),slug=Q.get('g'),MINE=Q.has('mine');   /* ?mine: your own gallery's wall, from /gallery/ */
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-/* each frame: where its opening starts on each side of the picture file (top right bottom left), how wide it looks, and
-   whether its sides stretch or repeat (carved ones repeat) */
-const FRAMES={renaissance:['175 175 175 175',1.5,'stretch'],dutch:['142 142 142 142',1.35,'round'],baroque:['165 166 165 166',1.5,'round'],rococo:['122 120 121 120',1.2,'stretch'],neoclassical:['72 71 72 72',.8,'round'],romantic:['165 163 164 163',1.5,'stretch'],impressionist:['143 142 143 143',1.3,'stretch']};
-let G=null,figs=[],at=-1,run=0;
-const src=(w,zoom)=>'/paintings/img/'+G.slug+'/'+w.slug+(zoom?'-zoom':'')+'.webp';
+let G=null,FRAMES={},figs=[],at=-1,run=0;
+const idOf=w=>(w.in||G.slug)+'/'+w.slug;
+const src=(w,zoom)=>'/paintings/img/'+idOf(w)+(zoom?'-zoom':'')+'.webp';
 
 /* ---- the wall ---- */
-function hang(){
-  const [s,k,rp]=FRAMES[G.frame];
-  G.works.forEach((w,i)=>{const f=document.createElement('figure'),d=document.createElement('div'),im=new Image();
-    d.className='pic';d.style.cssText='--ar:'+w.w/w.h+';--k:'+k+';--s:'+s+';--rp:'+rp+';--frame:url(/paintings/frames/'+G.frame+'.webp)';
-    im.alt=w.title+', '+w.year+', by '+(w.by||G.painter);im.draggable=false;if(i>1)im.loading='lazy';im.src=src(w);
+function hang(first){
+  G.works.forEach((w,i)=>{const f=document.createElement('figure'),d=document.createElement('div'),im=new Image(),fr=w.frame||G.frame,[s,k,rp]=FRAMES[fr];
+    d.className='pic';d.style.cssText='--ar:'+w.w/w.h+';--k:'+k+';--s:'+s+';--rp:'+rp+';--frame:url(/paintings/frames/'+fr+'.webp)';
+    im.alt=w.title+', '+w.year+', by '+(w.by||G.painter);im.draggable=false;if(Math.abs(i-first)>1)im.loading='lazy';im.src=src(w);
     d.append(im);f.append(d);wall.append(f);
     d.addEventListener('click',()=>{if(i!==at)go(i);else look()})});   /* the one peeking in at the edge comes over; the one in front of you comes closer */
-  figs=[...wall.children];$('under').hidden=false;show(0);room();wall.scrollLeft=place(0)}
+  figs=[...wall.children];$('under').hidden=false;show(first);room();wall.scrollLeft=place(first)}
 /* the wall's height, for the paintings' size */
 const room=()=>wall.style.setProperty('--room',wall.clientHeight+'px');
 const place=i=>figs[i].offsetLeft+figs[i].offsetWidth/2-wall.clientWidth/2;
 function show(i){if(i===at)return;const first=at<0;at=i;
-  const put=()=>{const w=G.works[at],by=w.by||G.painter;$('title').textContent=w.title;$('year').textContent=w.year;$('near').setAttribute('aria-label',w.year+'. Look closer');$('who').textContent=by;$('label').style.opacity=$('who').style.opacity=''};
+  const put=()=>{const w=G.works[at],by=w.by||G.painter;$('title').textContent=w.title;$('year').textContent=w.year;$('near').setAttribute('aria-label',w.year+'. Look closer');$('who').textContent=by;heart();$('label').style.opacity=$('who').style.opacity=''};
   const nx=figs[i+1]&&figs[i+1].querySelector('img');if(nx)nx.loading='eager';
   if(first)put();else{$('label').style.opacity=0;if((G.works[i].by||G.painter)!==$('who').textContent)$('who').style.opacity=0;setTimeout(put,170)}
   $('prev').disabled=!i;$('next').disabled=i===figs.length-1;
   if(i===figs.length-1)$('go').classList.remove('wait')}
+/* the heart: in your gallery or not. The first words say where it went. */
+const keeps=[...document.querySelectorAll('.keep')];let toastT=0;
+function heart(){const w=G.works[at],on=SESSION.paintingSaved(idOf(w));keeps.forEach(b=>{b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Take out of your gallery':'Save to your gallery')})}
+keeps.forEach(b=>b.addEventListener('click',()=>{const id=idOf(G.works[at]),on=!SESSION.paintingSaved(id);SESSION.savePainting(id,on);heart();
+  const t=$('toast');t.textContent=on?'Saved to your gallery':'Taken out of your gallery';t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}));
+addEventListener('strivium:synced',()=>{if(at>=0)heart()});
 /* one unhurried glide along the wall; snapping is off while it moves so the two don't fight */
 function go(i){i=Math.max(0,Math.min(figs.length-1,i));const from=wall.scrollLeft,to=place(i),me=++run,t0=performance.now(),ms=still.matches?1:850;
   show(i);wall.style.scrollSnapType='none';
@@ -192,14 +205,14 @@ function up(left,x,y){if(!V||V.out||!pts)return;if(left.length){down(left);retur
   if(V.s<=1.001&&Math.abs(V.y-home.y)>90){leaveIt();return}
   if(quick&&V.s>1.001&&Math.hypot(...speed)>.15)to(hold({s:V.s,x:V.x+speed[0]*220,y:V.y+speed[1]*220}),600);else to(home,260)}
 const tp=l=>{const o=view.getBoundingClientRect();return [...l].slice(0,2).map(t=>({x:t.clientX-o.left,y:t.clientY-o.top}))};
-view.addEventListener('touchstart',e=>{if(e.target.closest('.x'))return;e.preventDefault();down(tp(e.touches))},{passive:false});
+view.addEventListener('touchstart',e=>{if(e.target.closest('button'))return;e.preventDefault();down(tp(e.touches))},{passive:false});
 wall.addEventListener('touchstart',e=>{if(e.touches.length!==2)return;e.preventDefault();open();down(tp(e.touches))},{passive:false});
 for(const el of [view,wall]){
   el.addEventListener('touchmove',e=>{if(!V||!pts)return;if(e.cancelable)e.preventDefault();move(tp(e.touches))},{passive:false});
   const end=e=>{if(!V||!pts)return;if(e.cancelable)e.preventDefault();const c=tp(e.changedTouches)[0];up(tp(e.touches),c.x,c.y)};
   el.addEventListener('touchend',end,{passive:false});el.addEventListener('touchcancel',end,{passive:false})}
 document.addEventListener('gesturestart',e=>e.preventDefault());   /* iPhones would zoom the whole page as well */
-view.addEventListener('mousedown',e=>{if(e.button||e.target.closest('.x'))return;e.preventDefault();down([{x:e.clientX,y:e.clientY}])});
+view.addEventListener('mousedown',e=>{if(e.button||e.target.closest('button'))return;e.preventDefault();down([{x:e.clientX,y:e.clientY}])});
 addEventListener('mousemove',e=>{if(pts)move([{x:e.clientX,y:e.clientY}])});
 addEventListener('mouseup',e=>{if(pts)up([],e.clientX,e.clientY)});
 view.addEventListener('wheel',e=>{e.preventDefault();if(!V||V.out)return;cancelAnimationFrame(anim);
@@ -208,14 +221,20 @@ addEventListener('keydown',e=>{
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(!V){if(d&&d[0]&&figs.length){e.preventDefault();go(at+d[0])}return}
   if(e.key==='Escape')leaveIt();
-  else if(e.key==='Tab'){e.preventDefault();$('x').focus()}
+  else if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('x')?keeps[1]:$('x')).focus()}
   else if(d){e.preventDefault();to(hold({s:V.s,x:V.x-d[0]*V.W*.25,y:V.y-d[1]*V.H*.25}),220)}
   else if(e.key==='+'||e.key==='='||e.key==='-'){e.preventDefault();to(hold(about(V.s*(e.key==='-'?.67:1.5),V.W/2,V.H/2)),220)}});
 
 /* ---- start ---- */
 fetch('/paintings/paintings.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+  FRAMES=data.frames;
+  if(MINE){const all={};for(const g of data.galleries)for(const w of g.works)all[g.slug+'/'+w.slug]={...w,in:g.slug,frame:g.frame,by:w.by||g.painter};
+    G={painter:'My gallery',works:SESSION.savedPaintings().map(id=>all[id]).filter(Boolean)};
+    if(!G.works.length){location.replace('/gallery/');return}
+    document.title='My gallery – Strivium';const l=document.querySelector('.to-puzzle');l.textContent='← My gallery';l.href='/gallery/';$('go').hidden=true;
+    hang(Math.max(0,G.works.findIndex(w=>idOf(w)===Q.get('at'))));return}
   G=(data.galleries||[]).find(g=>g.slug===slug);if(!G){$('none').hidden=false;$('go').hidden=wall.hidden=true;return}
-  document.title=G.painter+' – Strivium';hang();
+  document.title=G.painter+' – Strivium';hang(0);
   /* picked in Choose: the way on counts as having seen them */
   const step=SESSION.galleryStep();
   if(step){SESSION.showGameNext(step.i);$('back').hidden=true;const el=$('winNext'),on=el.onclick;el.onclick=e=>{if(!step.it.done)SESSION.galleryDone(slug);if(on)on(e)}}

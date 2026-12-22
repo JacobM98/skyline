@@ -607,6 +607,15 @@
     const secs=onScreen(),info=stepInfo(),seen=gallerySeen();seen[slug]={at:Date.now()};put(PT,seen);
     note('painting',Object.assign({slug,secs},info));track('af-painting-'+slug);
     return finishStep(secs)}
+  /* a reader's own gallery (Jacob, 22 Dec 2026): each painting they save is a key of its own, saved-painting:<gallery>/<work> =
+     {at, on}. Taking one down keeps the key with on:0, so the newest choice reaches their other devices (account.js, NEWEST). */
+  const SP='saved-painting:';
+  const paintingSaved=id=>!!(get(SP+id)||{}).on;
+  function savePainting(id,on){put(SP+id,{at:Date.now(),on:on?1:0});track('painting-'+(on?'saved':'unsaved'))}
+  /* the ids of the saved ones, latest first */
+  function savedPaintings(){const out=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(SP)){const v=get(k);if(v&&v.on)out.push([v.at||0,k.slice(SP.length)])}}
+    return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
   /* "Next" on the poem page counts as having read it */
   function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
@@ -628,7 +637,7 @@
     if(pm)bits.push(pm>1?pm+' poems':'a poem');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
@@ -640,4 +649,4 @@
 })();
 /* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,
    so everyone else's pages stay exactly as light as before. Bump its ?v=N here (and on /settings/ and /reading/) when it changes. */
-(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=5';s.async=true;document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=6';s.async=true;document.head.appendChild(s)}}catch(e){}})();

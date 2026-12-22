@@ -36,6 +36,8 @@
   /* your place in an article: the latest wins. It changes as you scroll, so it doesn't set off a sync of its own; it goes
      with the next one, and always when you leave the page. */
   const PLACE=/^af-place:/;
+  /* the latest change wins, by its own time: your place, and the paintings you've saved or taken down */
+  const NEWEST=/^(af-place|saved-painting):/;
   const synced=k=>typeof k==='string'&&!LOCAL.some(r=>r.test(k));
   const raw=Storage.prototype.getItem,rawSet=Storage.prototype.setItem,rawDel=Storage.prototype.removeItem;
   const ls=window.localStorage;
@@ -87,7 +89,7 @@
      server's copy is the newer (pull only sees rows changed elsewhere since this device last looked), so it wins. */
   function merge(k,here,there){
     if(SETTING.some(r=>r.test(k)))return there;
-    if(PLACE.test(k))return isObj(there)&&(there.at||0)>(here.at||0)?there:here;
+    if(NEWEST.test(k))return isObj(there)&&(there.at||0)>(here.at||0)?there:here;
     if(isObj(here)&&isObj(there)&&'solved' in here&&'solved' in there&&!!here.solved!==!!there.solved)return here.solved?here:there;
     if(/^recall:/.test(k)||/-day-/.test(k))return size(there)>size(here)?there:here;   /* one answer sheet / one board: don't mix two */
     return deep(here,there);

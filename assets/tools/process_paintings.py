@@ -6,6 +6,7 @@
 Reads paintings/paintings.json. For each work it fetches the full-size photograph once (kept in a cache folder outside
 the repo, or PAINTINGS_CACHE), trims the canvas edge, and writes
     paintings/img/<gallery>/<work>.webp        what hangs on the wall (1,600px on its long side)
+    paintings/img/<gallery>/<work>-small.webp  in a reader's own gallery (/gallery/), 640px
     paintings/img/<gallery>/<work>-zoom.webp   the close look: every pixel the photograph has
 and fills in w and h, the size of the zoom picture.
 
@@ -20,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'paintings/paintings.json'
 CACHE = Path(os.environ.get('PAINTINGS_CACHE', Path(tempfile.gettempdir()) / 'met-originals'))
 URL = 'https://storage.googleapis.com/gcs-public-data--met/%s/0.jpg'
-MIN_SIDE, WALL = 3500, 1600
+MIN_SIDE, WALL, SMALL = 3500, 1600, 640
 CROP = [0.012, 0.012, 0.012, 0.012]
 
 
@@ -47,6 +48,8 @@ def make(gallery, work):
     work['w'], work['h'] = im.size
     im.thumbnail((WALL, WALL), Image.LANCZOS)
     im.save(out / f"{work['slug']}.webp", quality=82, method=5)
+    im.thumbnail((SMALL, SMALL), Image.LANCZOS)
+    im.save(out / f"{work['slug']}-small.webp", quality=80, method=5)
 
 
 def dump(data):
@@ -56,7 +59,8 @@ def dump(data):
     for g in data['galleries']:
         head = j({k: v for k, v in g.items() if k != 'works'})[:-1]
         rows.append('  ' + head + ',"works":[\n   ' + ',\n   '.join(j(w) for w in g['works']) + ']}')
-    return '{\n "_": ' + j(data['_']) + ',\n "galleries": [\n' + ',\n'.join(rows) + '\n ]\n}\n'
+    frames = ',\n'.join('  ' + j(k) + ':' + j(v) for k, v in data['frames'].items())
+    return '{\n "_": ' + j(data['_']) + ',\n "frames": {\n' + frames + '\n },\n "galleries": [\n' + ',\n'.join(rows) + '\n ]\n}\n'
 
 
 if __name__ == '__main__':
