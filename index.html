@@ -218,9 +218,9 @@ button:active{transform:scale(.97)}
   <a class="go" href="/">Back to homepage</a>
 </div></section></template>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=43"></script>
-<script src="/assets/explore-pick.js?v=1"></script>
-<script src="/assets/fill.js?v=2"></script>
+<script src="/assets/session.js?v=44"></script>
+<script src="/assets/explore-pick.js?v=2"></script>
+<script src="/assets/fill.js?v=3"></script>
 <script>
 /* Strivium is one player (Jacob, 20 Dec 2026: "Strivium should start in a player… the whole website is the player, but I
    want that to be simple"). The page opens on three choices – Today (today's read and puzzle), Choose (an article, a puzzle
@@ -392,14 +392,20 @@ function todayItems(){const a=todayArt(),list=[];
   listReady.then(async()=>{let a=(LIST||[]).find(x=>x.slug===r);
     if(!a)a=(await fetch('/articles/library.json').then(x=>x.ok?x.json():[]).catch(()=>[])).find(x=>x.slug===r);
     if(!a){document.documentElement.style.visibility='';history.replaceState(null,'','/');return}
-    const list=[artItem(a,a.date===key?'today':'pick')];if(!puzzleDone())list.push(puzItem());
-    track('link-read');start(list)})}}
+    const list=[artItem(a,a.date===key?'today':'pick')];const only=new URLSearchParams(location.search).has('only');   /* picked up again from Settings → My data: just the article */
+    if(!only&&!puzzleDone())list.push(puzItem());
+    track(only?'pick-up':'link-read');start(list)})}}
 
 /* ---- a step joins the page: its bridge (not for a thing you picked yourself), then the step itself below it ---- */
 function add(i,prev,resume){
   const s=session();if(!s)return null;
-  cur=i;const it=s.items[i];it.opened=true;put(KEY,s);drawBar();
-  const t=toneOf(it),br=it.from==='pick'&&!resume?null:bridgeEl(words(prev,it,resume),t);if(br){stream.appendChild(br);repaint()}
+  cur=i;const it=s.items[i];
+  /* the first time an article comes up in a session it starts from the beginning, unless it's in progress (a fifth read or
+     more); leave and carry on with the same session, and it opens where you were (Jacob, 22 Dec 2026) */
+  if(it.type==='article'&&!it.begun)SESSION.freshStart(it.slug);
+  it.begun=true;it.opened=true;put(KEY,s);drawBar();
+  const t=toneOf(it),place=it.type==='article'&&SESSION.placeOf(it.slug);   /* an article you'd started opens where you were, with no bridge first (Jacob, 22 Dec 2026) */
+  const br=(it.from==='pick'&&!resume)||place?null:bridgeEl(words(prev,it,resume),t);if(br){stream.appendChild(br);repaint()}
   const game=it.type==='puzzle',sec=document.createElement('section');sec.className='step wait'+(game?' game':'');sec.dataset.tone=t;
   sec.setAttribute('aria-label',game?NAMES[it.game]:it.type==='article'?'Article':it.type==='poem'?'Poem':'Quiz');
   const f=document.createElement('iframe');f.name='af-step';f.title=sec.getAttribute('aria-label');
@@ -418,7 +424,7 @@ function glideTo(el,tries){aim={el,left:tries==null?3:tries};const y=el.getBound
 function checkAim(){if(!aim)return;const a=aim;aim=null;if(!a.el.isConnected)return;
   const d=a.el.getBoundingClientRect().top-FH(),max=document.documentElement.scrollHeight-innerHeight;
   if(Math.abs(d)>2&&a.left>0&&!(d>0&&scrollY>=max-1))glideTo(a.el,a.left-1)}
-for(const ev of ['touchstart','wheel','keydown'])addEventListener(ev,()=>{aim=null},{passive:true});
+for(const ev of ['touchstart','wheel','keydown'])addEventListener(ev,()=>{aim=null;const st=steps.get(cur);if(st&&st.placed)st.moved=true},{passive:true});
 const later=(el,soft)=>{if(el&&!soft)setTimeout(()=>glideTo(el),60)};
 
 /* the next thing that isn't done or skipped; or, when there's none, the end of that choice and the choice again.
@@ -502,7 +508,7 @@ function chooser(title){
 /* ---- Finish (or End): what you did, with puzzle scores, and the way back to a fresh home page ---- */
 let over=false;
 function finale(){
-  if(over)return;over=true;const s0=session()||get(KEY);
+  if(over)return;over=true;{const st=steps.get(cur);if(st)st.left=true}const s0=session()||get(KEY);
   if(s0){const it=s0.items[cur];if(it&&!it.done&&!it.skipped){it.skipped=true;put(KEY,s0)}}
   retire(cur,true);
   for(const [k,st] of steps)if(st.f&&st.game)retire(k,true);
@@ -557,6 +563,8 @@ addEventListener('message',e=>{
   let i=-1;for(const [k,st] of steps)if(st.f&&e.source===st.f.contentWindow){i=k;break}
   if(i<0)return;const st=steps.get(i);
   if(d.h&&!st.game){st.f.style.height=d.h+'px';sendViews()}
+  if(d.place!=null&&i===cur&&!busy&&!over&&!st.moved){st.placed=true;aim=null;
+    scrollTo({top:st.sec.getBoundingClientRect().top+scrollY-FH()+d.place,behavior:'instant'});sendViews()}
   if(d.ready)shown(i);
   if(d.next&&i===cur&&!busy){busy=true;const s=session();if(s){const it=s.items[cur];if(it&&!it.done){it.done=true;put(KEY,s)}}
     setTimeout(()=>advance(!!d.soft),reduced?0:(d.wait||300))}});
