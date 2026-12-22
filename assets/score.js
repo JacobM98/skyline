@@ -12,7 +12,7 @@
    notes, Lamplight's marks and undo don't count. Time is the puzzle's clock, which stops while the page is hidden.
 
    Best scores are kept on this device, per game and level, in localStorage 'puzzle-best':
-   {skyline:[normal,hard,harder],...}. Scores stay off the share card for now. */
+   {skyline:[normal,hard,harder],...}. The score is on the picture a puzzle shares (assets/share-card.js). */
 (function(){
   const CAPS=[80,90,100],HINT=5;
   const MOVE_EASE=8;   /* bigger = gentler on extra moves */
