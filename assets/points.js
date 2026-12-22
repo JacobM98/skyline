@@ -130,9 +130,11 @@
     box.append(em,say);d.append(box);document.body.append(d);
     b.onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.showModal();SESSION.track('level-'+COLOURS[to.r]+'-'+(to.j+1))}
 
-  /* ---- the panel: your emblem, what you finished and what each earned, and the button that collects it (Jacob, 22 Dec 2026).
+  /* ---- the panel: your emblem, what you finished and what each earned, and the button that adds it to your total (Jacob, 22 Dec 2026).
+     The button says "Finish" at the end of a session, not "Collect points" (Jacob, 22 Dec 2026), and "Add N points" where nothing has just been
+     finished: points left waiting, on the profile.
      rows = [{icon, title, sub, id}] for what's just been finished; anything else still waiting is added underneath, so nothing is
-     left behind. auto = no button, because the tap that opened the summary was "Collect points" (Jacob, 22 Dec 2026): it starts by
+     left behind. auto = no button, because the tap that opened the summary was "Finish" (Jacob, 22 Dec 2026): it starts by
      itself once the emblem is on screen and the page is still. Each number drifts into the emblem as the total counts up, and the line round it grows towards the next ring.
      Points are banked at the tap; the rest is only the counting. Nothing to collect: null, and no panel. ---- */
   function panel(rows,auto){
@@ -143,7 +145,7 @@
     if(left.includes(today)){mine.add(today);list.push({icon:null,title:'Daily bonus',sub:'Both of today’s finished',pts:t[today].n})}
     for(const g of madeOf(left.filter(id=>!mine.has(id))))list.push({icon:g.icon,title:g.n===1?cap(g.name):g.n+' '+g.name,sub:rows&&rows.length?'From before':'',pts:g.pts});
     const all=left.reduce((n,id)=>n+t[id].n,0),base=total();
-    const root=el('section','pts'),em=el('div','em'),img=pic(at(base).img),tot=el('div','tot'),nx=el('div','nx'),ul=el('ul'),btn=el('button','get','Collect '+fmt(all)+(all===1?' point':' points'));
+    const root=el('section','pts'),em=el('div','em'),img=pic(at(base).img),tot=el('div','tot'),nx=el('div','nx'),ul=el('ul'),btn=el('button','get',rows&&rows.length?'Finish':'Add '+fmt(all)+(all===1?' point':' points'));
     root.setAttribute('aria-label','Your points');btn.type='button';em.setAttribute('aria-hidden','true');
     em.append(img);em.insertAdjacentHTML('beforeend','<svg viewBox="0 0 440 440"><path class="bg"/><path class="fg" pathLength="100"/></svg>');
     const [bg,fg]=em.querySelectorAll('path');

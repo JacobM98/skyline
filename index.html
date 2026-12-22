@@ -235,7 +235,7 @@ button:active{transform:scale(.97)}
 <script src="/assets/share-card.js?v=3"></script>
 <script src="/assets/session.js?v=51"></script>
 <script src="/assets/score.js"></script>
-<script src="/assets/points.js?v=6"></script>
+<script src="/assets/points.js?v=7"></script>
 <script src="/assets/explore-pick.js?v=4"></script>
 <script src="/assets/fill.js?v=4"></script>
 <script>
@@ -523,7 +523,7 @@ function hub(){
   /* points left behind wait here until they're collected; they never run out (Jacob, 22 Dec 2026) */
   const drawPts=()=>{const n=POINTS.waiting();let b=sec.querySelector('.collect');if(!n){if(b)b.remove();return}
     if(!b){b=document.createElement('a');b.className='go collect';b.href='/profile/';sec.querySelector('.more').after(b)}
-    b.textContent='Collect '+POINTS.fmt(n)+(n===1?' point':' points')};
+    b.textContent='Add '+POINTS.fmt(n)+(n===1?' point':' points')};
   drawPts();addEventListener('strivium:points',drawPts);addEventListener('strivium:synced',drawPts);
   stream.appendChild(sec);repaint();return sec}
 /* ---- in the player, once a thing is done: Article | Puzzle | Poem straight away, or Finish (Jacob, 20 Dec 2026) ---- */
@@ -533,9 +533,9 @@ function chooser(title){
   const more=sec.querySelector('.more'),box=document.createElement('div');more.appendChild(box);
   let used=false;
   PICK.mount(box,it=>{used=true;sec.classList.add('used');it.from='pick';const i=addItems([it]);later(add(i,null,false))});
-  const o=document.createElement('button');o.type='button';
-  /* with points to collect, finishing is collecting them (Jacob, 22 Dec 2026); with none it's just "Finish" */
-  const label=()=>{const n=POINTS.waiting();o.className=n?'go collect':'quiet';o.textContent=n?'Collect '+POINTS.fmt(n)+(n===1?' point':' points'):'Finish'};
+  const o=document.createElement('button');o.type='button';o.textContent='Finish';
+  /* always "Finish" (Jacob, 22 Dec 2026, replacing "Collect points"): the main button when there are points for it to add, quiet when there are none */
+  const label=()=>{o.className=POINTS.waiting()?'go collect':'quiet'};
   label();addEventListener('strivium:points',label);addEventListener('strivium:synced',label);
   o.addEventListener('click',()=>{if(used)return;used=true;sec.classList.add('used');finale()});
   sec.querySelector('.in2').appendChild(o);
