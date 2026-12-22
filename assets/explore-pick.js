@@ -1,5 +1,5 @@
-/* Explore, pick it yourself (Jacob, 20 Dec 2026): Article | Puzzle | Poem, then a second row (a length, a game, or
-   Shorter/Longer). Shared by the Explore tab (index.html, the first choice) and the player (/explore/play/), where the same
+/* Explore, pick it yourself (Jacob, 20 Dec 2026): Article | Puzzle | Poem | Painting, then a second row (a length, a game, or
+   Shorter/Longer). Painting has no second row: it goes straight to four works by one painter (Jacob, 22 Dec 2026). Shared by the Explore tab (index.html, the first choice) and the player (/explore/play/), where the same
    choice comes back underneath each finished thing ("once you've completed that, it scrolls down again and asks what you
    want to do next"). Needs assets/session.js first. Bump ?v=N wherever it's loaded when this file changes.
 
@@ -13,16 +13,16 @@
   const artMins=(a,m)=>toMin(S.articleMins(a,m));
   const puzzleMins=(g,daily)=>toMin(S.puzzleMins(g,S.puzzleLevel(g,daily)));
 
-  let LIST=null,LIBRARY=null,POEMS=null;
+  let LIST=null,LIBRARY=null,POEMS=null,ART=null;
   const j=u=>fetch(u,{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null);
   let ready=null;
-  function load(){return ready||(ready=Promise.all([j('/articles/index.json').then(l=>LIST=l||[]),j('/articles/library.json').then(l=>LIBRARY=l||[]),j('/poems/poems.json').then(d=>POEMS=d)]))}
+  function load(){return ready||(ready=Promise.all([j('/articles/index.json').then(l=>LIST=l||[]),j('/articles/library.json').then(l=>LIBRARY=l||[]),j('/poems/poems.json').then(d=>POEMS=d),j('/paintings/paintings.json').then(d=>ART=d)]))}
 
   const OPTS={
     article:[['5','~5 min'],['10','~10 min'],['15','~15 min'],['20','20+ min']],
     puzzle:[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut'],['random','Random']],
     poem:[['short','Shorter'],['long','Longer']]};
-  const KINDS=[['article','Article','/assets/icons/categories/culture-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['poem','Poem','/assets/icons/antifeed/poem-256.webp?v=2']];
+  const KINDS=[['article','Article','/assets/icons/categories/culture-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['poem','Poem','/assets/icons/antifeed/poem-256.webp?v=2'],['painting','Painting','/assets/icons/antifeed/painting-256.webp']];
 
   /* things already in this run of picks aren't offered again */
   function taken(){const s=S.session();return s&&s.pick?s.items:[]}
@@ -65,7 +65,9 @@
     const w=all.map(x=>words[x.slug]).sort((a,b)=>a-b),mid=w[(w.length-1)>>1];
     const fresh=all.filter(x=>!had.has(x.slug));if(fresh.length)all=fresh;
     return all.find(x=>len==='short'?words[x.slug]<=mid:words[x.slug]>mid)||all[0]}
-  async function pick(k,v){await load();return k==='article'?pickArticle(v):k==='puzzle'?pickPuzzle(v):pickPoem(v)}
+  /* a painter: one not in this run if there is one */
+  function pickPainting(){return S.pickGallery(ART,new Set(taken().filter(x=>x.type==='painting').map(x=>x.slug)))||S.pickGallery(ART)}
+  async function pick(k,v){await load();return k==='painting'?pickPainting():k==='article'?pickArticle(v):k==='puzzle'?pickPuzzle(v):pickPoem(v)}
 
   /* add a pick to the running run of picks (or start one): anything left unfinished before it counts as skipped.
      Returns the session and the new item's place in it. */
@@ -79,11 +81,11 @@
     return {s,i:s.items.length-1}}
 
   /* the two rows of buttons, in el. onPick(item, k, v) is called once with what was chosen. */
-  const CSS='.xp-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}'+
-    '.xp-kinds button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;padding:14px 8px 12px;border-radius:20px;border:1px solid var(--line);background:light-dark(#ffffff,#1a1c22);color:inherit;font:700 17px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}'+
+  const CSS='.xp-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px}'+
+    '.xp-kinds button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;padding:14px 4px 12px;border-radius:20px;border:1px solid var(--line);background:light-dark(#ffffff,#1a1c22);color:inherit;font:700 17px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}'+
     '.xp-kinds button:hover{border-color:color-mix(in srgb,#ff5a36 50%,var(--line))}'+
     '.xp-kinds img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(20,16,30,.14))}'+
-    '.xp-kinds button[aria-checked=true]{border:2px solid #ff5a36;padding:13px 7px 11px}'+
+    '.xp-kinds button[aria-checked=true]{border:2px solid #ff5a36;padding:13px 3px 11px}'+
     '.xp-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px;margin-top:14px;animation:xpIn .35s cubic-bezier(.2,.7,.2,1) both}'+
     '.xp-opts[hidden]{display:none}.xp-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}'+
     '.xp-opts button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:light-dark(#ffffff,#1a1c22);color:inherit;font:700 16px/1.1 Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap}'+
@@ -92,7 +94,7 @@
     '.xp-opts button[aria-pressed=true]{border:2px solid #ff5a36;color:light-dark(#d93d1b,#ff7a5c)}'+
     '.xp.used button:disabled{cursor:default}.xp.used .xp-kinds button:not([aria-checked=true]),.xp.used .xp-opts button:not([aria-pressed=true]){opacity:.45}'+
     '@keyframes xpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'+
-    '@media(max-width:480px){.xp-kinds img{width:64px;height:64px}.xp-kinds button{font-size:16px}.xp-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}'+
+    '@media(max-width:480px){.xp-kinds img{width:60px;height:60px}.xp-kinds button{font-size:15px}.xp-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}'+
     '@media(prefers-reduced-motion:reduce){.xp-opts{animation:none}}';
   function mount(el,onPick){
     if(!document.getElementById('xpCss')){const st=document.createElement('style');st.id='xpCss';st.textContent=CSS;document.head.appendChild(st)}
@@ -109,7 +111,7 @@
         b.append(label);b.addEventListener('click',()=>go(k,v,b));opts.appendChild(b)}}
     for(const [k,label,src] of KINDS){const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.kind=k;
       const i=document.createElement('img');i.src=src;i.alt='';i.width=i.height=96;const sp=document.createElement('span');sp.textContent=label;b.append(i,sp);
-      b.addEventListener('click',()=>{if(done)return;show(kind===k?null:k);if(kind)put('af-last-kind',kind)});kinds.appendChild(b)}
+      b.addEventListener('click',()=>{if(done)return;if(!OPTS[k]){show(null);b.setAttribute('aria-checked','true');put('af-last-kind',k);go(k,null,sp);return}show(kind===k?null:k);if(kind)put('af-last-kind',kind)});kinds.appendChild(b)}
     async function go(k,v,btn){if(done)return;done=true;
       const all=[...el.querySelectorAll('button')];all.forEach(b=>b.disabled=true);
       const it=await pick(k,v);
