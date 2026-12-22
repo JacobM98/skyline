@@ -136,9 +136,9 @@
    {"id":437900,"slug":"comtesse-de-la-chatre","title":"Comtesse de la Châtre","year":"1789","crop":[0.034,0.016,0.026,0.021],"w":2940,"h":3852},
    {"nga":"f9d29509-2537-46c1-ad60-96ee67cece8b","slug":"madame-daguesseau","title":"Madame d’Aguesseau de Fresnes","year":"1789","w":3146,"h":4056}]},
   {"slug":"turner","painter":"J. M. W. Turner","frame":"romantic","works":[
+   {"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/J.M.W._Turner_%E2%80%93_Snow_Storm_-_Steam-Boat_off_a_Harbour%27s_Mouth.jpg/3840px-J.M.W._Turner_%E2%80%93_Snow_Storm_-_Steam-Boat_off_a_Harbour%27s_Mouth.jpg","slug":"snow-storm","title":"Snow Storm: Steam-Boat off a Harbour’s Mouth","year":"1842","w":3748,"h":2817},
    {"nga":"c1e33e8d-ffe4-4d20-a267-87ffcf94f7ce","slug":"keelmen-heaving-in-coals","title":"Keelmen Heaving in Coals by Moonlight","year":"1835","w":4056,"h":3012},
    {"nga":"4c91e476-adc9-4dbd-be17-0d81069af41b","slug":"the-junction-of-the-thames-and-the-medway","title":"The Junction of the Thames and the Medway","year":"1807","w":4056,"h":3053},
-   {"nga":"d90b641f-b6fe-4fc4-a520-69accf46513b","slug":"mortlake-terrace","title":"Mortlake Terrace","year":"1827","w":4056,"h":3045},
    {"nga":"4f117b4f-4efe-4b2e-88e7-a01975003d95","slug":"approach-to-venice","title":"Approach to Venice","year":"1844","w":4056,"h":2687}]},
   {"slug":"raphael","painter":"Raphael","frame":"renaissance","works":[
    {"nga":"a6a8ceef-d4ab-4318-a6d1-9d369737156e","slug":"saint-george-and-the-dragon","title":"Saint George and the Dragon","year":"about 1506","w":3097,"h":4056},

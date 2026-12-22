@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Make the gallery's pictures from the Met's and the National Gallery of Art's own photographs (both Open Access, CC0).
+"""Make the gallery's pictures from the Met's and the National Gallery of Art's own photographs (both Open Access, CC0),
+or, where a work has a "url", from there: Turner's Snow Storm is Wikimedia Commons' public-domain photograph, chosen by Jacob.
 
     python3 assets/tools/process_paintings.py [gallery-slug ...]
 
@@ -28,12 +29,14 @@ NGA_CROP = [0.005, 0.005, 0.005, 0.005]  # already trimmed close by the museum
 
 
 def original(work):
-    nga = work.get('nga')
-    f = CACHE / f"{nga or work['id']}.jpg"
+    nga, url = work.get('nga'), work.get('url')
+    f = CACHE / f"{nga or work.get('id') or work['slug']}.jpg"
     if not f.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
         tmp = f.with_suffix('.part')
-        urllib.request.urlretrieve(NGA % nga if nga else URL % work['id'], tmp)
+        req = urllib.request.Request(url or (NGA % nga if nga else URL % work['id']), headers={'User-Agent': 'gallery-image-fetch/1.0'})
+        with urllib.request.urlopen(req) as res:
+            tmp.write_bytes(res.read())
         tmp.rename(f)
     return Image.open(f).convert('RGB')
 
@@ -41,7 +44,7 @@ def original(work):
 def make(gallery, work):
     im = original(work)
     if max(im.size) < MIN_SIDE:
-        sys.exit(f"{work['title']} ({work.get('nga') or work['id']}) is only {im.width}x{im.height}: too small, choose another")
+        sys.exit(f"{work['title']} ({work.get('nga') or work.get('id') or work['url']}) is only {im.width}x{im.height}: too small, choose another")
     l, t, r, b = work.get('crop', NGA_CROP if 'nga' in work else CROP)
     w, h = im.size
     im = im.crop((round(w * l), round(h * t), round(w * (1 - r)), round(h * (1 - b))))
