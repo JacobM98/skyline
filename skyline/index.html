@@ -302,7 +302,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../assets/share-card.js"></script>
-<script src="../assets/session.js?v=49"></script>
+<script src="../assets/session.js?v=50"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
@@ -572,7 +572,7 @@ function checkWin(){
   PC.tick();elapsed=total();runStart=0;solved=true;
   if(window.PSCORE)scoreNow=PSCORE.finish({game:'skyline',lv:level,moves,par:minMoves(),ms:elapsed,hints,rating:P.rounds});
   if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('skyline-results',r)}track('solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,score:scoreNow&&scoreNow.score,cap:scoreNow&&scoreNow.cap,level:level});  /* a step of an Explore session: assets/session.js */
+  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,par:minMoves(),score:scoreNow&&scoreNow.score,cap:scoreNow&&scoreNow.cap,level:level});  /* a step of an Explore session: assets/session.js */
   sync();showWin(true);
 }
 function showWin(fresh){
@@ -673,11 +673,12 @@ let statsOpen=false;
 function results(){const r=load('skyline-results')||{};for(const d of solvedDays())if(!r[d]){const x=load('skyline-time-'+d);if(x)r[d]={t:Math.round(x.t),h:x.hints||0,m:x.moves,p:x.min}}return r}
 function bestStreak(){const ds=[...new Set(puzzleDays())].sort();let best=0,run=0,prev=null;for(const d of ds){const t=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));run=prev!=null&&t-prev===864e5?run+1:1;best=Math.max(best,run);prev=t}return best}
 function renderStats(){
-  const days=solvedDays(),r=results(),times=days.map(d=>r[d]&&r[d].t).filter(t=>t>0);
-  const avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0,clean=days.filter(d=>r[d]&&!r[d].h).length;
-  /* extra moves = moves beyond the fewest possible; only days solved since moves were counted */
-  const extra=days.map(d=>r[d]&&r[d].m!=null&&r[d].p!=null?Math.max(0,r[d].m-r[d].p):null).filter(x=>x!=null),perfect=extra.filter(x=>x===0).length;
-  const tiles=[[days.length,'Cities built'],[streak(),'Current streak'],[bestStreak(),'Best streak'],[perfect,'In the fewest moves'],[clean,'With no hints'],[avg?fmt(avg):'–','Average time']];
+  /* everything counts, the day's puzzle or one from Choose or Fill my time; only the streaks are about the day's puzzle */
+  const days=solvedDays(),r=results(),all=days.map(d=>r[d]).concat(window.SESSION&&SESSION.extraSolves?Object.values(SESSION.extraSolves('skyline')):[]),times=all.map(x=>x&&x.t).filter(t=>t>0);
+  const avg=times.length?times.reduce((a,b)=>a+b,0)/times.length:0,clean=all.filter(x=>x&&!x.h).length;
+  /* extra moves = moves beyond the fewest possible; only solves whose moves and fewest possible are known */
+  const extra=all.map(x=>x&&x.m!=null&&x.p!=null?Math.max(0,x.m-x.p):null).filter(x=>x!=null),perfect=extra.filter(x=>x===0).length;
+  const tiles=[[all.length,'Cities built'],[streak(),'Current streak'],[bestStreak(),'Best streak'],[perfect,'In the fewest moves'],[clean,'With no hints'],[avg?fmt(avg):'–','Average time']];
   $('sgrid').innerHTML=tiles.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
   const B=[['Fewest possible',0,1],['1–3 extra',1,4],['4–8 extra',4,9],['9–15 extra',9,16],['16+ extra',16,Infinity]];
   const counts=B.map(([,a,b])=>extra.filter(x=>x>=a&&x<b).length),max=Math.max(1,...counts),tx=r[key]&&r[key].m!=null&&r[key].p!=null?Math.max(0,r[key].m-r[key].p):null;
