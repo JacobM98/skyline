@@ -193,7 +193,7 @@ button:active{transform:scale(.97)}
     <span class="gap"></span>
     <button class="fb" id="skip" type="button" hidden>Skip</button>
     <button class="fb" id="end" type="button" hidden>End</button>
-    <a class="lvl" id="lvl" href="/level/" hidden></a>
+    <a class="lvl" id="lvl" href="/profile/" hidden></a>
     <a class="me" id="me" href="/settings/">Sign in</a>
   </div>
   <div class="bar" id="bar" aria-hidden="true" hidden></div>
@@ -235,7 +235,7 @@ button:active{transform:scale(.97)}
 <script src="/assets/share-card.js"></script>
 <script src="/assets/session.js?v=50"></script>
 <script src="/assets/score.js"></script>
-<script src="/assets/points.js?v=2"></script>
+<script src="/assets/points.js?v=4"></script>
 <script src="/assets/explore-pick.js?v=4"></script>
 <script src="/assets/fill.js?v=4"></script>
 <script>
@@ -417,7 +417,7 @@ function todayItems(){const a=todayArt(),list=[];
   listReady.then(async()=>{let a=(LIST||[]).find(x=>x.slug===r);
     if(!a)a=(await fetch('/articles/library.json').then(x=>x.ok?x.json():[]).catch(()=>[])).find(x=>x.slug===r);
     if(!a){document.documentElement.style.visibility='';history.replaceState(null,'','/');return}
-    const list=[artItem(a,a.date===key?'today':'pick')];const only=new URLSearchParams(location.search).has('only');   /* picked up again from Settings → My data: just the article */
+    const list=[artItem(a,a.date===key?'today':'pick')];const only=new URLSearchParams(location.search).has('only');   /* picked up again from My profile: just the article */
     if(!only&&!puzzleDone())list.push(puzItem());
     track(only?'pick-up':'link-read');start(list)})}}
 
@@ -522,7 +522,7 @@ function hub(){
     open(c.getAttribute('aria-expanded')==='true'?null:k)}));
   /* points left behind wait here until they're collected; they never run out (Jacob, 22 Dec 2026) */
   const drawPts=()=>{const n=POINTS.waiting();let b=sec.querySelector('.collect');if(!n){if(b)b.remove();return}
-    if(!b){b=document.createElement('a');b.className='go collect';b.href='/level/';sec.querySelector('.more').after(b)}
+    if(!b){b=document.createElement('a');b.className='go collect';b.href='/profile/';sec.querySelector('.more').after(b)}
     b.textContent='Collect '+POINTS.fmt(n)+(n===1?' point':' points')};
   drawPts();addEventListener('strivium:points',drawPts);addEventListener('strivium:synced',drawPts);
   stream.appendChild(sec);repaint();return sec}

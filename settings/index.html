@@ -40,8 +40,6 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,56px);lin
 .nm{display:block;font-weight:700}
 .ds{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:2px}
 .row img{width:44px;height:44px;flex:none;margin:-4px 0}
-.row .qm{display:grid;place-items:center;width:44px;height:44px;flex:none;margin:-4px 0;border-radius:50%;background:light-dark(#fff1ec,#2a1d1a);color:var(--coral)}
-.row .qm svg{width:24px;height:24px}
 label.row{cursor:pointer}
 .note{font-size:14px;color:var(--soft);margin:8px 4px 0;line-height:1.45}
 /* the switch: a real checkbox, drawn as a pill */
@@ -68,11 +66,11 @@ label.row{cursor:pointer}
 .sitefoot{text-align:center;font-size:13px;color:var(--soft);padding:0 22px 40px}
 .sitefoot a{color:inherit;text-decoration:none}
 .sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-/* tabs: Preferences and My data (/settings/?data), swapped without a reload */
-.tabs{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin:0 0 26px}
-.tabs button{flex:1;font:inherit;font-weight:700;font-size:15px;color:var(--soft);background:none;border:0;border-radius:999px;padding:9px 6px;min-height:42px;cursor:pointer;-webkit-user-select:none;user-select:none}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.tabs button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+/* what Strivium has learned: folded away under Your data; /settings/?data opens it */
+#learned{margin-top:10px}
+#learned summary{display:flex;align-items:center;gap:6px;min-height:44px;margin:0 4px;color:var(--soft);font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+#learned summary::-webkit-details-marker{display:none}
+#learned summary::after{content:"+";font-size:20px}#learned[open] summary::after{content:"–"}
 [hidden]{display:none!important}
 /* My data */
 .lede{color:var(--soft);margin:0 0 16px;font-size:16px}
@@ -80,8 +78,9 @@ label.row{cursor:pointer}
 .fact{padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
 .fact b{display:block;font:800 34px/1.1 var(--display);font-variant-numeric:tabular-nums}
 .fact span{font-size:14px;color:var(--soft);line-height:1.4;display:block}
+.topics th:first-child,.topics td:first-child{padding-left:16px}.topics th:last-child,.topics td:last-child{padding-right:16px}
 table.topics{width:100%;border-collapse:collapse;font-size:15px}
-.topics th,.topics td{text-align:right;padding:10px 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.topics th,.topics td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .topics tr:last-child td{border-bottom:0}
 .topics th:first-child,.topics td:first-child{text-align:left}
 .topics th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
@@ -136,7 +135,6 @@ a.row{color:inherit;text-decoration:none}
 <div class="box" id="acIn" hidden>
   <div class="row"><span class="txt"><span class="nm" id="acWho"></span><span class="ds">Your reading, puzzles and settings are saved to your account</span></span></div>
   <div class="row" id="mailRow"><span class="txt"><span class="nm">Daily email</span><span class="ds" id="mailDs">Today’s article and puzzle, each morning</span></span><button class="pill" id="mailB" type="button">Sign up</button></div>
-  <a class="row" href="/reading/"><span class="txt"><span class="nm">Your reading</span></span><span class="chev" aria-hidden="true">→</span></a>
   <button class="row" id="outBtn" type="button"><span class="txt"><span class="nm">Sign out</span></span></button>
   <button class="row danger" id="delBtn" type="button"><span class="txt"><span class="nm">Delete my account</span></span></button>
 </div>
@@ -144,13 +142,9 @@ a.row{color:inherit;text-decoration:none}
 <p class="note" id="acNote">Optional – Strivium works just the same without one.</p>
 </section>
 
-<section class="grp" aria-label="Saved">
-<div class="box"><a class="row" href="/gallery/"><img src="/assets/icons/antifeed/painting-256.webp" alt=""><span class="txt"><span class="nm">My gallery</span><span class="ds" id="galN"></span></span><span class="chev" aria-hidden="true">→</span></a>
-<a class="row" href="/quotes/"><span class="qm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6.5C6.3 7.600 4 10.300 4 14.100 4 16.500 5.400 18 7.300 18c1.800 0 3.100-1.300 3.100-3s-1.200-2.900-2.800-2.900c-.3 0-.7.1-.8.1.3-1.600 1.700-3.100 3.900-4zM20 6.500c-3.700 1.100-6 3.800-6 7.600 0 2.400 1.400 3.900 3.300 3.900 1.800 0 3.100-1.300 3.100-3s-1.200-2.900-2.800-2.900c-.3 0-.7.1-.8.1.3-1.600 1.700-3.100 3.900-4z"/></svg></span><span class="txt"><span class="nm">My quotes</span><span class="ds" id="quoN"></span></span><span class="chev" aria-hidden="true">→</span></a></div>
+<section class="grp" aria-label="My profile">
+<div class="box"><a class="row" href="/profile/"><img id="lvE" alt=""><span class="txt"><span class="nm">My profile</span><span class="ds">Your level, reading, puzzles, quotes and paintings</span></span><span class="chev" aria-hidden="true">→</span></a></div>
 </section>
-
-<div class="tabs" role="tablist" aria-label="Settings"><button type="button" role="tab" id="tabP" aria-controls="prefs" data-tab="prefs">Preferences</button><button type="button" role="tab" id="tabD" aria-controls="data" data-tab="data">My data</button></div>
-<div id="prefs" role="tabpanel" aria-labelledby="tabP">
 
 <section class="grp" aria-labelledby="pzH">
 <h2 id="pzH">Puzzles</h2>
@@ -177,14 +171,17 @@ a.row{color:inherit;text-decoration:none}
   <label class="row"><span class="txt"><span class="nm">Paintings</span><span class="ds">A few works by one painter, in sessions of 10 minutes or more</span></span><span class="sw"><input type="checkbox" id="paintings"><i></i></span></label>
 </div>
 </section>
-</div>
 
-<div id="data" role="tabpanel" aria-labelledby="tabD" hidden>
+<section class="grp" id="data" aria-labelledby="dcH">
+<h2 id="dcH">Your data</h2>
+<div class="box">
+  <label class="row"><span class="txt"><span class="nm">Learn from my reading</span><span class="ds">Reading speed, puzzle times and favourite topics, to fit Strivium to you</span></span><span class="sw"><input type="checkbox" id="learn"><i></i></span></label>
+  <button class="row" id="dlBtn" type="button"><span class="txt"><span class="nm">Download my data</span></span><span class="chev" aria-hidden="true">↓</span></button>
+  <button class="row danger" id="clearBtn" type="button"><span class="txt"><span class="nm">Clear my data</span></span></button>
+</div>
+<p class="note">Clearing keeps your settings. More in <a href="/privacy/">Privacy</a>.</p>
+<details id="learned"><summary>What Strivium has learned</summary>
 <p class="lede" id="dataLede">All of this is kept in this browser only. Nothing here is sent to us.</p>
-<section class="grp" id="unf" aria-labelledby="ufH" hidden>
-<h2 id="ufH">Articles in progress</h2>
-<div class="box" id="unfList"></div>
-</section>
 <div class="facts" id="facts"></div>
 <section class="grp" aria-labelledby="dtH">
 <h2 id="dtH">Topics</h2>
@@ -195,23 +192,14 @@ a.row{color:inherit;text-decoration:none}
 <h2 id="drH">Recently</h2>
 <div class="box"><ol class="diary" id="diaryList"></ol></div>
 </section>
-<section class="grp" aria-labelledby="dcH">
-<h2 id="dcH">Your data</h2>
-<div class="box">
-  <label class="row"><span class="txt"><span class="nm">Learn from my reading</span><span class="ds">Reading speed, puzzle times and favourite topics, to fit Strivium to you</span></span><span class="sw"><input type="checkbox" id="learn"><i></i></span></label>
-  <a class="row" href="/reading/"><span class="txt"><span class="nm">Articles I’ve read</span></span><span class="chev" aria-hidden="true">→</span></a>
-  <button class="row" id="dlBtn" type="button"><span class="txt"><span class="nm">Download my data</span></span><span class="chev" aria-hidden="true">↓</span></button>
-  <button class="row danger" id="clearBtn" type="button"><span class="txt"><span class="nm">Clear my data</span></span></button>
-</div>
-<p class="note">Clearing keeps your settings. More in <a href="/privacy/">Privacy</a>.</p>
+</details>
 </section>
-</div>
 
 <div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
 <script src="/assets/session.js?v=50"></script>
-<script src="/assets/quotes.js?v=1"></script>
+<script src="/assets/points.js?v=4"></script>
 <script>
 {
 const $=id=>document.getElementById(id),S=window.SESSION;
@@ -220,10 +208,9 @@ function flash(){const e=$('saved');e.textContent='Saved';clearTimeout(flash.t);
 function savedWhere(){try{if(localStorage.getItem('strivium-account'))return 'Saved to your account as you go'}catch(e){}return 'Saved on this device as you go'}
 $('saved').textContent=savedWhere();
 
-/* my gallery and my quotes: how many are saved */
-function showGal(){const n=S.savedPaintings().length;$('galN').textContent=n?n+' painting'+(n===1?'':'s'):'Paintings you save hang here';
-  const q=window.QUOTES?QUOTES.list().length:0;$('quoN').textContent=q?q+' quote'+(q===1?'':'s'):'Highlight a line as you read to save it'}
-addEventListener('strivium:synced',showGal);
+/* my profile, with the emblem you're on */
+function showMe(){$('lvE').src=POINTS.at(POINTS.total()).small}
+addEventListener('strivium:synced',showMe);
 
 /* puzzle level */
 const LVD=['A good place to start.','Puzzles that need more careful thinking.','Puzzles that need the most careful thinking.'];
@@ -252,40 +239,21 @@ $('paintings').addEventListener('change',e=>{S.setPref('paintings',e.target.chec
 $('poems').addEventListener('change',e=>{S.setPref('poems',e.target.checked?undefined:false);track('set-poems-'+(e.target.checked?'on':'off'));flash()});
 
 
-/* ---- tabs ---- */
+/* ---- your data ---- */
 const SESSION=S,get=S.get,put=S.put,toMin=m=>Math.max(1,Math.round(m)),readDone=S.answered,ratings=S.ratings,affinity=S.affinity;
 let LIST=null,POEMS=null,ART=null;
 /* Daily's articles plus Explore's library (articles/library.json), so library reads show in the data view too */
 const ready=Promise.all([Promise.all(['index','library'].map(f=>fetch('/articles/'+f+'.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]))).then(([d,l])=>LIST=[...d,...l]),
   fetch('/poems/poems.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null).then(d=>POEMS=d),
   fetch('/paintings/paintings.json',{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null).then(d=>ART=d)]);
-function tab(t,push){
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
-  $('prefs').hidden=t!=='prefs';$('data').hidden=t!=='data';
-  if(push)history.replaceState(null,'',t==='data'?'/settings/?data':'/settings/');
-  if(t==='data')ready.then(renderData)}
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab,true)));
-const tabNow=()=>new URLSearchParams(location.search).has('data')?'data':'prefs';
-/* ---- My data: what this browser has learned (moved here from /explore/?data, Jacob 13 Dec 2026) ---- */
+$('learned').addEventListener('toggle',()=>{if($('learned').open)ready.then(renderData)});
+/* ---- what this browser has learned (moved here from /explore/?data, Jacob 13 Dec 2026) ---- */
 const ago=t=>{const m=(Date.now()-t)/6e4;return m<60?Math.max(1,Math.round(m))+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
 const mm=s=>s<90?Math.round(s)+' sec':Math.round(s/60)+' min';
-/* articles left part-way, latest first: a tap opens one where you left it. They're kept out of Fill my time (Jacob, 22 Dec 2026) */
-let unfAll=false;
-function renderUnfinished(){
-  const box=$('unfList'),l=(LIST||[]).filter(S.partRead).map(a=>({a,p:S.placeOf(a.slug)})).sort((x,y)=>y.p.at-x.p.at),m=S.model();
-  $('unf').hidden=!l.length;box.textContent='';
-  for(const {a,p} of unfAll?l:l.slice(0,5)){const r=document.createElement('a');r.className='row';r.href='/?read='+encodeURIComponent(a.slug)+'&only';
-    r.innerHTML='<img alt="" width="44" height="44"><span class="txt"><span class="nm"></span><span class="ds"></span></span><span class="chev" aria-hidden="true">→</span>';
-    r.querySelector('img').src='/assets/icons/categories/'+a.cat_slug+'-256.webp';r.querySelector('.nm').textContent=a.title;
-    r.querySelector('.ds').textContent=(p.d>=.95?'Just the questions left':'About '+toMin(S.articleMins(a,m))+' min left')+' · '+ago(p.at);box.appendChild(r)}
-  if(!unfAll&&l.length>5){const b=document.createElement('button');b.type='button';b.className='row';b.innerHTML='<span class="txt"><span class="nm"></span></span>';
-    b.querySelector('.nm').textContent='Show all '+l.length;b.addEventListener('click',()=>{unfAll=true;renderUnfinished()});box.appendChild(b)}}
-addEventListener('strivium:synced',()=>{if(LIST&&!$('data').hidden)renderUnfinished()});
 function renderData(){
-  renderUnfinished();
   const on=SESSION.learning(),L=SESSION.lines(),m=SESSION.model(),list=LIST||[];
   $('learn').checked=on;
-  $('dataLede').textContent=on?'All of this is kept in this browser only. Nothing here is sent to us.':
+  $('dataLede').textContent=on?(localStorage.getItem('strivium-account')?'All of this is saved to your account, so it’s the same on all your devices.':'All of this is kept in this browser only. Nothing here is sent to us.'):
     'Learning is off: nothing new is recorded, and Strivium uses typical times and no topic order.';
   const timed=L.filter(l=>l.est&&(l.kind==='article'?l.end==='finished':l.end==='solved'));
   const off=timed.map(l=>(l.kind==='article'?l.readSecs+l.qSecs:l.act||l.secs)/60-l.est),near=off.filter(x=>Math.abs(x)<=2.5).length;
@@ -311,7 +279,7 @@ function renderData(){
   const poemTitle={};for(const x of (POEMS&&POEMS.poems)||[])poemTitle[x.slug]=x.title;
   const painter={};for(const x of (ART&&ART.galleries)||[])painter[x.slug]=x.painter;
   const say=l=>l.kind==='article'?[(l.end==='finished'?'Read ':l.end==='reread'?'Read again ':'Left part-way ('+Math.round(l.depth*100)+'%) '),title[l.slug]||l.slug,' · '+mm(l.readSecs)+' reading'+(l.qSecs?', '+mm(l.qSecs)+' questions':'')+(l.est?' · estimate '+l.est+' min':'')]
-    :l.kind==='puzzle'?[(l.end==='solved'?'Solved ':'Left unsolved ')+(l.daily?'today’s ':'a new ')+({skyline:'city',woodcut:'block'})[l.game]||'street','',' · '+mm(l.act||l.secs)+(l.est?' · estimate '+l.est+' min':'')]
+    :l.kind==='puzzle'?[(l.end==='solved'?'Solved ':'Left unsolved ')+(l.daily?'today’s ':'a new ')+(({skyline:'city',woodcut:'block'})[l.game]||'street'),'',' · '+mm(l.act||l.secs)+(l.est?' · estimate '+l.est+' min':'')]
     :l.kind==='quiz'?['Quick quiz: '+l.right+' out of '+l.n+' right','',' · '+mm(l.secs)+(l.est?' · estimate '+l.est+' min':'')]
     :l.kind==='poem'?['Read a poem: ',poemTitle[l.slug]||l.slug,' · '+mm(l.secs)+(l.est?' · estimate '+l.est+' min':'')]
     :l.kind==='painting'?['Saw paintings by ',painter[l.slug]||l.slug,' · '+mm(l.secs)]
@@ -334,9 +302,10 @@ let clearArmed=0;
 $('clearBtn').addEventListener('click',()=>{const b=$('clearBtn');
   if(Date.now()-clearArmed>4000){clearArmed=Date.now();b.querySelector('.nm').textContent='Tap again to clear it all';setTimeout(()=>{if(Date.now()-clearArmed>=4000)b.querySelector('.nm').textContent='Clear my data'},4100);return}
   for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.LOG,SESSION.KEY,'af-last-mins','af-left-last','af-poems','af-paintings',...Object.keys(localStorage).filter(k=>/^(af-place|saved-painting|saved-quote):/.test(k))])try{localStorage.removeItem(k)}catch(e){}
-  clearArmed=0;b.querySelector('.nm').textContent='Cleared';showGal();renderData()});
+  clearArmed=0;b.querySelector('.nm').textContent='Cleared';showMe();renderData()});
 
-function show(){showGal();showLv();showTopics();$('poems').checked=S.poemsOn();$('paintings').checked=S.paintingsOn();tab(tabNow())}
+function show(){showMe();showLv();showTopics();$('poems').checked=S.poemsOn();$('paintings').checked=S.paintingsOn();$('learn').checked=S.learning();if($('learned').open)ready.then(renderData)}
+if(new URLSearchParams(location.search).has('data')){$('learned').open=true;requestAnimationFrame(()=>$('data').scrollIntoView())}
 show();addEventListener('pageshow',e=>{if(e.persisted)show()});
 
 /* Done goes back to where you came from on Strivium (Today or Explore), else to Daily */
@@ -346,7 +315,7 @@ $('done').addEventListener('click',e=>{let r=null;try{r=new URL(document.referre
 </script>
 <script src="/assets/account.js?v=7"></script>
 <script>
-/* Account section (20 Dec 2026): Google button, or a code by email (Supabase sends 8 digits; the box takes any length); then Your reading, Sign out, Delete my account */
+/* Account section (20 Dec 2026): Google button, or a code by email (Supabase sends 8 digits; the box takes any length); then the daily email, Sign out, Delete my account */
 {
 const $=id=>document.getElementById(id),AC=window.ACCOUNT;
 if(AC&&AC.ready){
