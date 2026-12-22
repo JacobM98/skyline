@@ -65,12 +65,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #notesBtn[aria-pressed=true]{background:var(--coral);color:#fff}
 .status{min-height:3.1em;margin:0;font-size:15px}
 .status strong{color:var(--coral)}
-.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft)}
-.foot button{font-size:14px;min-height:40px}
-.fbtns{display:flex;gap:8px;flex-wrap:wrap}
-/* computers: the "New …" button sits under the board, at its bottom left, outside the side panel (Jacob, 19 Dec 2026).
-   Phones keep it in the tray. In Explore the button is hidden, so no room is kept for it. */
-@media(min-width:861px){.wrap{position:relative;margin-bottom:56px}.panel .foot{position:absolute;left:0;top:calc(100% + 12px)}body.af-step .wrap{margin-bottom:0}}
 .reopen{position:absolute;right:12px;bottom:12px;z-index:2;min-height:0;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;background:var(--key);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.18)}.reopen[hidden]{display:none}  /* brings the finish card back after "See the city/street" (Jacob, 13 Dec 2026) */
 .win{position:absolute;inset:0;display:none;place-items:center;z-index:3;background:rgba(255,236,220,.55);backdrop-filter:blur(2px)}
 .win.on{display:grid}
@@ -171,7 +165,6 @@ body:has(#game:not([hidden])) .band{padding-top:18px}  /* the wordmark sits wher
   .panel{display:contents}
   .stats{order:-2;display:flex;gap:18px;align-items:baseline}
   .stat b{display:inline;font-size:22px;margin-right:4px}
-  .foot{order:2;padding:2px 2px 0}
   .tray{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;flex-direction:column;gap:8px;
     padding:12px max(14px,calc((100vw - 560px)/2)) calc(12px + env(safe-area-inset-bottom));
     background:var(--panel);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
@@ -201,7 +194,6 @@ body:has(#game:not([hidden])) .band{padding-top:18px}  /* the wordmark sits wher
   #game .stats{display:none}
   #game .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;margin-top:8px}
   #game .stage{flex:1;min-height:200px}
-  #game .foot{padding:0}.foot button{min-height:36px;font-size:14px;padding:0 14px}
   body:has(#game:not([hidden])) .sitefoot{display:none}
 }
 @media(max-width:860px){
@@ -276,9 +268,6 @@ button:active:not(:disabled){transform:scale(.96)}
         <button id="notesBtn" aria-pressed="false">Notes</button>
       </div>
       <p class="status" id="status" aria-live="polite"></p>
-      </div>
-      <div class="foot">
-        <span class="fbtns"><button id="modeBtn">New City</button></span>
       </div>
     </aside>
   </div>
@@ -480,10 +469,10 @@ function solvedDays(){return load('skyline-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
 function puzzleDays(){return [...new Set(solvedDays().concat(load('lamplight-solved')||[],load('woodcut-solved')||[]))]}
 function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
-/* a new city left part-way is kept (skyline-new), so coming back to it – from an Explore list's "Carry on", or with
-   "New City" – carries on where you were, like today's city does. Only a started, unsolved one from the last 12 hours. */
+/* a new city left part-way is kept (skyline-new), so coming back to it – from "Carry on" or by choosing
+   the same game again – carries on where you were, like today's city does. Only a started, unsolved one from the last 12 hours. */
 const NEW_KEY='skyline-new';let seedNow='';
-/* on page load a finished city comes back too, so a refresh shows the same one (Jacob, 13 Dec 2026); "New City" skips a finished one */
+/* on page load a finished city comes back too, so a refresh shows the same one (Jacob, 13 Dec 2026); choosing the game again skips a finished one */
 /* only a real refresh (or back/forward) brings a finished one back: opening the puzzle afresh, e.g. from a new Explore list, gives a new one (Jacob, 13 Dec 2026) */
 /* a finished one comes back on a refresh, or when it belongs to the same Explore step (or to no session, if none is running);
    a new Explore step gets a new one (Jacob, 13 Dec 2026) */
@@ -507,10 +496,9 @@ function startPuzzle(m,onLoad){
   if(begun){const s=saved;if(Array.isArray(s.grid)&&s.grid.length===N*N){grid=s.grid;notes=s.notes||notes;elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   /* the long date on computers, a short one on phones (Jacob, 18 Dec 2026: “Fri 18 Dec”) */
   $('sub').innerHTML=m==='daily'?'No. '+dayNo+' · <span class="dlong">'+today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</span><span class="dshort">'+today.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'</span>':'<span class="dnew">A new city</span>';
-  $('modeBtn').textContent=m==='daily'?'New City':'Today’s City';
   buildClues();
   sync(true);
-  status('');  /* no opening message: it changed the tray's height, nudging the board, when switching cities */
+  status('');  /* no opening message: it changed the tray's height, nudging the board */
   if(solved)showWin(false);
   syncReopen();
 }
@@ -643,7 +631,6 @@ $('closeWin').onclick=()=>$('win').classList.remove('on');
 const syncReopen=()=>{$('reopenWin').hidden=!solved||$('win').classList.contains('on')};
 new MutationObserver(syncReopen).observe($('win'),{attributes:true,attributeFilter:['class']});
 $('reopenWin').onclick=()=>$('win').classList.add('on');
-$('modeBtn').onclick=()=>startPuzzle(mode==='daily'?'practice':'daily');
 const SITE='https://strivium.app/';
 function resultText(){
   if(mode!=='daily'||!solvedDays().includes(key)){if(mode==='practice'&&solved)return 'I built a Skyline city in '+movesLine(moves,minMoves())+'. Can you do it in fewer?\n'+SITE;return 'Can you build today’s Skyline? No luck, just logic.\n'+SITE}
