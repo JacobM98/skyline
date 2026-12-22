@@ -246,8 +246,9 @@
   const PL='af-place:';
   const placeOf=slug=>{const p=get(PL+slug);return p&&p.i>=0?p:null};
   /* started but not finished (index.json entry): kept out of Fill my time and listed under Settings → My data, to pick up
-     again when the reader wants (Jacob, 22 Dec 2026). A glance at the first lines doesn't count. */
-  function partRead(a){const p=placeOf(a.slug);return !!p&&(p.d||0)>=.05&&!answered(a)}
+     again when the reader wants (Jacob, 22 Dec 2026). Only from a fifth of the way in: less than that is
+     quickly covered again, or was just a scroll, so the article still counts as unread (Jacob). */
+  function partRead(a){const p=placeOf(a.slug);return !!p&&(p.d||0)>=.2&&!answered(a)}
   let placeOn=false,back=null,placeT=0;
   const marks=()=>[...document.querySelectorAll('.body>*,.q')];
   function placeY(){const el=back&&marks()[back.i];if(!el)return null;const r=el.getBoundingClientRect();return Math.round(r.top+scrollY+r.height*(back.f||0))}
