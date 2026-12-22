@@ -114,8 +114,8 @@
   document.head.appendChild(css);
 
   /* the top bar: the emblem, with the level's name on the home page (small emblems are hard to tell apart: Jacob, 22 Dec 2026),
-     and the coral line round it showing how far the next level is */
-  function badge(st,n){const b=el('span','lvb');b.append(pic(st.small));
+     and the coral line round it showing how far the next level is. big = the full picture, for the profile (Jacob, 22 Dec 2026) */
+  function badge(st,n,big){const b=el('span','lvb');b.append(pic(big?st.img:st.small));
     b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 440 440" aria-hidden="true"><path class="bg" d="'+RING[st.j]+'"/>'+(part(n,st)>0?'<path class="fg" pathLength="100" stroke-dasharray="'+(part(n,st)*100).toFixed(1)+' 200" d="'+RING[st.j]+'"/>':'')+'</svg>');return b}
   function bar(a,name){const draw=()=>{const st=at(total());a.textContent='';a.append(badge(st,total()));if(name)a.append(el('span','',st.name));a.setAttribute('aria-label','Your level: '+st.full);a.hidden=false};
     draw();for(const e of ['strivium:points','strivium:synced','pageshow'])addEventListener(e,draw)}
@@ -188,5 +188,5 @@
         if(still>=4){clearInterval(look);start()}},150)}
     return root}
 
-  window.POINTS={STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,panel,icon};
+  window.POINTS={STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,badge,panel,icon};
 })();
