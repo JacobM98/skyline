@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
 <style>
-/* My profile (Jacob, 22 Dec 2026): one page for everything you've done. Your level, with points to collect; three big numbers, no boxes: articles, words read as 300-page books, and the puzzle score out of 300 (articles and
-   puzzles unfold); one quote, which changes every 8 seconds; the last painting saved, in its frame; and every article with its thumbs.
+/* My profile (Jacob, 22 Dec 2026): one page for everything you've done. Your level, with points to collect; three big numbers, no boxes: articles, words read as 300-page books, and the puzzle score out of 300 (which
+   unfolds into each game); one quote, which changes every 8 seconds; the last painting saved, in its frame; and every article with its thumbs.
    It took over from /level/ and /reading/, which now lead here. Opened from the emblem in the top bar and from Settings.
    Nothing is stored by this page: it only reads what the other pages keep. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);--panel:light-dark(#faf6f2,#1a1c22);--line:light-dark(#ebe2da,#2b2e36);
@@ -70,14 +70,6 @@ summary::after{content:"+";font-size:20px}details[open] summary::after{content:"
 .stats>*+*{border-top:0;border-left:1px solid var(--line)}
 .stat{flex-direction:column;gap:14px;padding:32px 0 20px;text-align:center}
 .stat::after{margin-top:-4px}}
-/* articles out of all there are: a small page for each */
-.topics{display:flex;flex-direction:column;gap:11px;margin:0;padding:0;list-style:none}
-.topics li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px;align-items:center}
-.topics b{font-weight:600}
-.topics .lvs{display:flex;gap:3px}
-.topics .lvs i{flex:0 1 8px;min-width:0;height:13px;border-radius:1.5px;background:var(--line)}
-.topics .lvs i.on{background:var(--coral)}
-.topics .n{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 /* puzzles */
 .games{list-style:none;margin:0;padding:0}
 .games li{display:flex;align-items:center;gap:14px;padding:14px 0}
@@ -153,7 +145,7 @@ figcaption b{color:var(--ink)}
 </section>
 
 <section class="stats" aria-label="What you’ve done">
-<details><summary class="stat"><span class="n" id="artN">&nbsp;</span><span class="l"><h2>Articles</h2>read out of <span id="artOf"></span></span></summary><ul class="topics" id="topics"></ul></details>
+<div><div class="stat"><span class="n" id="artN">&nbsp;</span><span class="l"><h2>Articles</h2>read out of <span id="artOf"></span></span></div></div>
 <div><div class="stat"><span class="n" id="bookN">&nbsp;</span><span class="l"><h2>Books</h2>at 300 pages each</span></div></div>
 <details><summary class="stat"><span class="n" id="pzN">&nbsp;</span><span class="l"><h2>Puzzle score</h2>out of <span id="pzOf">300</span></span></summary><ul class="games" id="games"></ul></details>
 </section>
@@ -219,13 +211,7 @@ function booksRead(read){
 const big=(id,n)=>{const e=$(id),t=e.textContent=String(n);e.style.setProperty('--w',t.length-(t.includes('.')?.5:0))};
 const wordsIn=a=>a.words||(a.read_mins||1)*230;
 
-/* ---- articles read, out of all there are, by topic ---- */
-function drawTopics(read){
-  big('artN',read.length);$('artOf').textContent=LIST.length;
-  const T={};for(const a of LIST)(T[a.category]=T[a.category]||{name:a.category,n:0,of:0}).of++;for(const a of read)T[a.category].n++;
-  const rows=Object.values(T).sort((a,b)=>b.n-a.n||b.of-a.of);
-  $('topics').replaceChildren(...rows.map(t=>{const p=el('span','lvs');p.setAttribute('aria-hidden','true');for(let i=0;i<t.of;i++)p.append(el('i',i<t.n?'on':''));
-    return el('li','',el('b','',t.name),p,el('span','n',t.n+' of '+t.of))}))}
+
 
 /* ---- puzzles: the best score in each, added up (Jacob, 22 Dec 2026), and the average of the last ten ---- */
 const GAMES=[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut']],LEVELS=['Normal','Hard','Harder'],LAST=10;
@@ -310,7 +296,7 @@ function draw(){
   READ={};const log=S.log().articles;for(const s in log)READ[s]=log[s].at;
   for(const l of S.diary().lines)if(l.kind==='article'&&l.end==='finished')READ[l.slug]=l.at;
   const read=LIST.filter(S.answered).sort(latest),part=LIST.filter(S.partRead).sort((x,y)=>S.placeOf(y.slug).at-S.placeOf(x.slug).at),rate=get(S.RATINGS)||{};
-  booksRead(read);drawTopics(read);
+  big('artN',read.length);$('artOf').textContent=LIST.length;booksRead(read);
   const any=read.length||part.length||LIST.some(a=>rate[a.slug]);
   $('read').hidden=!any;if(any)drawRead(read,part,rate);
   $('saved').hidden=!(any||kept);$('fresh').hidden=!!(any||kept||sum);
