@@ -169,6 +169,16 @@ button:active{transform:scale(.97)}
 .recap .sc{font:800 26px/1 var(--display);color:light-dark(#d93d1b,#ff7a5c);text-align:right}
 .recap .sc small{display:block;font:600 11px/1.2 var(--sans);color:var(--soft)}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+/* points and levels (assets/points.js): the emblem in the bar, and points left to collect on the home page */
+.lvl{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.lvl img{display:block;width:36px;height:36px}
+.lvl:hover span{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:400px){.frame .row{gap:11px}}
+@media(max-width:350px){.lvl span{display:none}}
+.go.collect{width:100%;margin-top:14px}
+.go.later{background:none;border:1px solid var(--line);color:var(--ink)}
+.dayend .pts,.finale .pts{margin-bottom:22px}
+.ptsec{padding:0 22px 30px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:4px;height:3px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 .bar i{position:relative;overflow:hidden;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .bar i::after{content:"";position:absolute;inset:0;background:var(--coral);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .35s ease}
@@ -183,6 +193,7 @@ button:active{transform:scale(.97)}
     <span class="gap"></span>
     <button class="fb" id="skip" type="button" hidden>Skip</button>
     <button class="fb" id="end" type="button" hidden>End</button>
+    <a class="lvl" id="lvl" href="/level/" hidden></a>
     <a class="me" id="me" href="/settings/">Sign in</a>
   </div>
   <div class="bar" id="bar" aria-hidden="true" hidden></div>
@@ -222,7 +233,9 @@ button:active{transform:scale(.97)}
   <a class="go" href="/">Back to homepage</a>
 </div></section></template>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=48"></script>
+<script src="/assets/session.js?v=49"></script>
+<script src="/assets/score.js"></script>
+<script src="/assets/points.js?v=1"></script>
 <script src="/assets/explore-pick.js?v=4"></script>
 <script src="/assets/fill.js?v=4"></script>
 <script>
@@ -266,6 +279,9 @@ const steps=new Map();   /* item index → {sec, f, it} for the steps on the pag
 let LIST=null;
 const listReady=fetch('/articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{LIST=l||[];
   try{localStorage.setItem('strivium-index',JSON.stringify(LIST.filter(x=>x.date>=key)))}catch(e){}return LIST});
+/* points: anything finished that hasn't been counted (from before points existed, or on another page or device) */
+const creditNow=()=>listReady.then(l=>{SESSION.dayBonus(todayArt());return POINTS.credit(l)});
+creditNow();addEventListener('strivium:synced',creditNow);
 const todayArt=()=>{const l=LIST||get('strivium-index')||[];return l.find(x=>x.date===key)||null};
 const readDone=()=>{const a=todayArt(),r=a&&get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions??3)};
 const puzzleDone=()=>(get(todays+'-solved')||[]).includes(key);
@@ -278,7 +294,7 @@ function streak(){const set=new Set([...(get('skyline-solved')||[]),...(get('lam
 function drawMe(){const a=get('strivium-account'),me=$('me');
   if(a&&(a.name||a.email)){const n=(a.name||a.email).trim();me.textContent=n[0].toUpperCase();me.className='me in';me.setAttribute('aria-label','Settings and your account');me.title=n}
   else{me.textContent='Sign in';me.className='me';me.removeAttribute('aria-label');me.removeAttribute('title')}}
-drawMe();addEventListener('strivium:account',drawMe);addEventListener('pageshow',drawMe);
+drawMe();POINTS.bar($('lvl'),!/(^|&)play(=|&|$)/.test(location.search.slice(1)));addEventListener('strivium:account',drawMe);addEventListener('pageshow',drawMe);
 function drawBar(){$('skip').hidden=cur<0;$('end').hidden=!PLAY||over||!session();drawProgress()}
 /* Fill my time keeps its progress line (Jacob, 21 Dec 2026, as the timed list had it): one segment per thing in the list, as
    wide as its minutes, filling as you go down the one you're on. Not for Today or Choose. */
@@ -446,8 +462,10 @@ function advance(soft){
   if(n>=0){later(add(n,prev,false),soft);setTimeout(()=>{busy=false},600);return}
   cur=-1;drawBar();
   const from=prev&&prev.from;
-  if(from==='today'&&todayLeft()===0){const e=dayEnd();chooser('Got more time?');later(e,soft)}
-  else if(from==='fill'){const e=bridgeEl({a:'That’s your '+prev.fill+' minutes.',b:''},'paper',true);stream.appendChild(e);repaint();chooser('Still got time?');later(e,soft)}
+  if(from==='today'&&todayLeft()===0){SESSION.dayBonus(todayArt());const e=dayEnd(s?s.items.filter(x=>x.from==='today'):[]);chooser('Got more time?');later(e,soft)}
+  else if(from==='fill'){const e=bridgeEl({a:'That’s your '+prev.fill+' minutes.',b:''},'paper',true);stream.appendChild(e);
+    const p=POINTS.panel(s.items.filter(x=>x.from==='fill'&&x.batch===prev.batch&&x.done).map(ptRow));if(p){const sec=document.createElement('section');sec.className='ptsec';sec.dataset.tone='paper';sec.appendChild(p);stream.appendChild(sec)}
+    repaint();chooser('Still got time?');later(e,soft)}
   else later(chooser('What next?'),soft);
   setTimeout(()=>{busy=false},600)}
 /* a puzzle that's been left gives up its 3D board: one line stays in its place. Above the screen, the page is moved by
@@ -502,6 +520,11 @@ function hub(){
     if(k==='today'){if(todayLeft()===0)return;lock();c.setAttribute('aria-expanded','true');more.textContent='';
       await listReady;track('today');start(todayItems());return}
     open(c.getAttribute('aria-expanded')==='true'?null:k)}));
+  /* points left behind wait here until they're collected; they never run out (Jacob, 22 Dec 2026) */
+  const drawPts=()=>{const n=POINTS.waiting();let b=sec.querySelector('.collect');if(!n){if(b)b.remove();return}
+    if(!b){b=document.createElement('a');b.className='go collect';b.href='/level/';sec.querySelector('.more').after(b)}
+    b.textContent='Collect '+POINTS.fmt(n)+(n===1?' point':' points')};
+  drawPts();addEventListener('strivium:points',drawPts);addEventListener('strivium:synced',drawPts);
   stream.appendChild(sec);repaint();return sec}
 /* ---- in the player, once a thing is done: Article | Puzzle | Poem straight away, or Finish (Jacob, 20 Dec 2026) ---- */
 function chooser(title){
@@ -538,14 +561,24 @@ function finale(){
     else{t.textContent=it.title||'A poem';small.textContent=it.poet||''}
     t.appendChild(small);li.append(img,t,sc);ul.appendChild(li)}
   ul.hidden=!done.length;
+  /* points still to collect: the same list, with what each thing earned (Jacob, 22 Dec 2026) */
+  const pts=POINTS.panel(done.map(ptRow));
+  if(pts){ul.replaceWith(pts);const go=sec.querySelector('.go');go.classList.add('later');pts.addEventListener('collected',()=>go.classList.remove('later'))}
   sec.querySelector('.go').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}});
   stream.appendChild(sec);repaint();later(sec);return sec}
 
+/* a finished thing as a row in the panel where its points are collected */
+const LVS=['Normal','Hard','Harder'];
+function ptRow(it){const r=it.type==='article'?get('recall-score:'+it.slug):null;
+  return {id:it.pid,icon:SESSION.stepIcon(it),title:it.type==='puzzle'?(it.practice?'':'Today’s ')+NAMES[it.game]:it.title||'A poem',
+    sub:it.type==='article'?it.cat+(r&&r.of?' · '+r.n+'/'+r.of+' on the questions':it.pid?'':' · questions skipped')
+      :it.type==='puzzle'?(LVS[it.lv!=null?it.lv:SESSION.puzzleLevel(it.game,!it.practice)]||'')+(it.score!=null?' · '+it.score+' out of '+it.cap:''):it.type==='painting'?'Paintings':it.poet||''}}
 /* ---- "That's today." ---- */
-function dayEnd(){
+function dayEnd(items){
   const sec=$('dayendT').content.firstElementChild.cloneNode(true),st=streak();
   sec.querySelector('.kick').textContent='Strivium No. '+dayNo;
   sec.querySelector('.lede').textContent=(st>1?st+' days in a row. ':'')+'See you tomorrow.';
+  {const p=POINTS.panel((items||[]).filter(it=>it.done).map(ptRow));if(p)sec.querySelector('.lede').after(p)}
   const btn=sec.querySelector('.share');btn.addEventListener('click',()=>shareDay(btn));
   const su=sec.querySelector('.signup');
   if(!get('skyline-mail-signed')){su.hidden=false;const f=su.querySelector('form');f.action='https://buttondown.com/api/emails/embed-subscribe/strivium';
