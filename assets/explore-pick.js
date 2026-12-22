@@ -1,4 +1,4 @@
-/* Explore, pick it yourself (Jacob, 20 Dec 2026): Article | Puzzle | Vignette, then a second row (a length, a game, or
+/* Explore, pick it yourself (Jacob, 20 Dec 2026): Article | Puzzle | Glimpse (was Vignette until 22 Dec), then a second row (a length, a game, or
    Poem/Painting). Poems and paintings share one button, as the short things (Jacob, 22 Dec 2026). Shared by the Explore tab (index.html, the first choice) and the player (/explore/play/), where the same
    choice comes back underneath each finished thing ("once you've completed that, it scrolls down again and asks what you
    want to do next"). Needs assets/session.js first. Bump ?v=N wherever it's loaded when this file changes.
@@ -24,7 +24,7 @@
     short:[['poem','Poem'],['painting','Painting']]};
   const ROW={article:'How long',puzzle:'Which puzzle',short:'A poem or a painting'};
   const ICON={skyline:'games/skyline-256.webp',lamplight:'games/lamplight-256.webp',woodcut:'games/woodcut-256.webp',poem:'antifeed/poem-256.webp?v=2',painting:'antifeed/painting-256.webp'};
-  const KINDS=[['article','Article','/assets/icons/antifeed/article-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['short','Vignette','/assets/icons/antifeed/poem-painting-256.webp']];
+  const KINDS=[['article','Article','/assets/icons/antifeed/article-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['short','Glimpse','/assets/icons/antifeed/poem-painting-256.webp']];
 
   /* things already in this run of picks aren't offered again */
   function taken(){const s=S.session();return s&&s.pick?s.items:[]}
