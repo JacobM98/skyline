@@ -49,6 +49,7 @@ h1 i{font-style:normal;color:var(--amber)}
 .topr{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .topr .sub{margin-right:4px}
 .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;margin-top:16px}
+@media(min-width:861px){html.af-embed .stage{min-height:clamp(380px,calc(68vh + 46px),660px)}}  /* in the player, vh leaves out its 68px top bar, which made the board smaller than on the puzzle's own page: add 68% of it back (Jacob, 22 Dec 2026) */
 .stage{position:relative;min-height:clamp(380px,68vh,660px);border-radius:22px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   background:linear-gradient(180deg,#d9d3c6 0%,#e8e3d9 42%,#f5f2eb 100%);display:grid;place-items:center;padding:14px}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
