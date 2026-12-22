@@ -277,8 +277,9 @@ drawMe();addEventListener('strivium:account',drawMe);addEventListener('pageshow'
 function drawBar(){$('skip').hidden=cur<0;$('end').hidden=!PLAY||over||!session();drawProgress()}
 /* Fill my time keeps its progress line (Jacob, 21 Dec 2026, as the timed list had it): one segment per thing in the list, as
    wide as its minutes, filling as you go down the one you're on. Not for Today or Choose. */
-function fillRun(s){if(!s||cur<0)return null;const it=s.items[cur];if(!it||it.from!=='fill')return null;
-  let a=cur,b=cur;const same=x=>x&&x.from==='fill'&&x.fill===it.fill&&(x.batch||0)===(it.batch||0);
+/* the progress line shows for Fill my time and for Today (Jacob, 22 Dec 2026), not for things you choose */
+function fillRun(s){if(!s||cur<0)return null;const it=s.items[cur];if(!it||(it.from!=='fill'&&it.from!=='today'))return null;
+  let a=cur,b=cur;const same=x=>x&&x.from===it.from&&x.fill===it.fill&&(x.batch||0)===(it.batch||0);
   while(same(s.items[a-1]))a--;while(same(s.items[b+1]))b++;return {a,b}}
 function drawProgress(){const bar=$('bar'),s=session(),run=over?null:fillRun(s);bar.hidden=!run;if(!run)return;
   const list=s.items.slice(run.a,run.b+1);
@@ -384,6 +385,7 @@ const puzItem=()=>({type:'puzzle',game:todays,practice:false,est:Math.max(1,Math
 function todayItems(){const a=todayArt(),list=[];
   if(a&&!readDone())list.push(artItem(a,'today'));
   if(!puzzleDone())list.push(puzItem());
+  {const t=Date.now();list.forEach(x=>x.batch=t)}
   return list}
 /* ---- links from outside (Substack Notes, writer emails): /?read=<slug> opens the player on that article, then today's
    puzzle, so the reader lands in the same flow as Today (Jacob, 20 Dec 2026). Any article, Today's or the library's. ---- */
