@@ -1,5 +1,14 @@
 {
- "_": "Choose → Painting. One gallery = four works by one painter (Jacob, 22 Dec 2026). A painter can have several galleries: give each its own slug. Only the painter, title and year are shown. frame is one of the seven in /paintings/frames/. id is the Met's Object ID (all public domain, Met Open Access, CC0); crop trims the dark canvas edge (left, top, right, bottom, as fractions). by replaces the painter's name for a single work. Pictures are made by assets/tools/process_paintings.py, which also fills in w and h.",
+ "_": "Choose → Painting. One gallery = four works by one painter (Jacob, 22 Dec 2026). A painter can have several galleries: give each its own slug. Only the painter, title and year are shown. frame is one of the seven in /paintings/frames/. id is the Met's Object ID (all public domain, Met Open Access, CC0); crop trims the dark canvas edge (left, top, right, bottom, as fractions). by replaces the painter's name for a single work. Pictures are made by assets/tools/process_paintings.py, which also fills in w and h. frames: where each frame's opening starts on each side of its picture (top right bottom left), how wide it looks, and whether its sides stretch or repeat. A saved painting is remembered by gallery and work slug, so don't rename either.",
+ "frames": {
+  "renaissance":["175 175 175 175",1.5,"stretch"],
+  "dutch":["142 142 142 142",1.35,"round"],
+  "baroque":["165 166 165 166",1.5,"round"],
+  "rococo":["122 120 121 120",1.2,"stretch"],
+  "neoclassical":["72 71 72 72",0.8,"round"],
+  "romantic":["165 163 164 163",1.5,"stretch"],
+  "impressionist":["143 142 143 143",1.3,"stretch"]
+ },
  "galleries": [
   {"slug":"holbein","painter":"Hans Holbein the Younger","frame":"renaissance","works":[
    {"id":436658,"slug":"hermann-von-wedigh","title":"Hermann von Wedigh III","year":"1532","crop":[0.012,0.012,0.018,0.018],"w":2841,"h":3698},
