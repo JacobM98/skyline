@@ -399,7 +399,11 @@ function todayItems(){const a=todayArt(),list=[];
 /* ---- a step joins the page: its bridge (not for a thing you picked yourself), then the step itself below it ---- */
 function add(i,prev,resume){
   const s=session();if(!s)return null;
-  cur=i;const it=s.items[i];it.opened=true;put(KEY,s);drawBar();
+  cur=i;const it=s.items[i];
+  /* Fill my time starts an article from the beginning (it only gives you ones under a fifth read: Jacob, 22 Dec 2026).
+     Only the first time it comes up: leave and carry on with the same session, and it opens where you were. */
+  if(it.from==='fill'&&it.type==='article'&&!it.begun){try{localStorage.removeItem('af-place:'+it.slug)}catch(e){}}
+  it.begun=true;it.opened=true;put(KEY,s);drawBar();
   const t=toneOf(it),place=it.type==='article'&&SESSION.placeOf(it.slug);   /* an article you'd started opens where you were, with no bridge first (Jacob, 22 Dec 2026) */
   const br=(it.from==='pick'&&!resume)||place?null:bridgeEl(words(prev,it,resume),t);if(br){stream.appendChild(br);repaint()}
   const game=it.type==='puzzle',sec=document.createElement('section');sec.className='step wait'+(game?' game':'');sec.dataset.tone=t;

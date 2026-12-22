@@ -17,7 +17,8 @@ const puzzleMins=(g,daily)=>toMin(SESSION.puzzleMins(g,SESSION.puzzleLevel(g,dai
 /* estimates are rounded to the nearest minute (7.4 → 7, 7.5 → 8), never below 1 (Jacob, 11 Dec 2026) */
 const toMin=m=>Math.max(1,Math.round(m));
 /* an article's minutes: its words at this reader's own reading speed, plus their usual time on the questions */
-const artMins=(a,m)=>toMin(SESSION.articleMins(a,m));
+/* always the whole article: one you'd only just started begins again in Fill my time (Jacob, 22 Dec 2026) */
+const artMins=(a,m)=>toMin(SESSION.articleMins({words:a.words,read_mins:a.read_mins},m));
 const puzzleSolvedToday=g=>(get(g+'-solved')||[]).includes(key);
 
 /* a list may run a little over the time picked – 2 min, or a tenth of it for longer sessions – and the session
