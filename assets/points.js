@@ -1,6 +1,6 @@
 /* Points and levels (Jacob, 22 Dec 2026). What earns points is in assets/session.js ("points"), kept in localStorage 'points'.
    This file turns them into a level, draws the emblem in the top bar, and has the panel where points are collected at the end of
-   Today, Fill my time or Choose. Loaded by the home page and /level/. Bump its ?v=N in both when it changes.
+   Today, Fill my time or Choose. Loaded by the home page and /profile/. Bump its ?v=N in both when it changes.
 
    A level is a metal emblem with one more ring each time: Reader (1 ring) to Polymath (7), in bronze. Then the same seven again in
    silver, gold and coral. A round is about four and a half months of a normal Today, every day (about 20 points).
@@ -126,7 +126,7 @@
     d.setAttribute('aria-label','You’re now a '+to.full);em.append(pic(from.img,'was'),pic(to.img,'now'));
     const next=after(to),again=to.j===6&&next?'Next, you start again in '+COLOURS[next.r]+'.':fmt(to.at)+' points';
     say.append(el('div','k',to.line),el('h2','',to.name),el('p','',again),b);
-    if(!location.pathname.startsWith('/level')){const a=el('a','','See your level');a.href='/level/';say.append(a)}
+    if(!location.pathname.startsWith('/profile')){const a=el('a','','See my profile');a.href='/profile/';say.append(a)}
     box.append(em,say);d.append(box);document.body.append(d);
     b.onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.showModal();SESSION.track('level-'+COLOURS[to.r]+'-'+(to.j+1))}
 
