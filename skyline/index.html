@@ -301,7 +301,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="../assets/share-card.js"></script>
+<script src="../assets/share-card.js?v=3"></script>
 <script src="../assets/session.js?v=50"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
@@ -639,7 +639,7 @@ function resultText(){
 async function shareResult(btn,label){
   const txt=resultText();track('shared');
   const cs=shareCard();
-  if(cs){StriviumCard.share({state:cs,caption:cs.kind==='puzzle'?'https://strivium.app/':shareCaption(),text:txt,btn,label});return}
+  if(cs){StriviumCard.share({state:cs,caption:!cs.no?'https://strivium.app/':shareCaption(),text:txt,btn,label});return}
   try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}
   catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied – paste it anywhere':'Couldn’t copy'}
@@ -653,11 +653,12 @@ function dayText(){
     lines.push(({lamplight:'🌃 Lamplight',skyline:'🏙️ Skyline',woodcut:'🪵 Woodcut'})[todays]+(rec.lv!=null?' ('+['Normal','Hard','Harder'][rec.lv]+')':'')+({lamplight:' · lit',skyline:' · built',woodcut:' · carved'})[todays]+(rec.moves!=null?' in '+movesLine(rec.moves,rec.min||rec.moves):'')+(st>1?' · '+st+'-day streak':''))}
   return lines.join('\n')+'\n'+SITE}
 /* "Share today's Strivium" and every puzzle result share a picture from assets/share-card.js */
-const cardToday=()=>window.StriviumCard?StriviumCard.today({no:dayNo,key,art:todayArt,game:todays}):null;
-/* the picture for the puzzle on screen: the day's card for the day's puzzle, a card of its own for any other solved one */
-function shareCard(){if(!window.StriviumCard)return null;
-  if(mode==='daily'&&solvedDays().includes(key)&&todays==='skyline')return cardToday();
-  return solved&&mode!=='tour'&&StriviumCard.puzzle?StriviumCard.puzzle({game:'skyline',moves,min:minMoves(),hints,lv:level}):null}
+/* the picture for the puzzle on screen, once it's solved: score, time, level and moves. The day's puzzle uses its saved record */
+function shareCard(){if(!window.StriviumCard||!window.PSCORE||mode==='tour')return null;
+  const rec=mode==='daily'&&solvedDays().includes(key)?load('skyline-time-'+key):null;if(!rec&&!solved||rec&&rec.moves==null)return null;
+  const o=rec?{lv:rec.lv??0,moves:rec.moves,par:rec.min??minMoves(),ms:rec.t,hints:rec.hints}:{lv:level,moves,par:minMoves(),ms:elapsed,hints,rating:P.rounds};
+  const sc=!rec&&scoreNow||PSCORE.calc({game:'skyline',...o});
+  return StriviumCard.puzzle({game:'skyline',no:rec?dayNo:undefined,score:rec&&rec.s!=null?rec.s:sc.score,cap:sc.cap,ms:o.ms,lv:o.lv,moves:o.moves})}
 function prepareCard(){const s=shareCard();return s&&StriviumCard.prepare(s)}
 const shareCaption=()=>'Strivium No. '+dayNo+' '+SITE;
 async function shareText(btn,label,txt){
@@ -865,7 +866,7 @@ function maybeTut(){if(tutAsked||load('skyline-tutorial-seen')||load('skyline-to
   track('tour-skyline-offer');
   TOUR.offer({title:'New to Skyline?',body:'Try a one-minute tour on a small sample city. Reopen it anytime from **How to play**.',
     onYes:()=>startTour(true),onNo:()=>{save('skyline-tour-seen',1);save('skyline-tutorial-seen',1);track('tour-skyline-declined')}})}
-fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);if(!a)return;todayArt=a;prepareCard();
+fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;todayArt=a;
   dailyLink=a;setWinRead()}).catch(()=>{});
 /* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, Explore (assets/session.js) */
 var dailyLink=null;

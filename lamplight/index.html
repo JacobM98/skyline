@@ -309,7 +309,7 @@ button:active:not(:disabled){transform:scale(.96)}
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="../assets/share-card.js"></script>
+<script src="../assets/share-card.js?v=3"></script>
 <script src="../assets/session.js?v=50"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
@@ -859,17 +859,17 @@ function resultText(){
   const m=rec.moves,mn=rec.min||minMoves();
   return 'Lamplight No. '+dayNo+' 🌃'+(rec.lv!=null?' · '+LV[rec.lv]:'')+'\n'+(m!=null?'Lit in '+movesLine(m,mn):'Lit')+(h?', '+h+' hint'+(h>1?'s':''):', no hints')+(s>1?' · '+s+'-day streak':'')+'\n'+SITE}
 /* sharing sends a picture (assets/share-card.js) */
-var lampArt=null;
-const cardToday=()=>window.StriviumCard?StriviumCard.today({no:dayNo,key,art:lampArt,game:'lamplight'}):null;
-/* the picture for the puzzle on screen: the day's card for the day's puzzle, a card of its own for any other solved one */
-function shareCard(){if(!window.StriviumCard)return null;
-  if(mode==='daily'&&solvedDays().includes(key))return cardToday();
-  return solved&&mode!=='tour'&&StriviumCard.puzzle?StriviumCard.puzzle({game:'lamplight',moves,min:minMoves(),hints,lv:P.lv||0}):null}
+/* the picture for the puzzle on screen, once it's solved: score, time, level and moves. The day's puzzle uses its saved record */
+function shareCard(){if(!window.StriviumCard||!window.PSCORE||mode==='tour')return null;
+  const rec=mode==='daily'&&solvedDays().includes(key)?load('lamplight-time-'+key):null;if(!rec&&!solved||rec&&rec.moves==null)return null;
+  const o=rec?{lv:rec.lv??0,moves:rec.moves,par:rec.min??minMoves(),ms:rec.t,hints:rec.hints}:{lv:P.lv||0,moves,par:minMoves(),ms:elapsed,hints,rating:P.rate};
+  const sc=!rec&&scoreNow||PSCORE.calc({game:'lamplight',...o});
+  return StriviumCard.puzzle({game:'lamplight',no:rec?dayNo:undefined,score:rec&&rec.s!=null?rec.s:sc.score,cap:sc.cap,ms:o.ms,lv:o.lv,moves:o.moves})}
 function prepareCard(){const s=shareCard();return s&&StriviumCard.prepare(s)}
 async function shareResult(btn,label){
   const txt=resultText();track('lamplight-shared');
   const cs=shareCard();
-  if(cs){StriviumCard.share({state:cs,caption:cs.kind==='puzzle'?'https://strivium.app/':'Strivium No. '+dayNo+' https://strivium.app/',text:txt,btn,label});return}
+  if(cs){StriviumCard.share({state:cs,caption:!cs.no?'https://strivium.app/':'Strivium No. '+dayNo+' https://strivium.app/',text:txt,btn,label});return}
   try{if(navigator.share&&window.matchMedia('(pointer: coarse)').matches){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);btn.textContent='Copied – paste it anywhere'}
   catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?'Copied – paste it anywhere':'Couldn’t copy'}
@@ -1004,7 +1004,7 @@ function maybeTut(){if(tutAsked||load('lamplight-tutorial-seen-2')||load('lampli
     onYes:()=>startTour(true),onNo:()=>{save('lamplight-tour-seen',1);save('lamplight-tutorial-seen-2',1);track('tour-lamplight-declined')}})}
 
 /* today's article, for the link on the finish card (articles/index.json is written by build_articles.py) */
-fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;lampArt=a;prepareCard();
+fetch('../articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{const a=list.find(x=>x.date===key);prepareCard();if(!a)return;
   dailyLink=a;setWinRead()}).catch(()=>{});
 /* the finish card's quiet link: today's article until it's read; once today's article and puzzle are both done, Explore (assets/session.js) */
 var dailyLink=null;

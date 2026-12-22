@@ -1,8 +1,8 @@
 /* Strivium share card: a square picture (1080\u00d71080) of the day, drawn on a canvas so the result can't be edited
    like text can. Coral contour field, white card: wordmark, the day's number, a tick for the article with one question
    from it, a tick for the puzzle with the move count. Never the board (spoiler). Only the steps done today appear.
-   Used by "Share today's Strivium" on the homepage, the day's puzzle's finish/stats buttons, a puzzle from Choose or
-   Fill my time (its own layout, drawPuzzleCard), and the weekly quiz's "Share your score" (drawQuizCard).
+   Used by "Share today's Strivium" on the homepage, every puzzle's "Share result" (its own layout,
+   drawPuzzleCard), and the weekly quiz's "Share your score" (drawQuizCard).
    The card is drawn ahead of time (prepare) so the share sheet opens straight from the tap \u2013
    iPhones refuse to open it if the tap is followed by a slow wait. */
 {
@@ -104,31 +104,35 @@ async function drawQuizCard(s){
     ctx.textBaseline='alphabetic';ry+=rowH});
   ctx.fillStyle='#fff';ctx.font='700 38px Figtree,sans-serif';ctx.textAlign='center';ctx.fillText('strivium.app/quiz',540,1018);ctx.textAlign='left';
   return new Promise(r=>cv.toBlob(r,'image/png'))}
-/* one puzzle that isn't the day's: the game's icon, its name and level, the move count and how that compares with the fewest
-   possible. Never the board or Woodcut's word (spoilers). s = {kind:'puzzle', game id, moves, min, hints, lv} */
+/* one puzzle's result, the day's or any other: the game's icon and name, the score out of its level's cap, then time,
+   difficulty and moves (Jacob, 22 Dec 2026). Never the board or Woodcut's word (spoilers).
+   s = {kind:'puzzle', game id, no (the day's puzzle only), score, cap, ms, lv, moves} */
 const GAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'};
 async function drawPuzzleCard(s){
   const icon=new Image();icon.src='/assets/icons/games/'+s.game+'-512.webp';
   const [hasIcon]=await Promise.all([icon.decode().then(()=>true,()=>false),
-    ...['800 240px "Big Shoulders Display"','700 34px Figtree','500 32px Figtree'].map(f=>document.fonts.load(f).catch(()=>{}))]);
+    ...['800 210px "Big Shoulders Display"','700 34px Figtree','500 32px Figtree'].map(f=>document.fonts.load(f).catch(()=>{}))]);
   const cv=document.createElement('canvas');cv.width=cv.height=1080;const ctx=cv.getContext('2d');
   const CORAL='#ff5a36',INK='#221a20',SOFT='#5d4b55';
-  ctx.fillStyle=CORAL;ctx.fillRect(0,0,1080,1080);cardContours(ctx,700+Object.keys(GAMES).indexOf(s.game)*40+s.moves);
+  ctx.fillStyle=CORAL;ctx.fillRect(0,0,1080,1080);cardContours(ctx,s.no||700+Object.keys(GAMES).indexOf(s.game)*40+s.moves);
   const X=72,Y=72,CW=936,CH=858;
   ctx.save();ctx.shadowColor='rgba(120,30,10,.22)';ctx.shadowBlur=50;ctx.shadowOffsetY=18;ctx.fillStyle='#fff';
   ctx.beginPath();ctx.roundRect?ctx.roundRect(X,Y,CW,CH,40):ctx.rect(X,Y,CW,CH);ctx.fill();ctx.restore();
-  const wmH=92,sc=wmH/2340,top=Y+64,wmX=540-(58+6432)/2*sc;  /* the wordmark's outline runs from 58 to 6432 */
+  const wmH=92,sc=wmH/2340,top=Y+46,wmX=540-(58+6432)/2*sc;  /* the wordmark's outline runs from 58 to 6432 */
   ctx.save();ctx.translate(wmX,top+2280*sc);ctx.scale(sc,sc);ctx.fillStyle=INK;ctx.fill(new Path2D(CARD_WM));ctx.fillStyle=CORAL;ctx.fill(new Path2D(CARD_DOTS));ctx.restore();
-  if(hasIcon)ctx.drawImage(icon,540-140,236,280,280);
+  if(hasIcon)ctx.drawImage(icon,540-106,216,212,212);
   ctx.textAlign='center';
-  ctx.fillStyle=SOFT;ctx.font='700 34px Figtree,sans-serif';ctx.fillText(GAMES[s.game]+' \u00b7 '+['Normal','Hard','Harder'][s.lv|0],540,566);
-  /* the count and its unit, centred together */
-  const big='800 240px "Big Shoulders Display",Impact,sans-serif',unit='700 48px Figtree,sans-serif',n=String(s.moves),u=s.moves===1?'move':'moves';
-  ctx.font=big;const nw=ctx.measureText(n).width;ctx.font=unit;const uw=ctx.measureText(u).width,x=540-(nw+18+uw)/2;
-  ctx.textAlign='left';ctx.fillStyle=CORAL;ctx.font=big;ctx.fillText(n,x,780);ctx.fillStyle=INK;ctx.font=unit;ctx.fillText(u,x+nw+18,780);
-  ctx.textAlign='center';
-  const h=s.hints||0,least=s.moves<=s.min;
-  ctx.fillStyle=INK;ctx.font='700 38px Figtree,sans-serif';ctx.fillText(least&&!h?'\u2713 The fewest possible':least?'With '+h+' hint'+(h>1?'s':''):'The fewest possible is '+s.min,540,860);
+  ctx.fillStyle=SOFT;ctx.font='700 34px Figtree,sans-serif';ctx.fillText(GAMES[s.game]+(s.no?' No. '+s.no:''),540,470);
+  ctx.fillStyle=CORAL;ctx.font='800 210px "Big Shoulders Display",Impact,sans-serif';ctx.fillText(s.score,540,668);
+  ctx.fillStyle=INK;ctx.font='700 34px Figtree,sans-serif';ctx.fillText('out of '+s.cap,540,722);
+  /* time, difficulty and moves in three equal columns under a rule */
+  ctx.fillStyle='#f1e6d6';ctx.fillRect(X+76,762,CW-152,2);
+  const sec=Math.round(s.ms/1000),hr=Math.floor(sec/3600),mm=Math.floor(sec/60)%60,two=n=>String(n).padStart(2,'0');
+  [[(hr?hr+':'+two(mm):mm)+':'+two(sec%60),'Time'],[['Normal','Hard','Harder'][s.lv|0],'Difficulty'],[s.moves,'Moves']].forEach(([v,k],i)=>{
+    const cx=540+(i-1)*(CW-152)/3;
+    ctx.fillStyle=INK;ctx.font='700 44px Figtree,sans-serif';ctx.fillText(v,cx,828);
+    ctx.fillStyle=SOFT;ctx.font='500 28px Figtree,sans-serif';ctx.fillText(k,cx,870)});
+  ctx.font='700 38px Figtree,sans-serif';
   ctx.fillStyle='#fff';ctx.fillText('strivium.app',540,1018);
   return new Promise(r=>cv.toBlob(r,'image/png'))}
 let cardSig='',cardBlob=null,cardJob=null;
@@ -163,7 +167,7 @@ function today(o){
   if(s.read)s.q=art.share_q||art.title;
   if(s.solved){const rec=load(o.game+'-time-'+o.key)||{};s.game=({lamplight:'Lamplight',woodcut:'Woodcut'})[o.game]||'Skyline';s.moves=rec.moves;s.lv=rec.lv!=null?['Normal','Hard','Harder'][rec.lv]:null}
   return s}
-/* a finished puzzle that isn't the day's: r = {game, moves, min, hints, lv}; opts as for share */
+/* the state for one finished puzzle's card: r = {game, no, score, cap, ms, lv, moves} */
 const puzzle=r=>Object.assign({kind:'puzzle'},r);
 window.StriviumCard={prepare,share,today,puzzle};
 }
