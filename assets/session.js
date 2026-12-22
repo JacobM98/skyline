@@ -48,13 +48,15 @@
      Finishing something earns points, which only ever add up to a level (assets/points.js); skipping earns nothing.
        article  1 for every 230 words, by its length and never by the time taken, once its questions are answered
        puzzle   a tenth of its score, half as much again on Hard, double on Harder
-       poem, paintings  3 each
+       poem     1 for every 115 words, so 1 to 4: poetry is read at about half the speed of prose, which makes a minute with a poem
+                worth the same as a minute with an article (Jacob, 22 Dec 2026)
+       paintings  3
        today    5 more for finishing both the article and the puzzle on the day
      'points' = {id: {n, c?}}: n = points, c:1 = collected (the reader taps to collect them). Each id names the thing itself, so nothing
      can count twice, and two devices' tables join key by key (account.js):
        a:<slug>   p:<game>:<date> a day's puzzle   x:<diary line> any other puzzle   v:<slug>:<date> poem   g:<slug>:<date> paintings   d:<date> today's bonus */
   const PT_KEY='points',EACH=3,BONUS=5;
-  const pointsFor={article:words=>Math.max(1,Math.ceil((words||0)/230)),puzzle:(score,lv)=>{lv=clamp(lv|0,0,2);return Math.round((score??[60,68,75][lv])/10*[1,1.5,2][lv])},each:EACH,bonus:BONUS};
+  const pointsFor={article:words=>Math.max(1,Math.ceil((words||0)/230)),puzzle:(score,lv)=>{lv=clamp(lv|0,0,2);return Math.round((score??[60,68,75][lv])/10*[1,1.5,2][lv])},poem:words=>clamp(Math.ceil((words||0)/115),1,4),each:EACH,bonus:BONUS};
   function earn(list){const t=get(PT_KEY)||{};let n=0;for(const [id,pts] of list)if(!t[id]&&pts>0){t[id]={n:pts};n++}if(n)put(PT_KEY,t);return n}
   /* both of today's done: the bonus. a = today's article (the home page's saved list has it when a page is open on its own) */
   function dayBonus(a){a=a||(get('strivium-index')||[]).find(x=>x.date===todayKey());
@@ -620,11 +622,11 @@
     const old=ok.filter(p=>seen[p.slug]).sort((a,b)=>seen[a.slug].at-seen[b.slug].at);
     return fresh.concat(old).slice(0,n).map(p=>({type:'poem',slug:p.slug,title:p.title,poet:p.poet,est:poemMins(p,m)}))}
   /* the poem page: the poem was read (the reader pressed on), or rated */
-  function poemDone(slug){
+  function poemDone(slug,words){
     const secs=onScreen(),info=stepInfo(),seen=poemSeen();
     seen[slug]=Object.assign(seen[slug]||{},{at:Date.now()});put(PM,seen);
     note('poem',Object.assign({slug,secs},info));track('af-poem-'+slug);
-    const pid='v:'+slug+':'+todayKey();earn([[pid,EACH]]);return finishStep(secs,{pid})}
+    const pid='v:'+slug+':'+todayKey();earn([[pid,pointsFor.poem(words)]]);return finishStep(secs,{pid})}
   function poemRate(slug,v){const seen=poemSeen(),p=seen[slug]||{at:Date.now()};if(v)p.v=v;else delete p.v;seen[slug]=p;put(PM,seen);
     note('rate',{poem:slug,v});track('rate-'+(v>0?'up':v<0?'down':'clear')+'-poem-'+slug)}
   function poemStep(){const s=session();if(!s)return null;let i=myStep(s);if(i<0)for(let j=s.items.length-1;j>=0;j--)if(mine(s.items[j])){i=j;break}
@@ -665,7 +667,7 @@
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(SP)){const v=get(k);if(v&&v.on)out.push([v.at||0,k.slice(SP.length)])}}
     return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
   /* "Next" on the poem page counts as having read it */
-  function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
+  function poemNext(me,slug,words){poemDone(slug,words);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
   /* ---- the end of a session: shared by the list (/explore/) and the player (/explore/play/) ----
      endSession marks it ended once and writes it to the reading diary: what was picked, when, how much was used, and how
