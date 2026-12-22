@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Make the gallery's pictures from the Met's own photographs (Open Access, CC0).
+"""Make the gallery's pictures from the Met's and the National Gallery of Art's own photographs (both Open Access, CC0),
+or, where a work has a "url", from there: Turner's Snow Storm is Wikimedia Commons' public-domain photograph, chosen by Jacob.
 
     python3 assets/tools/process_paintings.py [gallery-slug ...]
 
@@ -21,25 +22,30 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'paintings/paintings.json'
 CACHE = Path(os.environ.get('PAINTINGS_CACHE', Path(tempfile.gettempdir()) / 'met-originals'))
 URL = 'https://storage.googleapis.com/gcs-public-data--met/%s/0.jpg'
+NGA = 'https://api.nga.gov/iiif/%s/full/full/0/default.jpg'  # Washington; at most 4,096px. uuids: published_images.csv in github.com/NationalGalleryOfArt/opendata
 MIN_SIDE, WALL, SMALL = 3500, 1600, 640
 CROP = [0.012, 0.012, 0.012, 0.012]
+NGA_CROP = [0.005, 0.005, 0.005, 0.005]  # already trimmed close by the museum
 
 
-def original(id_):
-    f = CACHE / f'{id_}.jpg'
+def original(work):
+    nga, url = work.get('nga'), work.get('url')
+    f = CACHE / f"{nga or work.get('id') or work['slug']}.jpg"
     if not f.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
         tmp = f.with_suffix('.part')
-        urllib.request.urlretrieve(URL % id_, tmp)
+        req = urllib.request.Request(url or (NGA % nga if nga else URL % work['id']), headers={'User-Agent': 'gallery-image-fetch/1.0'})
+        with urllib.request.urlopen(req) as res:
+            tmp.write_bytes(res.read())
         tmp.rename(f)
     return Image.open(f).convert('RGB')
 
 
 def make(gallery, work):
-    im = original(work['id'])
+    im = original(work)
     if max(im.size) < MIN_SIDE:
-        sys.exit(f"{work['title']} ({work['id']}) is only {im.width}x{im.height}: too small, choose another")
-    l, t, r, b = work.get('crop', CROP)
+        sys.exit(f"{work['title']} ({work.get('nga') or work.get('id') or work['url']}) is only {im.width}x{im.height}: too small, choose another")
+    l, t, r, b = work.get('crop', NGA_CROP if 'nga' in work else CROP)
     w, h = im.size
     im = im.crop((round(w * l), round(h * t), round(w * (1 - r)), round(h * (1 - b))))
     out = ROOT / 'paintings/img' / gallery['slug']

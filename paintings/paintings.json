@@ -1,5 +1,5 @@
 {
- "_": "Choose → Painting. One gallery = four works by one painter (Jacob, 22 Dec 2026). A painter can have several galleries: give each its own slug. Only the painter, title and year are shown. frame is one of the seven in /paintings/frames/. id is the Met's Object ID (all public domain, Met Open Access, CC0); crop trims the dark canvas edge (left, top, right, bottom, as fractions). by replaces the painter's name for a single work. Pictures are made by assets/tools/process_paintings.py, which also fills in w and h. frames: where each frame's opening starts on each side of its picture (top right bottom left), how wide it looks, and whether its sides stretch or repeat. A saved painting is remembered by gallery and work slug, so don't rename either.",
+ "_": "Choose → Painting. One gallery = four works by one painter (Jacob, 22 Dec 2026). A painter can have several galleries: give each its own slug. Only the painter, title and year are shown. frame is one of the seven in /paintings/frames/. id is the Met's Object ID, nga the National Gallery of Art's image id (Washington); everything is public domain and open access, CC0; crop trims the dark canvas edge (left, top, right, bottom, as fractions). by replaces the painter's name for a single work. Pictures are made by assets/tools/process_paintings.py, which also fills in w and h. frames: where each frame's opening starts on each side of its picture (top right bottom left), how wide it looks, and whether its sides stretch or repeat. A saved painting is remembered by gallery and work slug, so don't rename either.",
  "frames": {
   "renaissance":["175 175 175 175",1.5,"stretch"],
   "dutch":["142 142 142 142",1.35,"round"],
@@ -100,11 +100,11 @@
    {"id":11117,"slug":"eagle-head","title":"Eagle Head, Manchester, Massachusetts (High Tide)","year":"1870","crop":[0.013,0.013,0.013,0.016],"w":3711,"h":2550},
    {"id":11140,"slug":"snap-the-whip","title":"Snap the Whip","year":"1872","crop":[0.016,0.025,0.017,0.028],"w":3685,"h":2200},
    {"id":11130,"slug":"northeaster","title":"Northeaster","year":"1895","w":3719,"h":2551}]},
-  {"slug":"cezanne","painter":"Paul Cézanne","frame":"impressionist","works":[
+  {"slug":"cezanne","painter":"Paul Cezanne","frame":"impressionist","works":[
    {"id":435868,"slug":"the-card-players","title":"The Card Players","year":"1890–92","crop":[0.018,0.018,0.022,0.018],"w":3753,"h":3000},
    {"id":435869,"slug":"the-artists-uncle-as-a-monk","title":"The Artist’s Uncle, as a Monk","year":"1866","crop":[0.028,0.016,0.029,0.017],"w":2992,"h":3582},
    {"id":435877,"slug":"mont-sainte-victoire","title":"Mont Sainte-Victoire and the Viaduct of the Arc River Valley","year":"1882–85","crop":[0.02,0.023,0.02,0.027],"w":3657,"h":2922},
-   {"id":435876,"slug":"madame-cezanne-in-a-red-dress","title":"Madame Cézanne in a Red Dress","year":"1888–90","crop":[0.021,0.02,0.024,0.018],"w":2843,"h":3729}]},
+   {"id":435876,"slug":"madame-cezanne-in-a-red-dress","title":"Madame Cezanne in a Red Dress","year":"1888–90","crop":[0.021,0.02,0.024,0.018],"w":2843,"h":3729}]},
   {"slug":"renoir","painter":"Auguste Renoir","frame":"impressionist","works":[
    {"id":459112,"slug":"two-young-girls-at-the-piano","title":"Two Young Girls at the Piano","year":"1892","crop":[0.027,0.018,0.027,0.016],"w":2765,"h":3595},
    {"id":437424,"slug":"madame-edouard-bernier","title":"Madame Édouard Bernier","year":"1871","crop":[0.019,0.016,0.026,0.016],"w":2866,"h":3599},
@@ -114,6 +114,36 @@
    {"id":12127,"slug":"madame-x","title":"Madame X","year":"1883–84","crop":[0.025,0.014,0.027,0.014],"w":1865,"h":3618},
    {"id":12447,"slug":"two-girls-with-parasols","title":"Two Girls with Parasols","year":"1888 or 1889","crop":[0.013,0.013,0.013,0.016],"w":3128,"h":3736},
    {"id":12108,"slug":"henry-g-marquand","title":"Henry G. Marquand","year":"1897","crop":[0.017,0.013,0.015,0.014],"w":2884,"h":3622},
-   {"id":12110,"slug":"the-hermit","title":"The Hermit","year":"1908","crop":[0.013,0.014,0.013,0.016],"w":3567,"h":3548}]}
+   {"id":12110,"slug":"the-hermit","title":"The Hermit","year":"1908","crop":[0.013,0.014,0.013,0.016],"w":3567,"h":3548}]},
+  {"slug":"monet","painter":"Claude Monet","frame":"impressionist","works":[
+   {"nga":"99758d9d-c10b-4d02-a198-7e49afb1f3a6","slug":"woman-with-a-parasol","title":"Woman with a Parasol: Madame Monet and Her Son","year":"1875","w":3271,"h":4056},
+   {"nga":"bfd3764c-8711-4b04-9f02-ed6b07995d40","slug":"bazille-and-camille","title":"Bazille and Camille","year":"1865","w":3016,"h":4056},
+   {"nga":"0b9cefb5-1ee4-401a-8154-8d4039191a28","slug":"the-japanese-footbridge","title":"The Japanese Footbridge","year":"1899","w":4056,"h":3268},
+   {"nga":"9eae6258-ec1c-442f-b353-a89cff510113","slug":"the-houses-of-parliament-sunset","title":"The Houses of Parliament, Sunset","year":"1903","w":4056,"h":3582}]},
+  {"slug":"cassatt","painter":"Mary Cassatt","frame":"impressionist","works":[
+   {"nga":"6dc9ca49-ea8c-4314-985a-ba2cfc3965cd","slug":"little-girl-in-a-blue-armchair","title":"Little Girl in a Blue Armchair","year":"1878","w":4056,"h":2716},
+   {"nga":"51d16240-71d8-4332-8d8e-b5f1b211a06a","slug":"the-loge","title":"The Loge","year":"about 1878–80","w":3211,"h":4056},
+   {"nga":"20818b10-1f66-4186-ac55-af70e3586084","slug":"children-playing-on-the-beach","title":"Children Playing on the Beach","year":"1884","w":3077,"h":4056},
+   {"nga":"f8b6727d-6998-4f2a-9708-8694b9c69f54","slug":"the-boating-party","title":"The Boating Party","year":"1893–94","w":4056,"h":3104}]},
+  {"slug":"morisot","painter":"Berthe Morisot","frame":"impressionist","works":[
+   {"nga":"0eb31cfb-ddba-41c2-a0a5-b6b2e41efadf","slug":"the-mother-and-sister-of-the-artist","title":"The Mother and Sister of the Artist","year":"1869–70","w":3283,"h":4056},
+   {"nga":"16d3f97b-02d2-4b95-a6c6-41385098d873","slug":"hanging-the-laundry-out-to-dry","title":"Hanging the Laundry out to Dry","year":"1875","w":4056,"h":3292},
+   {"nga":"ea8beda4-8914-4648-aa98-6358279fc362","slug":"in-the-dining-room","title":"In the Dining Room","year":"1886","w":3294,"h":4056},
+   {"nga":"0c1e8841-54d8-4457-9454-72d7a6268251","slug":"the-artists-daughter-with-a-parakeet","title":"The Artist’s Daughter with a Parakeet","year":"1890","w":3190,"h":4056}]},
+  {"slug":"vigee-le-brun","painter":"Élisabeth Vigée Le Brun","frame":"neoclassical","works":[
+   {"nga":"12aab9ab-9927-40a5-b2fe-9737d1a37f05","slug":"the-marquise-de-pezay","title":"The Marquise de Pezay, and the Marquise de Rougé with Her Sons","year":"1787","w":4056,"h":3198},
+   {"nga":"555e69b1-fcf2-420b-8f00-d856e04c188f","slug":"madame-du-barry","title":"Madame du Barry","year":"1782","w":3135,"h":4056},
+   {"id":437900,"slug":"comtesse-de-la-chatre","title":"Comtesse de la Châtre","year":"1789","crop":[0.034,0.016,0.026,0.021],"w":2940,"h":3852},
+   {"nga":"f9d29509-2537-46c1-ad60-96ee67cece8b","slug":"madame-daguesseau","title":"Madame d’Aguesseau de Fresnes","year":"1789","w":3146,"h":4056}]},
+  {"slug":"turner","painter":"J. M. W. Turner","frame":"romantic","works":[
+   {"url":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/J.M.W._Turner_%E2%80%93_Snow_Storm_-_Steam-Boat_off_a_Harbour%27s_Mouth.jpg/3840px-J.M.W._Turner_%E2%80%93_Snow_Storm_-_Steam-Boat_off_a_Harbour%27s_Mouth.jpg","slug":"snow-storm","title":"Snow Storm: Steam-Boat off a Harbour’s Mouth","year":"1842","w":3748,"h":2817},
+   {"nga":"c1e33e8d-ffe4-4d20-a267-87ffcf94f7ce","slug":"keelmen-heaving-in-coals","title":"Keelmen Heaving in Coals by Moonlight","year":"1835","w":4056,"h":3012},
+   {"nga":"4c91e476-adc9-4dbd-be17-0d81069af41b","slug":"the-junction-of-the-thames-and-the-medway","title":"The Junction of the Thames and the Medway","year":"1807","w":4056,"h":3053},
+   {"nga":"4f117b4f-4efe-4b2e-88e7-a01975003d95","slug":"approach-to-venice","title":"Approach to Venice","year":"1844","w":4056,"h":2687}]},
+  {"slug":"raphael","painter":"Raphael","frame":"renaissance","works":[
+   {"nga":"a6a8ceef-d4ab-4318-a6d1-9d369737156e","slug":"saint-george-and-the-dragon","title":"Saint George and the Dragon","year":"about 1506","w":3097,"h":4056},
+   {"nga":"314c647b-d36f-430c-8450-1ec66c05037a","slug":"the-small-cowper-madonna","title":"The Small Cowper Madonna","year":"about 1505","w":2980,"h":4056},
+   {"nga":"2ac0a514-b560-4a49-b533-9b4951d5bf2c","slug":"the-niccolini-cowper-madonna","title":"The Niccolini-Cowper Madonna","year":"1508","w":2865,"h":4056},
+   {"nga":"b567bff1-506c-4c08-9689-c801fc55a35e","slug":"bindo-altoviti","title":"Bindo Altoviti","year":"about 1515","w":2950,"h":4056}]}
  ]
 }
