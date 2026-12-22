@@ -1,5 +1,5 @@
 /* First-go tips (Jacob, 22 Dec 2026): a small box the first time someone opens the site, and the first time they open
-   Today, Choose and Fill my time. Each shows once per device, then never again. People who have used Strivium on this
+   Today, Choose and Fill my time, and the first time points are waiting to collect. Each shows once per device, then never again. People who have used Strivium on this
    device before don't see them. Add ?tips to the address to see them all again. Replaces the old welcome cards
    (assets/welcome.js, switched off 21 Dec). */
 (function(){
@@ -9,17 +9,18 @@
   const set=k=>{try{if(store)store.setItem(k,'1')}catch(e){}};
   const K=t=>'tip-seen:'+t;
   if(!store)return;
-  if(q.has('tips')){['welcome','today','choose','fill'].forEach(t=>store.removeItem(K(t)));q.delete('tips');const s=q.toString();
+  if(q.has('tips')){['welcome','today','choose','fill','points'].forEach(t=>store.removeItem(K(t)));q.delete('tips');const s=q.toString();
     history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash)}
   else if(!get(K('welcome'))){
     /* anyone who has read, played or collected points here already knows their way round */
     for(let i=0;i<store.length;i++){const k=store.key(i)||'';
-      if(/^(recall|skyline-|lamplight-|woodcut-|af-|points$|strivium-welcomed$)/.test(k)){['welcome','today','choose','fill'].forEach(t=>set(K(t)));return}}}
+      if(/^(recall|skyline-|lamplight-|woodcut-|af-|points$|strivium-welcomed$)/.test(k)){['welcome','today','choose','fill','points'].forEach(t=>set(K(t)));return}}}
 
   const TIPS={
-    welcome:{h:'Welcome to Strivium.',p:'Something worth your time, every day: real writing and real puzzles that make you think. Start with <b>Today</b>, pick something yourself in <b>Choose</b>, or let <b>Fill my time</b> pick for you.'},
-    today:{h:'Today’s read and puzzle.',p:'Everyone gets the same article and puzzle each day. The article starts as a clue, so it’s a surprise until you open it. At the end, answer the questions from memory. If it feels hard, it’s working.'},
+    welcome:{h:'Welcome to Strivium.',p:'Social media is built to keep you scrolling. Strivium is what to open instead: real writing and real puzzles that make you think, and then let you go. Start with <b>Today</b>, pick something yourself in <b>Choose</b>, or let <b>Fill my time</b> pick for you.'},
+    today:{h:'Today’s read and puzzle.',p:'Everyone gets the same article and puzzle each day. Read the article, answer a few questions from memory, then take on the puzzle. Aim for the fewest moves. If it feels hard, it’s working.'},
     choose:{h:'Pick for yourself.',p:'Pick an article by how long you’ve got, a puzzle, or a <b>vignette</b>: a poem or a painting. It’s one thing at a time, and when you finish, you can pick the next straight away.'},
+    points:{h:'Points for what you finish.',p:'Everything you finish earns points: articles by their length, puzzles by your score, with a bonus for doing both of Today’s. Tap <b>Finish</b> to add them up and climb from <b>Reader</b> to <b>Polymath</b>. Points are never lost.'},
     fill:{h:'Say how long you’ve got.',p:'Pick the minutes and Strivium fills them with a mix of articles, puzzles, poems and paintings, one after another. When the time’s up, you’re done. You can leave things out in Settings.'}
   };
 
@@ -45,6 +46,9 @@
     box=document.createElement('div');box.className='tip';box.setAttribute('role','status');showing=t;
     box.innerHTML='<h3>'+TIPS[t].h+'</h3><p>'+TIPS[t].p+'</p><div class="tip-nav"><button type="button">Got it</button></div>';
     box.querySelector('button').onclick=hide;document.body.appendChild(box)}
+  /* first points panel: wrap POINTS.panel once it exists */
+  (function hook(n){const P=window.POINTS;if(!P||!P.panel){if(n<40)setTimeout(()=>hook(n+1),250);return}
+    const orig=P.panel;P.panel=function(){const r=orig.apply(this,arguments);if(r&&!get(K('points')))setTimeout(()=>show('points'),900);return r}})(0);
   window.TIPS={show,hide};
 
   /* the welcome box once the home page's three choices are on screen; the others the first time each card is opened */
