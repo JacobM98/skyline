@@ -17,9 +17,9 @@
   const STEPS=[
     Object.assign({el:null},{h:'Welcome to Strivium.',p:'Social media is built to keep you scrolling. Strivium is what to open instead: real writing and real puzzles that make you think, and then let you go. Here’s how it works.'}),
     Object.assign({el:'.hub .card[data-k=today]'},{h:'Today’s read and puzzle.',p:'Everyone gets the same article and puzzle each day. Read the article, answer a few questions from memory, then take on the puzzle. Aim for the fewest moves. If it feels hard, it’s working.'}),
-    Object.assign({el:'.hub .card[data-k=choose]'},{h:'Pick for yourself.',p:'Pick an article by how long you’ve got, a puzzle, or a <b>vignette</b>: a poem or a painting. It’s one thing at a time, and when you finish, you can pick the next straight away.'}),
+    Object.assign({el:'.hub .card[data-k=choose]'},{h:'Pick for yourself.',p:'Pick an article by how long you’ve got, a puzzle, or a vignette: a poem or a painting. It’s one thing at a time, and when you finish, you can pick the next straight away.'}),
     Object.assign({el:'.hub .card[data-k=fill]'},{h:'Say how long you’ve got.',p:'Pick the minutes and Strivium fills them with a mix of articles, puzzles, poems and paintings, one after another. When the time’s up, you’re done. You can leave things out in Settings.'}),
-    Object.assign({el:'#lvl'},{h:'Points for what you finish.',p:'Everything you finish earns points: articles by their length, puzzles by your score, with a bonus for doing both of Today’s. Tap <b>Finish</b> to add them up and climb from <b>Reader</b> to <b>Polymath</b>. Your level shows up here, and points are never lost.'})];
+    Object.assign({el:'#lvl'},{h:'Points for what you finish.',p:'Everything you finish earns points, with a bonus for doing both of Today’s. They take you from Reader to Polymath, and your level shows up here.'})];
   function track(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}}
   const css=`
 .tip{position:fixed;z-index:58;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100vw - 24px));
@@ -30,6 +30,7 @@
 .tip .tip-nav{display:flex;align-items:center;gap:14px;margin-top:10px}.tip .tip-n{font-size:13px;color:var(--soft,#6a5f66);margin-right:auto}
 .tip .tip-skip{background:none;color:var(--soft,#6a5f66);padding:0 4px;font-weight:600}
 .tip-on{position:relative;z-index:57;outline:2.5px solid #ff5a36!important;outline-offset:3px;border-radius:18px;box-shadow:0 0 0 8px rgba(255,90,54,.12)!important;transition:outline-color .2s}
+#lvl.tip-on{padding-right:7px;margin-right:-7px;outline-offset:4px;border-radius:999px}
 .tip button{border:0;border-radius:999px;min-height:40px;padding:0 20px;background:#ff5a36;color:#fff;font:700 15px Figtree,system-ui,sans-serif;cursor:pointer}
 .tip button:focus-visible{outline:3px solid #ff5a36;outline-offset:2px}
 .tip.out{animation:tipOut .2s ease-in both}
