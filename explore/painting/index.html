@@ -70,8 +70,8 @@ figure:first-child{margin-left:50vw}figure:last-child{margin-right:50vw}
 .none{margin:auto;text-align:center;padding:20px}
 
 /* up close: the frame goes and the painting fills the screen. Drag to look around, pinch or scroll to go nearer */
-.close-up{position:fixed;inset:0;z-index:5;overflow:hidden;background:var(--wall);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
-.close-up:active{cursor:grabbing}
+.close-up{position:fixed;inset:0;z-index:5;overflow:hidden;background:var(--wall);touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+.close-up.in{cursor:grab}.close-up.in:active{cursor:grabbing}
 .close-up .art{position:absolute;left:0;top:0;transform-origin:0 0}
 .close-up .art img{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
 .close-up .x{position:absolute;top:12px;right:max(12px,env(safe-area-inset-right));width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(20,15,18,.62);color:#fff}
@@ -116,7 +116,7 @@ function hang(){
     d.className='pic';d.style.cssText='--ar:'+w.w/w.h+';--k:'+k+';--s:'+s+';--rp:'+rp+';--frame:url(/paintings/frames/'+G.frame+'.webp)';
     im.alt=w.title+', '+w.year+', by '+(w.by||G.painter);im.draggable=false;if(i>1)im.loading='lazy';im.src=src(w);
     d.append(im);f.append(d);wall.append(f);
-    d.addEventListener('click',e=>{if(i!==at)go(i);else look(e.clientX,e.clientY)})});   /* the one peeking in at the edge comes over; the one in front of you comes closer */
+    d.addEventListener('click',()=>{if(i!==at)go(i);else look()})});   /* the one peeking in at the edge comes over; the one in front of you comes closer */
   figs=[...wall.children];$('under').hidden=false;show(0);room();wall.scrollLeft=place(0)}
 /* the wall's height, for the paintings' size */
 const room=()=>wall.style.setProperty('--room',wall.clientHeight+'px');
@@ -145,9 +145,9 @@ new ResizeObserver(()=>{if(!figs.length)return;stop();room();clearTimeout(resizi
 /* ---- up close. V is what's being looked at: the painting's size at scale 1 (w, h: it just fits the screen), how far in
    (s) and where its top left corner is (x, y). The picture from the wall shows at once, and the full photograph takes over
    as soon as it has loaded. ---- */
-let V=null,anim=0,goal=null;
+let V=null,anim=0,goal=null,tapAt=0;
 const view=$('closeUp'),artEl=$('art');
-const draw=()=>{artEl.style.transform='translate('+V.x+'px,'+V.y+'px) scale('+V.s+')'};
+const draw=()=>{artEl.style.transform='translate('+V.x+'px,'+V.y+'px) scale('+V.s+')';view.classList.toggle('in',V.s>1.05)};
 function size(){const W=view.clientWidth,H=view.clientHeight,w=G.works[at],k=Math.min((W-24)/w.w,(H-24)/w.h);
   V.W=W;V.H=H;V.w=w.w*k;V.h=w.h*k;artEl.style.width=V.w+'px';artEl.style.height=V.h+'px';
   V.max=Math.max(2.5,1/k/Math.min(devicePixelRatio||1,2))}   /* as near as the photograph stays sharp */
@@ -168,15 +168,16 @@ function open(){if(V)return;const w=G.works[at],a=new Image(),b=new Image();stop
   const mine=V={};view.hidden=false;view.setAttribute('aria-label',w.title+', up close');size();set(hung());
   b.decode().then(()=>{if(V===mine)artEl.append(b)}).catch(()=>{});
   $('x').focus({preventScroll:true});SESSION.track('painting-close-up')}
-/* a tap goes straight to the spot tapped, near enough to fill the screen */
+/* the first click or tap shows the whole painting, as big as the screen allows; the next goes in close, to the spot tapped
+   (Jacob, 22 Dec 2026: one zoom at a time) */
 function near(cx,cy){const s=Math.min(V.max,Math.max(2,V.W/V.w,V.H/V.h)*1.1),u=(cx-V.x)/V.s,v=(cy-V.y)/V.s;return hold({s,x:V.W/2-u*s,y:V.H/2-v*s})}
-function look(cx,cy){open();to(near(cx,cy),520)}
+function look(){open();tapAt=performance.now();to(hold({s:1,x:0,y:0}),420)}
 function leaveIt(){if(!V||V.out)return;V.out=true;to(hung(),still.matches?1:320,()=>{V=null;view.hidden=true;artEl.replaceChildren();$('near').focus({preventScroll:true})})}
-$('near').onclick=()=>{const r=figs[at].querySelector('img').getBoundingClientRect();look(r.left+r.width/2,r.top+r.height*.42)};
+$('near').onclick=look;
 $('x').onclick=leaveIt;
 
 /* fingers or the mouse, as one or two points. The same code follows a pinch that starts on the wall. */
-let pts=null,moved=0,speed=[0,0],tapAt=0;
+let pts=null,moved=0,speed=[0,0];
 const mid=p=>p.length>1?{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}:{x:p[0].x,y:p[0].y,d:0};
 function down(p){if(!V||V.out)return;cancelAnimationFrame(anim);if(!pts)moved=0;if(p.length>1)moved=99;pts=mid(p);pts.t=performance.now();speed=[0,0]}
 function move(p){if(!V||V.out||!pts)return;const n=mid(p),dx=n.x-pts.x,dy=n.y-pts.y,t=performance.now();moved+=Math.hypot(dx,dy);
