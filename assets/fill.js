@@ -1,5 +1,5 @@
 /* Fill my time (Jacob, 9 Dec 2026; one of the three choices in the player since 20 Dec 2026): pick how many minutes you
-   have and Strivium fills them with a finite list of articles, puzzles and poems that fits. Moved here from the old
+   have and Strivium fills them with a finite list of articles, puzzles, poems and paintings that fits. Moved here from the old
    Explore tab (index.html) when the whole site became the player. Needs assets/session.js first.
    FILL.items(mins) resolves to the list of items; the player adds them to the running session. */
 (function(){
@@ -24,7 +24,7 @@ const puzzleSolvedToday=g=>(get(g+'-solved')||[]).includes(key);
    isn't cut off until that's used too; it doesn't need to be exact (Jacob, 11 Dec 2026) */
 const overFor=mins=>Math.max(2,Math.round(mins/10));
 /* ---- build the list ---- */
-function build(mins,list,bank,poemData){
+function build(mins,list,bank,poemData,artData){
   /* topics switched off in Settings are left out of Explore altogether – reads and the quick quiz (Daily still shows today's) */
   /* articles left part-way stay out too, today's included: they wait in Settings → My data (Jacob, 22 Dec 2026) */
   const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)),r=ratings();
@@ -37,11 +37,11 @@ function build(mins,list,bank,poemData){
     ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))];
   const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
   const again=[...live,...lib].filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||((a.date||'')>(b.date||'')?1:-1));
-  /* the light steps – poems and a quick quiz – are picked first so their minutes are kept free, then slotted in
+  /* the light steps – poems, painters' galleries and a quick quiz – are picked first so their minutes are kept free, then slotted in
      between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about
      articles they've already read, from earlier weeks; none until they've read an older article. */
-  const poems=SESSION.pickPoems(poemData,SESSION.poemsWanted(mins),Date.now()),quiz=SESSION.quizOn()?SESSION.pickQuiz(live,bank,Date.now()):null;  /* quizOn is always false now: no quizzes in Explore (Jacob, 18 Dec 2026) */
-  const lights=[...poems];if(quiz)lights.splice(Math.min(1,lights.length),0,quiz);  /* poem, quiz, poem, … */
+  const lights=SESSION.pickLights(poemData,artData,mins,(get('af-fill-lights')||[]).slice(-1)[0]),quiz=SESSION.quizOn()?SESSION.pickQuiz(live,bank,Date.now()):null;  /* quizOn is always false now: no quizzes in Explore (Jacob, 18 Dec 2026) */
+  if(quiz)lights.splice(Math.min(1,lights.length),0,quiz);  /* poem, quiz, poem, … */
   const reserve=lights.reduce((t,x)=>t+x.est,0);
   const items=[];let used=0;const room=m=>used+m+reserve<=mins+overFor(mins);
   const addArt=(a,kind)=>{const m=artMins(a,p);items.push({type:'article',slug:a.slug,kind,title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:m,read_mins:a.read_mins});used+=m};
@@ -75,10 +75,13 @@ function build(mins,list,bank,poemData){
   /* a list too short for a gap (one step) can end on the quiz, if there's time for it */
   remember(items);
   if(items.length<2){if(quiz&&used+quiz.est<=mins+overFor(mins))items.push(quiz);return items}
-  return withLights(items,lights)}
+  const out=withLights(items,lights);rememberLights(out);return out}
 function remember(items){const r=(get('af-fill-games')||[]).concat(items.filter(x=>x.type==='puzzle'&&x.practice).map(x=>x.game));
   try{localStorage.setItem('af-fill-games',JSON.stringify(r.slice(-9)))}catch(e){}}
-/* light steps (poems, the quick quiz) are breathers between rounds (Jacob, 12 Dec 2026): each goes straight after an
+/* which light step was placed last, so poems and paintings take turns from one session to the next */
+function rememberLights(items){const r=items.filter(x=>x.type==='poem'||x.type==='painting').map(x=>x.type);
+  if(r.length)try{localStorage.setItem('af-fill-lights',JSON.stringify(r.slice(-1)))}catch(e){}}
+/* light steps (poems, paintings, the quick quiz) are breathers between rounds (Jacob, 12 Dec 2026): each goes straight after an
    article-and-puzzle pair, at least one full round apart, spread through the list. Never first, never last, never two
    light steps together. When the reader has run out of unread articles, two puzzles make a round instead; a short list
    without a round takes one in its middle. If there aren't enough
@@ -101,7 +104,7 @@ function withLights(items,lights){
 
 const j=u=>fetch(u,{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null);
 let LIBRARY=null,ready=null;
-function load(){return ready||(ready=Promise.all([j('/articles/index.json'),j('/articles/library.json'),j('/quiz/bank.json'),j('/poems/poems.json')]))}
-async function items(mins){const [list,lib,bank,poems]=await load();LIBRARY=lib||[];return build(mins,list||[],bank,poems)}
+function load(){return ready||(ready=Promise.all([j('/articles/index.json'),j('/articles/library.json'),j('/quiz/bank.json'),j('/poems/poems.json'),j('/paintings/paintings.json')]))}
+async function items(mins){const [list,lib,bank,poems,art]=await load();LIBRARY=lib||[];return build(mins,list||[],bank,poems,art)}
 window.FILL={items,load,overFor};
 })();

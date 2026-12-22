@@ -17,7 +17,7 @@
      af-poems    poems read and how they went down: {slug: {at, v?}} (v = thumbs, 1 | -1)
      af-ratings  thumbs up/down per article: {slug: 1|-1}
      af-prefs    {learn:false} when the reader has switched learning off (Settings → My data, /settings/?data), and the reader's settings
-                 (/settings/): {hide:[topic slugs left out of Explore], poems:false, quiz:false}
+                 (/settings/): {hide:[topic slugs left out of Explore], poems:false, paintings:false, quiz:false}
    Pages tell it something is finished with SESSION.done(...). When that page is a step of a running session, it shows a
    "Next" link back to /explore/ (at the end of an article, and on the puzzle finish card in #winNext). */
 (function(){
@@ -55,6 +55,7 @@
   function setPref(k,v){const p=prefs();if(v===undefined)delete p[k];else p[k]=v;put(PR,p)}
   const topicOn=slug=>!(prefs().hide||[]).includes(slug);
   const poemsOn=()=>prefs().poems!==false;
+  const paintingsOn=()=>prefs().paintings!==false;
   /* Jacob, 18 Dec 2026: no general-knowledge quizzes in Explore at all, so this is always off (the Settings switch is gone).
      The Saturday weekly quiz at /quiz/ is separate and stays. */
   const quizOn=()=>false;
@@ -568,9 +569,10 @@
   function inSeason(p,d){d=d||new Date();const mo=d.getMonth(),day=d.getDate();
     if(p.season==='christmas')return (mo===11)||(mo===0&&day<=6);
     if(p.season==='winter')return mo>=10||mo<=1;return true}
+  const lightPlaces=mins=>mins<10?0:mins<30?1:mins<60?2:3;
   function poemsWanted(mins){
     if(!poemsOn())return 0;  /* switched off in Settings */
-    let n=mins<10?0:mins<30?1:mins<60?2:3;
+    let n=lightPlaces(mins);
     const seen=poemSeen(),v=Object.values(seen),up=v.filter(x=>x.v>0).length,down=v.filter(x=>x.v<0).length;
     const skips=lines().filter(l=>l.kind==='session').reduce((k,l)=>k+(l.items||[]).filter(i=>i.type==='poem'&&i.state==='skipped').length,0);
     if(down+skips>up+1)n=Math.min(n,1);return n}
@@ -594,8 +596,8 @@
   function poemStep(){const s=session();if(!s)return null;let i=myStep(s);if(i<0)for(let j=s.items.length-1;j>=0;j--)if(mine(s.items[j])){i=j;break}
     return i<0?null:{s,i,it:s.items[i]}}
   /* ---- paintings (Jacob, 22 Dec 2026) ----
-     Four works by one painter on one wall, from /paintings/paintings.json. Only ever picked in Choose, never put in Today or
-     Fill my time. A painter not seen yet comes first, then the one seen longest ago. */
+     Four works by one painter on one wall, from /paintings/paintings.json. Picked in Choose, or placed between steps by Fill my
+     time (never in Today). A painter not seen yet comes first, then the one seen longest ago. */
   const PT='af-paintings';
   const gallerySeen=()=>get(PT)||{};
   function pickGallery(data,had){
@@ -603,6 +605,18 @@
     const fresh=all.filter(g=>!seen[g.slug]);
     const g=fresh.length?fresh[Math.floor(Math.random()*fresh.length)]:[...all].sort((a,b)=>seen[a.slug].at-seen[b.slug].at)[0];
     return {type:'painting',slug:g.slug,title:g.painter,est:3}}
+  /* the light steps for a Fill my time session (Jacob, 22 Dec 2026: "make sure that paintings will come up"): poems and paintings
+     share the places poems had, taking turns, starting with whichever kind wasn't the last one placed (last). At most one
+     painter under an hour and two from an hour. With one kind switched off in Settings the other takes its turns. */
+  function pickLights(poemData,artData,mins,last){
+    const poems=pickPoems(poemData,poemsWanted(mins),Date.now()),had=new Set(),out=[];
+    let pics=paintingsOn()?(mins<60?1:2):0,pic=last!=='painting';
+    for(let n=lightPlaces(mins);n>0;n--){
+      const g=pics&&(pic||!poems.length)?pickGallery(artData,had):null;
+      if(g){out.push(g);had.add(g.slug);pics--;pic=false}
+      else if(poems.length){out.push(poems.shift());pic=true}
+      else break}
+    return out}
   function galleryDone(slug){
     const secs=onScreen(),info=stepInfo(),seen=gallerySeen();seen[slug]={at:Date.now()};put(PT,seen);
     note('painting',Object.assign({slug,secs},info));track('af-painting-'+slug);
@@ -628,16 +642,17 @@
     note('session',{sess:s.start,...(s.pick?{pick:1}:{}),mins:s.mins,hour:d.getHours(),dow:d.getDay(),used:Math.round(Math.min(s.mins,(s.ended-s.start)/6e4)*10)/10,why,
       items:s.items.map(it=>({type:it.type,...(it.type==='quiz'?{n:it.qs.length,right:it.right}:it.slug?{slug:it.slug,cat:it.cat_slug}:{game:it.game,daily:!it.practice}),est:it.est,
         secs:it.secs||0,state:it.done?'done':it.skipped?'skipped':it.opened?'opened':'not reached'}))});
-    if(!s.pick)s.items.forEach(it=>{if(it.skipped)track('af-skip-'+(it.type==='poem'?'poem':it.cat_slug||it.game))});
+    if(!s.pick)s.items.forEach(it=>{if(it.skipped)track('af-skip-'+(it.type==='poem'||it.type==='painting'?it.type:it.cat_slug||it.game))});
     return s}
   function endLine(s){
     const arts=s.items.filter(i=>i.done&&i.type==='article').length,puz=s.items.filter(i=>i.done&&i.type==='puzzle').length,qz=s.items.filter(i=>i.done&&i.type==='quiz'),pm=s.items.filter(i=>i.done&&i.type==='poem').length;
     const bits=[];if(arts)bits.push(arts+(arts>1?' articles':' article')+' read');if(puz)bits.push(puz+(puz>1?' puzzles':' puzzle')+' solved');
     if(qz.length)bits.push(qz.length>1?qz.length+' quizzes done':'a quiz'+(qz[0].right!=null?' ('+qz[0].right+' out of '+qz[0].qs.length+')':''));
     if(pm)bits.push(pm>1?pm+' poems':'a poem');
+    const pt=s.items.filter(i=>i.done&&i.type==='painting').length;if(pt)bits.push(pt>1?pt+' painters':'a painter');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
