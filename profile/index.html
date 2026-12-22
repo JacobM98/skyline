@@ -96,17 +96,19 @@ blockquote{margin:0;font:400 29px/1.4 var(--serif);font-optical-sizing:auto;whit
 blockquote.long{font-size:22px}
 /* the last painting saved, whole and in its frame: as big as the column and --tall allow. The heights are worked out here, not
    left to aspect-ratio, which stretches a framed picture in Safari. The frames are the ones in /gallery/ */
-#gallery{--tall:400px;--b:calc(var(--f)*var(--k));--f:clamp(17px,2vw,24px);container-type:inline-size}
-.pic{display:block;box-sizing:content-box;position:relative;--wd:min(100cqw - 2*var(--b) - 12px,(var(--tall) - 2*var(--b))*var(--ar));width:calc(var(--wd));height:calc(var(--wd)/var(--ar));margin:0 auto 16px;
-  border:var(--b) solid transparent;border-image:var(--frame) var(--s) / 1 var(--rp);filter:drop-shadow(0 10px 12px rgba(30,15,10,.3))}
+#gallery{--tall:345px;--b:calc(var(--f)*var(--k));--f:clamp(17px,2vw,24px);container-type:inline-size}
+.pic{display:block;box-sizing:content-box;position:relative;--wd:min(86cqw - 2*var(--b),(var(--tall) - 2*var(--b))*var(--ar));width:calc(var(--wd));height:calc(var(--wd)/var(--ar));margin:0 auto 16px;
+  border:var(--b) solid transparent;border-image:var(--frame) var(--s) / 1 var(--rp);filter:drop-shadow(0 10px 12px rgba(30,15,10,.3));transition:transform .2s}
+@media(hover:hover){.pic:hover{transform:scale(1.03)}}   /* the same small lift as on /gallery/ (Jacob, 22 Dec 2026) */
+.pic:active{transform:scale(.98)}
 .pic img{display:block;width:100%;height:100%}
 .pic::after{content:"";position:absolute;inset:0;box-shadow:inset 2px 3px 6px rgba(0,0,0,.4),inset -1px -1px 2px rgba(0,0,0,.2)}   /* the frame's lip shades the canvas a touch */
 @media(min-width:860px){#saved{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center}
-#gallery{--tall:500px}}
+#gallery{--tall:425px}}
 figcaption{margin-top:12px;font-size:14.5px;color:var(--soft)}
 figcaption b{color:var(--ink)}
 .hint{color:var(--soft);margin:14px auto 0;max-width:340px}
-@media(prefers-reduced-motion:reduce){.turn figure,.turn figure.on{transition:none}}
+@media(prefers-reduced-motion:reduce){.turn figure,.turn figure.on,.pic{transition:none}}
 /* every article, the title on one line, cut with an ellipsis if it's too long, and the author beneath, or beside it on a computer (Jacob, 22 Dec 2026) */
 .head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:16px}
 .seg{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
