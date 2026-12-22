@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paintings – Strivium</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#241e23" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* Choose → Painting (Jacob, 22 Dec 2026): four works by one painter on one wall, each in a Strivium frame from its own
+   period. Only the painter, the title and the year, no other words. Arrows, a swipe or the arrow keys slide the next one
+   along; a tap steps up close. Galleries are listed in /paintings/paintings.json, pictures made by
+   assets/tools/process_paintings.py. The page fills the screen exactly and never scrolls. */
+:root{color-scheme:light dark;
+  --wall:light-dark(#f6f2ec,#241e23);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#b3aab0);--line:light-dark(#d9cfc5,#4b4149);
+  --coral:#ff5a36;--coral-ink:light-dark(#d93d1b,#ff7a5c);--shade:light-dark(rgba(30,18,12,.3),rgba(0,0,0,.5));
+  --f:clamp(20px,3.4vmin,38px)}   /* how wide a frame looks, before its own --k */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--wall);color:var(--ink);font:16px/1.5 "Figtree",system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar{flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1240px;margin:0 auto;padding:18px max(5vw,16px)}  /* same spot as the wordmark everywhere else */
+.brand{display:block;line-height:0;color:var(--ink);text-decoration:none}
+.brand .wordmark{display:block;height:38px;width:auto}
+.bar .to-puzzle{font-weight:700;font-size:15px;text-decoration:none;color:var(--coral-ink)}
+.bar .to-puzzle:hover{text-decoration:underline}
+h1{flex:none;font:800 clamp(32px,6vmin,48px)/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;text-align:center;text-wrap:balance;margin:12px 16px 0;transition:opacity .2s}
+
+/* the wall. A painting is as big as the space allows, frame and shadow included; it's a little narrower than the screen,
+   so the next one shows at the edge */
+.wall{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.wall::-webkit-scrollbar{display:none}
+.wall:focus-visible{outline-offset:-4px}
+figure{flex:none;margin:0;padding:0 clamp(9px,2.4vw,44px) 22px;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always}
+figure:first-child{margin-left:50vw}figure:last-child{margin-right:50vw}
+.pic{--b:calc(var(--f)*var(--k));--h:calc(var(--room,50vh) - 62px - 2*var(--b));--w:calc(min(80vw,900px) - 2*var(--b));box-sizing:content-box;position:relative;width:min(var(--w),calc(var(--h)*var(--ar)));aspect-ratio:var(--ar);
+  border:var(--b) solid transparent;border-image:var(--frame) var(--s) / 1 var(--rp);cursor:zoom-in;
+  filter:drop-shadow(0 2px 2px var(--shade)) drop-shadow(0 12px 14px var(--shade))}
+.pic img{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.pic::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 2px 4px 7px rgba(0,0,0,.42),inset -1px -1px 2px rgba(0,0,0,.2)}  /* the frame's lip shades the canvas a touch */
+
+.under{flex:none;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:14px;width:100%;max-width:640px;margin:0 auto;padding:0 max(4vw,16px)}
+.label{display:grid;align-content:center;justify-items:center;min-height:98px;text-align:center;transition:opacity .2s}
+.label p{margin:0;font:italic 400 clamp(20px,5.2vw,26px)/1.18 "Newsreader",Georgia,serif;text-wrap:balance}
+.near{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:0;background:none;color:var(--soft);font-weight:500}
+.near svg{width:18px;height:18px}
+.arrow{width:52px;height:52px;padding:0;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);background:none;transition:border-color .2s,opacity .3s,transform .1s}
+.arrow svg{width:22px;height:22px}
+.arrow:active:not(:disabled){transform:scale(.94)}
+.arrow:disabled{opacity:.28;cursor:default}
+@media(hover:hover){.arrow:hover:not(:disabled){border-color:var(--coral);color:var(--coral)}.near:hover{color:var(--ink)}}
+/* the way on waits until the last painting. Its place is kept, so nothing moves when it comes */
+.go{flex:none;height:72px;display:grid;place-items:start center;transition:opacity .4s}
+.go.wait{visibility:hidden;opacity:0}
+.go a{margin:6px auto 0!important}
+.btn{display:inline-grid;place-items:center;min-height:48px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;padding:0 26px;border-radius:999px}
+.none{margin:auto;text-align:center;padding:20px}
+
+/* up close: the frame goes and the painting fills the screen. Drag to look around, pinch or scroll to go nearer */
+.close-up{position:fixed;inset:0;z-index:5;overflow:hidden;background:var(--wall);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+.close-up:active{cursor:grabbing}
+.close-up .art{position:absolute;left:0;top:0;transform-origin:0 0}
+.close-up .art img{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+.close-up .x{position:absolute;top:12px;right:max(12px,env(safe-area-inset-right));width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(20,15,18,.62);color:#fff}
+.close-up .x svg{width:22px;height:22px}
+/* a phone on its side: everything but the paintings gets out of the way */
+@media(max-height:480px){:root{--f:13px}h1{font-size:24px;margin-top:0}.bar{padding-block:8px}.under{max-width:min(440px,60vw)}.label{min-height:58px}.label p{font-size:18px}.near{min-height:28px}.go{position:absolute;right:max(3vw,12px);bottom:4px;height:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg><span class="sr">Strivium – today’s article and puzzle</span></a>
+  <a class="to-puzzle" href="/">What’s next →</a>
+</header>
+<h1 id="who"></h1>
+<div class="wall" id="wall" tabindex="0" role="region" aria-label="Paintings"></div>
+<div class="under" id="under" hidden>
+  <button class="arrow" id="prev" type="button" aria-label="Previous painting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10.500 5.500 4 12l6.500 6.500"/></svg></button>
+  <div class="label" id="label"><p id="title" aria-live="polite"></p><button class="near" id="near" type="button" aria-label="Look closer"><span id="year"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5M10.500 8v5M8 10.500h5"/></svg></button></div>
+  <button class="arrow" id="next" type="button" aria-label="Next painting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13.500 5.500 20 12l-6.500 6.500"/></svg></button>
+</div>
+<div class="go wait" id="go"><a id="winNext" href="/" hidden></a><a class="btn" id="back" href="/">Back to Strivium</a></div>
+<section class="none" id="none" hidden><p>These paintings aren’t here any more.</p><a class="btn" href="/">Back to Strivium</a></section>
+<div class="close-up" id="closeUp" role="dialog" aria-modal="true" hidden><div class="art" id="art"></div><button class="x" id="x" type="button" aria-label="Back to the wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<script src="/assets/session.js?v=45"></script>
+<script>
+{
+const GOAT="jacobm";
+if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}
+const $=id=>document.getElementById(id),wall=$('wall'),slug=new URLSearchParams(location.search).get('g');
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+/* each frame: where its opening starts on each side of the picture file (top right bottom left), how wide it looks, and
+   whether its sides stretch or repeat (carved ones repeat) */
+const FRAMES={renaissance:['175 175 175 175',1.5,'stretch'],dutch:['142 142 142 142',1.35,'round'],baroque:['165 166 165 166',1.5,'round'],rococo:['122 120 121 120',1.2,'stretch'],neoclassical:['72 71 72 72',.8,'round'],romantic:['165 163 164 163',1.5,'stretch'],impressionist:['143 142 143 143',1.3,'stretch']};
+let G=null,figs=[],at=-1,run=0;
+const src=(w,zoom)=>'/paintings/img/'+G.slug+'/'+w.slug+(zoom?'-zoom':'')+'.webp';
+
+/* ---- the wall ---- */
+function hang(){
+  const [s,k,rp]=FRAMES[G.frame];
+  G.works.forEach((w,i)=>{const f=document.createElement('figure'),d=document.createElement('div'),im=new Image();
+    d.className='pic';d.style.cssText='--ar:'+w.w/w.h+';--k:'+k+';--s:'+s+';--rp:'+rp+';--frame:url(/paintings/frames/'+G.frame+'.webp)';
+    im.alt=w.title+', '+w.year+', by '+(w.by||G.painter);im.draggable=false;if(i>1)im.loading='lazy';im.src=src(w);
+    d.append(im);f.append(d);wall.append(f);
+    d.addEventListener('click',e=>{if(i!==at)go(i);else look(e.clientX,e.clientY)})});   /* the one peeking in at the edge comes over; the one in front of you comes closer */
+  figs=[...wall.children];$('under').hidden=false;show(0);room();wall.scrollLeft=place(0)}
+/* the wall's height, for the paintings' size (measured here: Safari kept an old value for CSS's own container units) */
+const room=()=>wall.style.setProperty('--room',wall.clientHeight+'px');
+const place=i=>figs[i].offsetLeft+figs[i].offsetWidth/2-wall.clientWidth/2;
+function show(i){if(i===at)return;const first=at<0;at=i;
+  const put=()=>{const w=G.works[at],by=w.by||G.painter;$('title').textContent=w.title;$('year').textContent=w.year;$('near').setAttribute('aria-label',w.year+'. Look closer');$('who').textContent=by;$('label').style.opacity=$('who').style.opacity=''};
+  const nx=figs[i+1]&&figs[i+1].querySelector('img');if(nx)nx.loading='eager';
+  if(first)put();else{$('label').style.opacity=0;if((G.works[i].by||G.painter)!==$('who').textContent)$('who').style.opacity=0;setTimeout(put,170)}
+  $('prev').disabled=!i;$('next').disabled=i===figs.length-1;
+  if(i===figs.length-1)$('go').classList.remove('wait')}
+/* one unhurried glide along the wall; snapping is off while it moves so the two don't fight */
+function go(i){i=Math.max(0,Math.min(figs.length-1,i));const from=wall.scrollLeft,to=place(i),me=++run,t0=performance.now(),ms=still.matches?1:850;
+  show(i);wall.style.scrollSnapType='none';
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  (function step(now){if(me!==run)return;const x=Math.min(1,Math.max(0,(now-t0)/ms));wall.scrollLeft=from+(to-from)*ease(x);
+    if(x<1)requestAnimationFrame(step);else{wall.style.scrollSnapType='';run=0}})(t0)}
+const stop=()=>{if(run){run=0;wall.style.scrollSnapType=''}};
+wall.addEventListener('pointerdown',stop);wall.addEventListener('wheel',stop,{passive:true});
+wall.addEventListener('scroll',()=>{if(run||!figs.length||resizing)return;const c=wall.scrollLeft+wall.clientWidth/2;let b=0,m=1e9;
+  figs.forEach((f,i)=>{const o=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(o<m){m=o;b=i}});show(b)},{passive:true});
+$('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+/* the painting in front of you stays there when the phone turns or the address bar slides away */
+let resizing=0;
+new ResizeObserver(()=>{if(!figs.length)return;stop();room();clearTimeout(resizing);resizing=setTimeout(()=>{resizing=0},120);wall.scrollLeft=place(at);if(V)fit()}).observe(wall);
+
+/* ---- up close. V is what's being looked at: the painting's size at scale 1 (w, h: it just fits the screen), how far in
+   (s) and where its top left corner is (x, y). The picture from the wall shows at once, and the full photograph takes over
+   as soon as it has loaded. ---- */
+let V=null,anim=0,goal=null;
+const view=$('closeUp'),artEl=$('art');
+const draw=()=>{artEl.style.transform='translate('+V.x+'px,'+V.y+'px) scale('+V.s+')'};
+function size(){const W=view.clientWidth,H=view.clientHeight,w=G.works[at],k=Math.min((W-24)/w.w,(H-24)/w.h);
+  V.W=W;V.H=H;V.w=w.w*k;V.h=w.h*k;artEl.style.width=V.w+'px';artEl.style.height=V.h+'px';
+  V.max=Math.max(2.5,1/k/Math.min(devicePixelRatio||1,2))}   /* as near as the photograph stays sharp */
+/* keep it on screen: centred while it's smaller than the screen, edge to edge once it's bigger */
+function hold(p){const a=(pos,len,room)=>len<=room?(room-len)/2:Math.min(0,Math.max(room-len,pos));
+  return {s:p.s,x:a(p.x,V.w*p.s,V.W),y:a(p.y,V.h*p.s,V.H)}}
+const about=(s,cx,cy)=>{s=Math.max(1,Math.min(V.max,s));return {s,x:cx-(cx-V.x)*s/V.s,y:cy-(cy-V.y)*s/V.s}};
+function set(p){Object.assign(V,p);draw()}
+function to(p,ms,then){cancelAnimationFrame(anim);goal=p;const a={s:V.s,x:V.x,y:V.y},t0=performance.now();if(still.matches)ms=1;
+  (function f(now){if(!V)return;const t=Math.min(1,Math.max(0,(now-t0)/ms)),e=1-Math.pow(1-t,3);
+    set({s:a.s+(p.s-a.s)*e,x:a.x+(p.x-a.x)*e,y:a.y+(p.y-a.y)*e});
+    if(t<1)anim=requestAnimationFrame(f);else{goal=null;if(then)then()}})(t0)}
+function fit(){size();set(hold({s:Math.min(V.s,V.max),x:V.x,y:V.y}))}
+/* where the painting hangs on the wall, in the same terms: it grows from there and goes back there */
+function hung(){const r=figs[at].querySelector('img').getBoundingClientRect(),o=view.getBoundingClientRect();return {s:r.width/V.w,x:r.left-o.left,y:r.top-o.top}}
+function open(){if(V)return;const w=G.works[at],a=new Image(),b=new Image();stop();
+  a.src=src(w);a.alt='';b.alt='';b.src=src(w,true);artEl.replaceChildren(a);
+  const mine=V={};view.hidden=false;view.setAttribute('aria-label',w.title+', up close');size();set(hung());
+  b.decode().then(()=>{if(V===mine)artEl.append(b)}).catch(()=>{});
+  $('x').focus({preventScroll:true});SESSION.track('painting-close-up')}
+/* a tap goes straight to the spot tapped, near enough to fill the screen */
+function near(cx,cy){const s=Math.min(V.max,Math.max(2,V.W/V.w,V.H/V.h)*1.1),u=(cx-V.x)/V.s,v=(cy-V.y)/V.s;return hold({s,x:V.W/2-u*s,y:V.H/2-v*s})}
+function look(cx,cy){open();to(near(cx,cy),520)}
+function leaveIt(){if(!V||V.out)return;V.out=true;to(hung(),still.matches?1:320,()=>{V=null;view.hidden=true;artEl.replaceChildren();$('near').focus({preventScroll:true})})}
+$('near').onclick=()=>{const r=figs[at].querySelector('img').getBoundingClientRect();look(r.left+r.width/2,r.top+r.height*.42)};
+$('x').onclick=leaveIt;
+
+/* fingers or the mouse, as one or two points. The same code follows a pinch that starts on the wall. */
+let pts=null,moved=0,speed=[0,0],tapAt=0;
+const mid=p=>p.length>1?{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}:{x:p[0].x,y:p[0].y,d:0};
+function down(p){if(!V||V.out)return;cancelAnimationFrame(anim);if(!pts)moved=0;if(p.length>1)moved=99;pts=mid(p);pts.t=performance.now();speed=[0,0]}
+function move(p){if(!V||V.out||!pts)return;const n=mid(p),dx=n.x-pts.x,dy=n.y-pts.y,t=performance.now();moved+=Math.hypot(dx,dy);
+  const z=n.d&&pts.d?about(V.s*n.d/pts.d,n.x,n.y):{s:V.s,x:V.x,y:V.y};
+  set({s:z.s,...(z.s>1.001?hold({s:z.s,x:z.x+dx,y:z.y+dy}):{x:z.x,y:z.y+dy})});   /* at its smallest it can be pulled up or down to put it back */
+  const dt=Math.max(1,t-pts.t);speed=[speed[0]*.6+dx/dt*.4,speed[1]*.6+dy/dt*.4];n.t=t;pts=n}
+function up(left,x,y){if(!V||V.out||!pts)return;if(left.length){down(left);return}
+  const quick=performance.now()-pts.t<80;pts=null;
+  if(moved<8){const now=performance.now();if(now-tapAt<320){if(goal)to(goal,300);return}tapAt=now;   /* a double tap counts once */
+    to(V.s>1.05?hold({s:1,x:0,y:0}):near(x,y),380);return}
+  const home=hold({s:V.s,x:V.x,y:V.y});
+  if(V.s<=1.001&&Math.abs(V.y-home.y)>90){leaveIt();return}
+  if(quick&&V.s>1.001&&Math.hypot(...speed)>.15)to(hold({s:V.s,x:V.x+speed[0]*220,y:V.y+speed[1]*220}),600);else to(home,260)}
+const tp=l=>{const o=view.getBoundingClientRect();return [...l].slice(0,2).map(t=>({x:t.clientX-o.left,y:t.clientY-o.top}))};
+view.addEventListener('touchstart',e=>{if(e.target.closest('.x'))return;e.preventDefault();down(tp(e.touches))},{passive:false});
+wall.addEventListener('touchstart',e=>{if(e.touches.length!==2)return;e.preventDefault();open();down(tp(e.touches))},{passive:false});
+for(const el of [view,wall]){
+  el.addEventListener('touchmove',e=>{if(!V||!pts)return;if(e.cancelable)e.preventDefault();move(tp(e.touches))},{passive:false});
+  const end=e=>{if(!V||!pts)return;if(e.cancelable)e.preventDefault();const c=tp(e.changedTouches)[0];up(tp(e.touches),c.x,c.y)};
+  el.addEventListener('touchend',end,{passive:false});el.addEventListener('touchcancel',end,{passive:false})}
+document.addEventListener('gesturestart',e=>e.preventDefault());   /* iPhones would zoom the whole page as well */
+view.addEventListener('mousedown',e=>{if(e.button||e.target.closest('.x'))return;e.preventDefault();down([{x:e.clientX,y:e.clientY}])});
+addEventListener('mousemove',e=>{if(pts)move([{x:e.clientX,y:e.clientY}])});
+addEventListener('mouseup',e=>{if(pts)up([],e.clientX,e.clientY)});
+view.addEventListener('wheel',e=>{e.preventDefault();if(!V||V.out)return;cancelAnimationFrame(anim);
+  set(hold(about(V.s*Math.exp(-e.deltaY*(e.deltaMode?.05:e.ctrlKey?.01:.0022)),e.clientX,e.clientY)))},{passive:false});
+addEventListener('keydown',e=>{
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!V){if(d&&d[0]&&figs.length){e.preventDefault();go(at+d[0])}return}
+  if(e.key==='Escape')leaveIt();
+  else if(e.key==='Tab'){e.preventDefault();$('x').focus()}
+  else if(d){e.preventDefault();to(hold({s:V.s,x:V.x-d[0]*V.W*.25,y:V.y-d[1]*V.H*.25}),220)}
+  else if(e.key==='+'||e.key==='='||e.key==='-'){e.preventDefault();to(hold(about(V.s*(e.key==='-'?.67:1.5),V.W/2,V.H/2)),220)}});
+
+/* ---- start ---- */
+fetch('/paintings/paintings.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+  G=(data.galleries||[]).find(g=>g.slug===slug);if(!G){$('none').hidden=false;$('go').hidden=wall.hidden=true;return}
+  document.title=G.painter+' – Strivium';hang();
+  /* picked in Choose: the way on counts as having seen them */
+  const step=SESSION.galleryStep();
+  if(step){SESSION.showGameNext(step.i);$('back').hidden=true;const el=$('winNext'),on=el.onclick;el.onclick=e=>{if(!step.it.done)SESSION.galleryDone(slug);if(on)on(e)}}
+}).catch(()=>{if(!G){$('none').hidden=false;$('go').hidden=wall.hidden=true}});
+}
+</script>
+</body>
+</html>

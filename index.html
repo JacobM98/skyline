@@ -33,7 +33,7 @@
   --paper:light-dark(#ffffff,#111318);--ink0:light-dark(#221a20,#f3eee8);--soft0:light-dark(#6a5f66,#a9a2a6);
   --line:light-dark(#ebe2da,#2b2e36);--coral:#ff5a36;--panel:light-dark(#faf6f2,#1a1c22);--key:light-dark(#f1e9e1,#262931);   /* --panel, --key: the welcome pop-up (assets/welcome.js) */
   /* one tone per kind of step; the page takes the tone of the step in the middle of the screen */
-  --t-paper:var(--paper);--t-night:#0b0e1a;--t-poem:light-dark(#f2eff6,#17151f);--t-quiz:light-dark(#fff3ee,#1c1514);
+  --t-paper:var(--paper);--t-night:#0b0e1a;--t-poem:light-dark(#f2eff6,#17151f);--t-quiz:light-dark(#fff3ee,#1c1514);--t-wall:light-dark(#f6f2ec,#241e23);
   --bg:var(--t-paper);--ink:var(--ink0);--soft:var(--soft0);
   --serif:"Newsreader",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--display:"Big Shoulders Display",Impact,sans-serif;
   --fh:68px}
@@ -42,6 +42,7 @@
 body[data-tone=night]{--bg:var(--t-night);--ink:#f2ebdf;--soft:#9ea3bb;--line:#232a42}
 body[data-tone=poem]{--bg:var(--t-poem)}
 body[data-tone=quiz]{--bg:var(--t-quiz)}
+body[data-tone=wall]{--bg:var(--t-wall)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:var(--fh);scroll-snap-type:y proximity}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;transition:color .6s ease}
@@ -191,7 +192,7 @@ button:active{transform:scale(.97)}
   <p class="kick"></p><h2></h2>
   <div class="cards">
     <button class="card" type="button" data-k="today" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="4.5"/><path d="M12 3v2.5M4.5 13H2.5M21.5 13h-2M6.3 7.3 5 6M17.7 7.3 19 6M3 21h18"/></svg></span><span class="nm">Today</span><span class="ds"></span></button>
-    <button class="card" type="button" data-k="choose" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6Z"/></svg></span><span class="nm">Choose</span><span class="ds">An article, a puzzle or a poem</span></button>
+    <button class="card" type="button" data-k="choose" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6Z"/></svg></span><span class="nm">Choose</span><span class="ds">An article, puzzle, poem or painting</span></button>
     <button class="card" type="button" data-k="fill" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg></span><span class="nm">Fill my time</span><span class="ds">Say how long, and Strivium picks</span></button>
   </div>
   <div class="more"></div>
@@ -221,8 +222,8 @@ button:active{transform:scale(.97)}
   <a class="go" href="/">Back to homepage</a>
 </div></section></template>
 <script src="/assets/share-card.js"></script>
-<script src="/assets/session.js?v=44"></script>
-<script src="/assets/explore-pick.js?v=2"></script>
+<script src="/assets/session.js?v=45"></script>
+<script src="/assets/explore-pick.js?v=3"></script>
 <script src="/assets/fill.js?v=3"></script>
 <script>
 /* Strivium is one player (Jacob, 20 Dec 2026: "Strivium should start in a player… the whole website is the player, but I
@@ -254,7 +255,8 @@ const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const key=ymd(new Date()),todays=SESSION.todaysGame();
 const dayNo=Math.round((Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-Date.UTC(2026,10,29))/864e5)+1;
-const toneOf=it=>it.type==='puzzle'?(it.game==='lamplight'?'night':'paper'):it.type==='poem'?'poem':it.type==='quiz'?'quiz':'paper';
+const toneOf=it=>it.type==='puzzle'?(it.game==='lamplight'?'night':'paper'):it.type==='poem'?'poem':it.type==='quiz'?'quiz':it.type==='painting'?'wall':'paper';
+const fills=it=>it.type==='puzzle'||it.type==='painting';   /* these take exactly one screen (.step.game) */
 const stream=$('stream');
 const FH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fh'))||52;
 let cur=-1,busy=false;
@@ -288,7 +290,7 @@ function drawProgress(){const bar=$('bar'),s=session(),run=over?null:fillRun(s);
   const list=s.items.slice(run.a,run.b+1);
   if(bar.children.length!==list.length||bar.dataset.a!==String(run.a)){bar.dataset.a=run.a;bar.innerHTML=list.map(it=>'<i style="flex:'+Math.max(1,it.est||1)+'"></i>').join('')}
   const st=steps.get(cur);let p=0;
-  if(st&&s.items[cur].type!=='puzzle'){const r=st.sec.getBoundingClientRect();p=Math.max(0,Math.min(.95,(innerHeight-r.top)/Math.max(1,r.height)))}
+  if(st&&!st.game){const r=st.sec.getBoundingClientRect();p=Math.max(0,Math.min(.95,(innerHeight-r.top)/Math.max(1,r.height)))}
   [...bar.children].forEach((el,j)=>{const i=run.a+j,it=s.items[i];el.style.setProperty('--p',it.done||it.skipped?1:i===cur?p:0)})}
 
 /* ---- the colour follows whatever is in the middle of the screen (Jacob, 15 Dec 2026) ---- */
@@ -358,6 +360,7 @@ function words(prev,it,resume){
   else if(it.type==='article')b=!prev||resume?(resume?'Next, something to read.':'First, something to read.'):prev.type==='puzzle'?'Now, something to read.':'';
   else if(it.type==='puzzle')b=(!prev||resume?'First, ':prev.type==='puzzle'?'Now another: ':prev.type==='article'?'Now ':'')+verb(it)+'.';
   else if(it.type==='poem')b='A short poem by '+it.poet+'.';
+  else if(it.type==='painting')b='Paintings by '+it.title+'.';
   else b=it.qs.length+' questions on things you’ve read before.';
   if(!(!prev&&!resume&&it.from==='today'))b=b.replace(/^./,x=>x.toUpperCase());
   return {a,b}}
@@ -411,14 +414,14 @@ function add(i,prev,resume){
   it.begun=true;it.opened=true;put(KEY,s);drawBar();
   const t=toneOf(it),place=it.type==='article'&&SESSION.placeOf(it.slug);   /* an article you'd started opens where you were, with no bridge first (Jacob, 22 Dec 2026) */
   const br=(it.from==='pick'&&!resume)||place?null:bridgeEl(words(prev,it,resume),t);if(br){stream.appendChild(br);repaint()}
-  const game=it.type==='puzzle',sec=document.createElement('section');sec.className='step wait'+(game?' game':'');sec.dataset.tone=t;
-  sec.setAttribute('aria-label',game?NAMES[it.game]:it.type==='article'?'Article':it.type==='poem'?'Poem':'Quiz');
+  const game=fills(it),sec=document.createElement('section');sec.className='step wait'+(game?' game':'');sec.dataset.tone=t;
+  sec.setAttribute('aria-label',it.type==='puzzle'?NAMES[it.game]:it.type==='painting'?'Paintings by '+it.title:it.type==='article'?'Article':it.type==='poem'?'Poem':'Quiz');
   const f=document.createElement('iframe');f.name='af-step';f.title=sec.getAttribute('aria-label');
   f.setAttribute('scrolling',game?'auto':'no');f.setAttribute('allow','clipboard-write');f.src=stepHref(it);
   const ld=document.createElement('p');ld.className='load';ld.textContent='Loading…';
   sec.append(f,ld);stream.appendChild(sec);repaint();
   steps.set(i,{sec,f,it,game,br,at:Date.now(),pulled:!br});
-  track('play-'+it.from+'-'+(game?it.game:it.type));
+  track('play-'+it.from+'-'+(it.game||it.type));
   setTimeout(()=>{const st=steps.get(i);if(st&&st.sec.classList.contains('wait'))shown(i)},9000);  /* never stuck loading */
   setTimeout(dwellCheck,STILL_MS);
   return br||sec}
@@ -452,7 +455,7 @@ function retire(i,now){const st=steps.get(i);if(!st||!st.game)return;
   const go=()=>{if(!st.f)return;const it=(session()||get(KEY)||{items:[]}).items[i]||st.it,top=st.sec.getBoundingClientRect().top;
     const line=document.createElement('div');line.className='solved';
     const img=document.createElement('img');img.alt='';img.src=SESSION.stepIcon(it);const tx=document.createElement('span');
-    const b=document.createElement('b');b.textContent=it.done?(it.game==='lamplight'?'Street lit':it.game==='woodcut'?'Block carved':'City built')+(it.score!=null?' · '+it.score+'/'+it.cap:''):'Skipped';tx.append(NAMES[it.game]+' · ',b);
+    const b=document.createElement('b'),pic=it.type==='painting';b.textContent=!it.done?'Skipped':pic?it.title:(it.game==='lamplight'?'Street lit':it.game==='woodcut'?'Block carved':'City built')+(it.score!=null?' · '+it.score+'/'+it.cap:'');tx.append((pic?'Paintings':NAMES[it.game])+' · ',b);
     line.append(img,tx);const before=st.sec.offsetHeight;st.f.remove();st.f=null;st.sec.textContent='';st.sec.className='step';st.sec.appendChild(line);
     if(top<FH())scrollBy(0,-(before-st.sec.offsetHeight))};
   if(now)go();else setTimeout(go,reduced?200:1800)}
@@ -463,7 +466,7 @@ function greeting(){const a=get('strivium-account'),n=a&&a.name?a.name.trim().sp
 function todayLine(){const left=todayLeft(),tot=todayTotal();
   return left===0?'Done – back tomorrow':(tot===2?'Today’s read and puzzle':'Today’s puzzle')+' · '+(tot-left)+' of '+tot}
 const MINS=[5,10,15,20,30,60];
-function itemName(it){return it.type==='article'?(it.from==='today'?'Today’s read':'An article'):it.type==='puzzle'?(it.practice?'A ':'Today’s ')+NAMES[it.game]+' puzzle':it.type==='poem'?it.title+', '+it.poet:'A quiz'}
+function itemName(it){return it.type==='article'?(it.from==='today'?'Today’s read':'An article'):it.type==='puzzle'?(it.practice?'A ':'Today’s ')+NAMES[it.game]+' puzzle':it.type==='poem'?it.title+', '+it.poet:it.type==='painting'?'Paintings by '+it.title:'A quiz'}
 function hub(){
   const sec=$('hubT').content.firstElementChild.cloneNode(true);sec.classList.add('home');
   const h=sec.querySelector('h2'),h1=document.createElement('h1');h.replaceWith(h1);h1.textContent=greeting();
@@ -521,8 +524,8 @@ function finale(){
   const sec=$('finaleT').content.firstElementChild.cloneNode(true),ul=sec.querySelector('.recap');
   const done=s?s.items.filter(it=>it.done):[];
   sec.querySelector('.kick').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  const n={article:0,puzzle:0,poem:0};done.forEach(it=>n[it.type]=(n[it.type]||0)+1);
-  const parts=[n.article&&n.article+' article'+(n.article>1?'s':'')+' read',n.puzzle&&n.puzzle+' puzzle'+(n.puzzle>1?'s':'')+' solved',n.poem&&n.poem+' poem'+(n.poem>1?'s':'')].filter(Boolean);
+  const n={article:0,puzzle:0,poem:0,painting:0};done.forEach(it=>n[it.type]=(n[it.type]||0)+1);
+  const parts=[n.article&&n.article+' article'+(n.article>1?'s':'')+' read',n.puzzle&&n.puzzle+' puzzle'+(n.puzzle>1?'s':'')+' solved',n.poem&&n.poem+' poem'+(n.poem>1?'s':''),n.painting&&n.painting+' painter'+(n.painting>1?'s':'')].filter(Boolean);
   sec.querySelector('.lede').textContent=parts.length?parts.join(', ').replace(/, ([^,]*)$/,' and $1')+'.':'Nothing finished this time – that’s fine.';
   for(const it of done){const li=document.createElement('li'),img=document.createElement('img'),t=document.createElement('span'),sc=document.createElement('span');
     img.src=SESSION.stepIcon(it);img.alt='';t.className='t';sc.className='sc';
@@ -530,6 +533,7 @@ function finale(){
     if(it.type==='article'){t.textContent=it.title;small.textContent=it.cat;const r=get('recall-score:'+it.slug);if(r&&r.of){sc.textContent=r.n+'/'+r.of;const q=document.createElement('small');q.textContent='questions';sc.appendChild(q)}}
     else if(it.type==='puzzle'){t.textContent=(it.practice?'':'Today’s ')+NAMES[it.game];small.textContent=['Normal','Hard','Harder'][it.lv!=null?it.lv:SESSION.puzzleLevel(it.game,!it.practice)]||'';
       if(it.score!=null){sc.textContent=it.score;const q=document.createElement('small');q.textContent='out of '+it.cap;sc.appendChild(q)}}
+    else if(it.type==='painting'){t.textContent=it.title;small.textContent='Paintings'}
     else{t.textContent=it.title||'A poem';small.textContent=it.poet||''}
     t.appendChild(small);li.append(img,t,sc);ul.appendChild(li)}
   ul.hidden=!done.length;

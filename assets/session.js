@@ -126,12 +126,14 @@
     if(it.type==='article')return '/articles/'+it.slug+'/';
     if(it.type==='quiz')return '/explore/quiz/';
     if(it.type==='poem')return '/explore/poem/?p='+it.slug;
+    if(it.type==='painting')return '/explore/painting/?g='+it.slug;
     if(it.game==='skyline'||it.game==='woodcut')return it.practice?'/'+it.game+'/?mode=practice':'/'+it.game+'/';
     return it.practice?'/lamplight/?mode=practice':'/lamplight/'}
   function stepKicker(it){
     if(it.type==='article')return ({today:'Today’s read',new:'Read',again:'Read again'})[it.kind]+' · '+it.cat;
     if(it.type==='quiz')return 'Quick quiz · '+it.qs.length+' questions';
     if(it.type==='poem')return 'Poem · '+it.poet;
+    if(it.type==='painting')return 'Paintings · '+it.title;
     return (it.practice?'Puzzle':'Today’s puzzle')+' · '+NAMES[it.game]}
   /* "blind date with a book" (Jacob, 13 Dec 2026): an article's card shows a vague clue ("On ...") instead of its
      title; the article page itself always shows the real headline and credit. The clue stays on the card after
@@ -140,7 +142,7 @@
   function stepClued(it){return it.type==='article'&&!!it.clue}
   function stepTitle(it){
     if(it.type==='article')return stepClued(it)?it.clue:it.title;
-    if(it.type==='quiz'||it.type==='poem')return it.title;
+    if(it.type==='quiz'||it.type==='poem'||it.type==='painting')return it.title;
     return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):it.game==='woodcut'?(it.practice?'Carve a new block':'Carve today’s block'):(it.practice?'Light a new street':'Light today’s street')}
 
   /* which page is this? */
@@ -149,6 +151,9 @@
   const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':/^\/woodcut\/?/.test(path)?'woodcut':null;
   const quizPage=/^\/explore\/quiz\/?/.test(path);
   const poemPage=/^\/explore\/poem\/?/.test(path)?new URLSearchParams(location.search).get('p'):null;
+  const galleryPage=/^\/explore\/painting\/?/.test(path)?new URLSearchParams(location.search).get('g'):null;
+  /* puzzles and paintings fill the screen exactly; everything else is a page as long as it needs to be */
+  const fills=!!game||!!galleryPage;
 
   /* ---- one fluid session (Jacob, 14 Dec 2026: the items felt stitched together; he wants one experience) ----
      A running session plays in the home page's player (/; it was /explore/play/ until 20 Dec 2026), which shows each step in a frame of its own under one fixed bar.
@@ -160,7 +165,7 @@
   function tell(m){if(EMBED)try{window.parent.postMessage(Object.assign({af:1},m),location.origin)}catch(e){}}
   if(EMBED){
     window.goatcounter=Object.assign(window.goatcounter||{},{allow_frame:true});  /* GoatCounter skips pages in frames unless told */
-    const h=document.documentElement;h.classList.add('af-embed');if(!game)h.classList.add('af-flow');
+    const h=document.documentElement;h.classList.add('af-embed');if(!fills)h.classList.add('af-flow');
     const st=document.createElement('style');st.textContent=
       'html.af-embed header.bar,html.af-embed #backBtn,html.af-embed footer,html.af-embed .sitefoot,html.af-embed .suggest,html.af-embed #back,html.af-embed #winRead,html.af-embed #winUp{display:none!important}'+
       'html.af-embed #win .afcarry{margin:18px auto 0;background:var(--coral,#ff5a36);border-color:var(--coral,#ff5a36);color:#fff}html.af-embed #win .afcarry span{color:#fff}'+
@@ -186,9 +191,9 @@
       const href=a.getAttribute('href');if(!href||href[0]==='#'||/^(mailto|tel):/i.test(href))return;
       if(new URL(a.href,location.href).origin===location.origin)a.target='_top';else{a.target='_blank';a.rel='noopener'}},true);
     const tall=()=>Math.ceil(document.body.getBoundingClientRect().height);
-    const ready=()=>setTimeout(()=>tell({ready:1,bg:getComputedStyle(document.body).backgroundColor,h:game?0:tall(),place:placeY()}),80);
+    const ready=()=>setTimeout(()=>tell({ready:1,bg:getComputedStyle(document.body).backgroundColor,h:fills?0:tall(),place:placeY()}),80);
     if(document.readyState==='complete')ready();else addEventListener('load',ready,{once:true});
-    if(!game){let last=0;const ro=new ResizeObserver(()=>{const t=tall();if(t!==last){last=t;tell({h:t,place:placeY()})}});
+    if(!fills){let last=0;const ro=new ResizeObserver(()=>{const t=tall();if(t!==last){last=t;tell({h:t,place:placeY()})}});
       const watch=()=>ro.observe(document.body);if(document.body)watch();else document.addEventListener('DOMContentLoaded',watch)}
     /* the player tells a reading page which part of it is on screen (it can't scroll itself): that counts as the reader
        scrolling, for the active clock, and it's what "how far down" and "reached the end" are measured against */
@@ -197,11 +202,11 @@
   /* the quiet way on from a page in the player: this step counts as finished, and the player moves to the next */
   /* the part of a reading page on screen, in page coordinates: the window's, or in the player the part it says is showing */
   let VIEW=null;const viewers=[];
-  function view(){return EMBED&&!game&&VIEW?{top:VIEW.t,bottom:VIEW.b}:{top:scrollY,bottom:scrollY+innerHeight}}
+  function view(){return EMBED&&!fills&&VIEW?{top:VIEW.t,bottom:VIEW.b}:{top:scrollY,bottom:scrollY+innerHeight}}
   /* call cb once el has come on screen (an article with no questions counts as read when its end is reached) */
   function whenSeen(el,cb){if(!el)return;let fired=false;
     const check=()=>{if(fired)return;const r=el.getBoundingClientRect(),top=r.top+scrollY;if(top<view().bottom){fired=true;cb()}};
-    if(EMBED&&!game){viewers.push(check);return}
+    if(EMBED&&!fills){viewers.push(check);return}
     if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fired=true;cb();io.disconnect()}});io.observe(el)}}
   function carry(el,me){
     el.textContent='';el.className='afcarry';el.hidden=false;el.href='#';el.dataset.carry='';el.removeAttribute('style');
@@ -211,7 +216,7 @@
      "Next" link) and, for a puzzle, it's the same kind (today's or a new one). A session left running doesn't take over
      Daily: today's article or puzzle opened from the Daily tab keeps Daily's own "what next" (Jacob, 12 Dec 2026). */
   const isPractice=()=>new URLSearchParams(location.search).get('mode')==='practice';
-  function mine(it){return it.opened&&(art?it.type==='article'&&it.slug===art:game?it.type==='puzzle'&&it.game===game&&!!it.practice===isPractice():quizPage?it.type==='quiz':poemPage?it.type==='poem'&&it.slug===poemPage:false)}
+  function mine(it){return it.opened&&(art?it.type==='article'&&it.slug===art:game?it.type==='puzzle'&&it.game===game&&!!it.practice===isPractice():quizPage?it.type==='quiz':poemPage?it.type==='poem'&&it.slug===poemPage:galleryPage?it.type==='painting'&&it.slug===galleryPage:false)}
   function myStep(s){if(!s)return -1;return s.items.findIndex(it=>!it.done&&!it.skipped&&mine(it))}   /* a skipped step stays skipped, even if the same kind of puzzle is solved somewhere else */
   /* which session step this puzzle page is (the session's start + the step's place), or null outside a session. Once the
      step is done it's the last done step of this kind, so a refresh after solving still names the same step. The games
@@ -289,14 +294,15 @@
   function nextFrom(s,me){if(!s)return null;
     const i=s.items.findIndex((it,j)=>j!==me&&!it.done&&!it.skipped);return i<0?null:{i,it:s.items[i]}}
   /* what the next step is called on a button: "Play Lamplight →", "Next read: History →" */
-  function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':n.it.type==='quiz'?'Take the quiz →':n.it.type==='poem'?'Read the poem →':'Play '+NAMES[n.it.game]+' →'}
+  function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':n.it.type==='quiz'?'Take the quiz →':n.it.type==='poem'?'Read the poem →':n.it.type==='painting'?'See the paintings →':'Play '+NAMES[n.it.game]+' →'}
   /* quizzes and poems have their own Explore icons, in /assets/icons/antifeed/ */
-  function stepIcon(it){return it.type==='quiz'||it.type==='poem'?'/assets/icons/antifeed/'+it.type+'-256.webp?v=2':it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
+  function stepIcon(it){return it.type==='painting'?'/assets/icons/antifeed/painting-256.webp':it.type==='quiz'||it.type==='poem'?'/assets/icons/antifeed/'+it.type+'-256.webp?v=2':it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
   /* what a step is called in a heading: the article's topic, "Quick quiz", or the game */
-  function stepName(it){return it.type==='article'?it.cat:it.type==='quiz'?'Quick quiz':it.type==='poem'?'A poem':NAMES[it.game]}
+  function stepName(it){return it.type==='article'?it.cat:it.type==='quiz'?'Quick quiz':it.type==='poem'?'A poem':it.type==='painting'?'Paintings':NAMES[it.game]}
   function stepLede(it){
     if(it.type==='article')return stepTitle(it);
     if(it.type==='quiz')return it.qs.length+' questions on things you’ve read: '+it.title+'.';
+    if(it.type==='painting')return it.title;
     if(it.type==='poem')return it.title+', by '+it.poet;  /* just the title and poet (Jacob, 12 Dec 2026) */
     if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
     if(it.game==='woodcut')return (it.practice?'A new block to carve.':'Today’s block is ready to carve.')+' No luck, just logic.';
@@ -436,7 +442,7 @@
   /* in a session, an article's header "Today's puzzle →" becomes the step it is, linking back to the list (Jacob, 11 Dec 2026;
      steps instead of "About N min left" since 12 Dec). The wordmark goes back to the list too (mountSessionStay). */
   function mountJourneyHeader(){
-    const s=session(),i=myStep(s);if(!s||!(art||quizPage||poemPage)||i<0)return;
+    const s=session(),i=myStep(s);if(!s||!(art||quizPage||poemPage||galleryPage)||i<0)return;
     const top=document.querySelector('.bar .to-puzzle');if(!top)return;
     top.hidden=false;top.href='/';top.classList.add('af-left');
     /* one thing picked in Explore (Jacob, 20 Dec 2026): no "Item 1 of 1", just the way back to pick the next */
@@ -447,7 +453,7 @@
      Daily"): on a page that's a session step, the Strivium wordmark goes back to the list */
   function mountSessionStay(){
     const s=session();if(!s)return;
-    if(game?myStep(s)<0&&!s.items.some(mine):!(art||quizPage||poemPage)||myStep(s)<0)return;
+    if(game?myStep(s)<0&&!s.items.some(mine):!(art||quizPage||poemPage||galleryPage)||myStep(s)<0)return;
     /* a thing picked for yourself (Choose) keeps the level slider (Jacob, 20 Dec 2026); today's puzzle
        and a Fill my time puzzle are part of a run, so they don't */
     {const i=myStep(s),it=i>=0?s.items[i]:null;if(!s.pick||(it&&it.from!=='pick'))document.body.classList.add('af-step')}
@@ -587,6 +593,20 @@
     note('rate',{poem:slug,v});track('rate-'+(v>0?'up':v<0?'down':'clear')+'-poem-'+slug)}
   function poemStep(){const s=session();if(!s)return null;let i=myStep(s);if(i<0)for(let j=s.items.length-1;j>=0;j--)if(mine(s.items[j])){i=j;break}
     return i<0?null:{s,i,it:s.items[i]}}
+  /* ---- paintings (Jacob, 22 Dec 2026) ----
+     Four works by one painter on one wall, from /paintings/paintings.json. Only ever picked in Choose, never put in Today or
+     Fill my time. A painter not seen yet comes first, then the one seen longest ago. */
+  const PT='af-paintings';
+  const gallerySeen=()=>get(PT)||{};
+  function pickGallery(data,had){
+    const all=((data||{}).galleries||[]).filter(g=>!had||!had.has(g.slug)),seen=gallerySeen();if(!all.length)return null;
+    const fresh=all.filter(g=>!seen[g.slug]);
+    const g=fresh.length?fresh[Math.floor(Math.random()*fresh.length)]:[...all].sort((a,b)=>seen[a.slug].at-seen[b.slug].at)[0];
+    return {type:'painting',slug:g.slug,title:g.painter,est:3}}
+  function galleryDone(slug){
+    const secs=onScreen(),info=stepInfo(),seen=gallerySeen();seen[slug]={at:Date.now()};put(PT,seen);
+    note('painting',Object.assign({slug,secs},info));track('af-painting-'+slug);
+    return finishStep(secs)}
   /* "Next" on the poem page counts as having read it */
   function poemNext(me,slug){poemDone(slug);const n=nextFrom(session(),me);leave(me,n,0);return goHref(n)}
 
@@ -608,14 +628,14 @@
     if(pm)bits.push(pm>1?pm+' poems':'a poem');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
   function mountGameNext(){const s=session();if(!s||!game||EMBED)return;const me=myStep(s);if(me<0&&!s.items.some(mine))return;showGameNext(me)}
   {const go=mountSessionStay;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(game){const go=mountGameNext;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
-  if(quizPage||poemPage){const go=mountJourneyHeader;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
+  if(quizPage||poemPage||galleryPage){const go=mountJourneyHeader;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(art){const go=()=>{mountArticleNext();mountDailyNext();mountJourneyHeader();watchArticle();watchPlace()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
 })();
 /* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,

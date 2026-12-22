@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Make the gallery's pictures from the Met's own photographs (Open Access, CC0).
+
+    python3 assets/tools/process_paintings.py [gallery-slug ...]
+
+Reads paintings/paintings.json. For each work it fetches the full-size photograph once (kept in a cache folder outside
+the repo, or PAINTINGS_CACHE), trims the canvas edge, and writes
+    paintings/img/<gallery>/<work>.webp        what hangs on the wall (1,600px on its long side)
+    paintings/img/<gallery>/<work>-zoom.webp   the close look: every pixel the photograph has
+and fills in w and h, the size of the zoom picture.
+
+Quality rule (Jacob, 22 Dec 2026: "I don't want to select images that we don't have quality images for"): a photograph
+under MIN_SIDE pixels on its long side is refused. Pick another painting instead.
+"""
+import json, os, sys, tempfile, urllib.request
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / 'paintings/paintings.json'
+CACHE = Path(os.environ.get('PAINTINGS_CACHE', Path(tempfile.gettempdir()) / 'met-originals'))
+URL = 'https://storage.googleapis.com/gcs-public-data--met/%s/0.jpg'
+MIN_SIDE, WALL = 3500, 1600
+CROP = [0.012, 0.012, 0.012, 0.012]
+
+
+def original(id_):
+    f = CACHE / f'{id_}.jpg'
+    if not f.exists():
+        CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_suffix('.part')
+        urllib.request.urlretrieve(URL % id_, tmp)
+        tmp.rename(f)
+    return Image.open(f).convert('RGB')
+
+
+def make(gallery, work):
+    im = original(work['id'])
+    if max(im.size) < MIN_SIDE:
+        sys.exit(f"{work['title']} ({work['id']}) is only {im.width}x{im.height}: too small, choose another")
+    l, t, r, b = work.get('crop', CROP)
+    w, h = im.size
+    im = im.crop((round(w * l), round(h * t), round(w * (1 - r)), round(h * (1 - b))))
+    out = ROOT / 'paintings/img' / gallery['slug']
+    out.mkdir(parents=True, exist_ok=True)
+    im.save(out / f"{work['slug']}-zoom.webp", quality=74, method=4)
+    work['w'], work['h'] = im.size
+    im.thumbnail((WALL, WALL), Image.LANCZOS)
+    im.save(out / f"{work['slug']}.webp", quality=82, method=5)
+
+
+def dump(data):
+    """One line per work, so the file stays easy to read and edit."""
+    j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+    rows = []
+    for g in data['galleries']:
+        head = j({k: v for k, v in g.items() if k != 'works'})[:-1]
+        rows.append('  ' + head + ',"works":[\n   ' + ',\n   '.join(j(w) for w in g['works']) + ']}')
+    return '{\n "_": ' + j(data['_']) + ',\n "galleries": [\n' + ',\n'.join(rows) + '\n ]\n}\n'
+
+
+if __name__ == '__main__':
+    data, only = json.loads(DATA.read_text()), set(sys.argv[1:])
+    for g in data['galleries']:
+        if only and g['slug'] not in only:
+            continue
+        for w in g['works']:
+            make(g, w)
+            print(g['slug'], w['slug'], w['w'], w['h'])
+    DATA.write_text(dump(data))

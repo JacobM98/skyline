@@ -1,0 +1,55 @@
+{
+ "_": "Choose → Painting. One gallery = four works by one painter (Jacob, 22 Dec 2026). A painter can have several galleries: give each its own slug. Only the painter, title and year are shown. frame is one of the seven in /paintings/frames/. id is the Met's Object ID (all public domain, Met Open Access, CC0); crop trims the dark canvas edge (left, top, right, bottom, as fractions). by replaces the painter's name for a single work. Pictures are made by assets/tools/process_paintings.py, which also fills in w and h.",
+ "galleries": [
+  {"slug":"holbein","painter":"Hans Holbein the Younger","frame":"renaissance","works":[
+   {"id":436658,"slug":"hermann-von-wedigh","title":"Hermann von Wedigh III","year":"1532","crop":[0.012,0.012,0.018,0.018],"w":2841,"h":3698},
+   {"id":436657,"slug":"benedikt-von-hertenstein","title":"Benedikt von Hertenstein","year":"1517","w":2697,"h":3735,"crop":[0.014,0.018,0.03,0.016]},
+   {"id":436659,"slug":"derick-berck","title":"Derick Berck of Cologne","year":"1536","w":2986,"h":3777},
+   {"id":436667,"slug":"portrait-of-a-young-woman","title":"Portrait of a Young Woman","year":"about 1540–45","by":"Workshop of Holbein","w":3037,"h":3660,"crop":[0.03,0.026,0.03,0.026]}]},
+  {"slug":"el-greco","painter":"El Greco","frame":"renaissance","works":[
+   {"id":436575,"slug":"view-of-toledo","title":"View of Toledo","year":"about 1599–1600","w":3447,"h":3832,"crop":[0.012,0.014,0.014,0.028]},
+   {"id":436574,"slug":"portrait-of-an-old-man","title":"Portrait of an Old Man","year":"about 1595–1600","w":3232,"h":3580},
+   {"id":436572,"slug":"christ-healing-the-blind","title":"Christ Healing the Blind","year":"about 1570","w":3639,"h":3008,"crop":[0.022,0.016,0.022,0.018]},
+   {"id":436573,"slug":"cardinal-guevara","title":"Cardinal Fernando Niño de Guevara","year":"about 1600","w":2254,"h":3602,"crop":[0.028,0.016,0.024,0.016]}]},
+  {"slug":"vermeer","painter":"Johannes Vermeer","frame":"dutch","works":[
+   {"id":437881,"slug":"water-pitcher","title":"Young Woman with a Water Pitcher","year":"about 1662","crop":[0.025,0.025,0.03,0.03],"w":3248,"h":3653},
+   {"id":437879,"slug":"study-of-a-young-woman","title":"Study of a Young Woman","year":"about 1665–67","w":3288,"h":3711,"crop":[0.024,0.018,0.024,0.022]},
+   {"id":437878,"slug":"a-maid-asleep","title":"A Maid Asleep","year":"about 1656–57","w":3211,"h":3699,"crop":[0.026,0.02,0.02,0.022]},
+   {"id":437880,"slug":"young-woman-with-a-lute","title":"Young Woman with a Lute","year":"about 1662–63","w":3252,"h":3707,"crop":[0.018,0.024,0.018,0.018]}]},
+  {"slug":"rembrandt","painter":"Rembrandt","frame":"dutch","works":[
+   {"id":437397,"slug":"self-portrait","title":"Self-Portrait","year":"1660","w":3137,"h":3768},
+   {"id":437391,"slug":"young-woman-with-a-fan","title":"Portrait of a Young Woman with a Fan","year":"1633","w":2943,"h":3710,"crop":[0.018,0.014,0.018,0.016]},
+   {"id":437392,"slug":"herman-doomer","title":"Herman Doomer","year":"1640","w":2679,"h":3632},
+   {"id":437385,"slug":"man-in-a-turban","title":"Man in a Turban","year":"1632","w":3064,"h":3765}]},
+  {"slug":"velazquez","painter":"Diego Velázquez","frame":"baroque","works":[
+   {"id":437870,"slug":"maria-teresa","title":"María Teresa, Infanta of Spain","year":"1651–54","crop":[0.014,0.014,0.014,0.016],"w":3691,"h":3162},
+   {"id":437874,"slug":"possibly-a-self-portrait","title":"Portrait of a Man, Possibly a Self-Portrait","year":"about 1635","w":3003,"h":3771},
+   {"id":437871,"slug":"supper-at-emmaus","title":"The Supper at Emmaus","year":"1622–23","w":3454,"h":3223},
+   {"id":437873,"slug":"philip-iv","title":"Philip IV, King of Spain","year":"probably 1624","w":1950,"h":3777}]},
+  {"slug":"fragonard","painter":"Jean-Honoré Fragonard","frame":"rococo","works":[
+   {"id":436322,"slug":"the-love-letter","title":"The Love Letter","year":"early 1770s","crop":[0.014,0.012,0.034,0.014],"w":2870,"h":3622},
+   {"id":436325,"slug":"the-stolen-kiss","title":"The Stolen Kiss","year":"about 1760","crop":[0.03,0.035,0.03,0.035],"w":3760,"h":2830},
+   {"id":436326,"slug":"the-two-sisters","title":"The Two Sisters","year":"about 1769–70","w":2957,"h":3810},
+   {"id":436323,"slug":"marie-emilie-coignet","title":"Marie Emilie Coignet de Courson with a Dog","year":"about 1769","w":3092,"h":3904,"crop":[0.018,0.012,0.016,0.012]}]},
+  {"slug":"goya","painter":"Francisco de Goya","frame":"neoclassical","works":[
+   {"id":436545,"slug":"manuel-osorio","title":"Manuel Osorio Manrique de Zuñiga","year":"1787–88","crop":[0.012,0.01,0.012,0.012],"w":2787,"h":3788},
+   {"id":436541,"slug":"sebastian-martinez","title":"Sebastián Martínez y Pérez","year":"1792","w":2589,"h":3544,"crop":[0.018,0.028,0.016,0.02]},
+   {"id":436543,"slug":"josefa-de-castilla","title":"Josefa de Castilla Portugal y van Asbrock de Garcini","year":"1804","w":2859,"h":3603,"crop":[0.018,0.018,0.018,0.014]},
+   {"id":436544,"slug":"tiburcio-perez","title":"Tiburcio Pérez y Cuervo, the Architect","year":"1820","w":2999,"h":3774}]},
+  {"slug":"courbet","painter":"Gustave Courbet","frame":"romantic","works":[
+   {"id":436005,"slug":"the-calm-sea","title":"The Calm Sea","year":"1869","w":3639,"h":2969,"crop":[0.022,0.026,0.022,0.018]},
+   {"id":436001,"slug":"jo-la-belle-irlandaise","title":"Jo, La Belle Irlandaise","year":"1865–66","crop":[0.012,0.02,0.012,0.022],"w":3707,"h":3095},
+   {"id":436023,"slug":"the-source-of-the-loue","title":"The Source of the Loue","year":"1864","w":3621,"h":2538,"crop":[0.024,0.026,0.026,0.024]},
+   {"id":438820,"slug":"young-ladies-of-the-village","title":"Young Ladies of the Village","year":"1851–52","w":3719,"h":2779}]},
+  {"slug":"degas","painter":"Edgar Degas","frame":"impressionist","works":[
+   {"id":438817,"slug":"the-dance-class","title":"The Dance Class","year":"1874","crop":[0.014,0.01,0.014,0.014],"w":3310,"h":3593},
+   {"id":436174,"slug":"a-woman-ironing","title":"A Woman Ironing","year":"1873","w":2616,"h":3596,"crop":[0.018,0.014,0.018,0.02]},
+   {"id":436139,"slug":"dancers-at-the-barre","title":"Dancers Practicing at the Barre","year":"1877","w":3669,"h":3377,"crop":[0.014,0.02,0.016,0.014]},
+   {"id":436140,"slug":"dancers-pink-and-green","title":"Dancers, Pink and Green","year":"about 1890","w":3311,"h":3595}]},
+  {"slug":"van-gogh","painter":"Vincent van Gogh","frame":"impressionist","works":[
+   {"id":436535,"slug":"wheat-field-with-cypresses","title":"Wheat Field with Cypresses","year":"1889","crop":[0.022,0.016,0.018,0.022],"w":3658,"h":2902},
+   {"id":436528,"slug":"irises","title":"Irises","year":"1890","crop":[0.004,0.006,0.008,0.012],"w":3952,"h":3115},
+   {"id":436529,"slug":"larlesienne","title":"L’Arlésienne: Madame Joseph-Michel Ginoux","year":"1888–89","crop":[0.022,0.024,0.026,0.032],"w":2815,"h":3514},
+   {"id":436536,"slug":"women-picking-olives","title":"Women Picking Olives","year":"1889","w":3718,"h":2983}]}
+ ]
+}
