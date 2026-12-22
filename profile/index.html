@@ -107,19 +107,18 @@ figcaption{margin-top:12px;font-size:14.5px;color:var(--soft)}
 figcaption b{color:var(--ink)}
 .hint{color:var(--soft);margin:14px auto 0;max-width:340px}
 @media(prefers-reduced-motion:reduce){.turn figure,.turn figure.on{transition:none}}
-/* every article */
+/* every article, one line each: a title too long for it is cut with an ellipsis (Jacob, 22 Dec 2026) */
 .head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:16px}
 .seg{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
 .seg button{font:inherit;font-weight:700;font-size:15px;color:var(--soft);background:none;border:0;border-radius:999px;min-height:44px;padding:0 14px;white-space:nowrap;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .box{list-style:none;margin:0;padding:0}
 .box li+li{border-top:1px solid var(--line)}
-.box a{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 0;color:inherit;text-decoration:none;line-height:1.35}
+.box a{display:flex;align-items:center;gap:12px;height:48px;color:inherit;text-decoration:none}
 .box a:hover b{text-decoration:underline;text-underline-offset:3px}
-.box img{flex:none;width:44px;height:44px}
-.box .t{flex:1}
-.box b{display:block;overflow-wrap:break-word}
-.box small{font-size:14px;color:var(--soft)}
+.box img{flex:none;width:30px;height:30px}
+.box b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.box small{flex:none;min-width:68px;text-align:right;font-size:14px;color:var(--soft);white-space:nowrap}
 .box .go{flex:none;font-weight:700;font-size:15px;color:var(--coral-ink)}
 .box .th{flex:none;line-height:0;color:var(--soft)}
 .box .th.up{color:var(--coral-ink)}
@@ -276,26 +275,27 @@ function drawSaved(){
 
 /* ---- every article read, latest first, with the ones left part-way on top ---- */
 const THUMB='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8a2.5 2.5 0 0 1 2.5 2.5V9H19a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7"/></svg>';
-const FEW=6;let filter='All',open=false;
-function row(a,href,sub,end){
-  const l=el('a','',pic('/assets/icons/categories/'+a.cat_slug+'-256.webp'),el('span','t',el('b','',a.title),el('small','',sub)));if(end)l.append(end);l.href=href;return el('li','',l)}
+const FEW=9;let filter='All',open=false;
+function row(a,href,...end){
+  const l=el('a','',pic('/assets/icons/categories/'+a.cat_slug+'-256.webp'),el('b','',a.title),...end.filter(Boolean));l.href=href;l.title=a.title;return el('li','',l)}
 function drawRead(read,part,rate){
   /* a thumb counts even if the article wasn't finished */
   const rated=v=>LIST.filter(a=>rate[a.slug]===v).sort(latest),sets={All:read,Liked:rated(1),Disliked:rated(-1)};
   $('seg').replaceChildren(...Object.keys(sets).map(k=>{const b=el('button','',k+' '+sets[k].length);b.type='button';b.setAttribute('aria-pressed',String(k===filter));
     b.addEventListener('click',()=>{filter=k;open=false;draw();[...$('seg').children].find(x=>x.getAttribute('aria-pressed')==='true').focus()});return b}));
   const list=sets[filter],shown=open?list:list.slice(0,FEW),rows=[];
-  if(filter==='All')for(const a of open?part:part.slice(0,2)){const p=S.placeOf(a.slug);
-    rows.push(row(a,'/?read='+encodeURIComponent(a.slug)+'&only',a.author+' · '+(p.d>=.95?'just the questions left':Math.round(p.d*100)+'% read'),el('span','go','Carry on')))}
+  if(filter==='All')for(const a of open?part:part.slice(0,2))
+    rows.push(row(a,'/?read='+encodeURIComponent(a.slug)+'&only',el('span','go','Carry on')));
   for(const a of shown){const v=rate[a.slug],t=v&&el('span','th '+(v>0?'up':'down'));if(t){t.innerHTML=THUMB;t.setAttribute('role','img');t.setAttribute('aria-label',v>0?'Liked':'Disliked')}
-    rows.push(row(a,'/articles/'+a.slug+'/',a.author+(whenRead(a)?' · '+when(whenRead(a)):''),t))}
+    rows.push(row(a,'/articles/'+a.slug+'/',t,el('small','',whenRead(a)?when(whenRead(a)):'')))}
   if(!rows.length)rows.push(el('li','none',filter==='Liked'?'Give an article a thumbs up at the end and it shows here.':filter==='Disliked'?'Nothing you’ve disliked.':'Nothing finished yet.'));
   $('list').replaceChildren(...rows);
   const extra=list.length>FEW||(filter==='All'&&part.length>2);$('all').hidden=!extra;$('all').textContent=open?'Show fewer':'Show all'+(list.length>FEW?' '+list.length:'')}
 $('all').addEventListener('click',()=>{open=!open;draw()});
 let READ={};   /* when each article was read on this device */
 const whenRead=a=>READ[a.slug]||SYNCED[a.slug]||0;
-const latest=(x,y)=>(whenRead(y)||(y.date?noon(y.date):0))-(whenRead(x)||(x.date?noon(x.date):0));
+/* newest read first; the ones with no date recorded go last, newest published first */
+const latest=(x,y)=>whenRead(y)-whenRead(x)||(y.date?noon(y.date):0)-(x.date?noon(x.date):0);
 
 function draw(){
   drawLevel();const sum=drawPuzzles(),kept=drawSaved();if(!LIST)return;
