@@ -30,6 +30,7 @@
 .tip .tip-nav{display:flex;align-items:center;gap:14px;margin-top:10px}.tip .tip-n{font-size:13px;color:var(--soft,#6a5f66);margin-right:auto}
 .tip .tip-skip{background:none;color:var(--soft,#6a5f66);padding:0 4px;font-weight:600}
 .tip-on{position:relative;z-index:57;outline:2.5px solid #ff5a36!important;outline-offset:3px;border-radius:18px;box-shadow:0 0 0 8px rgba(255,90,54,.12)!important;transition:outline-color .2s}
+#lvl.tip-on{padding-right:7px;margin-right:-7px;outline-offset:4px;border-radius:999px}
 .tip button{border:0;border-radius:999px;min-height:40px;padding:0 20px;background:#ff5a36;color:#fff;font:700 15px Figtree,system-ui,sans-serif;cursor:pointer}
 .tip button:focus-visible{outline:3px solid #ff5a36;outline-offset:2px}
 .tip.out{animation:tipOut .2s ease-in both}
