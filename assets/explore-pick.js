@@ -30,8 +30,8 @@
   function taken(){const s=S.session();return s&&s.pick?s.items:[]}
 
   /* an article of about the length picked: today's if it's unread, then unread ones (favourite topics first), then the
-     library; another length only when none of this one is left unread (one bucket either side), then a re-read of this
-     length, then the nearest of anything */
+     library; when none of this length is left unread, the nearest length that is. One they've read only comes back once
+     every article has been read (22 Dec 2026) */
   const bucket=m=>m<=7?'5':m<=12?'10':m<=17?'15':'20';
   function pickArticle(b){
     const key=ymd(new Date()),p=S.model(),list=LIST||[],aff=S.affinity(list),r=S.ratings(),readDone=S.wasRead;
@@ -46,8 +46,7 @@
     const T={'5':5,'10':10,'15':15,'20':24}[b],fits=a=>bucket(artMins(a,p))===b,off=a=>Math.abs(artMins(a,p)-T);
     const near=x=>[...x].sort((y,z)=>off(y)-off(z))[0];
     let a=unread.find(fits);
-    if(!a){const u=near(unread);if(u&&off(u)<=6)a=u}
-    if(!a)a=again.find(fits)||near(unread.length?unread:again);
+    if(!a)a=near(unread)||again.find(fits)||near(again);
     if(!a)return null;
     return {type:'article',slug:a.slug,kind:a===daily?'today':readDone(a)?'again':'new',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:artMins(a,p),read_mins:a.read_mins}}
   /* the game picked, or a random one (not the last one picked, if it can help it). Today's puzzle if it's that game, still

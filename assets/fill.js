@@ -27,12 +27,14 @@ const overFor=mins=>Math.max(2,Math.round(mins/10));
 function build(mins,list,bank,poemData,artData){
   /* topics switched off in Settings are left out of Explore altogether – reads and the quick quiz (Daily still shows today's) */
   /* articles left part-way stay out too, today's included: they wait in Settings → My data (Jacob, 22 Dec 2026) */
-  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)),r=ratings();
+  /* nor is anything already finished or skipped in this sitting */
+  const had=new Set(((SESSION.session()||{}).items||[]).filter(x=>x.type==='article'&&(x.done||x.skipped)).map(x=>x.slug));
+  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug)),r=ratings();
   const daily=live.find(a=>a.date===key);
   /* Explore's library (articles/library.json): older pieces that are never in Daily. They come after the Daily back
      issues, so only readers who've read those reach them (Jacob, 15 Dec 2026); within the library, favourite topics
      first, then a shuffle that changes each day so two sessions don't serve the same order */
-  const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
+  const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
   const unread=[...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
     ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))];
   const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
@@ -52,7 +54,8 @@ function build(mins,list,bank,poemData,artData){
   if(daily&&!readDone(daily)&&room(artMins(daily,p)))addArt(daily,'today');
   /* 2. then unread articles and new puzzles take turns. Readers aren't sent back to articles they've read (Jacob,
      12 Dec 2026): once the unread ones run out, puzzles fill the rest, and an old article only comes back if nothing
-     else fits the time left. */
+     else fits the time left. While there are unread ones, even too long for the gap, the list ends a little short instead
+     (22 Dec 2026: on Harder no puzzle fits a small gap, so read articles kept coming back). */
   /* new puzzles take turns, starting with the game you've had least recently in Fill my time, so someone who always asks
      for 5 minutes doesn't always get the same puzzle (Jacob, 21 Dec 2026: "it always gives me a city to build"). The order
      is kept in af-fill-games (most recent last). Where the next game doesn't fit the time left, the next one that does. */
@@ -66,12 +69,12 @@ function build(mins,list,bank,poemData,artData){
     if(wantArt&&a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
     else if(fg){addPuz(fg,false);g=nextG(fg)}
     else if(a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
-    else if(again.find(x=>room(artMins(x,p)))){const b=again.find(x=>room(artMins(x,p)));addArt(b,'again');again.splice(again.indexOf(b),1)}
+    else if(!unread.length&&again.find(x=>room(artMins(x,p)))){const b=again.find(x=>room(artMins(x,p)));addArt(b,'again');again.splice(again.indexOf(b),1)}
     else break;
     wantArt=!wantArt}
   /* nothing fits? give the shortest thing there is */
-  if(!items.length){const a=[...unread,...again].sort((x,y)=>x.read_mins-y.read_mins)[0];
-    if(a&&artMins(a,p)<puzzleMins(g))addArt(a,unread.includes(a)?'new':'again');else addPuz(g,false)}
+  if(!items.length){const a=[...(unread.length?unread:again)].sort((x,y)=>x.read_mins-y.read_mins)[0];
+    if(a&&artMins(a,p)<puzzleMins(g))addArt(a,unread.length?'new':'again');else addPuz(g,false)}
   /* a list too short for a gap (one step) can end on the quiz, if there's time for it */
   remember(items);
   if(items.length<2){if(quiz&&used+quiz.est<=mins+overFor(mins))items.push(quiz);return items}
