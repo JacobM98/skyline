@@ -14,6 +14,8 @@
                    poem     {slug, secs, est?, sess?}   (and rate {poem, v} for a poem's thumbs)
                    session  {mins, hour, dow, used, why, items:[{type, slug|game, cat, est, secs, state}]}
      af-quiz     quick-quiz questions answered, so they aren't asked again: {id: {at, ok}}
+     read:<slug> 1 once an article has been read to its end, whether or not its questions were answered (see wasRead)
+     af-offered  when each article last came up in the player: {slug: at}, so one that was skipped goes to the back of the queue
      af-poems    poems read and how they went down: {slug: {at, v?}} (v = thumbs, 1 | -1)
      points      what each finished thing earned: {id: {n, c?}} – see "points" below
      af-ratings  thumbs up/down per article: {slug: 1|-1}
@@ -252,7 +254,11 @@
   const before={act:0,read:0};   /* the time already spent on this article on earlier visits (see "your place") */
   ['scroll','pointerdown','keydown','touchstart','wheel','mousemove'].forEach(e=>addEventListener(e,()=>{lastInput=performance.now()},{passive:true,capture:true}));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)lastInput=performance.now()});
-  setInterval(()=>{if(!document.hidden&&performance.now()-lastInput<IDLE){act++;if(!inQs)actRead++}},1000);
+  setInterval(()=>{if(!document.hidden&&performance.now()-lastInput<IDLE){act++;if(!inQs)actRead++;if(art&&depth>=.95&&onScreen()>=15)markRead()}},1000);
+  /* read to the end, or the way on pressed at the end ('Skip the questions'): it isn't offered again. Saved there and then and
+     without the diary, which is only written when the page closes and not at all with learning off (22 Dec 2026). Just a 1, so
+     two devices' copies never differ. */
+  function markRead(){if(get('read:'+art)!==1)put('read:'+art,1)}
   const onScreen=()=>act+before.act;
   /* how far down the article they got (0–1), and whether they've reached the questions */
   function watchArticle(){
@@ -329,7 +335,7 @@
     return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
   function goHref(n){return n?stepHref(n.it):'/'}
   /* leaving for the next step: this one counts as finished, the next one as opened */
-  function leave(me,n,secs){if(art)forgetPlace();const s=session();if(!s)return;
+  function leave(me,n,secs){if(art){markRead();forgetPlace()}const s=session();if(!s)return;
     if(me>=0&&!s.items[me].done){s.items[me].done=true;s.items[me].secs=secs}if(n&&s.items[n.i])s.items[n.i].opened=true;put(S,s)}
 
   /* the running session's step for this page, for the diary: its estimate and the session it belongs to */
@@ -539,7 +545,6 @@
      week's articles (weeks run Monday to Sunday), so the Saturday quiz is still new to them. Questions answered right
      aren't asked again; ones answered wrong can come back a day later. */
   const QZ='af-quiz',QUIZ_MAX=5,QUIZ_MIN=3;
-  /* read = its three questions answered, or most of it read on this device */
   /* an article's three questions are all answered on this device (index.json entry) */
   function answered(a){const s=get('recall:'+a.slug);return !!s&&Object.keys(s).length>=(a.questions??3)}
   /* thumbs per article, or nothing when learning is off */
@@ -552,10 +557,18 @@
     for(const a of list){if(answered(a))add(a.cat_slug,1);if(r[a.slug])add(a.cat_slug,r[a.slug]>0?2:-3)}
     for(const l of lines())if(l.kind==='article'&&l.end==='left'&&l.depth<.5)add(l.cat,-1);
     return c}
+  /* read = its questions answered, its end reached, or most of it read (the diary, for reads from before read:<slug>). An empty
+     answer sheet is an article finished while it had no questions (Woolf's got them later). Opening it again and leaving
+     near the top doesn't make it unread. */
   function wasRead(a){
-    const r=get('recall:'+a.slug);if(r&&Object.keys(r).length>=(a.questions??3))return true;
-    const p=placeOf(a.slug);if(p&&(p.d||0)<.95)return false;   /* left part-way: still to finish, so it can come up again */
+    if(answered(a)||get('read:'+a.slug)===1)return true;
+    const r=get('recall:'+a.slug);if(r&&!Object.keys(r).length)return true;
     return diary().lines.some(l=>l.kind==='article'&&l.slug===a.slug&&(l.end==='finished'||l.depth>=.6))}
+  /* an article that has come up and wasn't read (skipped, say) stays unread, but waits behind the ones that haven't come up yet,
+     longest ago first (Jacob, 22 Dec 2026: every ~5 min in Choose was the same article) */
+  const OF='af-offered';
+  function offered(slug){const o=get(OF)||{};o[slug]=Date.now();put(OF,o)}
+  function byOffered(list){const o=get(OF)||{};return [...list].sort((a,b)=>(o[a.slug]||0)-(o[b.slug]||0))}
   function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));
     return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   const quizSeen=()=>get(QZ)||{};
@@ -688,7 +701,7 @@
     const pt=s.items.filter(i=>i.done&&i.type==='painting').length;if(pt)bits.push(pt>1?pt+' painters':'a painter');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */

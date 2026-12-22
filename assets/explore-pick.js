@@ -30,26 +30,23 @@
   function taken(){const s=S.session();return s&&s.pick?s.items:[]}
 
   /* an article of about the length picked: today's if it's unread, then unread ones (favourite topics first), then the
-     library; another length only when none of this one is left unread (one bucket either side), then a re-read of this
-     length, then the nearest of anything */
+     library; when none of this length is left unread, the one closest to it that is, leaving out any that came up in the last
+     day while there are others. Never one they've read: with none left unread there's nothing to give (Jacob, 22 Dec 2026) */
   const bucket=m=>m<=7?'5':m<=12?'10':m<=17?'15':'20';
   function pickArticle(b){
-    const key=ymd(new Date()),p=S.model(),list=LIST||[],aff=S.affinity(list),r=S.ratings(),readDone=S.wasRead;
+    const key=ymd(new Date()),p=S.model(),list=LIST||[],aff=S.affinity(list),readDone=S.wasRead;
     const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>!had.has(a.slug)&&!S.partRead(a);   /* articles in progress wait in Settings → My data (Jacob, 22 Dec 2026) */
     const live=list.filter(a=>a.date<=key&&S.topicOn(a.cat_slug)&&ok(a)),daily=live.find(a=>a.date===key);
     const lib=(LIBRARY||[]).filter(a=>S.topicOn(a.cat_slug)&&ok(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
-    const unread=[...(daily&&!readDone(daily)?[daily]:[]),
+    const unread=S.byOffered([...(daily&&!readDone(daily)?[daily]:[]),
       ...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-      ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))];
-    const l=S.log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
-    const again=[...live,...lib].filter(a=>readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b));
+      ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))]);
     const T={'5':5,'10':10,'15':15,'20':24}[b],fits=a=>bucket(artMins(a,p))===b,off=a=>Math.abs(artMins(a,p)-T);
     const near=x=>[...x].sort((y,z)=>off(y)-off(z))[0];
     let a=unread.find(fits);
-    if(!a){const u=near(unread);if(u&&off(u)<=6)a=u}
-    if(!a)a=again.find(fits)||near(unread.length?unread:again);
+    if(!a){const o=get('af-offered')||{};a=near(unread.filter(x=>!(Date.now()-o[x.slug]<864e5)))||near(unread)}
     if(!a)return null;
-    return {type:'article',slug:a.slug,kind:a===daily?'today':readDone(a)?'again':'new',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:artMins(a,p),read_mins:a.read_mins}}
+    return {type:'article',slug:a.slug,kind:a===daily?'today':'new',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:artMins(a,p),read_mins:a.read_mins}}
   /* the game picked, or a random one (not the last one picked, if it can help it). Today's puzzle if it's that game, still
      unsolved and not already played in this run, so it counts for the streak; otherwise a new one at the reader's level */
   function pickPuzzle(g){
@@ -111,7 +108,7 @@
     async function go(k,v,btn){if(done)return;done=true;
       const all=[...el.querySelectorAll('button')];all.forEach(b=>b.disabled=true);
       const it=await pick(k,v);
-      if(!it){done=false;all.forEach(b=>b.disabled=false);btn.textContent='Nothing yet';return}
+      if(!it){done=false;all.forEach(b=>b.disabled=false);btn.textContent=k==='article'?'All read':'Nothing yet';return}
       btn.setAttribute('aria-pressed','true');el.classList.add('used');
       onPick(it,k,v)}
     el.append(kinds,opts);

@@ -7,10 +7,10 @@ const S=window.SESSION,SESSION=S;if(!S)return;
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const key=ymd(new Date());
 const todays=S.todaysGame();
-const {get,log}=S;
+const {get}=S;
 const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const readDone=SESSION.wasRead,ratings=SESSION.ratings,affinity=SESSION.affinity;   /* assets/session.js */
+const readDone=SESSION.wasRead,affinity=SESSION.affinity;   /* assets/session.js */
 /* puzzle minutes: the player's own active solve times at the level they'll get, else the typical time for that game
    and level (assets/session.js puzzleMins). Today's puzzle may already have a level of its own; new puzzles use the one picked. */
 const puzzleMins=(g,daily)=>toMin(SESSION.puzzleMins(g,SESSION.puzzleLevel(g,daily)));
@@ -27,16 +27,16 @@ const overFor=mins=>Math.max(2,Math.round(mins/10));
 function build(mins,list,bank,poemData,artData){
   /* topics switched off in Settings are left out of Explore altogether – reads and the quick quiz (Daily still shows today's) */
   /* articles left part-way stay out too, today's included: they wait in Settings → My data (Jacob, 22 Dec 2026) */
-  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)),r=ratings();
+  /* nor is anything already finished or skipped in this sitting */
+  const had=new Set(((SESSION.session()||{}).items||[]).filter(x=>x.type==='article'&&(x.done||x.skipped)).map(x=>x.slug));
+  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug));
   const daily=live.find(a=>a.date===key);
   /* Explore's library (articles/library.json): older pieces that are never in Daily. They come after the Daily back
      issues, so only readers who've read those reach them (Jacob, 15 Dec 2026); within the library, favourite topics
      first, then a shuffle that changes each day so two sessions don't serve the same order */
-  const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
-  const unread=[...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-    ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))];
-  const l=log(),lastRead=a=>(l.articles[a.slug]||{}).at||0;
-  const again=[...live,...lib].filter(a=>a!==daily&&readDone(a)&&!(r[a.slug]<0)).sort((a,b)=>lastRead(a)-lastRead(b)||((a.date||'')>(b.date||'')?1:-1));
+  const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
+  const unread=SESSION.byOffered([...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
+    ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))]);
   /* the light steps – poems, painters' galleries and a quick quiz – are picked first so their minutes are kept free, then slotted in
      between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about
      articles they've already read, from earlier weeks; none until they've read an older article. */
@@ -51,8 +51,8 @@ function build(mins,list,bank,poemData,artData){
   if(!puzzleSolvedToday(todays)&&room(puzzleMins(todays,true)))addPuz(todays,true);
   if(daily&&!readDone(daily)&&room(artMins(daily,p)))addArt(daily,'today');
   /* 2. then unread articles and new puzzles take turns. Readers aren't sent back to articles they've read (Jacob,
-     12 Dec 2026): once the unread ones run out, puzzles fill the rest, and an old article only comes back if nothing
-     else fits the time left. */
+     12 Dec 2026): once the unread ones run out, puzzles fill the rest. Where neither fits what's left, the list ends a little
+     short: an article they've read is never put in to fill a gap (Jacob, 22 Dec 2026). */
   /* new puzzles take turns, starting with the game you've had least recently in Fill my time, so someone who always asks
      for 5 minutes doesn't always get the same puzzle (Jacob, 21 Dec 2026: "it always gives me a city to build"). The order
      is kept in af-fill-games (most recent last). Where the next game doesn't fit the time left, the next one that does. */
@@ -66,12 +66,11 @@ function build(mins,list,bank,poemData,artData){
     if(wantArt&&a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
     else if(fg){addPuz(fg,false);g=nextG(fg)}
     else if(a){addArt(a,'new');unread.splice(unread.indexOf(a),1)}
-    else if(again.find(x=>room(artMins(x,p)))){const b=again.find(x=>room(artMins(x,p)));addArt(b,'again');again.splice(again.indexOf(b),1)}
     else break;
     wantArt=!wantArt}
   /* nothing fits? give the shortest thing there is */
-  if(!items.length){const a=[...unread,...again].sort((x,y)=>x.read_mins-y.read_mins)[0];
-    if(a&&artMins(a,p)<puzzleMins(g))addArt(a,unread.includes(a)?'new':'again');else addPuz(g,false)}
+  if(!items.length){const a=[...unread].sort((x,y)=>x.read_mins-y.read_mins)[0];
+    if(a&&artMins(a,p)<puzzleMins(g))addArt(a,'new');else addPuz(g,false)}
   /* a list too short for a gap (one step) can end on the quiz, if there's time for it */
   remember(items);
   if(items.length<2){if(quiz&&used+quiz.est<=mins+overFor(mins))items.push(quiz);return items}
