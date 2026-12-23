@@ -3,6 +3,7 @@
    - Meanings, for any essay: .old marks a hard word (technical, archaic or half-remembered), and a tap shows what it means here.
    - "Modernised", for older out-of-copyright essays only: .brk marks where a new, shorter paragraph starts, and does nothing
      until body.modern is on. The choice is kept for every older essay.
+   - Headings, for some of those older essays: .ours marks a heading we added, in coral, always shown.
    Loaded only by essays with marks; bump its ?v=N in build_articles.py when it changes. */
 (function(){
   const box=document.querySelector('.body');if(!box)return;
@@ -16,6 +17,8 @@
     '.views p{margin:14px 0 0;font-size:15px;color:var(--soft);text-align:center;text-wrap:balance}'+
     '.taphint{margin:0 0 22px;font-size:15px;color:var(--soft);text-align:center;text-wrap:balance}'+
     '.modern .brk{display:block;height:1.05em}'+
+    '.body h2.ours{color:var(--coral)}.body h2.ours:first-child{margin-top:0}'+
+    '.body>h2.ours:first-child+p::first-letter{float:left;font-family:var(--display);font-weight:800;font-size:4.1em;line-height:.82;margin:.06em .1em 0 0;color:var(--coral)}'+
     '.old{cursor:pointer;border-radius:4px;text-decoration:underline dotted 1.5px color-mix(in srgb,var(--coral) 75%,transparent);text-underline-offset:5px}'+
     '.old[aria-expanded=true]{background:color-mix(in srgb,var(--coral) 18%,transparent);text-decoration-color:transparent}'+
     '.means{position:absolute;z-index:5;max-width:min(300px,calc(100vw - 24px));padding:9px 13px;border-radius:10px;background:var(--ink);color:light-dark(#fff,#111318);font:500 16px/1.35 var(--sans);pointer-events:none}'+
@@ -28,7 +31,7 @@
   views.innerHTML='<div role="group" aria-label="How to read this essay"><button type="button">Original</button><button type="button">Modernised</button></div><p></p>';
   const [plain,modern]=views.querySelectorAll('button'),note=views.querySelector('p');
   const who=(document.querySelector('.byline')||{textContent:''}).textContent.replace(/^\s*By\s+/,'').split(',')[0].trim();
-  note.textContent='Every word is still '+(who||'the author')+'’s, in shorter paragraphs.';
+  note.textContent='Every word'+(box.querySelector('.ours')?' except the headings':'')+' is still '+(who||'the author')+'’s, in shorter paragraphs.';
   if(breaks)box.before(views);
 
   const tip=document.createElement('div');tip.className='means';tip.setAttribute('role','status');tip.hidden=true;document.body.append(tip);
