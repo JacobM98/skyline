@@ -162,8 +162,8 @@
   "category": "Nature",
   "cat_slug": "nature",
   "author": "Jean-Henri Fabre",
-  "read_mins": 15,
-  "words": 3425,
+  "read_mins": 16,
+  "words": 3460,
   "questions": 3,
   "clue": "On an ancient symbol, a perfect ball and a gang of thieves"
  },
@@ -199,7 +199,7 @@
   "cat_slug": "people",
   "author": "Benjamin Franklin",
   "read_mins": 12,
-  "words": 2546,
+  "words": 2545,
   "questions": 3,
   "clue": "On a little red-ruled book and a plan that half worked"
  },
@@ -222,8 +222,8 @@
   "category": "Culture",
   "cat_slug": "culture",
   "author": "Lafcadio Hearn",
-  "read_mins": 13,
-  "words": 2989,
+  "read_mins": 14,
+  "words": 3001,
   "questions": 3,
   "clue": "On tiny cages, night songs and a thousand years of poems"
  },
@@ -235,7 +235,7 @@
   "cat_slug": "science",
   "author": "Thomas Henry Huxley",
   "read_mins": 14,
-  "words": 3188,
+  "words": 3183,
   "questions": 3,
   "clue": "On a carpenter's pencil, an ancient sea and elephants in Norfolk"
  },
@@ -319,7 +319,7 @@
   "cat_slug": "philosophy",
   "author": "Michel de Montaigne",
   "read_mins": 15,
-  "words": 3291,
+  "words": 3329,
   "questions": 3,
   "clue": "On a far-off people, a French king and who the real barbarians are"
  },
@@ -355,7 +355,7 @@
   "cat_slug": "history",
   "author": "Samuel Pepys",
   "read_mins": 15,
-  "words": 3247,
+  "words": 3248,
   "questions": 3,
   "clue": "On a burning city, a warning to the King and a buried cheese"
  },
@@ -378,8 +378,8 @@
   "category": "History",
   "cat_slug": "history",
   "author": "Pliny the Younger",
-  "read_mins": 12,
-  "words": 2691,
+  "read_mins": 13,
+  "words": 2798,
   "questions": 3,
   "clue": "On a cloud shaped like a pine tree and an uncle who sailed towards it"
  },
@@ -391,7 +391,7 @@
   "cat_slug": "science",
   "author": "Edgar Allan Poe",
   "read_mins": 12,
-  "words": 2638,
+  "words": 2634,
   "questions": 3,
   "clue": "On a machine that played chess and the man who didn't believe it"
  },
@@ -415,7 +415,7 @@
   "cat_slug": "history",
   "author": "Robert Falcon Scott",
   "read_mins": 11,
-  "words": 2508,
+  "words": 2507,
   "questions": 3,
   "clue": "On a flag in the snow and a diary kept to the end"
  },
@@ -523,7 +523,7 @@
   "cat_slug": "culture",
   "author": "Mark Twain",
   "read_mins": 17,
-  "words": 3784,
+  "words": 3790,
   "questions": 3,
   "clue": "On a turnip that's female, a girl that isn't and a verb that never comes"
  },
@@ -546,8 +546,8 @@
   "category": "Science",
   "cat_slug": "science",
   "author": "William James",
-  "read_mins": 11,
-  "words": 2490,
+  "read_mins": 13,
+  "words": 2765,
   "questions": 3,
   "clue": "On a dropped dinner, riderless horses and the flywheel of society"
  },
@@ -571,7 +571,7 @@
   "cat_slug": "people",
   "author": "Zitkala-Ša",
   "read_mins": 15,
-  "words": 3268,
+  "words": 3267,
   "questions": 3,
   "clue": "On a land of red apples, a pair of scissors and a jar of turnips"
  }
