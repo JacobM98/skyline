@@ -13,7 +13,7 @@ original_url: https://www.gutenberg.org/ebooks/470
 original_date: 1905-06-01
 author: G. K. Chesterton
 byline_html: G. K. Chesterton
-attribution_html: This essay is chapter VI of Chesterton’s book <em>Heretics</em> (1905) and is now in the public domain. The headings were added by Strivium. The text is from <a href="https://www.gutenberg.org/ebooks/470" rel="noopener">Project Gutenberg</a>.
+attribution_html: This essay is chapter VI of Chesterton’s book <em>Heretics</em> (1905) and is now in the public domain. The headings in the Modernised version were added by Strivium. The text is from <a href="https://www.gutenberg.org/ebooks/470" rel="noopener">Project Gutenberg</a>.
 intro_html: <p>G. K. Chesterton was a journalist, novelist and the great arguer of Edwardian London, a huge man in a cape who loved paradox. <em>Heretics</em> (1905) took on the fashionable thinkers of his day. In this chapter he looks at two movements that were new then: the Salvation Army, famous for its street brass bands, and Positivism, Auguste Comte’s “religion of humanity”, which even had its own calendar of saints’ days for scientists and writers. Then he turns to Christmas.</p>
 corrections: None. Text as in Project Gutenberg's edition, with curly quotes and dashes set in our house style.
 ---

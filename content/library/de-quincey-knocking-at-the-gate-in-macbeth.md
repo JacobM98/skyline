@@ -11,7 +11,7 @@ original_url: https://www.gutenberg.org/ebooks/10708
 original_date: 1823-10-01
 author: Thomas De Quincey
 byline_html: Thomas De Quincey
-attribution_html: This essay was first published in the <em>London Magazine</em> in October 1823 and is now in the public domain. The headings were added by Strivium. The text is from <a href="https://www.gutenberg.org/ebooks/10708" rel="noopener">Project Gutenberg</a>.
+attribution_html: This essay was first published in the <em>London Magazine</em> in October 1823 and is now in the public domain. The headings in the Modernised version were added by Strivium. The text is from <a href="https://www.gutenberg.org/ebooks/10708" rel="noopener">Project Gutenberg</a>.
 intro_html: <p>Thomas De Quincey is best known for <em>Confessions of an English Opium-Eater</em>, but he was also one of the sharpest critics of his day. In <em>Macbeth</em>, Macbeth and his wife murder King Duncan in his sleep. Straight afterwards, someone starts hammering on the castle gate, and then a drunken porter shuffles on to make jokes. This short essay is about why that moment hits so hard, and it is still one of the most quoted pieces ever written about Shakespeare.</p>
 ---
 

@@ -3,11 +3,11 @@
    - Meanings, for any essay: .old marks a hard word (technical, archaic or half-remembered), and a tap shows what it means here.
    - "Modernised", for older out-of-copyright essays only: .brk marks where a new, shorter paragraph starts, and does nothing
      until body.modern is on. The choice is kept for every older essay.
-   - Headings, for some of those older essays: .ours marks a heading we added, in coral, always shown.
+   - Headings, for some of those: a .brk with data-head also starts a section, and shows our heading in coral, in "Modernised" only.
    Loaded only by essays with marks; bump its ?v=N in build_articles.py when it changes. */
 (function(){
   const box=document.querySelector('.body');if(!box)return;
-  const KEY='older-view',TAPPED='meanings-tapped',breaks=box.querySelector('.brk'),olds=[...box.querySelectorAll('.old')];
+  const KEY='older-view',TAPPED='meanings-tapped',breaks=box.querySelector('.brk'),heads=[...box.querySelectorAll('.brk[data-head]')],olds=[...box.querySelectorAll('.old')];
   const st=document.createElement('style');st.textContent=
     '.views{margin:22px 0 26px}'+
     '.views div{display:grid;grid-template-columns:1fr 1fr;max-width:300px;margin:0 auto;padding:3px;border-radius:12px;background:var(--key)}'+
@@ -17,8 +17,9 @@
     '.views p{margin:14px 0 0;font-size:15px;color:var(--soft);text-align:center;text-wrap:balance}'+
     '.taphint{margin:0 0 22px;font-size:15px;color:var(--soft);text-align:center;text-wrap:balance}'+
     '.modern .brk{display:block;height:1.05em}'+
-    '.body h2.ours{color:var(--coral)}.body h2.ours:first-child{margin-top:0}'+
-    '.body>h2.ours:first-child+p::first-letter{float:left;font-family:var(--display);font-weight:800;font-size:4.1em;line-height:.82;margin:.06em .1em 0 0;color:var(--coral)}'+
+    '.modern .brk[data-head]{height:auto}'+
+    '.modern .brk[data-head]::before,.firsthead{content:attr(data-head);display:block;font:800 30px/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--coral);margin:1.7em 0 .55em}'+
+    '.firsthead{margin-top:0}body:not(.modern) .firsthead{display:none}'+
     '.old{cursor:pointer;border-radius:4px;text-decoration:underline dotted 1.5px color-mix(in srgb,var(--coral) 75%,transparent);text-underline-offset:5px}'+
     '.old[aria-expanded=true]{background:color-mix(in srgb,var(--coral) 18%,transparent);text-decoration-color:transparent}'+
     '.means{position:absolute;z-index:5;max-width:min(300px,calc(100vw - 24px));padding:9px 13px;border-radius:10px;background:var(--ink);color:light-dark(#fff,#111318);font:500 16px/1.35 var(--sans);pointer-events:none}'+
@@ -31,7 +32,7 @@
   views.innerHTML='<div role="group" aria-label="How to read this essay"><button type="button">Original</button><button type="button">Modernised</button></div><p></p>';
   const [plain,modern]=views.querySelectorAll('button'),note=views.querySelector('p');
   const who=(document.querySelector('.byline')||{textContent:''}).textContent.replace(/^\s*By\s+/,'').split(',')[0].trim();
-  note.textContent='Every word'+(box.querySelector('.ours')?' except the headings':'')+' is still '+(who||'the author')+'’s, in shorter paragraphs.';
+  note.textContent='Every word'+(heads.length?' except the headings':'')+' is still '+(who||'the author')+'’s, in shorter paragraphs.';
   if(breaks)box.before(views);
 
   const tip=document.createElement('div');tip.className='means';tip.setAttribute('role','status');tip.hidden=true;document.body.append(tip);
@@ -52,6 +53,7 @@
 
   function set(on){
     close();document.body.classList.toggle('modern',on);
+    for(const h of heads)for(const [k,v] of [['role','heading'],['aria-level','2'],['aria-label',h.dataset.head]])on?h.setAttribute(k,v):h.removeAttribute(k);
     plain.setAttribute('aria-pressed',String(!on));modern.setAttribute('aria-pressed',String(on));note.hidden=!on}
   function choose(on){set(on);try{localStorage.setItem(KEY,on?'modern':'original')}catch(e){}}
   plain.addEventListener('click',()=>choose(false));modern.addEventListener('click',()=>choose(true));
@@ -67,5 +69,8 @@
   for(const w of olds){w.setAttribute('role','button');w.tabIndex=0;w.setAttribute('aria-expanded','false')}
   if(olds.length&&!tapped){ /* only until the reader has tapped a word once, on any essay */
     const hint=document.createElement('p');hint.className='taphint';hint.textContent='Tap an underlined word for its meaning.';box.before(hint)}
+  /* a heading on the first line goes above the text, so the big first letter stays the essay's own */
+  if(heads[0]&&heads[0].parentNode===box.firstElementChild&&!heads[0].previousSibling){
+    const h=document.createElement('h2');h.className='firsthead';h.textContent=heads[0].dataset.head;box.before(h);heads.shift().remove()}
   set(!!breaks&&was==='modern');
 })();
