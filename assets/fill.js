@@ -29,16 +29,16 @@ function build(mins,list,bank,poemData,artData){
   /* articles left part-way stay out too, today's included: they wait in Settings → My data (Jacob, 22 Dec 2026) */
   /* nor is anything already finished or skipped in this sitting */
   const had=new Set(((SESSION.session()||{}).items||[]).filter(x=>x.type==='article'&&(x.done||x.skipped)).map(x=>x.slug));
-  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&(!a.resting||a.date===key)&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug));
+  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug));
   const daily=live.find(a=>a.date===key);
   /* Explore's library (articles/library.json): older pieces that are never in Daily. Favourite topics first, then a shuffle that changes each day so two
-     sessions don't serve the same order. Aeon's short essays come first, then Today's back issues, then the rest of the library (Jacob, 23 Dec 2026). Pieces
-     from The Conversation ("resting" in index.json) are only ever shown on their own day: their pages stay live, but they
-     aren't offered any more (Jacob, 23 Dec 2026) */
+     sessions don't serve the same order. Aeon's short essays come first, then Today's back issues, then the rest of the library, and last of all the pieces
+     from The Conversation ("last" in index.json), except on their own day (Jacob, 23 Dec 2026) */
   const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
   const fresh=lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b));
-  const unread=SESSION.byOffered([...fresh.filter(a=>a.source==='Aeon'),...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-    ...fresh.filter(a=>a.source!=='Aeon')]);
+  const unread=SESSION.byOffered([...fresh.filter(a=>a.source==='Aeon'),...live.filter(a=>a!==daily&&!a.last&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
+    ...fresh.filter(a=>a.source!=='Aeon')])
+    .concat(SESSION.byOffered(live.filter(a=>a!==daily&&a.last&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1))));
   /* the light steps – poems, painters' galleries and a quick quiz – are picked first so their minutes are kept free, then slotted in
      between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about
      articles they've already read, from earlier weeks; none until they've read an older article. */

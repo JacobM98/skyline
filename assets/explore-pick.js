@@ -36,15 +36,14 @@
   function pickArticle(b){
     const key=ymd(new Date()),p=S.model(),list=LIST||[],aff=S.affinity(list),readDone=S.wasRead;
     const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>!had.has(a.slug)&&!S.partRead(a);   /* articles in progress wait in Settings → My data (Jacob, 22 Dec 2026) */
-    const live=list.filter(a=>a.date<=key&&(!a.resting||a.date===key)&&S.topicOn(a.cat_slug)&&ok(a)),daily=live.find(a=>a.date===key);
+    const live=list.filter(a=>a.date<=key&&S.topicOn(a.cat_slug)&&ok(a)),daily=live.find(a=>a.date===key);
     const lib=(LIBRARY||[]).filter(a=>S.topicOn(a.cat_slug)&&ok(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
-    /* Aeon's short essays come first, then Today's back issues, then the rest of the library (Jacob, 23 Dec 2026). Pieces
-     from The Conversation ("resting" in index.json) are only ever shown on their own day: their pages stay live, but they
-     aren't offered any more (Jacob, 23 Dec 2026) */
+    /* Aeon's short essays come first, then Today's back issues, then the rest of the library, and last of all the pieces
+     from The Conversation ("last" in index.json), except on their own day (Jacob, 23 Dec 2026) */
     const fresh=lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b));
     const unread=S.byOffered([...(daily&&!readDone(daily)?[daily]:[]),...fresh.filter(a=>a.source==='Aeon'),
-      ...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-      ...fresh.filter(a=>a.source!=='Aeon')]);
+      ...live.filter(a=>a!==daily&&!a.last&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
+      ...fresh.filter(a=>a.source!=='Aeon')]).concat(S.byOffered(live.filter(a=>a!==daily&&a.last&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1))));
     const T={'5':5,'10':10,'15':15,'20':24}[b],fits=a=>bucket(artMins(a,p))===b,off=a=>Math.abs(artMins(a,p)-T);
     const near=x=>[...x].sort((y,z)=>off(y)-off(z))[0];
     let a=unread.find(fits);
