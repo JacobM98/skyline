@@ -140,7 +140,9 @@ def modernise(slug, body):
     """Help with reading an essay (Jacob, 23 Dec 2026). content/modern/<slug>.json can list "words", which any essay can have:
     ["some [hard word] in its sentence", "meaning"] pairs, shown when the word is tapped; and "breaks", the words that start
     each new paragraph in the "Modernised" view, for out-of-copyright texts only, as other licences forbid edits.
-    Only marks are added here, never words (assets/older.js does the rest)."""
+    "headings" (["first words of the section", "Heading"] pairs, out-of-copyright texts only) are our own, shown in coral so
+    they're plainly not the author's; one can fall in the middle of a long paragraph, which is then split there.
+    The author's words never change (assets/older.js does the rest)."""
     path = ROOT / "content/modern" / f"{slug}.json"
     if not path.exists():
         return body, False
@@ -148,8 +150,18 @@ def modernise(slug, body):
     def find(phrase):
         assert body.count(phrase) == 1, f"{path.name}: found {body.count(phrase)} times, not once: {phrase}"
         return body.index(phrase)
+    headed = set()
+    for start, text in data.get("headings", []):
+        at = find(start)
+        headed.add(at)
+        h2 = f'<h2 class="ours">{html.escape(text, quote=False)}</h2>\n\n'
+        if body[:at].endswith("<p>"):
+            marks.append((at - len("<p>"), 0, h2))
+        else:
+            marks.append((at, 0, f"</p>\n\n{h2}<p>"))
     for start in data.get("breaks", []):
-        marks.append((find(start), 0, '<span class="brk"></span>'))
+        if find(start) not in headed:
+            marks.append((find(start), 0, '<span class="brk"></span>'))
     for phrase, meaning in data["words"]:
         before, word, after = re.fullmatch(r"(.*)\[(.+)\](.*)", phrase).groups()
         at = find(before + word + after) + len(before)
@@ -170,7 +182,7 @@ def render(meta, body, questions, src_items, credit):
         # republished work: used as published – only typo and house-style fixes
         # allowed (recorded in the front matter's corrections: line)
         marked, modern = modernise(meta["slug"], body)
-        assert "public domain" in str(meta).lower() or 'class="brk"' not in marked, f"{meta['slug']}: breaks are for out-of-copyright texts"
+        assert "public domain" in str(meta).lower() or not re.search('class="(brk|ours)"', marked), f"{meta['slug']}: breaks and headings are for out-of-copyright texts"
         body_html.append(marked.strip())
         words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"<figcaption.*?</figcaption>|<[^>]+>", " ", body, flags=re.S)))
     else:
@@ -291,7 +303,7 @@ def render(meta, body, questions, src_items, credit):
         # some licences (Knowable's) ask that the canonical link points at the original
         "canonical": html.escape(meta.get("canonical", url)),
         "root": "../../", "date": d.isoformat(), "next_section": next_section, "intro": intro,
-        "older": '\n<script src="/assets/older.js?v=2"></script>' if modern else "",
+        "older": '\n<script src="/assets/older.js?v=3"></script>' if modern else "",
         "category": cat, "cat_slug": cat.lower(), "cat_colour": f"light-dark({light},{dark})",
         "read_mins": max(1, math.ceil(words / 230)), "words": words, "body": "\n".join(body_html),
         "questions": "\n".join(q_html),
