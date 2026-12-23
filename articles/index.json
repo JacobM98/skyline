@@ -9,6 +9,7 @@
   "read_mins": 3,
   "words": 674,
   "questions": 3,
+  "resting": true,
   "clue": "On a bent wire, a hungry thinker and three moves ahead"
  },
  {
@@ -21,6 +22,7 @@
   "read_mins": 5,
   "words": 998,
   "questions": 3,
+  "resting": true,
   "clue": "On a spring sky, a nervous king and an omen"
  },
  {
@@ -33,6 +35,7 @@
   "read_mins": 6,
   "words": 1180,
   "questions": 3,
+  "resting": true,
   "clue": "On old questions asked in tense places"
  },
  {
@@ -45,6 +48,7 @@
   "read_mins": 4,
   "words": 727,
   "questions": 3,
+  "resting": true,
   "clue": "On rising water and a famous city with no easy rescue"
  },
  {
@@ -57,6 +61,7 @@
   "read_mins": 4,
   "words": 779,
   "questions": 3,
+  "resting": true,
   "clue": "On an engine never built and a poet’s daughter"
  },
  {
@@ -69,6 +74,7 @@
   "read_mins": 4,
   "words": 692,
   "questions": 3,
+  "resting": true,
   "clue": "On short days, low light and a better glow"
  },
  {
@@ -81,6 +87,7 @@
   "read_mins": 4,
   "words": 824,
   "questions": 3,
+  "resting": true,
   "clue": "On melting faces and a painter of dread"
  },
  {
@@ -93,6 +100,7 @@
   "read_mins": 4,
   "words": 770,
   "questions": 3,
+  "resting": true,
   "share_q": "How do starlings know not to crash into one another?",
   "clue": "On winter dusk and thousands of wings that never crash"
  },
@@ -106,6 +114,7 @@
   "read_mins": 4,
   "words": 826,
   "questions": 3,
+  "resting": true,
   "share_q": "What can a medieval nickname tell you about the person who had it?",
   "clue": "On rude names and the ordinary lives behind them"
  },
@@ -119,6 +128,7 @@
   "read_mins": 4,
   "words": 849,
   "questions": 3,
+  "resting": true,
   "share_q": "Could being bored actually be good for you?",
   "clue": "On your phone, an old thinker and doing nothing"
  },
@@ -132,6 +142,7 @@
   "read_mins": 5,
   "words": 921,
   "questions": 3,
+  "resting": true,
   "share_q": "Why is a remote Arctic valley turning green?",
   "clue": "On the far north, an old map and something green"
  },
@@ -145,6 +156,7 @@
   "read_mins": 4,
   "words": 844,
   "questions": 3,
+  "resting": true,
   "share_q": "Who really shot the first film – and why did he vanish?",
   "clue": "On a garden, a few seconds of footage and a man who vanished"
  },
@@ -158,6 +170,7 @@
   "read_mins": 4,
   "words": 787,
   "questions": 3,
+  "resting": true,
   "share_q": "Why did the biggest ape that ever lived die out?",
   "clue": "On old teeth, a lost giant and a fussy eater"
  },
@@ -171,6 +184,7 @@
   "read_mins": 4,
   "words": 812,
   "questions": 3,
+  "resting": true,
   "share_q": "Is the Bayeux tapestry really a comic strip?",
   "clue": "On needle and thread and a story told in panels"
  },
@@ -223,6 +237,7 @@
   "read_mins": 10,
   "words": 2293,
   "questions": 3,
+  "resting": true,
   "share_q": "Which English town rose out of the sea and sank again in 130 years?",
   "clue": "On rich merchants, a piracy charge and a town lost to the sea"
  },
@@ -288,6 +303,7 @@
   "read_mins": 16,
   "words": 3462,
   "questions": 3,
+  "resting": true,
   "share_q": "What did a 17-year-old princess send to 2.6 million soldiers and sailors?",
   "clue": "On a brass box, a teenage princess and a dented pocket"
  },
@@ -327,6 +343,7 @@
   "read_mins": 15,
   "words": 3271,
   "questions": 3,
+  "resting": true,
   "share_q": "Where did Charles Dickens want to be buried, and why wasn't he?",
   "clue": "On a famous funeral, a dug grave and a quiet change of plan"
  },

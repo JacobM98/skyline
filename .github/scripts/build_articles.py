@@ -330,8 +330,9 @@ if __name__ == "__main__":
                          "author": meta.get("author", ""), "read_mins": max(1, math.ceil(words / 230)),
                          "words": words,  # Explore estimates reading time from each reader's own words-per-minute
                          "questions": len(parts[1]),
-                         # Explore mixes Aeon's short essays in with Today's back issues
+                         # Explore offers Aeon's short essays first, and stops offering pieces from The Conversation after their day (Jacob, 23 Dec 2026)
                          **({"source": "Aeon"} if folder == "library" and meta.get("source") == "Aeon" else {}),
+                         **({"resting": True} if folder == "articles" and meta.get("source") == "The Conversation" else {}),
                          # one hooky question from the article, shown on the share card (falls back to the title)
                          **({"share_q": meta["share_question"]} if meta.get("share_question") else {}),
                          # "blind date with a book": cards show this clue instead of the title, which the article page reveals (Jacob, 13 Dec 2026)

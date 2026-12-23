@@ -29,18 +29,15 @@ function build(mins,list,bank,poemData,artData){
   /* articles left part-way stay out too, today's included: they wait in Settings → My data (Jacob, 22 Dec 2026) */
   /* nor is anything already finished or skipped in this sitting */
   const had=new Set(((SESSION.session()||{}).items||[]).filter(x=>x.type==='article'&&(x.done||x.skipped)).map(x=>x.slug));
-  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug));
+  const p=SESSION.model(),aff=affinity(list),live=list.filter(a=>a.date<=key&&(!a.resting||a.date===key)&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug));
   const daily=live.find(a=>a.date===key);
-  /* Explore's library (articles/library.json): older pieces that are never in Daily. They come after the Daily back
-     issues, so only readers who've read those reach them (Jacob, 15 Dec 2026); within the library, favourite topics
-     first, then a shuffle that changes each day so two sessions don't serve the same order */
+  /* Explore's library (articles/library.json): older pieces that are never in Daily. Favourite topics first, then a shuffle that changes each day so two
+     sessions don't serve the same order. Aeon's short essays come first, then Today's back issues, then the rest of the library (Jacob, 23 Dec 2026). Pieces
+     from The Conversation ("resting" in index.json) are only ever shown on their own day: their pages stay live, but they
+     aren't offered any more (Jacob, 23 Dec 2026) */
   const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
-  /* Aeon's short essays take turns with Today's back issues, whichever didn't come up last, so readers meet them early; the rest of
-     the library still comes last. byOffered then puts whatever hasn't been offered first */
-  const o0=get('af-offered')||{},last=Object.keys(o0).sort((x,y)=>o0[y]-o0[x])[0],aeonNext=list.some(a=>a.slug===last);
-  const zip=(a,b)=>a.flatMap((x,i)=>b[i]?[x,b[i]]:[x]).concat(b.slice(a.length)),turns=(back,aeon)=>aeonNext?zip(aeon,back):zip(back,aeon);
   const fresh=lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b));
-  const unread=SESSION.byOffered([...turns(live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),fresh.filter(a=>a.source==='Aeon')),
+  const unread=SESSION.byOffered([...fresh.filter(a=>a.source==='Aeon'),...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
     ...fresh.filter(a=>a.source!=='Aeon')]);
   /* the light steps – poems, painters' galleries and a quick quiz – are picked first so their minutes are kept free, then slotted in
      between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about

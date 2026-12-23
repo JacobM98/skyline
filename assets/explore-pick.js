@@ -29,27 +29,23 @@
   /* things already in this run of picks aren't offered again */
   function taken(){const s=S.session();return s&&s.pick?s.items:[]}
 
-  /* an article of about the length picked: today's if it's unread, then unread ones (favourite topics first), then the
-     library; when none of this length is left unread, the one closest to it that is, leaving out any that came up in the last
+  /* an article of about the length picked: today's if it's unread, then unread ones: Aeon's essays, back issues, then the rest
+     of the library, favourite topics first in each; when none of this length is left unread, the one closest to it that is, leaving out any that came up in the last
      day while there are others. Never one they've read: with none left unread there's nothing to give (Jacob, 22 Dec 2026) */
   const bucket=m=>m<=7?'5':m<=12?'10':m<=17?'15':'20';
   function pickArticle(b){
     const key=ymd(new Date()),p=S.model(),list=LIST||[],aff=S.affinity(list),readDone=S.wasRead;
     const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>!had.has(a.slug)&&!S.partRead(a);   /* articles in progress wait in Settings → My data (Jacob, 22 Dec 2026) */
-    const live=list.filter(a=>a.date<=key&&S.topicOn(a.cat_slug)&&ok(a)),daily=live.find(a=>a.date===key);
+    const live=list.filter(a=>a.date<=key&&(!a.resting||a.date===key)&&S.topicOn(a.cat_slug)&&ok(a)),daily=live.find(a=>a.date===key);
     const lib=(LIBRARY||[]).filter(a=>S.topicOn(a.cat_slug)&&ok(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
-    /* Aeon's short essays take turns with Today's back issues, whichever didn't come up last, so readers meet them early; the rest of
-     the library still comes last. byOffered then puts whatever hasn't been offered first */
-    const o0=get('af-offered')||{},last=(taken().filter(x=>x.type==='article').slice(-1)[0]||{}).slug||Object.keys(o0).sort((x,y)=>o0[y]-o0[x])[0];
-    const aeonNext=list.some(a=>a.slug===last);
-    const zip=(a,b)=>a.flatMap((x,i)=>b[i]?[x,b[i]]:[x]).concat(b.slice(a.length)),turns=(back,aeon)=>aeonNext?zip(aeon,back):zip(back,aeon);
+    /* Aeon's short essays come first, then Today's back issues, then the rest of the library (Jacob, 23 Dec 2026). Pieces
+     from The Conversation ("resting" in index.json) are only ever shown on their own day: their pages stay live, but they
+     aren't offered any more (Jacob, 23 Dec 2026) */
     const fresh=lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b));
-    const fits=a=>bucket(artMins(a,p))===b,back=live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1));
-    /* only the length picked matters here, so take turns within it */
-    const aeon=fresh.filter(a=>a.source==='Aeon');
-    const unread=S.byOffered([...(daily&&!readDone(daily)?[daily]:[]),...turns(back.filter(fits),aeon.filter(fits)),...turns(back.filter(a=>!fits(a)),aeon.filter(a=>!fits(a))),
+    const unread=S.byOffered([...(daily&&!readDone(daily)?[daily]:[]),...fresh.filter(a=>a.source==='Aeon'),
+      ...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
       ...fresh.filter(a=>a.source!=='Aeon')]);
-    const T={'5':5,'10':10,'15':15,'20':24}[b],off=a=>Math.abs(artMins(a,p)-T);
+    const T={'5':5,'10':10,'15':15,'20':24}[b],fits=a=>bucket(artMins(a,p))===b,off=a=>Math.abs(artMins(a,p)-T);
     const near=x=>[...x].sort((y,z)=>off(y)-off(z))[0];
     let a=unread.find(fits);
     if(!a){const o=get('af-offered')||{};a=near(unread.filter(x=>!(Date.now()-o[x.slug]<864e5)))||near(unread)}
