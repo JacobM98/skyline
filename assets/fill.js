@@ -35,8 +35,13 @@ function build(mins,list,bank,poemData,artData){
      issues, so only readers who've read those reach them (Jacob, 15 Dec 2026); within the library, favourite topics
      first, then a shuffle that changes each day so two sessions don't serve the same order */
   const lib=(LIBRARY||[]).filter(a=>SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
-  const unread=SESSION.byOffered([...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-    ...lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b))]);
+  /* Aeon's short essays take turns with Today's back issues, whichever didn't come up last, so readers meet them early; the rest of
+     the library still comes last. byOffered then puts whatever hasn't been offered first */
+  const o0=get('af-offered')||{},last=Object.keys(o0).sort((x,y)=>o0[y]-o0[x])[0],aeonNext=list.some(a=>a.slug===last);
+  const zip=(a,b)=>a.flatMap((x,i)=>b[i]?[x,b[i]]:[x]).concat(b.slice(a.length)),turns=(back,aeon)=>aeonNext?zip(aeon,back):zip(back,aeon);
+  const fresh=lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b));
+  const unread=SESSION.byOffered([...turns(live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),fresh.filter(a=>a.source==='Aeon')),
+    ...fresh.filter(a=>a.source!=='Aeon')]);
   /* the light steps – poems, painters' galleries and a quick quiz – are picked first so their minutes are kept free, then slotted in
      between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about
      articles they've already read, from earlier weeks; none until they've read an older article. */
