@@ -36,7 +36,7 @@
   /* the words highlighted, one line per paragraph or line of verse; anything outside the piece itself is left out */
   function words(r){
     const parts=[];let last=null;
-    for(const el of box.querySelectorAll(art?'p,h2:not(.ours),h3,li,blockquote':'span')){
+    for(const el of box.querySelectorAll(art?'p,h2,h3,li,blockquote':'span')){
       if(!r.intersectsNode(el)||el.querySelector('p')||el.closest('figure'))continue;
       const s=document.createRange();s.selectNodeContents(el);
       if(r.compareBoundaryPoints(Range.START_TO_START,s)>0)s.setStart(r.startContainer,r.startOffset);
