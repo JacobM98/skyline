@@ -84,7 +84,9 @@ h1.long{font-size:clamp(30px,5.6vw,44px);line-height:1.04}
 .attribution{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .attribution a{color:inherit}
 .attribution img{border:none!important;box-shadow:none!important;margin:0!important;max-height:1px!important;max-width:1px!important;min-height:1px!important;min-width:1px!important;opacity:0!important;outline:none!important;padding:0!important}
-.body a{text-decoration-color:var(--coral);text-underline-offset:3px}
+/* links in the text are quiet, so a coral underline only ever means a word you can tap for its meaning (Jacob, 23 Dec 2026) */
+.body a{text-decoration:underline 1px color-mix(in srgb,currentColor 30%,transparent);text-underline-offset:4px}
+.body a:hover,.body a:focus-visible{text-decoration-color:currentColor}
 .body p.aside{font-size:.9em;color:var(--soft);font-style:italic}
 section.box{margin-top:52px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 24px 22px}
 section.box h2{font-family:var(--display);font-weight:800;font-size:28px;text-transform:uppercase;margin:0 0 4px;letter-spacing:.01em}
