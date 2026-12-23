@@ -1,6 +1,18 @@
 [
  {
   "library": true,
+  "slug": "a-deer-tooth-necklace",
+  "title": "What a deer-tooth necklace says about our Ice Age ancestors",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Izzy Wisher",
+  "read_mins": 5,
+  "words": 1104,
+  "questions": 3,
+  "clue": "On seventy teeth, a long journey and a burial in the cold"
+ },
+ {
+  "library": true,
   "slug": "addison-the-royal-exchange",
   "title": "The Royal Exchange",
   "category": "History",
@@ -10,6 +22,30 @@
   "words": 1231,
   "questions": 3,
   "clue": "On a crowded trading floor and where your breakfast comes from"
+ },
+ {
+  "library": true,
+  "slug": "an-ant-colonys-memory",
+  "title": "An ant colony has memories that its individual members don’t have",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Deborah M Gordon",
+  "read_mins": 6,
+  "words": 1220,
+  "questions": 3,
+  "clue": "On toothpicks, old trails and remembering without a brain"
+ },
+ {
+  "library": true,
+  "slug": "anquetil-duperron",
+  "title": "Before Indiana Jones came Abraham Hyacinthe Anquetil-Duperron",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Blake Smith",
+  "read_mins": 6,
+  "words": 1214,
+  "questions": 3,
+  "clue": "On a scholar with a pistol and a very overdue book"
  },
  {
   "library": true,
@@ -34,6 +70,30 @@
   "words": 2526,
   "questions": 3,
   "clue": "On a reporter who faked her way inside and an ice-cold bath"
+ },
+ {
+  "library": true,
+  "slug": "butterflies-and-an-early-spring",
+  "title": "When a season comes early, it has a deadly butterfly effect",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "John Pastor",
+  "read_mins": 3,
+  "words": 491,
+  "questions": 3,
+  "clue": "On wings with blue dots and a spring that came too soon"
+ },
+ {
+  "library": true,
+  "slug": "chasing-eclipses",
+  "title": "How chasing solar eclipses opened me up to the awe of living",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Kate Russo",
+  "read_mins": 6,
+  "words": 1278,
+  "questions": 3,
+  "clue": "On a crowded beach, a sudden darkness and a changed life"
  },
  {
   "library": true,
@@ -145,6 +205,18 @@
  },
  {
   "library": true,
+  "slug": "do-animals-have-souls",
+  "title": "Do only humans have souls, or do animals possess them too?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Michael Jawer",
+  "read_mins": 4,
+  "words": 904,
+  "questions": 3,
+  "clue": "On a freed whale, a long sunset and what a soul might be"
+ },
+ {
+  "library": true,
   "slug": "douglass-learning-to-read",
   "title": "Learning to Read",
   "category": "People",
@@ -205,6 +277,18 @@
  },
  {
   "library": true,
+  "slug": "funny-words",
+  "title": "Porridge is funnier than oatmeal, and booby is funnier still",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Tomas Engelthaler and Thomas T Hills",
+  "read_mins": 6,
+  "words": 1249,
+  "questions": 3,
+  "clue": "On breakfast, Plato and a very serious survey about jokes"
+ },
+ {
+  "library": true,
   "slug": "gilbert-white-a-letter-on-swifts",
   "title": "A Letter on Swifts",
   "category": "Nature",
@@ -217,6 +301,18 @@
  },
  {
   "library": true,
+  "slug": "greeks-learn-to-say-please",
+  "title": "How the end of democracy made the Greeks more polite",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Eleanor Dickey",
+  "read_mins": 5,
+  "words": 1120,
+  "questions": 3,
+  "clue": "On the magic word and why some people never needed it"
+ },
+ {
+  "library": true,
   "slug": "hearn-insect-musicians",
   "title": "Insect-Musicians",
   "category": "Culture",
@@ -226,6 +322,18 @@
   "words": 3001,
   "questions": 3,
   "clue": "On tiny cages, night songs and a thousand years of poems"
+ },
+ {
+  "library": true,
+  "slug": "honeybees-and-zen",
+  "title": "A painful lesson in Zen and the art of honeybee reverence",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Heather Swan",
+  "read_mins": 6,
+  "words": 1265,
+  "questions": 3,
+  "clue": "On a stormy morning, a long silence and a lesson in manners"
  },
  {
   "library": true,
@@ -289,6 +397,54 @@
  },
  {
   "library": true,
+  "slug": "landscape-and-place",
+  "title": "It’s not easy to make landscape a place: you have to feel it",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Fiona Stafford",
+  "read_mins": 5,
+  "words": 986,
+  "questions": 3,
+  "clue": "On pocket mirrors, poets and why a view isn’t a home"
+ },
+ {
+  "library": true,
+  "slug": "learning-to-be-alone",
+  "title": "Before you can be with others, first learn to be alone",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jennifer Stitt",
+  "read_mins": 5,
+  "words": 1093,
+  "questions": 3,
+  "clue": "On a man in a crowd and the company you keep with yourself"
+ },
+ {
+  "library": true,
+  "slug": "life-under-the-snow",
+  "title": "Beneath the snowpack lies a secret ecosystem: the subnivium",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Kimberly Thompson",
+  "read_mins": 4,
+  "words": 885,
+  "questions": 3,
+  "clue": "On a secret world beneath a very cold blanket"
+ },
+ {
+  "library": true,
+  "slug": "marcus-aurelius-and-grief",
+  "title": "Marcus Aurelius helped me survive grief and rebuild my life",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jamie Lombardi",
+  "read_mins": 6,
+  "words": 1252,
+  "questions": 3,
+  "clue": "On a library shelf, a terrible winter and a Roman emperor"
+ },
+ {
+  "library": true,
   "slug": "marcus-aurelius-begin-the-morning",
   "title": "Begin the Morning",
   "category": "Philosophy",
@@ -310,6 +466,18 @@
   "words": 1921,
   "questions": 3,
   "clue": "On an eight-year-old, a London market and a penny a bunch"
+ },
+ {
+  "library": true,
+  "slug": "medieval-monks-and-distraction",
+  "title": "How to reduce digital distractions: advice from medieval monks",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Jamie Kreiner",
+  "read_mins": 6,
+  "words": 1270,
+  "questions": 3,
+  "clue": "On wandering minds, a bright red crab and a very old complaint"
  },
  {
   "library": true,
@@ -349,6 +517,30 @@
  },
  {
   "library": true,
+  "slug": "orchestra-seating-and-the-brain",
+  "title": "How the orchestra is arranged by the biology of the brain",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Richard Kunert",
+  "read_mins": 4,
+  "words": 750,
+  "questions": 3,
+  "clue": "On violins, crossed wires and a trick you can hear"
+ },
+ {
+  "library": true,
+  "slug": "paper-bag-inventor",
+  "title": "The invention of the paper bag was a triumph of feminism",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Hadley Meares",
+  "read_mins": 6,
+  "words": 1200,
+  "questions": 3,
+  "clue": "On a girl who wanted a jack-knife and a very useful machine"
+ },
+ {
+  "library": true,
   "slug": "pepys-great-fire-of-london",
   "title": "The Great Fire of London",
   "category": "History",
@@ -358,6 +550,18 @@
   "words": 3248,
   "questions": 3,
   "clue": "On a burning city, a warning to the King and a buried cheese"
+ },
+ {
+  "library": true,
+  "slug": "physics-of-fizz",
+  "title": "Cheers! How the physics of fizz contributes to human happiness",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Roberto Zenit and Javier Rodríguez Rodríguez",
+  "read_mins": 5,
+  "words": 1023,
+  "questions": 3,
+  "clue": "On tiny explosions, a patient monk and a slightly painful drink"
  },
  {
   "library": true,
@@ -406,6 +610,18 @@
   "words": 2780,
   "questions": 3,
   "clue": "On a famous bird, a single word and a poem built backwards"
+ },
+ {
+  "library": true,
+  "slug": "saudade",
+  "title": "Saudade: the untranslatable word for the presence of absence",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Michael Amoruso",
+  "read_mins": 5,
+  "words": 1032,
+  "questions": 3,
+  "clue": "On a word for missing someone that’s good to feel"
  },
  {
   "library": true,
@@ -481,6 +697,54 @@
  },
  {
   "library": true,
+  "slug": "the-death-of-david-hume",
+  "title": "He died as he lived: David Hume, philosopher and infidel",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Dennis Rasmussen",
+  "read_mins": 5,
+  "words": 1012,
+  "questions": 3,
+  "clue": "On a nosy visitor, a cheerful patient and a scandalous letter"
+ },
+ {
+  "library": true,
+  "slug": "the-inventor-of-monopoly",
+  "title": "Monopoly was invented to demonstrate the evils of capitalism",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Kate Raworth",
+  "read_mins": 5,
+  "words": 926,
+  "questions": 3,
+  "clue": "On a board game, a lost set of rules and who got the credit"
+ },
+ {
+  "library": true,
+  "slug": "the-lost-art-of-lying-down",
+  "title": "Here’s to the lost art of lying down",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Bernd Brunner",
+  "read_mins": 4,
+  "words": 825,
+  "questions": 3,
+  "clue": "On couches, daydreams and the best way to hear music"
+ },
+ {
+  "library": true,
+  "slug": "the-real-ninja",
+  "title": "Samurai, spy, commando: who were the real ninja?",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Antony Cummins",
+  "read_mins": 4,
+  "words": 778,
+  "questions": 3,
+  "clue": "On silent sandals, lock picks and what the manuals leave out"
+ },
+ {
+  "library": true,
   "slug": "thoreau-where-i-lived-and-what-i-lived-for",
   "title": "Where I Lived, and What I Lived For",
   "category": "Philosophy",
@@ -490,6 +754,18 @@
   "words": 3001,
   "questions": 3,
   "clue": "On a cabin by a pond and why the news can wait"
+ },
+ {
+  "library": true,
+  "slug": "trial-by-ordeal",
+  "title": "Why the trial by ordeal was actually an effective test of guilt",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Peter T Leeson",
+  "read_mins": 5,
+  "words": 1131,
+  "questions": 3,
+  "clue": "On boiling water, a stolen cat and a very clever trick"
  },
  {
   "library": true,
@@ -538,6 +814,54 @@
   "words": 955,
   "questions": 3,
   "clue": "On a sunset, a steamboat and the cost of knowing too much"
+ },
+ {
+  "library": true,
+  "slug": "what-kills-you-in-an-eruption",
+  "title": "What kills you when a volcano erupts? It’s not what you think",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Jan Freedman",
+  "read_mins": 5,
+  "words": 968,
+  "questions": 3,
+  "clue": "On a black cloud, a prison cell and why you can’t outrun it"
+ },
+ {
+  "library": true,
+  "slug": "when-is-a-heap-not-a-heap",
+  "title": "On vagueness, or, when is a heap of sand not a heap of sand?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Timothy Williamson",
+  "read_mins": 5,
+  "words": 1075,
+  "questions": 3,
+  "clue": "On one grain of sand and the trouble it can cause"
+ },
+ {
+  "library": true,
+  "slug": "why-i-wont-buy-a-phone",
+  "title": "Why I am not going to buy a cellphone",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Philip Reed",
+  "read_mins": 5,
+  "words": 1044,
+  "questions": 3,
+  "clue": "On an empty pocket and being where you are"
+ },
+ {
+  "library": true,
+  "slug": "why-we-sleepwalk",
+  "title": "Sleepwalking is the result of a survival mechanism gone awry",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Phil Jaekl",
+  "read_mins": 4,
+  "words": 906,
+  "questions": 3,
+  "clue": "On a startled deer and a brain that’s only half awake"
  },
  {
   "library": true,
