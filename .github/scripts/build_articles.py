@@ -136,16 +136,41 @@ def short_byline(meta):
     return line
 
 
+def modernise(slug, body):
+    """The "Modernised" view of an older essay (Jacob, 23 Dec 2026): the author's own words, in shorter paragraphs, with old
+    words explained when tapped. content/modern/<slug>.json lists the words that start each new paragraph ("breaks"), and
+    ["some [old word] in its sentence", "meaning"] pairs ("words"). Only marks are added here, never words, so the original
+    is the same page with the marks switched off (assets/older.js). Out-of-copyright texts only: other licences forbid edits."""
+    path = ROOT / "content/modern" / f"{slug}.json"
+    if not path.exists():
+        return body, False
+    data, marks = json.loads(path.read_text()), []
+    def find(phrase):
+        assert body.count(phrase) == 1, f"{path.name}: found {body.count(phrase)} times, not once: {phrase}"
+        return body.index(phrase)
+    for start in data["breaks"]:
+        marks.append((find(start), 0, '<span class="brk"></span>'))
+    for phrase, meaning in data["words"]:
+        before, word, after = re.fullmatch(r"(.*)\[(.+)\](.*)", phrase).groups()
+        at = find(before + word + after) + len(before)
+        marks += [(at, 1, f'<span class="old" data-means="{html.escape(meaning)}">'), (at + len(word), -1, "</span>")]
+    out = body
+    for at, _, tag in sorted(marks, reverse=True):
+        out = out[:at] + tag + out[at:]
+    return out, True
+
+
 def render(meta, body, questions, src_items, credit):
     # Explore library pieces (content/library) have no Daily date: they're never in Daily, the email or the archive
     library = not meta.get("date")
     d = date.fromisoformat(meta.get("date") or meta["original_date"])
     words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"^#+ .*$", "", body, flags=re.M)))
-    body_html = []
+    body_html, modern = [], False
     if meta.get("body_format") == "html":
         # republished work: used as published – only typo and house-style fixes
         # allowed (recorded in the front matter's corrections: line)
-        body_html.append(body.strip())
+        marked, modern = modernise(meta["slug"], body)
+        body_html.append(marked.strip())
         words = len(re.findall(r"\b\w[\w’'-]*\b", re.sub(r"<figcaption.*?</figcaption>|<[^>]+>", " ", body, flags=re.S)))
     else:
         for b in blocks(body):
@@ -265,6 +290,7 @@ def render(meta, body, questions, src_items, credit):
         # some licences (Knowable's) ask that the canonical link points at the original
         "canonical": html.escape(meta.get("canonical", url)),
         "root": "../../", "date": d.isoformat(), "next_section": next_section, "intro": intro,
+        "older": '\n<script src="/assets/older.js?v=1"></script>' if modern else "",
         "category": cat, "cat_slug": cat.lower(), "cat_colour": f"light-dark({light},{dark})",
         "read_mins": max(1, math.ceil(words / 230)), "words": words, "body": "\n".join(body_html),
         "questions": "\n".join(q_html),
