@@ -219,9 +219,6 @@ def render(meta, body, questions, src_items, credit):
     else:
         meta_html = ""
         attribution = ""
-    if modern:
-        # the meanings on tap are ours, not the author's or the publisher's, so the credit says so
-        attribution = attribution.replace("</p>", " The word meanings are Strivium’s, not the author’s.</p>")
 
     cat = meta["category"]
     url = f'{SITE["url"]}articles/{meta["slug"]}/'
