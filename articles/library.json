@@ -288,6 +288,18 @@
  },
  {
   "library": true,
+  "slug": "alpine-architecture",
+  "title": "Demanding the Impossible: Bruno Taut’s Alpine Architektur (1919)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Thom Sliwowski",
+  "read_mins": 4,
+  "words": 757,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "always-never-completely",
   "title": "The danger of absolute thinking is absolutely clear",
   "category": "Science",
@@ -754,6 +766,18 @@
  },
  {
   "library": true,
+  "slug": "charles-rabot-arctic",
+  "title": "Masters of the Ice: Charles Rabot’s Arctic Photographs (ca. 1881)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Erica X. Eisen",
+  "read_mins": 4,
+  "words": 790,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "chasing-eclipses",
   "title": "How chasing solar eclipses opened me up to the awe of living",
   "category": "People",
@@ -867,6 +891,18 @@
   "author": "Ned Pennant-Rea",
   "read_mins": 4,
   "words": 704,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "curious-bequests",
+  "title": "A Collection of Old English Customs, and Curious Bequests and Charities (1842)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Ross MacFarlane",
+  "read_mins": 4,
+  "words": 838,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -1104,6 +1140,18 @@
  },
  {
   "library": true,
+  "slug": "earth-bathing",
+  "title": "A Treatise on the All-Healing Qualities of Earth Bathing (1790)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 935,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "every-animal-in-hiding",
   "title": "Many-Colored Misdirection: Concealing-Coloration in the Animal Kingdom (1909)",
   "category": "Nature",
@@ -1217,6 +1265,18 @@
   "author": "Natalie Lawrence",
   "read_mins": 4,
   "words": 793,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "flammarion-engraving",
+  "title": "Wheels Within Wheels: The “Flammarion Engraving” (ca. 1888)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 947,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -1349,6 +1409,18 @@
   "words": 1182,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "gerrit-schouten-dioramas",
+  "title": "Paramaribo and the Plantation: Gerrit Schouten’s Dioramas of Suriname (1810–30)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Mathilde Montpetit",
+  "read_mins": 4,
+  "words": 881,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1753,6 +1825,30 @@
   "words": 1040,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "indian-sign-talk",
+  "title": "Indian Sign Talk (1893)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Kevin Dann",
+  "read_mins": 4,
+  "words": 811,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "inkblot-books",
+  "title": "Fearful Symmetry: Inkblot Books (1857–1915)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 924,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2196,6 +2292,18 @@
  },
  {
   "library": true,
+  "slug": "mayer-butterfly-patterns",
+  "title": "Alfred G. Mayer’s On the Color and Color-Patterns of Moths and Butterflies (1897)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Thea Applebaum Licht",
+  "read_mins": 4,
+  "words": 691,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "mayhew-the-watercress-girl",
   "title": "The Watercress Girl",
   "category": "People",
@@ -2290,6 +2398,18 @@
  },
  {
   "library": true,
+  "slug": "moseley-coffee",
+  "title": "A Treatise Concerning the Properties and Effects of Coffee (1792)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 826,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "muir-a-wind-storm-in-the-forests",
   "title": "A Wind-Storm in the Forests",
   "category": "Nature",
@@ -2346,6 +2466,18 @@
   "words": 844,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "nikola-tesla-in-his-laboratory",
+  "title": "Earthen Messages: Nikola Tesla in his Laboratory (ca. 1899)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1026,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2571,6 +2703,18 @@
  },
  {
   "library": true,
+  "slug": "principles-of-light-and-color",
+  "title": "Edwin D. Babbitt’s Principles of Light and Color (1878)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 869,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "pushball",
   "title": "“Plaything of the Gods”: Photographs of Pushball (early 1900s)",
   "category": "Culture",
@@ -2578,6 +2722,18 @@
   "author": "Mathilde Montpetit",
   "read_mins": 5,
   "words": 1056,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "quaint-dessert-dishes",
+  "title": "“Quaint Dessert Dishes” in American Homes and Gardens (1911)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mathilde Montpetit",
+  "read_mins": 4,
+  "words": 852,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -2713,6 +2869,18 @@
  },
  {
   "library": true,
+  "slug": "shadows-from-the-walls-of-death",
+  "title": "Shadows from the Walls of Death (1874)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 977,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "sharing-our-days",
   "title": "The urge to share news of our lives is neither new nor narcissistic",
   "category": "Culture",
@@ -2797,6 +2965,18 @@
  },
  {
   "library": true,
+  "slug": "snowball-fights-in-art",
+  "title": "Snowball Fights in Art (1400–1946)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 733,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "socrates-in-love",
   "title": "Was the real Socrates more worldly and amorous than we knew?",
   "category": "Philosophy",
@@ -2830,6 +3010,18 @@
   "words": 1129,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "sowerby-british-mineralogy",
+  "title": "James Sowerby’s British Mineralogy (1802–17)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Elaine Ayers",
+  "read_mins": 4,
+  "words": 694,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -3126,6 +3318,18 @@
   "words": 992,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-book-of-the-courtier",
+  "title": "On Sprezzatura: Baldassare Castiglione’s The Book of the Courtier (1903 edition)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 742,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -5044,6 +5248,18 @@
  },
  {
   "library": true,
+  "slug": "visualising-bubbles",
+  "title": "Visualising Bubbles (1500–1906)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 6,
+  "words": 1187,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "walls-that-let-you-through",
   "title": "The buildings of the future will keep rearranging themselves",
   "category": "Places",
@@ -5065,6 +5281,18 @@
   "words": 994,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "weird-islands",
+  "title": "Distortions and Grimaces: Jean de Bosschère’s Weird Islands (1921)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Kevin Dann",
+  "read_mins": 4,
+  "words": 734,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
