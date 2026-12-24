@@ -61,6 +61,30 @@
  },
  {
   "library": true,
+  "slug": "a-land-without-men",
+  "title": "All woman: the utopian feminism of Charlotte Perkins Gilman",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Michael Robertson",
+  "read_mins": 5,
+  "words": 1141,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "a-lecture-lying-down",
+  "title": "Is philosophy absurd? Only when you’re doing it right",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Helena de Bres",
+  "read_mins": 6,
+  "words": 1294,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-missing-piece-of-gilgamesh",
   "title": "How looting in Iraq unearthed the treasures of Gilgamesh",
   "category": "History",
@@ -68,6 +92,18 @@
   "author": "Andrew George",
   "read_mins": 6,
   "words": 1156,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "a-night-at-the-cairo-opera",
+  "title": "Was Cairo’s grand opera house a tool of cultural imperialism?",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Adam Mestyan",
+  "read_mins": 5,
+  "words": 1117,
   "questions": 3,
   "source": "Aeon"
  },
@@ -145,6 +181,18 @@
  },
  {
   "library": true,
+  "slug": "a-week-of-acting-extraverted",
+  "title": "Acting like an extravert has benefits, but not for introverts",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Christian Jarrett",
+  "read_mins": 5,
+  "words": 976,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-world-of-total-work",
   "title": "If work dominated your every moment would life be worth living?",
   "category": "Philosophy",
@@ -180,6 +228,18 @@
  },
  {
   "library": true,
+  "slug": "al-farabi-and-the-power-of-words",
+  "title": "How Al-Farabi drew on Plato to argue for censorship in Islam",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Rashmee Roshan Lall",
+  "read_mins": 5,
+  "words": 1143,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "alone-on-an-island-with-a-doe",
   "title": "Ibn Tufayl and the story of the feral child of philosophy",
   "category": "Philosophy",
@@ -187,6 +247,18 @@
   "author": "Marwa Elshakry and Murad Idris",
   "read_mins": 5,
   "words": 1136,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "always-never-completely",
+  "title": "The danger of absolute thinking is absolutely clear",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Mohammed Al-Mosaiwi",
+  "read_mins": 5,
+  "words": 1002,
   "questions": 3,
   "source": "Aeon"
  },
@@ -211,6 +283,18 @@
   "author": "Deborah M Gordon",
   "read_mins": 6,
   "words": 1220,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "an-ocean-with-no-land-in-sight",
+  "title": "Why cosmology without philosophy is like a ship without a hull",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Bridget Falck",
+  "read_mins": 6,
+  "words": 1176,
   "questions": 3,
   "source": "Aeon"
  },
@@ -319,6 +403,18 @@
   "author": "Rob Boddice",
   "read_mins": 6,
   "words": 1253,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "becoming-your-true-self",
+  "title": "When will I be me? Why a sense of authenticity takes its time",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Elizabeth Seto",
+  "read_mins": 5,
+  "words": 995,
   "questions": 3,
   "source": "Aeon"
  },
@@ -514,6 +610,18 @@
  },
  {
   "library": true,
+  "slug": "can-you-measure-delight",
+  "title": "With pleasures so varied, we need a way to calculate delight",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Shekhar Chandra",
+  "read_mins": 6,
+  "words": 1163,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "catching-rudeness",
   "title": "Why rudeness at work is contagious and difficult to stop",
   "category": "Science",
@@ -627,6 +735,18 @@
   "author": "Peter Ungar",
   "read_mins": 5,
   "words": 1022,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "cruel-to-be-kind",
+  "title": "Cruel to be kind: should you sometimes be bad for another’s good?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Belén López-Pérez",
+  "read_mins": 5,
+  "words": 954,
   "questions": 3,
   "source": "Aeon"
  },
@@ -769,6 +889,18 @@
  },
  {
   "library": true,
+  "slug": "does-life-have-meaning",
+  "title": "Philosophers should be keener to talk about the meaning of life",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Kieran Setiya",
+  "read_mins": 5,
+  "words": 1014,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "does-your-boyfriend-look-like-your-brother",
   "title": "Keeping it in the family: why we pick the partners we do",
   "category": "Science",
@@ -851,6 +983,18 @@
  },
  {
   "library": true,
+  "slug": "faith-and-family-in-early-islam",
+  "title": "Islam spread through the Christian world via the bedroom",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Christian C Sahner",
+  "read_mins": 5,
+  "words": 1056,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "fan-mail-for-hamlet",
   "title": "The pandemonium of modern celebrity began in 19th-century theatre",
   "category": "Culture",
@@ -871,6 +1015,30 @@
   "read_mins": 13,
   "words": 2841,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "finding-your-calling",
+  "title": "Psychology’s five revelations for finding your true calling",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Christian Jarrett",
+  "read_mins": 6,
+  "words": 1177,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "firefighters-and-bad-news",
+  "title": "How your mind, under stress, gets better at processing bad news",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Tali Sharot",
+  "read_mins": 6,
+  "words": 1186,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -1146,6 +1314,18 @@
  },
  {
   "library": true,
+  "slug": "how-many-people-can-earth-hold",
+  "title": "The Earth’s carrying capacity for human life is not fixed",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Ted Nordhaus",
+  "read_mins": 6,
+  "words": 1270,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "how-much-can-you-imagine-at-once",
   "title": "The human brain’s bandwidth for visual images is severely limited",
   "category": "Science",
@@ -1158,6 +1338,18 @@
  },
  {
   "library": true,
+  "slug": "how-the-church-became-modern",
+  "title": "How the crisis of the 1930s made the Catholic Church modern",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "James Chappel",
+  "read_mins": 6,
+  "words": 1191,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "how-to-dress-like-a-doctor",
   "title": "White coats and mild manners: how to style a good doctor",
   "category": "History",
@@ -1165,6 +1357,18 @@
   "author": "Jessica Baron",
   "read_mins": 5,
   "words": 1079,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "how-to-imagine-a-lion",
+  "title": "Teleological behaviourism or what it means to imagine a lion",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Howard Rachlin",
+  "read_mins": 5,
+  "words": 1060,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1331,6 +1535,18 @@
   "author": "Keith Frankish",
   "read_mins": 6,
   "words": 1247,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "is-it-alive",
+  "title": "If we made life in a lab, would we understand it differently?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Rebecca Wilbanks",
+  "read_mins": 6,
+  "words": 1233,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1644,6 +1860,18 @@
  },
  {
   "library": true,
+  "slug": "max-weber-and-the-iron-cage",
+  "title": "What did Max Weber mean by the ‘spirit’ of capitalism?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Peter Ghosh",
+  "read_mins": 5,
+  "words": 1129,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "mayhew-the-watercress-girl",
   "title": "The Watercress Girl",
   "category": "People",
@@ -1944,6 +2172,30 @@
   "read_mins": 13,
   "words": 2780,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "raising-a-child-in-two-languages",
+  "title": "Raising a multilingual family is hard – what makes it work?",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Olga Mecking",
+  "read_mins": 5,
+  "words": 1143,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "rivals-under-one-roof",
+  "title": "Kill the competition: why siblings fight but colleagues cooperate",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "D B Krupp",
+  "read_mins": 5,
+  "words": 1105,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -2325,6 +2577,18 @@
  },
  {
   "library": true,
+  "slug": "the-best-we-could-believe",
+  "title": "To my best belief: just what is the pragmatic theory of truth?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Cheryl Misak",
+  "read_mins": 6,
+  "words": 1181,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-bilingual-brain",
   "title": "The bilingual brain: why one size doesn’t fit all",
   "category": "Science",
@@ -2560,6 +2824,18 @@
   "author": "Joel Frohlich",
   "read_mins": 4,
   "words": 841,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-eight-stages-of-a-life",
+  "title": "Erik Erikson knew that self-invention takes a lifetime",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "M M Owen",
+  "read_mins": 6,
+  "words": 1271,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3201,6 +3477,18 @@
  },
  {
   "library": true,
+  "slug": "the-philosopher-who-forgot-to-feel",
+  "title": "Suffering, not just happiness, weighs in the utilitarian calculus",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Scott Samuelson",
+  "read_mins": 6,
+  "words": 1268,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-philosopher-who-quit-arguing",
   "title": "How Robert Nozick put a purple prose bomb under analytical philosophy",
   "category": "People",
@@ -3369,6 +3657,30 @@
  },
  {
   "library": true,
+  "slug": "the-right-to-believe",
+  "title": "You don’t have a right to believe whatever you want to",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Daniel DeNicola",
+  "read_mins": 5,
+  "words": 1040,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-riverbed-of-the-mind",
+  "title": "Sedimentation: the existentialist challenge to stereotypes",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jonathan Webber",
+  "read_mins": 5,
+  "words": 1011,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-romantic-disease",
   "title": "How a generation of consumptives defined 19th-century Romanticism",
   "category": "History",
@@ -3501,6 +3813,18 @@
  },
  {
   "library": true,
+  "slug": "the-smoke-detector-conspiracy",
+  "title": "Want to feel unique? Believe in the reptile people",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Roland Imhoff",
+  "read_mins": 5,
+  "words": 1146,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-snark-was-a-boojum",
   "title": "Slaying the Snark: what nonsense verse tells us about reality",
   "category": "Culture",
@@ -3508,6 +3832,18 @@
   "author": "Nina Lyon",
   "read_mins": 6,
   "words": 1288,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-spite-in-punishment",
+  "title": "Punishment isn’t about the common good: it’s about spite",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Patrick Forber and Rory Smead",
+  "read_mins": 6,
+  "words": 1157,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3556,6 +3892,18 @@
   "author": "David Bentley Hart",
   "read_mins": 6,
   "words": 1225,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-telescreen-in-your-pocket",
+  "title": "Orwell knew: we willingly buy the screens that are used against us",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Henry Cowles",
+  "read_mins": 5,
+  "words": 1095,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3976,6 +4324,18 @@
  },
  {
   "library": true,
+  "slug": "what-makes-a-gift-generous",
+  "title": "True generosity involves more than just giving",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Christian B Miller",
+  "read_mins": 5,
+  "words": 1073,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "what-makes-a-great-sentence",
   "title": "Simplicity or style: what makes a sentence a masterpiece?",
   "category": "Culture",
@@ -3983,6 +4343,18 @@
   "author": "Jenny Davidson",
   "read_mins": 5,
   "words": 1023,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "what-makes-something-interesting",
+  "title": "Being ‘interesting’ is not an objective feature of the world",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Lorraine L Besser",
+  "read_mins": 5,
+  "words": 1077,
   "questions": 3,
   "source": "Aeon"
  },
@@ -4120,6 +4492,18 @@
  },
  {
   "library": true,
+  "slug": "when-facts-cant-settle-it",
+  "title": "There is no middle ground for deep disagreements about facts",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Klemens Kappel",
+  "read_mins": 6,
+  "words": 1270,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "when-is-a-heap-not-a-heap",
   "title": "On vagueness, or, when is a heap of sand not a heap of sand?",
   "category": "Philosophy",
@@ -4168,6 +4552,18 @@
  },
  {
   "library": true,
+  "slug": "when-the-numbers-take-over",
+  "title": "Against metrics: how measuring performance by numbers backfires",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Jerry Z Muller",
+  "read_mins": 5,
+  "words": 1050,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "when-the-rich-paid-gladly",
   "title": "Voluntary taxation: a lesson from the Ancient Greeks",
   "category": "History",
@@ -4187,6 +4583,18 @@
   "author": "Lauri Nummenmaa",
   "read_mins": 6,
   "words": 1157,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "where-does-world-history-begin",
+  "title": "Don’t let the rise of Europe steal world history",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Peter Frankopan",
+  "read_mins": 5,
+  "words": 1066,
   "questions": 3,
   "source": "Aeon"
  },
@@ -4247,6 +4655,30 @@
   "author": "Edward Kolla",
   "read_mins": 5,
   "words": 1098,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "who-invented-religion",
+  "title": "Is religion a universal in human culture or an academic invention?",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Brett Colasacco",
+  "read_mins": 6,
+  "words": 1157,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "who-is-the-reasonable-person",
+  "title": "Legal standards invoke the ‘reasonable person’. Who is it?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Kevin Tobia",
+  "read_mins": 6,
+  "words": 1264,
   "questions": 3,
   "source": "Aeon"
  },
