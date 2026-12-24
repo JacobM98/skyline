@@ -312,6 +312,18 @@
  },
  {
   "library": true,
+  "slug": "an-adventure-at-versailles",
+  "title": "In the Mind of Marie: A Haunting Encounter in the Gardens of Versailles (1913)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Sasha Archibald",
+  "read_mins": 5,
+  "words": 1134,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "an-ant-colonys-memory",
   "title": "An ant colony has memories that its individual members don’t have",
   "category": "Nature",
@@ -345,6 +357,18 @@
   "words": 1067,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "anciente-mappe-of-fairyland",
+  "title": "Bernard Sleigh’s Anciente Mappe of Fairyland (ca. 1920 edition)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1045,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -547,6 +571,18 @@
   "read_mins": 11,
   "words": 2526,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "book-of-monsters",
+  "title": "A Bug’s Life: David and Marian Fairchild’s Book of Monsters (1914)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Natalie Lawrence",
+  "read_mins": 4,
+  "words": 809,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -836,6 +872,18 @@
  },
  {
   "library": true,
+  "slug": "cryptography-a-history",
+  "title": "Cryptography: or the History, Principles, and Practice of Cipher-Writing (1898)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Ned Pennant-Rea",
+  "read_mins": 4,
+  "words": 704,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "darwin-on-his-own-mind",
   "title": "Darwin on His Own Mind",
   "category": "People",
@@ -925,6 +973,18 @@
  },
  {
   "library": true,
+  "slug": "diderot-letter-on-the-blind",
+  "title": "Seeking Enlightenment: Denis Diderot’s Letter on the Blind (1749)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1013,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "do-animals-have-souls",
   "title": "Do only humans have souls, or do animals possess them too?",
   "category": "Philosophy",
@@ -1006,6 +1066,18 @@
   "words": 1122,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "dore-new-zealander",
+  "title": "“When London is in Ruins”: Gustave Doré’s The New Zealander (1872)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1133,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1312,6 +1384,18 @@
   "read_mins": 11,
   "words": 2473,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "gilded-gallows-of-georg-honauer",
+  "title": "The Gilded Gallows of Georg Honauer (1597)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hugh Aldersey-Williams",
+  "read_mins": 4,
+  "words": 865,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1779,6 +1863,18 @@
  },
  {
   "library": true,
+  "slug": "john-lockes-commonplace-books",
+  "title": "John Locke’s Method for Common-Place Books (1685)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Sam Dolbear",
+  "read_mins": 3,
+  "words": 690,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "johnson-the-corruption-of-news-writers",
   "title": "The Corruption of News-Writers",
   "category": "History",
@@ -1787,6 +1883,18 @@
   "read_mins": 4,
   "words": 881,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "junghuhn-java-album",
+  "title": "Lithographs from Franz Wilhelm Junghuhn’s Java-Album (1854)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Sasha Archibald",
+  "read_mins": 4,
+  "words": 902,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2041,6 +2149,18 @@
  },
  {
   "library": true,
+  "slug": "man-a-machine",
+  "title": "Julien Offray de La Mettrie’s Man a Machine (1749 edition)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Mathilde Montpetit",
+  "read_mins": 4,
+  "words": 892,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "marcus-aurelius-and-grief",
   "title": "Marcus Aurelius helped me survive grief and rebuild my life",
   "category": "Philosophy",
@@ -2061,6 +2181,18 @@
   "read_mins": 9,
   "words": 1858,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "martian-canal-maps",
+  "title": "Alien Aqueducts: The Maps of Martian Canals",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 713,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2096,6 +2228,18 @@
   "words": 1270,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "millions-of-cats",
+  "title": "Unwashed Furry Masses: Wanda Gág’s Millions of Cats (1928)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 858,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2300,6 +2444,18 @@
  },
  {
   "library": true,
+  "slug": "orchid-hunter",
+  "title": "Albert Millican’s Travels and Adventures of an Orchid Hunter (1891)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 816,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "origami-robots",
   "title": "Robogamis are the real heirs of terminators and transformers",
   "category": "Science",
@@ -2451,6 +2607,18 @@
  },
  {
   "library": true,
+  "slug": "resurrection-on-repeat",
+  "title": "Resurrection on Repeat: Rules and Orders of the Humane Society (1787)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1073,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "rivals-under-one-roof",
   "title": "Kill the competition: why siblings fight but colleagues cooperate",
   "category": "Science",
@@ -2496,6 +2664,18 @@
   "words": 1032,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "schachtzabel-pigeons",
+  "title": "Unnatural Selection: Emil Schachtzabel’s Pigeon Prachtwerk (1906)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 752,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2566,6 +2746,18 @@
   "words": 1235,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "shores-of-the-polar-sea",
+  "title": "Shores of the Polar Sea (1878)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Paloma Ruiz",
+  "read_mins": 4,
+  "words": 869,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2793,6 +2985,18 @@
  },
  {
   "library": true,
+  "slug": "the-age-of-impoliteness",
+  "title": "The Age of Impoliteness: Galateo: or, A Treatise on Politeness and Delicacy of Manners (1774 edition)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1046,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-age-of-thinking-machines",
   "title": "Now it’s time to prepare for the Machinocene",
   "category": "Science",
@@ -2934,6 +3138,18 @@
   "words": 992,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-bottle-conjuror",
+  "title": "A Modest Apology for the Man in the Bottle (1749)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 975,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -4605,6 +4821,18 @@
  },
  {
   "library": true,
+  "slug": "the-woman-and-the-car",
+  "title": "On the Road: The Woman and the Car (1909)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 937,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-women-in-the-stars",
   "title": "The struggle of women in science is written in the stars",
   "category": "Science",
@@ -4745,6 +4973,18 @@
   "words": 1108,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "travels-in-the-air",
+  "title": "Vertiginous Accounts: Travels in the Air (1871 edition)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Kevin Dann",
+  "read_mins": 4,
+  "words": 702,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
