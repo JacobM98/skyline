@@ -643,7 +643,8 @@
   "author": "Isabella L. Bird",
   "read_mins": 15,
   "words": 3242,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -666,7 +667,8 @@
   "author": "Nellie Bly",
   "read_mins": 11,
   "words": 2526,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1049,7 +1051,8 @@
   "author": "G. K. Chesterton",
   "read_mins": 7,
   "words": 1520,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1227,7 +1230,8 @@
   "author": "Charles Darwin",
   "read_mins": 7,
   "words": 1526,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1238,7 +1242,8 @@
   "author": "Charles Darwin",
   "read_mins": 15,
   "words": 3361,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1261,7 +1266,8 @@
   "author": "Thomas De Quincey",
   "read_mins": 9,
   "words": 1844,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1344,7 +1350,8 @@
   "author": "Charles Dickens",
   "read_mins": 16,
   "words": 3619,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1355,7 +1362,8 @@
   "author": "Charles Dickens",
   "read_mins": 11,
   "words": 2451,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1366,7 +1374,8 @@
   "author": "Charles Dickens",
   "read_mins": 11,
   "words": 2479,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1377,7 +1386,8 @@
   "author": "Charles Dickens",
   "read_mins": 12,
   "words": 2621,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1520,7 +1530,8 @@
   "author": "Frederick Douglass",
   "read_mins": 11,
   "words": 2464,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1675,7 +1686,8 @@
   "author": "Jean-Henri Fabre",
   "read_mins": 16,
   "words": 3460,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1710,7 +1722,8 @@
   "author": "Michael Faraday",
   "read_mins": 13,
   "words": 2841,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1853,7 +1866,8 @@
   "author": "Benjamin Franklin",
   "read_mins": 8,
   "words": 1679,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -1864,7 +1878,8 @@
   "author": "Benjamin Franklin",
   "read_mins": 12,
   "words": 2545,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -2239,7 +2254,8 @@
   "author": "Gilbert White",
   "read_mins": 11,
   "words": 2473,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -2370,7 +2386,8 @@
   "author": "Lafcadio Hearn",
   "read_mins": 14,
   "words": 3001,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -2597,7 +2614,8 @@
   "author": "Thomas Henry Huxley",
   "read_mins": 14,
   "words": 3183,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -2608,7 +2626,8 @@
   "author": "Thomas Henry Huxley",
   "read_mins": 14,
   "words": 3085,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -2823,7 +2842,8 @@
   "author": "Jerome K. Jerome",
   "read_mins": 9,
   "words": 2042,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -2965,7 +2985,8 @@
   "author": "Charles Lamb",
   "read_mins": 12,
   "words": 2611,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -3289,7 +3310,8 @@
   "read_mins": 7,
   "words": 1407,
   "questions": 3,
-  "source": "The Public Domain Review"
+  "source": "The Public Domain Review",
+  "long": true
  },
  {
   "library": true,
@@ -3324,7 +3346,8 @@
   "author": "Marcus Aurelius",
   "read_mins": 9,
   "words": 1858,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -3383,7 +3406,8 @@
   "author": "Henry Mayhew",
   "read_mins": 9,
   "words": 1921,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -3478,7 +3502,8 @@
   "author": "Michel de Montaigne",
   "read_mins": 15,
   "words": 3329,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -3537,7 +3562,8 @@
   "author": "John Muir",
   "read_mins": 11,
   "words": 2400,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -3704,7 +3730,8 @@
   "author": "Okakura Kakuzō",
   "read_mins": 11,
   "words": 2359,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -3883,7 +3910,8 @@
   "author": "Samuel Pepys",
   "read_mins": 15,
   "words": 3248,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -3965,7 +3993,8 @@
   "author": "Pliny the Younger",
   "read_mins": 13,
   "words": 2798,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -3976,7 +4005,8 @@
   "author": "Edgar Allan Poe",
   "read_mins": 12,
   "words": 2634,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -3999,7 +4029,8 @@
   "author": "Edgar Allan Poe",
   "read_mins": 13,
   "words": 2780,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -4190,7 +4221,8 @@
   "author": "Robert Falcon Scott",
   "read_mins": 11,
   "words": 2507,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -4225,7 +4257,8 @@
   "author": "Ernest Shackleton",
   "read_mins": 17,
   "words": 3791,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -4452,7 +4485,8 @@
   "author": "Robert Louis Stevenson",
   "read_mins": 16,
   "words": 3476,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -4463,7 +4497,8 @@
   "author": "Robert Louis Stevenson",
   "read_mins": 12,
   "words": 2757,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -4474,7 +4509,8 @@
   "author": "Robert Louis Stevenson",
   "read_mins": 12,
   "words": 2704,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -4509,7 +4545,8 @@
   "author": "Jonathan Swift",
   "read_mins": 15,
   "words": 3386,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -6608,7 +6645,8 @@
   "author": "Henry David Thoreau",
   "read_mins": 14,
   "words": 3001,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -6763,7 +6801,8 @@
   "author": "Mark Twain",
   "read_mins": 9,
   "words": 1923,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -6774,7 +6813,8 @@
   "author": "Mark Twain",
   "read_mins": 12,
   "words": 2749,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -6785,7 +6825,8 @@
   "author": "Mark Twain",
   "read_mins": 17,
   "words": 3790,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -7671,7 +7712,8 @@
   "author": "William James",
   "read_mins": 13,
   "words": 2765,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -7682,7 +7724,8 @@
   "author": "William James",
   "read_mins": 11,
   "words": 2486,
-  "questions": 3
+  "questions": 3,
+  "long": true
  },
  {
   "library": true,
@@ -7694,7 +7737,8 @@
   "read_mins": 7,
   "words": 1388,
   "questions": 3,
-  "source": "The Public Domain Review"
+  "source": "The Public Domain Review",
+  "long": true
  },
  {
   "library": true,
@@ -7777,6 +7821,7 @@
   "author": "Zitkala-Ša",
   "read_mins": 15,
   "words": 3267,
-  "questions": 3
+  "questions": 3,
+  "long": true
  }
 ]

@@ -40,6 +40,9 @@ CAT_COLOURS = {
 
 # library sources whose essays are offered before everything else; the rest of the library has no "source" in library.json
 FIRST = ("Aeon", "The Public Domain Review")
+# essays with more words than this are never offered in Choose or Fill my time (Jacob, 24 Dec 2026); their pages stay up,
+# and Today still shows one on its day
+MAX_OFFERED = 1365
 
 
 def smart(text):
@@ -338,6 +341,7 @@ if __name__ == "__main__":
                          # says "offer: normal" (Jacob, 23 Dec 2026)
                          **({"source": meta["source"]} if folder == "library" and meta.get("source") in FIRST else {}),
                          **({"last": True} if folder == "articles" and meta.get("source") == "The Conversation" and meta.get("offer") != "normal" else {}),
+                         **({"long": True} if words > MAX_OFFERED else {}),
                          # one hooky question from the article, shown on the share card (falls back to the title)
                          **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})
         dest = ROOT / "articles" / meta["slug"] / "index.html"
