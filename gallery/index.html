@@ -65,7 +65,7 @@ const GOAT="jacobm";
 if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}
 const $=id=>document.getElementById(id);
 fetch('/paintings/paintings.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
-  const all={};for(const g of data.galleries)for(const w of g.works)all[g.slug+'/'+w.slug]=[g,w];
+  const all={};for(const g of data.galleries)for(const w of g.works)all[(w.in||g.slug)+'/'+w.slug]=[g,w];
   let now=null;
   function draw(){
     const ids=SESSION.savedPaintings().filter(id=>all[id]),key=ids.join();if(key===now)return;now=key;

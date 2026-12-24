@@ -16,7 +16,7 @@ under MIN_SIDE pixels on its long side is refused. Pick another painting instead
 """
 import io, json, os, sys, tempfile, urllib.request
 from pathlib import Path
-from PIL import Image, ImageCms, ImageDraw
+from PIL import Image, ImageCms, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'paintings/paintings.json'
@@ -53,18 +53,31 @@ def original(gallery, work):
     return srgb(Image.open(f))
 
 
+def fill_white(im, colour):
+    """Paint over the white that reaches the edge of the photograph, and the pale line where it meets the picture."""
+    w, h = im.size
+    edge = [(x, y) for x in range(0, w, 10) for y in (0, h - 1)] + [(x, y) for y in range(0, h, 10) for x in (0, w - 1)]
+    filled = im.copy()
+    for at in edge + [(0, h - 1), (w - 1, 0), (w - 1, h - 1)]:
+        if min(filled.getpixel(at)) > 235:
+            ImageDraw.floodfill(filled, at, (255, 0, 255), thresh=60)
+    white = Image.new('L', im.size)
+    white.putdata([255 if p == (255, 0, 255) else 0 for p in filled.getdata()])
+    im.paste(Image.new('RGB', im.size, colour), mask=white.filter(ImageFilter.MaxFilter(9)))
+    return im
+
+
 def make(gallery, work):
     im = original(gallery, work)
-    if max(im.size) < MIN_SIDE:
+    if max(im.size) < (3000 if work.get('smaller') else MIN_SIDE):  # 'smaller': one of the famous few Jacob allowed from 3,000px (24 Dec 2026)
         sys.exit(f"{work['title']} ({work.get('nga') or work.get('id') or work['url']}) is only {im.width}x{im.height}: too small, choose another")
     l, t, r, b = work.get('crop', NGA_CROP if 'nga' in work else CROP)
     w, h = im.size
     im = im.crop((round(w * l), round(h * t), round(w * (1 - r)), round(h * (1 - b))))
-    out = ROOT / 'paintings/img' / gallery['slug']
+    out = ROOT / 'paintings/img' / work.get('in', gallery['slug'])  # 'in': the gallery it first hung in, so saved copies and picture links still work
     out.mkdir(parents=True, exist_ok=True)
-    if 'corners' in work:  # a picture with an arched top, photographed on white
-        for x in (0, im.width - 1):
-            ImageDraw.floodfill(im, (x, 0), tuple(bytes.fromhex(work['corners'][1:])), thresh=60)
+    if 'corners' in work:  # an arched or round picture, or one in several panels, photographed on white
+        im = fill_white(im, work['corners'])
     im.thumbnail((ZOOM, ZOOM), Image.LANCZOS)
     im.save(out / f"{work['slug']}-zoom.webp", quality=74, method=4)
     work['w'], work['h'] = im.size
