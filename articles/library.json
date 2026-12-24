@@ -574,18 +574,6 @@
  },
  {
   "library": true,
-  "slug": "book-of-monsters",
-  "title": "A Bug’s Life: David and Marian Fairchild’s Book of Monsters (1914)",
-  "category": "Nature",
-  "cat_slug": "nature",
-  "author": "Natalie Lawrence",
-  "read_mins": 4,
-  "words": 809,
-  "questions": 3,
-  "source": "The Public Domain Review"
- },
- {
-  "library": true,
   "slug": "born-between-the-stars",
   "title": "Would it be immoral to send out a generation starship?",
   "category": "Philosophy",
