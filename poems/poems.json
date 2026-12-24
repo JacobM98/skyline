@@ -1,5 +1,5 @@
 {
- "_about": "Explore poems (Jacob, 12 Dec 2026; 40 more added 22 Dec 2026; 93 more prepared 24 Dec 2026, chosen by how many respected anthologies include them): public domain only – the poet died over 70 years ago and the poem was published before 1931, so it's free in the UK and the US. No longer than 350 words (Jacob, 22 Dec 2026). Text from public-domain editions (the first ten via Wikisource, the rest via Project Gutenberg); notes are our own words. season: 'christmas' = 1 Dec–6 Jan only, 'winter' = Nov–Feb only.",
+ "_about": "Explore poems (Jacob, 12 Dec 2026; 40 more added 22 Dec 2026; 92 more added 24 Dec 2026, chosen by how many respected anthologies include them): public domain only – the poet died over 70 years ago and the poem was published before 1931, so it's free in the UK and the US. No longer than 350 words (Jacob, 22 Dec 2026). Text from public-domain editions (the first ten via Wikisource, the rest via Project Gutenberg); notes are our own words. season: 'christmas' = 1 Dec–6 Jan only, 'winter' = Nov–Feb only.",
  "poems": [
   {
    "slug": "leisure",
@@ -1975,7 +1975,7 @@
    "life": "1564–1593",
    "year": 1599,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "Marlowe was stabbed to death at 29, and this was printed six years later. A “kirtle” is a gown. Other poets couldn’t resist answering it, Walter Ralegh among them.",
+   "note": "Marlowe was stabbed to death at 29, and this was printed six years later. A “kirtle” is a gown. Many other poets wrote answers to it, Walter Ralegh among them.",
    "stanzas": [
     [
      "Come live with me and be my Love,",
@@ -2133,7 +2133,7 @@
    "life": "1795–1821",
    "year": 1820,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "The title is French for “the beautiful lady without mercy”. A “zone” is a belt, “sedge” is a grassy marsh plant, and “in thrall” means enslaved. The first three verses are a passer-by’s questions, and the rest is the knight’s answer.",
+   "note": "The title is French for “the beautiful lady without mercy”. A “zone” is a belt, “sedge” is a grassy marsh plant, and “in thrall” means enslaved. A passer-by asks the questions, and the knight answers.",
    "stanzas": [
     [
      "O what can ail thee, knight-at-arms,",
@@ -2217,7 +2217,7 @@
    "life": "1564–1616",
    "year": 1609,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "The speaker compares his age to autumn, then dusk, then a dying fire. A choir is the part of a church where services are sung, and many readers see England’s ruined monasteries in the “bare ruin’d choirs”.",
+   "note": "The speaker compares his age to autumn, then dusk, then a dying fire. The “choir” of a church is where the singers sit, so the bare branches become a ruined church that the birds once sang in.",
    "stanzas": [
     [
      "That time of year thou may’st in me behold",
@@ -2305,7 +2305,7 @@
    "life": "1591–1674",
    "year": 1648,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "Herrick was a country vicar in Devon who never married. The idea of picking the roses while you can is much older than this poem and goes back to Latin verse.",
+   "note": "Herrick was a country vicar in Devon who never married. “Coy” means shy, and “tarry” means wait.",
    "stanzas": [
     [
      "Gather ye rosebuds while ye may,",
@@ -2341,7 +2341,7 @@
    "life": "1564–1616",
    "year": 1609,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "It’s often read at weddings, though it says as much about what love isn’t as what it is. A “bark” is a ship, steering by a star.",
+   "note": "Shakespeare says as much about what love isn’t as what it is. A “bark” is a ship, steering by a star.",
    "stanzas": [
     [
      "Let me not to the marriage of true minds",
@@ -2369,7 +2369,7 @@
    "life": "1564–1616",
    "year": 1609,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "The first 126 of Shakespeare’s sonnets are usually read as addressed to a young man, and this is one of them. “Fair” means beauty, and “owest” means own.",
+   "note": "The first 126 of Shakespeare’s sonnets are addressed to a young man, and this is one of them. “Fair” means beauty, and “owest” means own.",
    "stanzas": [
     [
      "Shall I compare thee to a Summer’s day?",
@@ -2425,7 +2425,7 @@
    "life": "1759–1796",
    "year": 1794,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "This is a song. Burns spent his last years collecting and mending old Scottish songs, and he built this one from traditional verses. “A’” is all, and “gang” is go.",
+   "note": "This is a song. Burns spent his last years working on old Scottish songs, and he built this one from traditional verses. “A’” is all, and “gang” is go.",
    "stanzas": [
     [
      "O my Luve’s like a red, red rose",
@@ -2498,7 +2498,7 @@
    "life": "1893–1918",
    "year": 1920,
    "source": "Poems (1920)",
-   "note": "Owen wrote this in 1917 at Craiglockhart, a hospital for shell-shocked officers near Edinburgh. Siegfried Sassoon, a fellow patient, helped him revise it. Owen was killed a week before the war ended. “Orisons” are prayers.",
+   "note": "Owen wrote this in 1917 at Craiglockhart, a hospital in Edinburgh, while he was recovering from shell shock. Siegfried Sassoon, whom he met there, helped him revise it. Owen was killed a week before the war ended. “Orisons” are prayers.",
    "stanzas": [
     [
      "What passing-bells for these who die as cattle?",
@@ -2528,7 +2528,7 @@
    "life": "1830–1886",
    "year": 1896,
    "source": "Poems: Third Series (1896)",
-   "note": "The people round the bed are waiting for “the king”, usually read as God or as Death. A fly turns up instead.",
+   "note": "The people round the bed are waiting for “the king”, which could mean God or Death. A fly turns up instead.",
    "stanzas": [
     [
      "I heard a fly buzz when I died;",
@@ -2564,7 +2564,7 @@
    "life": "1809–1849",
    "year": 1831,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "Poe wrote this in honour of Jane Stanard, the mother of a childhood friend. He turns her into Helen of Troy. “Barks” are ships.",
+   "note": "Poe wrote this in honour of Jane Stanard, the mother of a childhood friend. “Barks” are ships, and a “naiad” is a water nymph.",
    "stanzas": [
     [
      "Helen, thy beauty is to me",
@@ -2662,7 +2662,7 @@
    "life": "1844–1889",
    "year": 1918,
    "source": "Poems of Gerard Manley Hopkins (1918)",
-   "note": "A windhover is a kestrel. “Dauphin” is a French prince, a “chevalier” is a knight, and “sillion” is a ploughed furrow. Hopkins, a Jesuit priest, called it the best thing he ever wrote. Try it aloud.",
+   "note": "A windhover is a kestrel. “Dauphin” is a French prince, and a “chevalier” is a knight. Hopkins, a Jesuit priest, called it the best thing he ever wrote. Try it aloud.",
    "stanzas": [
     [
      "I caught this morning morning’s minion, king-",
@@ -2809,7 +2809,7 @@
    "life": "1879–1955",
    "year": 1919,
    "source": "Harmonium (1923)",
-   "note": "A jar is put on a hill, and the wilderness seems to arrange itself around it. Readers have argued for a century over whether that’s a triumph or a shame.",
+   "note": "A jar is put on a hill, and the wilderness seems to arrange itself around it. Some readers see art bringing order to nature, and others see industry spoiling it.",
    "stanzas": [
     [
      "I placed a jar in Tennessee,",
@@ -2839,7 +2839,7 @@
    "life": "1844–1889",
    "year": 1918,
    "source": "Poems of Gerard Manley Hopkins (1918)",
-   "note": "“Reck his rod” means heed his authority, and the “foil” is metal foil, which flashes when it’s shaken. Hopkins wrote this in 1877, but almost nobody read his poems until 1918, nearly 30 years after he died.",
+   "note": "“Reck his rod” means heed his authority, and the “foil” is metal foil, which flashes when it’s shaken. Hopkins wrote this in 1877, but most of his poems weren’t published until 1918, nearly 30 years after he died.",
    "stanzas": [
     [
      "The world is charged with the grandeur of God.",
@@ -2905,7 +2905,7 @@
    "life": "1903–1946",
    "year": 1925,
    "source": "Color (1925)",
-   "note": "Cullen was 22 when his first book came out, at the height of the Harlem Renaissance. In Greek myth, Tantalus reaches for ever for fruit that pulls away, and Sisyphus pushes a boulder uphill without end.",
+   "note": "Cullen was in his early twenties when his first book came out, and was a leading poet of the Harlem Renaissance. In Greek myth, Tantalus reaches for ever for fruit that pulls away, and Sisyphus pushes a boulder uphill without end.",
    "stanzas": [
     [
      "I doubt not God is good, well-meaning, kind,",
@@ -2933,7 +2933,7 @@
    "life": "1770–1850",
    "year": 1800,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "This belongs to a small group known as the Lucy poems, though she isn’t named here. Nobody knows who Lucy was, or whether she was real. “Diurnal” means daily.",
+   "note": "This belongs to a small group known as the Lucy poems, though she isn’t named here. Wordsworth never said who Lucy was, and whether she was real is still debated. “Diurnal” means daily.",
    "stanzas": [
     [
      "A slumber did my spirit seal;",
@@ -2957,7 +2957,7 @@
    "life": "1591–1674",
    "year": 1648,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "“Lawn” is fine linen, a “stomacher” is a panel worn over the front of a dress, and “erring” means wandering. The lines are nearly, but not quite, regular, which suits the subject.",
+   "note": "“Lawn” is fine linen, and a “stomacher” is an ornamental panel worn over the front of a dress. The poet likes clothes best when they’re not quite tidy.",
    "stanzas": [
     [
      "A sweet disorder in the dress",
@@ -3054,7 +3054,7 @@
    "life": "1567–1620",
    "year": 1617,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "Campion was a doctor and a composer, and this was written to be sung. “Cherry-ripe” was the cry of London’s fruit sellers. “Orient” means lustrous, like the best pearls.",
+   "note": "Campion was a doctor and a composer, with more than a hundred songs for the lute to his name. “Orient” means bright and lustrous.",
    "stanzas": [
     [
      "There is a garden in her face",
@@ -3184,7 +3184,7 @@
    "life": "1591–1674",
    "year": 1648,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "“Whenas” means whenever, and “brave” means splendid. Herrick, a vicar, never married, and many of the women in his poems are thought to be made up.",
+   "note": "“Whenas” means when, and “brave” means splendid. Herrick, a vicar, never married, and many of the women in his poems are thought to be made up.",
    "stanzas": [
     [
      "Whenas in silks my Julia goes,",
@@ -3206,7 +3206,7 @@
    "life": "1606–1687",
    "year": 1645,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "The speaker is talking to a rose he’s about to send. “Resemble” means compare. Henry Lawes, who also worked with Milton, set the words to music.",
+   "note": "The speaker is talking to a rose he’s about to send. “Resemble” means compare. “Uncommended” means unpraised.",
    "stanzas": [
     [
      "   Go, lovely Rose—",
@@ -3246,7 +3246,7 @@
    "life": "1716–1771",
    "year": 1748,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "The cat was real. Selima belonged to Gray’s friend Horace Walpole, and drowned in a china tub of goldfish. “Tyrian” is purple, and a “Nereid” is a sea nymph.",
+   "note": "The cat was real. Selima belonged to Gray’s friend Horace Walpole, and drowned in a tub of goldfish. “Tyrian” is purple, and a “Nereid” is a sea nymph.",
    "stanzas": [
     [
      "’Twas on a lofty vase’s side,",
@@ -3342,7 +3342,7 @@
    "life": "1503–1542",
    "year": 1557,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "Wyatt was a diplomat at Henry VIII’s court and was twice locked in the Tower of London. “Range” means roam, “small” means slender, and “new-fangleness” is a taste for novelty.",
+   "note": "Wyatt was a diplomat at Henry VIII’s court and was twice locked in the Tower of London. “Range” means roam, “small” means slender, and “new-fangleness” is a love of new things.",
    "stanzas": [
     [
      "They flee from me that sometime did me seek,",
@@ -3409,7 +3409,7 @@
    "life": "1608–1674",
    "year": 1673,
    "source": "Palgrave’s Golden Treasury",
-   "note": "Milton was completely blind by his early forties, and went on to dictate Paradise Lost. The “talent” is a pun on the Bible story of a servant punished for burying his money instead of using it. “Fondly” means foolishly.",
+   "note": "Milton was completely blind by his early forties, and went on to dictate Paradise Lost. The “talent” alludes to the Bible’s parable of the talents. A talent was a sum of money as well as a gift. “Fondly” means foolishly.",
    "stanzas": [
     [
      "When I consider how my light is spent",
@@ -3437,7 +3437,7 @@
    "life": "1865–1939",
    "year": 1892,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "Yeats was in his twenties, and in love with the Irish nationalist Maud Gonne. She turned down his proposals again and again. He borrowed the opening from a French sonnet by Pierre de Ronsard.",
+   "note": "Yeats was in his mid-twenties, and in love with Maud Gonne, who would refuse to marry him. He based the poem on a French sonnet by Pierre de Ronsard.",
    "stanzas": [
     [
      "When you are old and gray and full of sleep",
@@ -3515,7 +3515,7 @@
    "life": "1830–1886",
    "year": 1896,
    "source": "Poems: Third Series (1896)",
-   "note": "Nobody is sure whether this is about grief, a breakdown or a headache. This is the poem as first printed. Her editors left out a final verse, in which a plank breaks and she falls.",
+   "note": "This is the poem as first printed, ten years after Dickinson died. It could be about grief, a breakdown or something else entirely. She doesn’t say.",
    "stanzas": [
     [
      "I felt a funeral in my brain,",
@@ -3579,7 +3579,7 @@
    "life": "1757–1827",
    "year": 1794,
    "source": "Songs of Innocence and of Experience (1901 edition)",
-   "note": "“Chartered” means granted by official charter to private interests, and Blake extends it to the river itself. “Ban” can mean a curse, a prohibition or a marriage notice, and “appals” hints at a pall, the cloth over a coffin.",
+   "note": "Blake first wrote “dirty” street, then changed it to “chartered”. A charter is an official document granting rights or privileges. To “ban” can mean to curse or to forbid.",
    "stanzas": [
     [
      "I wander through each chartered street,",
@@ -3683,7 +3683,7 @@
    "life": "1865–1939",
    "year": 1919,
    "source": "The Wild Swans at Coole (1919)",
-   "note": "The airman is Robert Gregory, the son of Yeats’s friend Lady Gregory, who was killed over Italy in 1918. Kiltartan is the part of County Galway where his family had their home. He fought for Britain while Ireland was seeking its independence.",
+   "note": "The airman is widely believed to be Robert Gregory, the only son of Yeats’s friend Lady Gregory, who was killed in Italy in 1918. He grew up partly at Coole Park, in County Galway.",
    "stanzas": [
     [
      "I know that I shall meet my fate",
@@ -3713,7 +3713,7 @@
    "life": "1803–1882",
    "year": 1837,
    "source": "Poems (1904 edition)",
-   "note": "It was sung at the dedication of a monument in Concord, Massachusetts, where some of the first shots of the American Revolution were fired in 1775. A “votive” stone is one set up to keep a vow.",
+   "note": "It was sung on Independence Day in 1837, at the dedication of a monument in Concord, Massachusetts. The monument marks the battles of Lexington and Concord. A “votive” stone is one set up to keep a vow.",
    "stanzas": [
     [
      "By the rude bridge that arched the flood,",
@@ -3771,7 +3771,7 @@
    "life": "1830–1886",
    "year": 1896,
    "source": "Poems: Third Series (1896)",
-   "note": "Nobody knows which two losses she meant. Her poems were found by her sister after her death, many of them sewn into small handmade books.",
+   "note": "She doesn’t say which two losses she means. Her poems were found by her sister after her death, many of them sewn into small handmade books.",
    "stanzas": [
     [
      "My life closed twice before its close;",
@@ -3847,7 +3847,7 @@
    "life": "1757–1827",
    "year": 1794,
    "source": "Songs of Innocence and of Experience (1901 edition)",
-   "note": "Blake engraved it with a picture of a drooping rose. He never explained the worm, and readers have been guessing ever since.",
+   "note": "Blake printed the poem inside his own illustration, where the rose’s stem bends towards the ground. Critics still disagree about what the worm stands for.",
    "stanzas": [
     [
      "O rose, thou art sick!",
@@ -3901,7 +3901,7 @@
    "life": "1859–1936",
    "year": 1896,
    "source": "A Shropshire Lad (1896)",
-   "note": "“Threescore years and ten” is 70, the Bible’s figure for a human life. The speaker does the sum and finds he’s 20. A “ride” is a path through a wood.",
+   "note": "“Threescore years and ten” is 70. The speaker does the sum and finds he’s 20. A “ride” is a path through a wood.",
    "stanzas": [
     [
      "Loveliest of trees, the cherry now",
@@ -3931,7 +3931,7 @@
    "life": "1788–1824",
    "year": 1830,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "Byron put this in a letter from Venice in 1817, worn out after the carnival. He was 29, and told his friend Thomas Moore that he found “the sword wearing out the scabbard”.",
+   "note": "Byron put this in a letter to his friend Thomas Moore in 1817. He was 29, and said he found “the sword wearing out the scabbard”.",
    "stanzas": [
     [
      "So, we’ll go no more a-roving",
@@ -3961,7 +3961,7 @@
    "life": "1809–1892",
    "year": 1854,
    "source": "Maud, and Other Poems (1859 edition)",
-   "note": "At Balaclava in the Crimean War, a muddled order sent British cavalry straight at the Russian guns. Tennyson wrote this within weeks, after reading about it in The Times. The rhythm is a gallop.",
+   "note": "The Light Brigade was a British cavalry force that lost many men at the Battle of Balaclava in 1854. Tennyson wrote this within weeks, after reading about it in The Times. The rhythm is a gallop.",
    "stanzas": [
     [
      "Half a league, half a league,",
@@ -4082,7 +4082,7 @@
    "life": "1859–1936",
    "year": 1896,
    "source": "A Shropshire Lad (1896)",
-   "note": "The runner is carried shoulder-high twice, once in triumph and once in his coffin. Housman was a professor of Latin, and laurel was the crown given to winners in the ancient world. It’s read out in the film Out of Africa.",
+   "note": "The runner is carried shoulder-high twice, once in triumph and once in his coffin. Housman was a professor of Latin, and this is read out in the film Out of Africa.",
    "stanzas": [
     [
      "The time you won your town the race",
@@ -4136,7 +4136,7 @@
    "life": "1609–c. 1641",
    "year": 1638,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "This is a song from Suckling’s play Aglaura. He was a courtier and a famous gambler, and is credited with inventing the card game cribbage. “Prithee” means please.",
+   "note": "This is a song from Suckling’s play Aglaura. He was a keen gambler, and is said to have invented the card game cribbage. “Prithee” means please.",
    "stanzas": [
     [
      "Why so pale and wan, fond lover?",
@@ -4169,7 +4169,7 @@
    "life": "1593–1633",
    "year": 1633,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "“Rest” is a pun, meaning both peace and whatever is left over. Herbert gave up a career at court to be a country priest, and on his deathbed left it to a friend to publish or burn his poems.",
+   "note": "“Rest” is a pun, meaning both peace and whatever is left over. Herbert gave up his worldly ambitions to be a country priest, and on his deathbed left it to a friend to publish or burn his poems.",
    "stanzas": [
     [
      "   When God at first made Man,",
@@ -4209,7 +4209,7 @@
    "life": "1899–1932",
    "year": 1926,
    "source": "White Buildings (1926)",
-   "note": "Herman Melville wrote Moby-Dick. When an editor said she couldn’t follow this poem, Crane wrote her a long letter explaining it, image by image. A “calyx” is the cup of a flower, and a “monody” is a poem of mourning.",
+   "note": "Herman Melville wrote Moby-Dick. When the editor Harriet Monroe said she found the images hard to follow, Crane wrote back to explain them. A “calyx” is the outer covering of a flower, and a “monody” is a poem of mourning.",
    "stanzas": [
     [
      "Often beneath the wave, wide from this ledge",
@@ -4296,43 +4296,13 @@
    "words": 102
   },
   {
-   "slug": "incident",
-   "title": "Incident",
-   "poet": "Countee Cullen",
-   "life": "1903–1946",
-   "year": 1925,
-   "source": "Color (1925)",
-   "note": "Cullen’s plain, almost nursery-rhyme verses make the insult land harder. He was one of the leading poets of the Harlem Renaissance.",
-   "stanzas": [
-    [
-     "Once riding in old Baltimore,",
-     "   Heart-filled, head-filled with glee,",
-     "I saw a Baltimorean",
-     "   Keep looking straight at me."
-    ],
-    [
-     "Now I was eight and very small,",
-     "   And he was no whit bigger,",
-     "And so I smiled, but he poked out",
-     "   His tongue, and called me, “Nigger.”"
-    ],
-    [
-     "I saw the whole of Baltimore",
-     "   From May until December;",
-     "Of all the things that happened there",
-     "   That’s all that I remember."
-    ]
-   ],
-   "words": 67
-  },
-  {
    "slug": "leda-and-the-swan",
    "title": "Leda and the Swan",
    "poet": "W.B. Yeats",
    "life": "1865–1939",
    "year": 1924,
    "source": "The Tower (1928)",
-   "note": "In Greek myth, the god Zeus took the form of a swan and raped Leda. Her daughter Helen’s abduction began the Trojan War, and another daughter, Clytemnestra, murdered King Agamemnon when he came home.",
+   "note": "In Greek myth, the god Zeus took the form of a swan and forced himself on Leda. Among her children were Helen of Troy and Clytemnestra, the wife of Agamemnon.",
    "stanzas": [
     [
      "A sudden blow: the great wings beating still",
@@ -4365,7 +4335,7 @@
    "life": "1844–1889",
    "year": 1918,
    "source": "Poems of Gerard Manley Hopkins (1918)",
-   "note": "One of a group known as the “terrible sonnets”, written during a deep depression in Dublin in the 1880s. “Fell” means cruel, and “durance” means endurance.",
+   "note": "Late in his life, Hopkins taught in Dublin and fell into a deepening depression. “Fell” means cruel, and “durance” can mean both endurance and imprisonment.",
    "stanzas": [
     [
      "No worst, there is none. Pitched past pitch of grief,",
@@ -4395,7 +4365,7 @@
    "life": "1865–1939",
    "year": 1927,
    "source": "The Tower (1928)",
-   "note": "Yeats was in his sixties. Byzantium, now Istanbul, stood in his mind for a city where art and religion were one. To “perne in a gyre” is to spin in a spiral.",
+   "note": "Yeats was in his early sixties. For him Byzantium, the city later called Constantinople, stood for the search for a spiritual life. A “gyre” is a spiral or circling movement.",
    "stanzas": [
     [
      "That is no country for old men. The young",
@@ -4483,7 +4453,7 @@
    "life": "1803–1882",
    "year": 1841,
    "source": "Poems (1904 edition)",
-   "note": "Emerson imagines the wind as a wild builder who puts up in one night what would take people an age. “Parian” is a white marble from Greece, and “maugre” means in spite of.",
+   "note": "Emerson imagines the wind as a wild builder who puts up in one night what would take people an age. “Parian” marble comes from the Greek island of Paros, and “maugre” means in spite of.",
    "stanzas": [
     [
      "Announced by all the trumpets of the sky,",
@@ -4528,7 +4498,7 @@
    "life": "1840–1928",
    "year": 1917,
    "source": "Moments of Vision (1917)",
-   "note": "Hardy, in his seventies, wonders what the neighbours will say when he’s gone. A “postern” is a back gate, and the bell is the one tolled for a death.",
+   "note": "Hardy, in his seventies, wonders what the neighbours will say when he’s gone. A “postern” is a back gate, and “quittance” here means his death.",
    "stanzas": [
     [
      "When the Present has latched its postern behind my tremulous stay,",
@@ -4570,7 +4540,7 @@
    "life": "1819–1910",
    "year": 1862,
    "source": "Poems of American Patriotism (1882)",
-   "note": "Howe had been visiting army camps near Washington during the American Civil War. She woke before dawn with the words in her head and wrote them down in the dark, to the tune of “John Brown’s Body”. “Contemners” are people who scorn.",
+   "note": "Howe had been to watch a review of troops near Washington during the American Civil War. She woke at dawn with the words in her head and wrote them down in the half-dark, to the tune of “John Brown’s Body”. “Contemners” are people who scorn.",
    "stanzas": [
     [
      "Mine eyes have seen the glory of the coming of the Lord:",
@@ -4678,7 +4648,7 @@
    "life": "1572–1631",
    "year": 1633,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "Donne became Dean of St Paul’s Cathedral in London and one of the most famous preachers of his day. “Poppy” is opium.",
+   "note": "Donne became Dean of St Paul’s Cathedral in London and was known as an eloquent preacher. “Poppy” means opium, which is made from poppies.",
    "stanzas": [
     [
      "Death, be not proud, though some have callèd thee",
@@ -4796,7 +4766,7 @@
    "life": "1795–1821",
    "year": 1820,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "Lethe is the river of forgetting in the Greek underworld, and Proserpine is its queen. Wolf’s-bane, nightshade and yew are all poisonous. “Sovran” is sovereign.",
+   "note": "Lethe is the river of forgetting in the Greek underworld. Wolf’s-bane is a poisonous plant. “Sovran” is sovereign.",
    "stanzas": [
     [
      "No, no! go not to Lethe, neither twist",
@@ -4961,7 +4931,7 @@
    "life": "1795–1821",
    "year": 1838,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "Keats copied this into his volume of Shakespeare on the ship to Italy, where he died a few months later. It’s linked with Fanny Brawne, whom he had hoped to marry. An “Eremite” is a hermit, and “ablution” is washing.",
+   "note": "Keats copied this into his volume of Shakespeare on the ship to Italy, where he died a few months later. It’s linked with Fanny Brawne, whom he loved. An “Eremite” is a hermit, and “ablution” is washing.",
    "stanzas": [
     [
      "Bright Star, would I were steadfast as thou art—",
@@ -4989,7 +4959,7 @@
    "life": "1564–1616",
    "year": 1609,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "The language comes from law courts and account books: sessions, summon, cancelled, account, pay. The first English translation of Proust took its title, Remembrance of Things Past, from the second line.",
+   "note": "The language comes from law courts and account books: sessions, summon, cancelled, account, pay. “Dateless” means endless.",
    "stanzas": [
     [
      "When to the Sessions of sweet silent thought",
@@ -5017,7 +4987,7 @@
    "life": "1564–1616",
    "year": 1609,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "One of the most argued-over sonnets. Nobody agrees whether Shakespeare admires these cool, powerful people or distrusts them. “Expense” means waste.",
+   "note": "Does Shakespeare admire these cool, powerful people, or distrust them? The poem can be read either way. “Expense” means waste.",
    "stanzas": [
     [
      "They that have power to hurt and will do none,",
@@ -5045,7 +5015,7 @@
    "life": "1759–1796",
    "year": 1791,
    "source": "Palgrave’s Golden Treasury",
-   "note": "The Doon runs past Alloway, in Ayrshire, where Burns was born. “Braes” are slopes, “fause” is false, “wist na” is didn’t know, “ilka” is every, and “staw” is stole.",
+   "note": "The Doon is a river near Alloway, in Ayrshire, where Burns was born. “Braes” are slopes, “fause” is false, “wist na” is didn’t know, “ilka” is every, and “staw” is stole.",
    "stanzas": [
     [
      "Ye banks and braes o’ bonnie Doon",
@@ -5087,7 +5057,7 @@
    "life": "1812–1888",
    "year": 1870,
    "source": "Nonsense Books (1894)",
-   "note": "Lear wrote it for Janet Symonds, the three-year-old daughter of a friend. He made up the word “runcible”, and nobody is sure what it means. By trade he was a painter.",
+   "note": "Lear wrote it for Janet Symonds, the three-year-old daughter of a friend. He made up the word “runcible”, and by trade he was a painter.",
    "stanzas": [
     [
      "The Owl and the Pussy-Cat went to sea",
@@ -5138,7 +5108,7 @@
    "life": "1770–1850",
    "year": 1807,
    "source": "The Oxford Book of English Verse, 1250–1900",
-   "note": "The reaper is singing in Gaelic, which Wordsworth couldn’t understand. The idea came partly from a sentence in a friend’s travel notes about Scotland. A “lay” is a song.",
+   "note": "Thomas Wilkinson’s book of travels has a sentence very like this poem, about a woman singing in Erse, or Gaelic, “as she bended over her sickle”. A “lay” is a song.",
    "stanzas": [
     [
      "Behold her, single in the field,",
@@ -5234,7 +5204,7 @@
    "life": "1887–1915",
    "year": 1915,
    "source": "Modern British Poetry (1920)",
-   "note": "Brooke wrote this in late 1914, before the worst of the war. He died of blood poisoning in April 1915, on his way to Gallipoli, and is buried on the Greek island of Skyros.",
+   "note": "This was printed in March 1915. Brooke died of blood poisoning the next month, on his way to Gallipoli, and is buried on the Greek island of Skyros.",
    "stanzas": [
     [
      "If I should die, think only this of me:",
@@ -5264,7 +5234,7 @@
    "life": "1865–1939",
    "year": 1899,
    "source": "The Collected Works of W.B. Yeats (1908)",
-   "note": "Yeats wrote this while he was in love with Maud Gonne, who never married him. “Enwrought” means worked in, like embroidery.",
+   "note": "This comes from Yeats’s third book of poems, The Wind Among the Reeds. “Enwrought” means worked in, like embroidery.",
    "stanzas": [
     [
      "Had I the heavens’ embroidered cloths,",
@@ -5286,7 +5256,7 @@
    "life": "1812–1889",
    "year": 1845,
    "source": "The Home Book of Verse",
-   "note": "Browning loved Italy and later lived there, but here he’s missing an English spring. A “bole” is a tree trunk, and a “dower” is a gift.",
+   "note": "Browning wrote this on a visit to northern Italy, missing an English spring. A “bole” is a tree trunk, and a “dower” is a gift.",
    "stanzas": [
     [
      "Oh, to be in England",
@@ -5322,7 +5292,7 @@
    "life": "1830–1894",
    "year": 1862,
    "source": "Goblin Market, The Prince’s Progress, and Other Poems",
-   "note": "Rossetti wrote this in 1849, when she was only 18. It’s often read at funerals. She published it 13 years later, in the book that made her name.",
+   "note": "Rossetti wrote this in 1849, when she was still a teenager. She published it 13 years later, in her first volume of poems.",
    "stanzas": [
     [
      "Remember me when I am gone away,",
@@ -5350,7 +5320,7 @@
    "life": "1784–1859",
    "year": 1834,
    "source": "The World’s Best Poetry (1904)",
-   "note": "The story comes from legends of Ibrahim ibn Adham, an eighth-century Muslim saint. Hunt was a friend of Keats and Shelley, and once spent two years in prison for insulting the Prince Regent. “Cheerly” means cheerfully.",
+   "note": "The story comes from legends of Ibrahim ibn Adham, an eighth-century Sufi mystic. Hunt was a friend of Keats and Shelley, and once spent two years in prison for insulting the Prince Regent. “Cheerly” means cheerfully.",
    "stanzas": [
     [
      "Abou Ben Adhem (may his tribe increase!)",
@@ -5382,7 +5352,7 @@
    "life": "1865–1936",
    "year": 1910,
    "source": "Rewards and Fairies (1910)",
-   "note": "It was voted Britain’s favourite poem in a BBC poll in 1995. Two of its lines are written above the players’ entrance to Centre Court at Wimbledon.",
+   "note": "It was voted Britain’s favourite poem in a BBC poll in 1995. Two of its lines are written on the wall of the players’ entrance to Centre Court at Wimbledon.",
    "stanzas": [
     [
      "If you can keep your head when all about you",
