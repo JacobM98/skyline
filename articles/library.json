@@ -420,6 +420,18 @@
  },
  {
   "library": true,
+  "slug": "everyone-wanted-to-be-trojan",
+  "title": "For centuries European aristocrats proudly claimed foreign ancestry",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Blake Smith",
+  "read_mins": 6,
+  "words": 1216,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "fabre-the-sacred-beetle",
   "title": "The Sacred Beetle",
   "category": "Nature",
@@ -476,6 +488,18 @@
  },
  {
   "library": true,
+  "slug": "full-of-contradictions",
+  "title": "How our contradictions make us human and inspire creativity",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "David Berliner",
+  "read_mins": 5,
+  "words": 1017,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "funny-words",
   "title": "Porridge is funnier than oatmeal, and booby is funnier still",
   "category": "Culture",
@@ -508,6 +532,18 @@
   "read_mins": 11,
   "words": 2473,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "going-along-to-get-along",
+  "title": "The desire to fit in is the root of almost all wrongdoing",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Christopher Freiman",
+  "read_mins": 5,
+  "words": 933,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -589,6 +625,18 @@
   "read_mins": 14,
   "words": 3085,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "i-am-because-we-are",
+  "title": "Descartes was wrong: ‘a person is a person through other persons’",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Abeba Birhane",
+  "read_mins": 6,
+  "words": 1290,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -716,6 +764,18 @@
   "author": "Kimberly Thompson",
   "read_mins": 4,
   "words": 885,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "lost-in-machine-translation",
+  "title": "Shitloads and zingers: on the perils of machine translation",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Arthur Goldhammer",
+  "read_mins": 5,
+  "words": 994,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1009,6 +1069,42 @@
  },
  {
   "library": true,
+  "slug": "should-you-blow-your-own-trumpet",
+  "title": "Bragging rights: when beating your own drum helps (or hurts)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Patrick Heck",
+  "read_mins": 4,
+  "words": 821,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "simone-de-beauvoir-takes-a-side",
+  "title": "Simone de Beauvoir’s political philosophy resonates today",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Skye C Cleary",
+  "read_mins": 4,
+  "words": 900,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "stealing-time-from-the-night",
+  "title": "How the 24-hour society is stealing time from the night",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Leon Kreitzman",
+  "read_mins": 6,
+  "words": 1208,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "stevenson-a-chapter-on-dreams",
   "title": "A Chapter on Dreams",
   "category": "Culture",
@@ -1072,6 +1168,18 @@
   "author": "Jackie Turner",
   "read_mins": 5,
   "words": 988,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-case-for-less",
+  "title": "Why the simple life is not just beautiful, it’s necessary",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Emrys Westacott",
+  "read_mins": 5,
+  "words": 1008,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1185,6 +1293,30 @@
  },
  {
   "library": true,
+  "slug": "the-fossils-that-arent-there",
+  "title": "The missing fossils matter as much as the ones we have found",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Adrian Currie and Derek Turner",
+  "read_mins": 5,
+  "words": 1027,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-ghosts-we-will-leave",
+  "title": "Deep time’s uncanny future is full of ghostly human traces",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "David Farrier",
+  "read_mins": 6,
+  "words": 1225,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-gift-of-charisma",
   "title": "Charisma is a mysterious and dangerous gift",
   "category": "History",
@@ -1197,6 +1329,18 @@
  },
  {
   "library": true,
+  "slug": "the-good-old-days-of-athens",
+  "title": "Even the ancient Greeks thought their best days were history",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Johanna Hanink",
+  "read_mins": 5,
+  "words": 967,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-horror-of-forever",
   "title": "What makes zombies so scary? Hint: it’s not the brain-eating",
   "category": "Culture",
@@ -1204,6 +1348,30 @@
   "author": "David Andrew Stoler",
   "read_mins": 5,
   "words": 1025,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-inner-life-of-an-electron",
+  "title": "Panpsychism is crazy, but it’s also most probably true",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Philip Goff",
+  "read_mins": 5,
+  "words": 994,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-invention-of-europe",
+  "title": "‘European culture’ is an invented tradition",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Benjamin G Martin",
+  "read_mins": 5,
+  "words": 1149,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1228,6 +1396,30 @@
   "author": "Anna Whitelock",
   "read_mins": 5,
   "words": 998,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-lemon-juice-bank-robber",
+  "title": "What know-it-alls don’t know, or the illusion of competence",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Kate Fehlhaber",
+  "read_mins": 4,
+  "words": 765,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-lobster-on-a-lead",
+  "title": "Why the dandy is a subversive work of public art",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Tara Isabella Burton",
+  "read_mins": 5,
+  "words": 1064,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1317,6 +1509,30 @@
  },
  {
   "library": true,
+  "slug": "the-myth-of-the-great-battle",
+  "title": "Wars are not won by military genius or decisive battles",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Cathal J Nolan",
+  "read_mins": 6,
+  "words": 1195,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-new-status-symbols",
+  "title": "Conspicuous consumption is over. It’s all about intangibles now",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Elizabeth Currid-Halkett",
+  "read_mins": 5,
+  "words": 1068,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-old-oak",
   "title": "What the death of an oak tree can teach us about mortality",
   "category": "Nature",
@@ -1336,6 +1552,42 @@
   "author": "John C Hulsman",
   "read_mins": 5,
   "words": 1107,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-philosophers-of-baghdad",
+  "title": "When philosophy needed Muslims, Jews and Christians alike",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Peter Adamson",
+  "read_mins": 4,
+  "words": 853,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-pickpocket-and-the-stoic",
+  "title": "To be happier, focus on what’s within your control",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Massimo Pigliucci",
+  "read_mins": 6,
+  "words": 1184,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-power-of-cute",
+  "title": "How the cute Pikachu is a chocolate milkshake for the brain",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Joel Frohlich",
+  "read_mins": 6,
+  "words": 1154,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1413,6 +1665,30 @@
  },
  {
   "library": true,
+  "slug": "the-search-for-a-perfect-language",
+  "title": "Who needs a perfect language? It’s already perfectly imperfect",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Charlie Huenemann",
+  "read_mins": 6,
+  "words": 1277,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-second-lie-is-easier",
+  "title": "Dishonesty gets easier on the brain the more you do it",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Neil Garrett",
+  "read_mins": 5,
+  "words": 1141,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-shape-of-stories",
   "title": "When the stories add up: the six narrative arcs in fiction",
   "category": "Culture",
@@ -1485,6 +1761,18 @@
  },
  {
   "library": true,
+  "slug": "the-trouble-with-interesting",
+  "title": "Whatever you do, don’t call this an ‘interesting’ idea",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Simson L Garfinkel",
+  "read_mins": 5,
+  "words": 953,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-violence-of-the-flash",
   "title": "Blinded by the light: the violence of flash photography",
   "category": "Culture",
@@ -1492,6 +1780,30 @@
   "author": "Kate Flint",
   "read_mins": 5,
   "words": 1043,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-voice-we-never-forget",
+  "title": "How a mother’s voice shapes her baby’s developing brain",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Kate Fehlhaber",
+  "read_mins": 3,
+  "words": 586,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-wild-man-of-the-woods",
+  "title": "Why Sasquatch and other crypto-beasts haunt our imaginations",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Ed Simon",
+  "read_mins": 5,
+  "words": 1046,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1527,6 +1839,18 @@
   "author": "Mikel Maria Delgado",
   "read_mins": 5,
   "words": 1113,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "too-big-for-science-fiction",
+  "title": "Our Universe is too vast for even the most imaginative sci-fi",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Michael Strauss",
+  "read_mins": 5,
+  "words": 1077,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1672,6 +1996,18 @@
  },
  {
   "library": true,
+  "slug": "what-the-ghosts-want",
+  "title": "Ghosts and ghouls haunt the living with a message about life",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Thomas W Laqueur",
+  "read_mins": 5,
+  "words": 1131,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "when-a-rock-could-be-a-person",
   "title": "A rock, a human, a tree: all were persons to the Classic Maya",
   "category": "History",
@@ -1691,6 +2027,18 @@
   "author": "Timothy Williamson",
   "read_mins": 5,
   "words": 1075,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "when-the-rich-paid-gladly",
+  "title": "Voluntary taxation: a lesson from the Ancient Greeks",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Dominic Frisby",
+  "read_mins": 6,
+  "words": 1155,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1756,6 +2104,18 @@
  },
  {
   "library": true,
+  "slug": "why-french-is-easier-for-some",
+  "title": "Some people really are wired better for learning languages",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Angela Grant",
+  "read_mins": 5,
+  "words": 929,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "why-i-wont-buy-a-phone",
   "title": "Why I am not going to buy a cellphone",
   "category": "Philosophy",
@@ -1787,6 +2147,18 @@
   "author": "Princess Ojiaku",
   "read_mins": 3,
   "words": 609,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-the-goldfish-was-in-the-freezer",
+  "title": "Why children ask ‘Why?’ and what makes a good explanation",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Matteo Colombo",
+  "read_mins": 4,
+  "words": 880,
   "questions": 3,
   "source": "Aeon"
  },
