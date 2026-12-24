@@ -33,12 +33,12 @@ attribution_html: This article was originally published at <a href="https://aeon
 
 ## Recall questions
 
-**1. What did the author notice on days when he brought his glasses to work?**
+**1. What did the author notice on days when the glasses came to work?**
 
-- He got far more done
-- He never needed them
-- He always needed them ✅
-- He left them behind
+- Far more work got done
+- They were never needed
+- They were always needed ✅
+- They were left behind
 
 **2. What sets a 'redundant' backup plan apart from a 'contingent' one?**
 

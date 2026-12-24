@@ -406,6 +406,18 @@
  },
  {
   "library": true,
+  "slug": "breakfast-with-a-ghost",
+  "title": "How the dearly departed could come back to life – digitally",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Muhammad Aurangzeb Ahmad",
+  "read_mins": 5,
+  "words": 939,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "breaking-the-habit",
   "title": "How dancing helps me think, and thinking helps me dance",
   "category": "Culture",
@@ -425,6 +437,18 @@
   "author": "John Pastor",
   "read_mins": 3,
   "words": 491,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "can-any-code-be-unbreakable",
+  "title": "Quantum cryptography is unbreakable. So is human ingenuity",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Joshua Holden",
+  "read_mins": 5,
+  "words": 936,
   "questions": 3,
   "source": "Aeon"
  },
@@ -644,6 +668,30 @@
   "author": "Michael Jawer",
   "read_mins": 4,
   "words": 904,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "do-top-students-love-school",
+  "title": "Why the most successful students have no passion for school",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Jihyun Lee",
+  "read_mins": 4,
+  "words": 727,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "does-everything-happen-for-a-reason",
+  "title": "Bad things happen for a reason, and other idiocies of theodicy",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jason Blum",
+  "read_mins": 5,
+  "words": 1127,
   "questions": 3,
   "source": "Aeon"
  },
@@ -931,6 +979,18 @@
  },
  {
   "library": true,
+  "slug": "have-you-done-enough",
+  "title": "Being moral means you can never do enough",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Michael Mitchell",
+  "read_mins": 6,
+  "words": 1257,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "hearn-insect-musicians",
   "title": "Insect-Musicians",
   "category": "Culture",
@@ -978,6 +1038,18 @@
  },
  {
   "library": true,
+  "slug": "hooked-on-exercise",
+  "title": "How people with sports addiction are like drug addicts",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Karin Jongsma",
+  "read_mins": 3,
+  "words": 620,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "how-can-a-voice-be-rough",
   "title": "Rough, smooth or deep: why the sound of a voice is multisensory",
   "category": "Science",
@@ -1009,6 +1081,18 @@
   "author": "Skye C Cleary",
   "read_mins": 6,
   "words": 1292,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "how-to-talk-about-buildings",
+  "title": "Feelings are a better way to discuss architecture than concepts",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Timothy Brittain-Catlin",
+  "read_mins": 5,
+  "words": 1012,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1084,6 +1168,18 @@
  },
  {
   "library": true,
+  "slug": "in-defence-of-showing-off",
+  "title": "Showing off is easy to condemn, but is it always bad?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Sandy Grant",
+  "read_mins": 5,
+  "words": 1004,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "in-love-with-concrete",
   "title": "The concrete buildings of Brutalism are beautiful",
   "category": "Culture",
@@ -1108,6 +1204,18 @@
  },
  {
   "library": true,
+  "slug": "is-all-wisdom-philosophy",
+  "title": "Not all things wise and good are philosophy",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Nicholas Tampio",
+  "read_mins": 5,
+  "words": 1013,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "is-chess-a-sport",
   "title": "Chess is not a sport but a game. So what’s the difference?",
   "category": "Philosophy",
@@ -1115,6 +1223,30 @@
   "author": "David Papineau",
   "read_mins": 4,
   "words": 860,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "is-everything-conscious",
+  "title": "Why panpsychism fails to solve the mystery of consciousness",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Keith Frankish",
+  "read_mins": 6,
+  "words": 1247,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "is-it-better-to-be-tempted",
+  "title": "Is it better to beat temptation or never feel tempted at all?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Christina Starmans",
+  "read_mins": 5,
+  "words": 921,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1225,6 +1357,18 @@
  },
  {
   "library": true,
+  "slug": "leibniz-and-a-united-europe",
+  "title": "What would Leibniz say about the schisms in Europe today?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Maria Rosa Antognazza",
+  "read_mins": 5,
+  "words": 1102,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "let-the-soul-dangle",
   "title": "‘Let the soul dangle’: how mind-wandering spurs creativity",
   "category": "Culture",
@@ -1280,6 +1424,18 @@
   "author": "Lawrence Kramer",
   "read_mins": 4,
   "words": 885,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "listening-to-colliding-stars",
+  "title": "Gravitational waves will bring the extreme universe into view",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Daniel Hoak",
+  "read_mins": 5,
+  "words": 1136,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1603,6 +1759,18 @@
  },
  {
   "library": true,
+  "slug": "philosophy-has-its-fashions",
+  "title": "How fashion moves philosophy forward",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "J Bradley Studemeyer",
+  "read_mins": 5,
+  "words": 1114,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "physics-of-fizz",
   "title": "Cheers! How the physics of fizz contributes to human happiness",
   "category": "Science",
@@ -1741,6 +1909,18 @@
  },
  {
   "library": true,
+  "slug": "should-the-dead-decide",
+  "title": "Is it moral to respect the wishes of the dead, above the living?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Barry Lam",
+  "read_mins": 5,
+  "words": 1086,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "should-you-blow-your-own-trumpet",
   "title": "Bragging rights: when beating your own drum helps (or hurts)",
   "category": "Science",
@@ -1820,6 +2000,18 @@
   "author": "David Robson",
   "read_mins": 5,
   "words": 1146,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "stalins-gift-to-america",
+  "title": "American exceptionalism, from Stalin with love",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Ian Tyrrell",
+  "read_mins": 6,
+  "words": 1240,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1917,6 +2109,18 @@
  },
  {
   "library": true,
+  "slug": "the-age-of-thinking-machines",
+  "title": "Now it’s time to prepare for the Machinocene",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Huw Price",
+  "read_mins": 5,
+  "words": 950,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-art-of-looking-out-of-the-window",
   "title": "To make laziness work for you, put some effort into it",
   "category": "Philosophy",
@@ -1989,6 +2193,18 @@
  },
  {
   "library": true,
+  "slug": "the-bilingual-brain",
+  "title": "The bilingual brain: why one size doesn’t fit all",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Angela Grant",
+  "read_mins": 5,
+  "words": 959,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-blooper-reel",
   "title": "Why watching people take selfies feels so awkward",
   "category": "Philosophy",
@@ -2032,6 +2248,18 @@
   "author": "Luke Kemp",
   "read_mins": 6,
   "words": 1236,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-case-against-dark-matter",
+  "title": "Has dogma derailed the scientific search for dark matter?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Pavel Kroupa",
+  "read_mins": 6,
+  "words": 1158,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2229,6 +2457,18 @@
  },
  {
   "library": true,
+  "slug": "the-forgotten-rationalists-of-islam",
+  "title": "If Aquinas is a philosopher then so are the Islamic theologians",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Peter Adamson",
+  "read_mins": 5,
+  "words": 1097,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-fossils-that-arent-there",
   "title": "The missing fossils matter as much as the ones we have found",
   "category": "Science",
@@ -2248,6 +2488,18 @@
   "author": "Brian Hanley",
   "read_mins": 5,
   "words": 1091,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-future-slaveholders-expected",
+  "title": "In the 1850s, the future of American slavery seemed bright",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Matthew Karp",
+  "read_mins": 6,
+  "words": 1156,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2421,6 +2673,18 @@
  },
  {
   "library": true,
+  "slug": "the-laws-the-nazis-studied",
+  "title": "Why the Nazis studied American race laws for inspiration",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "James Q Whitman",
+  "read_mins": 5,
+  "words": 1035,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-lemon-juice-bank-robber",
   "title": "What know-it-alls don’t know, or the illusion of competence",
   "category": "Science",
@@ -2428,6 +2692,18 @@
   "author": "Kate Fehlhaber",
   "read_mins": 4,
   "words": 765,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-light-still-on-inside",
+  "title": "Some patients in a vegetative state can still communicate",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Tommaso Bruni",
+  "read_mins": 5,
+  "words": 1037,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2524,6 +2800,18 @@
   "author": "Michael Braddick",
   "read_mins": 6,
   "words": 1238,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-microbes-we-miss",
+  "title": "The very microbes that helped us evolve now make us sick",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Asu Erden",
+  "read_mins": 4,
+  "words": 903,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2668,6 +2956,18 @@
   "author": "Charles Fox",
   "read_mins": 6,
   "words": 1165,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-philosopher-who-quit-arguing",
+  "title": "How Robert Nozick put a purple prose bomb under analytical philosophy",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Brad Baranowski",
+  "read_mins": 6,
+  "words": 1203,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2836,6 +3136,18 @@
   "author": "Michael Barrett",
   "read_mins": 5,
   "words": 988,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-runaway-train-problem",
+  "title": "Life-and-death thought experiments are correctly unsolvable",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Julian Baggini",
+  "read_mins": 4,
+  "words": 870,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3021,6 +3333,18 @@
  },
  {
   "library": true,
+  "slug": "the-trouble-with-moral-show-offs",
+  "title": "Moral grandstanding: there’s a lot of it about, all of it bad",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Justin Tosi and Brandon Warmke",
+  "read_mins": 5,
+  "words": 1131,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-trouble-with-plan-b",
   "title": "Having a backup plan might be the very reason you failed",
   "category": "Science",
@@ -3105,6 +3429,18 @@
  },
  {
   "library": true,
+  "slug": "the-women-in-the-stars",
+  "title": "The struggle of women in science is written in the stars",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Leila A McNeill",
+  "read_mins": 4,
+  "words": 873,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-wrong-question-about-god",
   "title": "How much does it matter whether God exists?",
   "category": "Philosophy",
@@ -3112,6 +3448,18 @@
   "author": "Nathan Schneider",
   "read_mins": 6,
   "words": 1184,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "think-like-a-potato",
+  "title": "Stuck on one idea of truth or beauty? Rhizomes can help",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Nicholas Tampio",
+  "read_mins": 5,
+  "words": 1130,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3171,6 +3519,18 @@
   "author": "Michael Strauss",
   "read_mins": 5,
   "words": 1077,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "too-much-science-to-read",
+  "title": "Science has outgrown the human mind and its limited capacities",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Ahmed Alkhateeb",
+  "read_mins": 6,
+  "words": 1276,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3347,6 +3707,18 @@
   "author": "Kieran Setiya",
   "read_mins": 5,
   "words": 1115,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "what-summer-camp-teaches",
+  "title": "How summer camps and Scout groups turn children into citizens",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Benjamin Jordan",
+  "read_mins": 4,
+  "words": 835,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3556,6 +3928,18 @@
  },
  {
   "library": true,
+  "slug": "why-cruel-clubs-inspire-loyalty",
+  "title": "People are intensely loyal to groups that abuse newcomers. Why?",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Christopher Kavanagh",
+  "read_mins": 6,
+  "words": 1185,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "why-french-is-easier-for-some",
   "title": "Some people really are wired better for learning languages",
   "category": "Science",
@@ -3671,6 +4055,18 @@
   "author": "Armin W Schulz",
   "read_mins": 5,
   "words": 1079,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-you-change-your-mind",
+  "title": "Final decision? Why the brain keeps on changing its mind",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Stephen M Fleming",
+  "read_mins": 4,
+  "words": 835,
   "questions": 3,
   "source": "Aeon"
  },

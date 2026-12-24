@@ -2,7 +2,7 @@
 title: How dancing helps me think, and thinking helps me dance
 slug: breaking-the-habit
 category: Culture
-summary: A ballet teacher's passing remark changed how one dancer moved, and how she thought about freedom.
+summary: A ballet teacher's passing remark changed how one dancer moved, and thought about freedom.
 body_format: html
 source: Aeon
 source_url: https://aeon.co/
@@ -49,7 +49,7 @@ attribution_html: This article was originally published at <a href="https://aeon
 - Political theory ✅
 - Music teaching
 
-**3. What prejudice does she trace back as far as Aristotle?**
+**3. What prejudice does the author trace back as far as Aristotle?**
 
 - That physical work matters less than mental work ✅
 - That dancing is suitable only for the young

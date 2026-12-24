@@ -35,19 +35,19 @@ attribution_html: This article was originally published at <a href="https://aeon
 
 **1. What annoys the author about buying books?**
 
-- He must pay twice to own both paper and digital ✅
+- Having to pay twice for both paper and digital ✅
 - Paper editions are now printed far too cheaply
 - Digital editions often have pages missing
 - Bookshops no longer stock the older titles
 
 **2. What does the author say about reading on paper and on screen?**
 
-- That paper is better for all serious reading
-- That screens will soon replace every book
-- That he does both, depending on his mood ✅
-- That young readers can't tell them apart
+- Paper is better for all serious reading
+- Screens will soon replace every book
+- Doing both, depending on mood, works well ✅
+- Young readers can't tell them apart
 
-**3. What does he think is the real enemy of books?**
+**3. What does the author think is the real enemy of books?**
 
 - Companies that sell cheap second-hand copies
 - Someone bored reaching for their phone ✅

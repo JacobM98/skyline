@@ -43,7 +43,7 @@ attribution_html: This article was originally published at <a href="https://aeon
 
 **1. What did the author see at the age of four?**
 
-- Her family reflected endlessly in facing mirrors ✅
+- The family reflected endlessly in facing mirrors ✅
 - A drawing of a staircase that led back to itself
 - A night sky with far too many stars to count
 - A clock whose hands seemed never to move

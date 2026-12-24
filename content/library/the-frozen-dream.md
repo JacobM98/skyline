@@ -2,7 +2,7 @@
 title: We’re closer to Alpha Centauri than to cryopreserving humans
 slug: the-frozen-dream
 category: Science
-summary: Thousands hope to be frozen now and woken later. A scientist who has frozen cells explains why he isn't signing up.
+summary: Thousands hope to be frozen now and woken later. A scientist who has frozen cells explains why that is a long way off.
 body_format: html
 source: Aeon
 source_url: https://aeon.co/
