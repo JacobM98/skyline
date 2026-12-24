@@ -241,6 +241,18 @@
  },
  {
   "library": true,
+  "slug": "a-universe-in-the-laboratory",
+  "title": "The idea of creating a new universe in the lab is no joke",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Zeeya Merali",
+  "read_mins": 6,
+  "words": 1358,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-week-of-acting-extraverted",
   "title": "Acting like an extravert has benefits, but not for introverts",
   "category": "Science",
@@ -475,6 +487,18 @@
   "author": "Matt Limmer",
   "read_mins": 4,
   "words": 845,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "are-you-a-community",
+  "title": "I, holobiont. Are you and your microbes a community or a single entity?",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Derek J Skillings",
+  "read_mins": 6,
+  "words": 1315,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1499,6 +1523,18 @@
  },
  {
   "library": true,
+  "slug": "does-ai-work-like-a-brain",
+  "title": "Planes don’t flap their wings: does AI work like a brain?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Grace Lindsay",
+  "read_mins": 6,
+  "words": 1299,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "does-everything-happen-for-a-reason",
   "title": "Bad things happen for a reason, and other idiocies of theodicy",
   "category": "Philosophy",
@@ -1904,6 +1940,18 @@
   "words": 688,
   "questions": 3,
   "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "frankenstein-is-about-art",
+  "title": "My odious handiwork: Frankenstein is about art, not science",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Ed Simon",
+  "read_mins": 6,
+  "words": 1297,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -2483,6 +2531,18 @@
  },
  {
   "library": true,
+  "slug": "high-and-low-pleasures",
+  "title": "Is there any real distinction between ‘high’ and ‘low’ pleasures?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Julian Baggini",
+  "read_mins": 6,
+  "words": 1335,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "history-and-antiquities-of-eyam",
   "title": "William Wood’s The History and Antiquities of Eyam (1848)",
   "category": "History",
@@ -2802,6 +2862,18 @@
   "author": "Sandy Grant",
   "read_mins": 5,
   "words": 1004,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "in-defence-of-the-cliche",
+  "title": "At the end of the day, think outside the box about clichés",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Nana Ariel",
+  "read_mins": 6,
+  "words": 1285,
   "questions": 3,
   "source": "Aeon"
  },
@@ -4055,6 +4127,30 @@
  },
  {
   "library": true,
+  "slug": "personality-and-place",
+  "title": "Personality is not only about who but also where you are",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Dorsa Amir",
+  "read_mins": 6,
+  "words": 1315,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "persuasion-or-manipulation",
+  "title": "How to tell the difference between persuasion and manipulation",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Robert Noggle",
+  "read_mins": 6,
+  "words": 1343,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "philosophy-has-its-fashions",
   "title": "How fashion moves philosophy forward",
   "category": "Philosophy",
@@ -4723,6 +4819,18 @@
   "words": 819,
   "questions": 3,
   "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "talk-to-a-physicist",
+  "title": "What I learned as a hired consultant for autodidact physicists",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Sabine Hossenfelder",
+  "read_mins": 6,
+  "words": 1357,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -5926,6 +6034,18 @@
  },
  {
   "library": true,
+  "slug": "the-myth-of-nazi-occultism",
+  "title": "The Nazis as occult masters? It’s a good story but not history",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Peter Staudenmaier",
+  "read_mins": 6,
+  "words": 1308,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-myth-of-the-great-battle",
   "title": "Wars are not won by military genius or decisive battles",
   "category": "History",
@@ -6125,6 +6245,18 @@
   "author": "Sidney Perkowitz",
   "read_mins": 6,
   "words": 1173,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-physics-of-altruism",
+  "title": "To get a grip on altruism, see humans as molecules",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Ski Krieger",
+  "read_mins": 6,
+  "words": 1342,
   "questions": 3,
   "source": "Aeon"
  },
@@ -6739,6 +6871,18 @@
   "words": 1056,
   "questions": 3,
   "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "the-weirding-of-the-world",
+  "title": "What happens to cognitive diversity when everyone is more WEIRD?",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Kensy Cooperrider",
+  "read_mins": 6,
+  "words": 1324,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -7413,6 +7557,18 @@
  },
  {
   "library": true,
+  "slug": "when-beauty-misleads-physics",
+  "title": "Beauty is truth, truth is beauty, and other lies of physics",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Sabine Hossenfelder",
+  "read_mins": 6,
+  "words": 1311,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "when-does-the-future-begin",
   "title": "When does the future begin? A study in maximising motivation",
   "category": "Science",
@@ -7689,6 +7845,18 @@
  },
  {
   "library": true,
+  "slug": "why-aliens-look-like-us",
+  "title": "Why our imagination for alien life is so impoverished",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Philip Ball",
+  "read_mins": 6,
+  "words": 1360,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "why-bother-with-sex",
   "title": "Sex is a costly molecular kind of wizardry – why evolve it?",
   "category": "Science",
@@ -7816,6 +7984,18 @@
   "author": "Princess Ojiaku",
   "read_mins": 3,
   "words": 609,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-singing-brings-us-together",
+  "title": "Why the community that sings together stays together",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Eiluned Pearce",
+  "read_mins": 6,
+  "words": 1331,
   "questions": 3,
   "source": "Aeon"
  },
