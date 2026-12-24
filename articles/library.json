@@ -85,6 +85,18 @@
  },
  {
   "library": true,
+  "slug": "a-sail-made-of-light",
+  "title": "We can begin an interstellar mission today – and we should",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Philip Lubin",
+  "read_mins": 6,
+  "words": 1163,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-student-from-iran",
   "title": "What happened when a Muslim student went to Cambridge in 1816",
   "category": "People",
@@ -358,6 +370,18 @@
  },
  {
   "library": true,
+  "slug": "born-between-the-stars",
+  "title": "Would it be immoral to send out a generation starship?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Neil Levy",
+  "read_mins": 5,
+  "words": 1078,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "born-to-dance",
   "title": "The dancing species: how moving together in time helps make us human",
   "category": "Culture",
@@ -495,6 +519,18 @@
   "author": "Laura Bland",
   "read_mins": 5,
   "words": 1145,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "comfort-or-truth",
+  "title": "Is philosophy therapy, or is it simply a search for truth?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Nigel Warburton",
+  "read_mins": 6,
+  "words": 1222,
   "questions": 3,
   "source": "Aeon"
  },
@@ -730,6 +766,18 @@
  },
  {
   "library": true,
+  "slug": "forever-in-two-mirrors",
+  "title": "How thinking about infinity changes kids’ brains on math",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Sarah Scoles",
+  "read_mins": 5,
+  "words": 1087,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "franklin-an-economical-project",
   "title": "An Economical Project",
   "category": "History",
@@ -871,6 +919,18 @@
  },
  {
   "library": true,
+  "slug": "guessing-your-own-mind",
+  "title": "Whatever you think, you don’t necessarily know your own mind",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Keith Frankish",
+  "read_mins": 5,
+  "words": 997,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "hearn-insect-musicians",
   "title": "Insect-Musicians",
   "category": "Culture",
@@ -988,6 +1048,18 @@
  },
  {
   "library": true,
+  "slug": "i-cut-you-pick",
+  "title": "How game theory can help you do a better job of parenting",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Paul Raeburn",
+  "read_mins": 5,
+  "words": 1059,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "idols-of-the-dark",
   "title": "Cosmologists should be more skeptical of dark matter",
   "category": "Science",
@@ -995,6 +1067,18 @@
   "author": "Stuart Clark",
   "read_mins": 3,
   "words": 641,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "if-i-only-had-a-little-humility",
+  "title": "Overvaluing confidence, we’ve forgotten the power of humility",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jacob Burak",
+  "read_mins": 5,
+  "words": 963,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1189,6 +1273,30 @@
  },
  {
   "library": true,
+  "slug": "listening-back",
+  "title": "Can talking about music add to our understanding of it?",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Lawrence Kramer",
+  "read_mins": 4,
+  "words": 885,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "lord-make-me-rich-but-not-yet",
+  "title": "The secret of my shameless love for money real and imagined",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Peter Jukes",
+  "read_mins": 4,
+  "words": 918,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "lost-in-machine-translation",
   "title": "Shitloads and zingers: on the perils of machine translation",
   "category": "Culture",
@@ -1220,6 +1328,18 @@
   "author": "Christian Jarrett",
   "read_mins": 6,
   "words": 1283,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "love-on-a-wobbly-chair",
+  "title": "Embodied love: a swerving road can twist your romance",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "David Kille",
+  "read_mins": 3,
+  "words": 593,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1278,6 +1398,18 @@
   "author": "Jamie Kreiner",
   "read_mins": 6,
   "words": 1270,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "missing-the-mastodon",
+  "title": "Extinction is forever: de-extinction can’t save what we had",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Riley Black",
+  "read_mins": 5,
+  "words": 1105,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1353,6 +1485,18 @@
  },
  {
   "library": true,
+  "slug": "no-handles-on-the-past",
+  "title": "We must recognise that single events have multiple causes",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Joe Boswell",
+  "read_mins": 6,
+  "words": 1205,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "okakura-the-cup-of-humanity",
   "title": "The Cup of Humanity",
   "category": "Culture",
@@ -1383,6 +1527,18 @@
   "author": "Yaïr Pinto",
   "read_mins": 5,
   "words": 923,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "one-star-at-a-time",
+  "title": "How far beyond Earth will we go to safeguard our species?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Paul Gilster",
+  "read_mins": 5,
+  "words": 1086,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1609,6 +1765,18 @@
  },
  {
   "library": true,
+  "slug": "slavery-and-the-ledger",
+  "title": "The new history of slavery and capitalism",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Joshua D Rothman",
+  "read_mins": 4,
+  "words": 837,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "socrates-in-love",
   "title": "Was the real Socrates more worldly and amorous than we knew?",
   "category": "Philosophy",
@@ -1616,6 +1784,18 @@
   "author": "Armand D’Angour",
   "read_mins": 5,
   "words": 1088,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "someone-in-the-bushes",
+  "title": "Belief in supernatural beings is totally natural – and false",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Stephen Law",
+  "read_mins": 5,
+  "words": 1040,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1773,6 +1953,18 @@
  },
  {
   "library": true,
+  "slug": "the-beautiful-goal",
+  "title": "Sport is not just about athleticism: beauty matters too",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Emily Ryall",
+  "read_mins": 4,
+  "words": 833,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-beautiful-soul",
   "title": "The revolutionary figure of the beautiful, self-improved soul",
   "category": "Philosophy",
@@ -1797,6 +1989,18 @@
  },
  {
   "library": true,
+  "slug": "the-blooper-reel",
+  "title": "Why watching people take selfies feels so awkward",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Emmanuel Ordóñez Angulo",
+  "read_mins": 5,
+  "words": 1099,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-blue-box-problem",
   "title": "Trying to simulate the human brain is a waste of energy",
   "category": "Science",
@@ -1804,6 +2008,18 @@
   "author": "Peter Hankins",
   "read_mins": 5,
   "words": 992,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-braided-stream",
+  "title": "Human evolution is more a muddy delta than a branching tree",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "John Hawks",
+  "read_mins": 6,
+  "words": 1278,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1833,6 +2049,18 @@
  },
  {
   "library": true,
+  "slug": "the-child-beneath-the-elder",
+  "title": "Want less parent-child conflict? Follow the path of Confucius",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Ryan Nichols",
+  "read_mins": 5,
+  "words": 958,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-cold-air-machine",
   "title": "Why does air conditioning make people blow hot and cold?",
   "category": "History",
@@ -1840,6 +2068,18 @@
   "author": "Salvatore Basile",
   "read_mins": 6,
   "words": 1202,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-conspira-sea-cruise",
+  "title": "Here comes pseudolaw, a weird little cousin of pseudoscience",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Colin McRoberts",
+  "read_mins": 6,
+  "words": 1207,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1924,6 +2164,18 @@
   "author": "Sam Dresser",
   "read_mins": 6,
   "words": 1256,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-enemy-isnt-pixels",
+  "title": "Book or kindle, any kind of reading beats colouring-in",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Tom Chatfield",
+  "read_mins": 4,
+  "words": 832,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2133,6 +2385,18 @@
  },
  {
   "library": true,
+  "slug": "the-invention-of-judeo-christian",
+  "title": "The strange, short career of Judeo-Christianity",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Gene Zubovich",
+  "read_mins": 5,
+  "words": 1017,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-inventor-of-monopoly",
   "title": "Monopoly was invented to demonstrate the evils of capitalism",
   "category": "History",
@@ -2260,6 +2524,18 @@
   "author": "Michael Braddick",
   "read_mins": 6,
   "words": 1238,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-moment-you-become-the-expert",
+  "title": "To think like scientists, students should work like scientists",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Jon Butterworth",
+  "read_mins": 5,
+  "words": 1104,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2421,6 +2697,18 @@
  },
  {
   "library": true,
+  "slug": "the-physics-of-perspective",
+  "title": "Why physics needs art to help picture the universe",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Frank Wilczek",
+  "read_mins": 6,
+  "words": 1206,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-pickpocket-and-the-stoic",
   "title": "To be happier, focus on what’s within your control",
   "category": "Philosophy",
@@ -2529,6 +2817,18 @@
  },
  {
   "library": true,
+  "slug": "the-return-of-the-beard",
+  "title": "How beards put a brave face on threatened masculinity",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Christopher R Oldstone-Moore",
+  "read_mins": 4,
+  "words": 861,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-romantic-disease",
   "title": "How a generation of consumptives defined 19th-century Romanticism",
   "category": "History",
@@ -2608,6 +2908,18 @@
   "author": "Sebastian Purcell",
   "read_mins": 6,
   "words": 1192,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-smallest-life-ever-made",
+  "title": "We made a minimal cell and began a synthetic-life revolution",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Dan Gibson",
+  "read_mins": 5,
+  "words": 1080,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2816,6 +3128,18 @@
  },
  {
   "library": true,
+  "slug": "thoreaus-three-chairs",
+  "title": "The self-reliant individual is a myth that needs updating",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Kimberley Brownlee",
+  "read_mins": 5,
+  "words": 1026,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "tidy-birds-and-careful-bees",
   "title": "Tidy birds and neat bees: on conscientiousness in animals",
   "category": "Nature",
@@ -2992,6 +3316,18 @@
  },
  {
   "library": true,
+  "slug": "what-luck-has-to-do-with-guilt",
+  "title": "Does the desire to punish have any place in modern justice?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Neil Levy",
+  "read_mins": 6,
+  "words": 1259,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "what-makes-a-great-sentence",
   "title": "Simplicity or style: what makes a sentence a masterpiece?",
   "category": "Culture",
@@ -3088,6 +3424,18 @@
  },
  {
   "library": true,
+  "slug": "when-does-the-future-begin",
+  "title": "When does the future begin? A study in maximising motivation",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Daphna Oyserman",
+  "read_mins": 6,
+  "words": 1254,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "when-is-a-heap-not-a-heap",
   "title": "On vagueness, or, when is a heap of sand not a heap of sand?",
   "category": "Philosophy",
@@ -3107,6 +3455,18 @@
   "author": "Fay Bound Alberti",
   "read_mins": 6,
   "words": 1246,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "when-memory-becomes-history",
+  "title": "Do you remember the ancient history of HIV/AIDS?",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Ian Lekus",
+  "read_mins": 5,
+  "words": 1014,
   "questions": 3,
   "source": "Aeon"
  },
