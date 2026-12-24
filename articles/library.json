@@ -360,6 +360,18 @@
  },
  {
   "library": true,
+  "slug": "an-original-theory-of-the-universe",
+  "title": "Thomas Wright’s An Original Theory or New Hypothesis of the Universe (1750)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Melissa McCarthy",
+  "read_mins": 4,
+  "words": 696,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "an-ornery-fella",
   "title": "Is the death of an elder worse than the death of a young person?",
   "category": "Philosophy",
@@ -586,6 +598,30 @@
  },
  {
   "library": true,
+  "slug": "book-of-fate",
+  "title": "Hieroglyphics of a Rope-Dancer: The Book of Fate (1822)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Kevin Dann",
+  "read_mins": 5,
+  "words": 1081,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "books-fatal-to-their-authors",
+  "title": "Books Fatal to Their Authors (1895)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Sasha Archibald",
+  "read_mins": 4,
+  "words": 718,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "born-between-the-stars",
   "title": "Would it be immoral to send out a generation starship?",
   "category": "Philosophy",
@@ -619,6 +655,18 @@
   "words": 1038,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "brahan-seer",
+  "title": "The Prophecies of the Brahan Seer (1877)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Urte Laukaityte",
+  "read_mins": 5,
+  "words": 1027,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -751,6 +799,18 @@
   "words": 966,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "celestial-phenomena-germany",
+  "title": "Signs and Wonders: Celestial Phenomena in 16th-Century Germany",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 895,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -941,6 +1001,18 @@
  },
  {
   "library": true,
+  "slug": "dentologia",
+  "title": "Dentologia: A Poem on the Diseases of the Teeth (1833)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 759,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "devouring-books",
   "title": "Is ‘devouring’ books a sign of superficiality in a reader?",
   "category": "Culture",
@@ -950,6 +1022,18 @@
   "words": 1042,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "dexter-pickle",
+  "title": "Trimalchio in Newburyport: Timothy Dexter’s A Pickle for the Knowing Ones (1848)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 900,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1116,6 +1200,18 @@
  },
  {
   "library": true,
+  "slug": "dr-berkeleys-discovery",
+  "title": "The Afterimage of Death: Dr. Berkeley's Discovery (1899)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1066,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "draw-me-the-cabin",
   "title": "In the gap between writer and reader the novel comes to life",
   "category": "Culture",
@@ -1234,6 +1330,18 @@
  },
  {
   "library": true,
+  "slug": "filbri-microscopy",
+  "title": "Fantastic Planet: The Microscopy Album of Marinus Pieter Filbri (1887–88)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Erica X. Eisen",
+  "read_mins": 4,
+  "words": 757,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "finding-your-calling",
   "title": "Psychology’s five revelations for finding your true calling",
   "category": "Science",
@@ -1243,6 +1351,18 @@
   "words": 1177,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "fire-tests-with-textiles",
+  "title": "Your Flannelette Cure: Fire Tests with Textiles (1910)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Sasha Archibald",
+  "read_mins": 4,
+  "words": 731,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1303,6 +1423,18 @@
   "words": 1087,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "frankenstein-monster-reading-list",
+  "title": "Humanity 101: The Syllabus of Frankenstein's Monster",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 990,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1970,6 +2102,18 @@
  },
  {
   "library": true,
+  "slug": "journeys-to-the-planet-mars",
+  "title": "Sara Weiss’ Journeys to the Planet Mars (1903)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Colin Dickey",
+  "read_mins": 4,
+  "words": 763,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "junghuhn-java-album",
   "title": "Lithographs from Franz Wilhelm Junghuhn’s Java-Album (1854)",
   "category": "Places",
@@ -1991,6 +2135,30 @@
   "words": 1010,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "kalevala",
+  "title": "English Translation of Finland’s Epic Poem, The Kalevala (1898)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 827,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "kropotkin-memoirs",
+  "title": "Peter Kropotkin’s Memoirs of a Revolutionist (1899)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Mathilde Montpetit",
+  "read_mins": 5,
+  "words": 1143,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2098,6 +2266,18 @@
   "words": 1020,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "letters-of-ignatius-sancho",
+  "title": "Letters of the Late Ignatius Sancho, an African (1784)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Adam Green",
+  "read_mins": 4,
+  "words": 864,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2240,6 +2420,18 @@
   "author": "Mathilde Montpetit",
   "read_mins": 4,
   "words": 892,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "mandrakes",
+  "title": "Love Spells and Deadly Shrieks: Illustrations of Mandrakes (ca. 650–1927)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Natalie Lawrence",
+  "read_mins": 4,
+  "words": 885,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -2433,6 +2625,18 @@
  },
  {
   "library": true,
+  "slug": "my-lady-nicotine",
+  "title": "Never-again Land: J. M. Barrie's My Lady Nicotine (1896)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 752,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "napoleon-and-the-prophet",
   "title": "Muhammad: an anticlerical hero of the European Enlightenment",
   "category": "History",
@@ -2490,6 +2694,18 @@
   "words": 1205,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "of-the-sympathetick-powder",
+  "title": "Longitude by Way of Wounded Hounds: Kenelm Digby’s Sympathetick Powder (1669 edition)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 840,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2588,6 +2804,18 @@
  },
  {
   "library": true,
+  "slug": "ostrich-egg-shell-cups",
+  "title": "Ostrich Egg-Shell Cups of Mesopotamia and the Ostrich in Ancient and Modern Times (1926)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 702,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "painting-by-numbers",
   "title": "How physics and maths helped create modernist painting",
   "category": "Culture",
@@ -2654,6 +2882,18 @@
   "author": "Thea Applebaum Licht",
   "read_mins": 4,
   "words": 730,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "pinkerton-thirty-years-a-detective",
+  "title": "True Crime: Allan Pinkerton’s Thirty Years a Detective (1884)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Sasha Archibald",
+  "read_mins": 6,
+  "words": 1314,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -2784,6 +3024,18 @@
   "words": 975,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "san-francisco-calamity",
+  "title": "Eyewitness Accounts of the 1906 San Francisco Earthquake",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Sasha Archibald",
+  "read_mins": 4,
+  "words": 762,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -3141,6 +3393,18 @@
  },
  {
   "library": true,
+  "slug": "talking-gloves",
+  "title": "Harold T. Clark’s Talking Gloves for the Deaf and Blind (1917)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Mathilde Montpetit",
+  "read_mins": 5,
+  "words": 1026,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-advantage-of-an-accent",
   "title": "The unexpected benefits of getting lost in translation",
   "category": "Science",
@@ -3210,6 +3474,18 @@
   "words": 1221,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-art-of-swimming",
+  "title": "The Art of Swimming (1587)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 721,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -3321,6 +3597,18 @@
  },
  {
   "library": true,
+  "slug": "the-book-of-halloween",
+  "title": "A Melting Cauldron: The Book of Hallowe’en (1919)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1088,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-book-of-the-courtier",
   "title": "On Sprezzatura: Baldassare Castiglione’s The Book of the Courtier (1903 edition)",
   "category": "Philosophy",
@@ -3328,6 +3616,18 @@
   "author": "Hunter Dukes",
   "read_mins": 4,
   "words": 742,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "the-book-of-were-wolves",
+  "title": "Sabine Baring-Gould’s Book of Were-Wolves (1865)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1011,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -3990,6 +4290,18 @@
   "words": 765,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-library-of-the-future",
+  "title": "The Library of the Future: A Vision of 1983 from 1883",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Sam Dolbear",
+  "read_mins": 4,
+  "words": 721,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -5260,6 +5572,18 @@
  },
  {
   "library": true,
+  "slug": "visualizing-migraines",
+  "title": "Visualizing Migraines: The Attempts of Hubert Airy and Others to Depict Scintillating Scotomata",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 748,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "walls-that-let-you-through",
   "title": "The buildings of the future will keep rearranging themselves",
   "category": "Places",
@@ -6035,6 +6359,18 @@
   "words": 1187,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "yamauba-and-kintaro",
+  "title": "“The Form of a Demon and the Heart of a Person”: Kitagawa Utamaro’s Prints of Yamauba and Kintarō (ca. 1800)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Erica X. Eisen",
+  "read_mins": 4,
+  "words": 775,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
