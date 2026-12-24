@@ -193,6 +193,18 @@
  },
  {
   "library": true,
+  "slug": "a-tale-of-trons",
+  "title": "A tale of ‘trons’: the suffix that tells of modern science",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "David Munns",
+  "read_mins": 6,
+  "words": 1320,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-tower-into-space",
   "title": "What would it take to build a tower as high as outer space?",
   "category": "Science",
@@ -571,6 +583,18 @@
   "author": "Rob Boddice",
   "read_mins": 6,
   "words": 1253,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "becoming-human-in-gilgamesh",
+  "title": "Between gods and animals: becoming human in the Gilgamesh epic",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Sophus Helle",
+  "read_mins": 6,
+  "words": 1340,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1139,6 +1163,18 @@
  },
  {
   "library": true,
+  "slug": "consider-the-axolotl",
+  "title": "Consider the axolotl: our great hope of regeneration?",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Scott Sayare",
+  "read_mins": 6,
+  "words": 1332,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "conversations-with-walt-whitman",
   "title": "Sadakichi Hartmann’s Conversations with Walt Whitman (1895)",
   "category": "People",
@@ -1403,6 +1439,18 @@
  },
  {
   "library": true,
+  "slug": "did-everyone-die-young-in-the-past",
+  "title": "Think everyone died young in ancient societies? Think again",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Christine Cave",
+  "read_mins": 6,
+  "words": 1336,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "diderot-letter-on-the-blind",
   "title": "Seeking Enlightenment: Denis Diderot’s Letter on the Blind (1749)",
   "category": "Philosophy",
@@ -1494,6 +1542,18 @@
   "author": "Tamsin Saxton",
   "read_mins": 5,
   "words": 1122,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "dog-breeds-are-victorian",
+  "title": "Dog breeds are mere Victorian confections, neither pure nor ancient",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Michael Worboys",
+  "read_mins": 6,
+  "words": 1318,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2567,6 +2627,18 @@
  },
  {
   "library": true,
+  "slug": "how-snakes-shaped-our-sight",
+  "title": "How seeing snakes in the grass helped primates to evolve",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Lynne A Isbell",
+  "read_mins": 6,
+  "words": 1316,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "how-the-church-became-modern",
   "title": "How the crisis of the 1930s made the Catholic Church modern",
   "category": "History",
@@ -2574,6 +2646,18 @@
   "author": "James Chappel",
   "read_mins": 6,
   "words": 1191,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "how-the-inkas-governed",
+  "title": "How the Inkas governed, thrived and fell without alphabetic writing",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Christopher Given-Wilson",
+  "read_mins": 6,
+  "words": 1349,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2622,6 +2706,18 @@
   "author": "Timothy Brittain-Catlin",
   "read_mins": 5,
   "words": 1012,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "humour-in-the-time-of-stalin",
+  "title": "The jokes always saved us: humour in the time of Stalin",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Jonathan Waterlow",
+  "read_mins": 6,
+  "words": 1324,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2756,6 +2852,18 @@
   "words": 924,
   "questions": 3,
   "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "is-a-hole-a-real-thing",
+  "title": "Is a hole a real thing, or just a place where something isn’t?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Suki Finn",
+  "read_mins": 6,
+  "words": 1305,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -3043,6 +3151,18 @@
   "words": 1111,
   "questions": 3,
   "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "learning-a-language-is-a-love-affair",
+  "title": "Why learning a new language is like an illicit love affair",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Marianna Pogosyan",
+  "read_mins": 6,
+  "words": 1304,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -3995,6 +4115,18 @@
  },
  {
   "library": true,
+  "slug": "plasma-the-fourth-phase-of-matter",
+  "title": "Plasma, the mysterious (and powerful) fourth phase of matter",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Luca Comisso",
+  "read_mins": 6,
+  "words": 1318,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "pliny-a-letter-on-ghosts",
   "title": "A Letter on Ghosts",
   "category": "History",
@@ -4111,6 +4243,18 @@
   "words": 852,
   "questions": 3,
   "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "rachel-carson-and-wonder",
+  "title": "For Rachel Carson, wonder was a radical state of mind",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Jennifer Stitt",
+  "read_mins": 6,
+  "words": 1359,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -4690,6 +4834,18 @@
  },
  {
   "library": true,
+  "slug": "the-art-of-walking",
+  "title": "For the full life experience, put down all devices and walk",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "John Kaag and Susan Froderberg",
+  "read_mins": 6,
+  "words": 1347,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-banana-that-vanished",
   "title": "Bananas have died out once before – don’t let it happen again",
   "category": "Nature",
@@ -4769,6 +4925,18 @@
   "author": "Angela Grant",
   "read_mins": 5,
   "words": 959,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-birth-of-the-book",
+  "title": "The birth of the book: on Christians, Romans and the codex",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Benjamin Harnett",
+  "read_mins": 6,
+  "words": 1363,
   "questions": 3,
   "source": "Aeon"
  },
@@ -7000,6 +7168,18 @@
   "author": "Robert Alter",
   "read_mins": 6,
   "words": 1196,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "were-ancient-ruins-ever-lost",
+  "title": "Ancient ruins keep being ‘discovered’: were they ever lost?",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Christopher Begley",
+  "read_mins": 6,
+  "words": 1363,
   "questions": 3,
   "source": "Aeon"
  },
