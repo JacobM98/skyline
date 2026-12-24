@@ -672,6 +672,50 @@
  },
  {
   "library": true,
+  "slug": "belloc-on-discovery",
+  "title": "On Discovery",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Hilaire Belloc",
+  "read_mins": 5,
+  "words": 1106,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "belloc-on-the-departure-of-a-guest",
+  "title": "On the Departure of a Guest",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Hilaire Belloc",
+  "read_mins": 5,
+  "words": 1074,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "belloc-on-the-sources-of-rivers",
+  "title": "On the Sources of Rivers",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Hilaire Belloc",
+  "read_mins": 6,
+  "words": 1294,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "belloc-the-lost-things",
+  "title": "The Lost Things",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hilaire Belloc",
+  "read_mins": 6,
+  "words": 1171,
+  "questions": 3
+ },
+ {
+  "library": true,
   "slug": "better-than-the-golden-rule",
   "title": "How Mengzi came up with something better than the Golden Rule",
   "category": "Philosophy",
@@ -861,6 +905,17 @@
   "words": 761,
   "questions": 3,
   "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "broun-turning-thirty",
+  "title": "Turning Thirty",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Heywood Broun",
+  "read_mins": 5,
+  "words": 922,
+  "questions": 3
  },
  {
   "library": true,
@@ -1128,6 +1183,17 @@
  },
  {
   "library": true,
+  "slug": "chesterton-five-hundred-and-fifty-five",
+  "title": "Five Hundred and Fifty-five",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "G. K. Chesterton",
+  "read_mins": 5,
+  "words": 977,
+  "questions": 3
+ },
+ {
+  "library": true,
   "slug": "chesterton-on-running-after-ones-hat",
   "title": "On Running After One's Hat",
   "category": "Philosophy",
@@ -1135,6 +1201,105 @@
   "author": "G. K. Chesterton",
   "read_mins": 6,
   "words": 1330,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "chesterton-the-extraordinary-cabman",
+  "title": "The Extraordinary Cabman",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "G. K. Chesterton",
+  "read_mins": 6,
+  "words": 1300,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "chesterton-the-garden-of-the-sea",
+  "title": "The Garden of the Sea",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "G. K. Chesterton",
+  "read_mins": 5,
+  "words": 1044,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "chesterton-the-little-birds-who-wont-sing",
+  "title": "The Little Birds Who Won’t Sing",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "G. K. Chesterton",
+  "read_mins": 6,
+  "words": 1345,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "chesterton-the-perfect-game",
+  "title": "The Perfect Game",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "G. K. Chesterton",
+  "read_mins": 6,
+  "words": 1355,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "chesterton-the-poet-and-the-cheese",
+  "title": "The Poet and the Cheese",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "G. K. Chesterton",
+  "read_mins": 6,
+  "words": 1275,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "chesterton-the-telegraph-poles",
+  "title": "The Telegraph Poles",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "G. K. Chesterton",
+  "read_mins": 6,
+  "words": 1342,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "chesterton-the-twelve-men",
+  "title": "The Twelve Men",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "G. K. Chesterton",
+  "read_mins": 6,
+  "words": 1325,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "chesterton-tremendous-trifles",
+  "title": "Tremendous Trifles",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "G. K. Chesterton",
+  "read_mins": 6,
+  "words": 1316,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "chesterton-what-i-found-in-my-pocket",
+  "title": "What I Found in My Pocket",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "G. K. Chesterton",
+  "read_mins": 6,
+  "words": 1266,
   "questions": 3
  },
  {
@@ -3262,6 +3427,28 @@
  },
  {
   "library": true,
+  "slug": "lankester-luminous-owls",
+  "title": "Luminous Owls and Other Luminous Animals and Plants",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "E. Ray Lankester",
+  "read_mins": 5,
+  "words": 968,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "lankester-the-nature-of-pearls",
+  "title": "The Nature of Pearls",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "E. Ray Lankester",
+  "read_mins": 6,
+  "words": 1332,
+  "questions": 3
+ },
+ {
+  "library": true,
   "slug": "le-petit-journal-des-refusees",
   "title": "The Little Journal of Rejects (1896)",
   "category": "Culture",
@@ -4615,6 +4802,39 @@
   "words": 959,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "sharp-an-outdoor-lesson",
+  "title": "An Outdoor Lesson",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Dallas Lore Sharp",
+  "read_mins": 5,
+  "words": 950,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "sharp-the-last-day-of-winter",
+  "title": "The Last Day of Winter",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Dallas Lore Sharp",
+  "read_mins": 6,
+  "words": 1319,
+  "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "sharp-the-muskrats-are-building",
+  "title": "The Muskrats Are Building",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Dallas Lore Sharp",
+  "read_mins": 6,
+  "words": 1310,
+  "questions": 3
  },
  {
   "library": true,
