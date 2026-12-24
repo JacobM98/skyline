@@ -516,6 +516,18 @@
  },
  {
   "library": true,
+  "slug": "baraduc-soul",
+  "title": "Imaging Inscape: The Human Soul (1913)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 830,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "be-happy-she-wrote",
   "title": "The happy emotions are not necessarily what they appear",
   "category": "History",
@@ -742,6 +754,18 @@
  },
  {
   "library": true,
+  "slug": "buddhist-texts-for-the-illiterate",
+  "title": "Reciting Pictures: Buddhist Texts for the Illiterate",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 889,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "butterflies-and-an-early-spring",
   "title": "When a season comes early, it has a deadly butterfly effect",
   "category": "Nature",
@@ -850,6 +874,18 @@
  },
  {
   "library": true,
+  "slug": "carroll-illustrations-for-alice-undergound",
+  "title": "Lewis Carroll’s Illustrations for “Alice’s Adventures Under Ground” (1864)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 837,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "catching-rudeness",
   "title": "Why rudeness at work is contagious and difficult to stop",
   "category": "Science",
@@ -944,6 +980,18 @@
  },
  {
   "library": true,
+  "slug": "choice-notes-from-notes-and-queries",
+  "title": "Choice Notes on History from Notes and Queries (1858)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Ross MacFarlane",
+  "read_mins": 4,
+  "words": 849,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "citizens-of-the-world",
   "title": "When I help you, I also help myself: on being a cosmopolitan",
   "category": "Philosophy",
@@ -977,6 +1025,18 @@
   "words": 1222,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "cranch-new-philosophy",
+  "title": "C. P. Cranch’s Very Literal Illustrations of Emerson’s Nature (ca. 1837–39)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Sasha Archibald",
+  "read_mins": 6,
+  "words": 1170,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1050,6 +1110,18 @@
  },
  {
   "library": true,
+  "slug": "de-acupunctura",
+  "title": "Diagrams from Willem ten Rhijne’s De Acupunctura (1683)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Mathilde Montpetit",
+  "read_mins": 5,
+  "words": 1077,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "de-quincey-knocking-at-the-gate-in-macbeth",
   "title": "On the Knocking at the Gate in Macbeth",
   "category": "Culture",
@@ -1058,6 +1130,18 @@
   "read_mins": 9,
   "words": 1844,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "delsarte-system",
+  "title": "Genevieve Stebbins’ Delsarte System of Dramatic Expression (1886)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mathilde Montpetit",
+  "read_mins": 4,
+  "words": 908,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1092,6 +1176,18 @@
   "author": "Hunter Dukes",
   "read_mins": 4,
   "words": 900,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "diagramming-sentences-in-the-19th-century",
+  "title": "American Grammar: Diagraming Sentences in the 19th Century",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 6,
+  "words": 1320,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -1308,6 +1404,18 @@
  },
  {
   "library": true,
+  "slug": "equality-of-the-sexes",
+  "title": "Judith Sargent Murray’s On the Equality of the Sexes (1790)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Paloma Ruiz",
+  "read_mins": 4,
+  "words": 902,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "etching-of-a-sami-drum",
   "title": "Etching of a Sámi Drum from the Dutch Edition of Johannes Schefferus’ Lapponia (1682)",
   "category": "Culture",
@@ -1315,6 +1423,18 @@
   "author": "Hunter Dukes",
   "read_mins": 5,
   "words": 1043,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "etidorhpa",
+  "title": "John Uri Lloyd’s Etidorhpa (1895)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 905,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -1399,6 +1519,18 @@
   "read_mins": 13,
   "words": 2841,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "fechtbucher",
+  "title": "Battles of the Sexes: Duels between Women and Men in 1400s Fechtbücher",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 6,
+  "words": 1186,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1529,6 +1661,18 @@
   "read_mins": 12,
   "words": 2545,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "frederick-douglass-fourth-july-speech",
+  "title": "First Edition Pamphlet of Frederick Douglass’ “What to the Slave Is the 4th of July?” (1852)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Adam Green",
+  "read_mins": 6,
+  "words": 1249,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1675,6 +1819,18 @@
  },
  {
   "library": true,
+  "slug": "glimpses-of-the-future",
+  "title": "The Drift of Things: David Goodman Croly’s Glimpses of the Future (1888)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1020,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "going-along-to-get-along",
   "title": "The desire to fit in is the root of almost all wrongdoing",
   "category": "Philosophy",
@@ -1767,6 +1923,18 @@
   "read_mins": 14,
   "words": 3001,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "herland",
+  "title": "Charlotte Perkins Gilman’s Herland (1915)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mathilde Montpetit",
+  "read_mins": 5,
+  "words": 1029,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2246,6 +2414,18 @@
  },
  {
   "library": true,
+  "slug": "kumanaki-kage",
+  "title": "Clear Shadows (1867)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Koto Sadamura",
+  "read_mins": 4,
+  "words": 887,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "ladyland-and-the-elixir-of-life",
   "title": "This is the Muslim tradition of sci-fi and speculative fiction",
   "category": "Culture",
@@ -2290,6 +2470,18 @@
   "words": 1203,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "le-petit-journal-des-refusees",
+  "title": "The Little Journal of Rejects (1896)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Daisy Sainsbury",
+  "read_mins": 5,
+  "words": 1111,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2627,6 +2819,30 @@
  },
  {
   "library": true,
+  "slug": "metamorphosis-early-modern-flap-book",
+  "title": "Metamorphosis: Transformations in the Early Modern Flap Book (early 19th century)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mathilde Montpetit",
+  "read_mins": 4,
+  "words": 842,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "mighty-mikko",
+  "title": "Mighty Mikko: A Book of Finnish Fairy Tales and Folk Tales (1922)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 944,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "millions-of-cats",
   "title": "Unwashed Furry Masses: Wanda Gág’s Millions of Cats (1928)",
   "category": "Culture",
@@ -2733,6 +2949,18 @@
  },
  {
   "library": true,
+  "slug": "mutus-liber",
+  "title": "The Alchemical Transformations of the Mutus Liber (1677)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Mathilde Montpetit",
+  "read_mins": 5,
+  "words": 959,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "my-lady-nicotine",
   "title": "Never-again Land: J. M. Barrie's My Lady Nicotine (1896)",
   "category": "Culture",
@@ -2802,6 +3030,18 @@
   "words": 1205,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "nos-invisibles",
+  "title": "Raffaele Mainella’s Illustrations for Nos Invisibles (1907)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Daisy Sainsbury",
+  "read_mins": 4,
+  "words": 912,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -3070,6 +3310,18 @@
   "author": "Hunter Dukes",
   "read_mins": 4,
   "words": 869,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "progress-and-poverty",
+  "title": "“The Great Enigma of Our Times”: Henry George’s Poverty and Progress (1881 edition)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1062,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -3585,6 +3837,18 @@
  },
  {
   "library": true,
+  "slug": "the-art-of-cookery",
+  "title": "Pigeons Transmogrified: Hannah Glasse’s Art of Cookery (1751 edition)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 954,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-art-of-looking-out-of-the-window",
   "title": "To make laziness work for you, put some effort into it",
   "category": "Philosophy",
@@ -3736,6 +4000,18 @@
   "author": "Hunter Dukes",
   "read_mins": 5,
   "words": 1088,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "the-book-of-heavenly-death",
+  "title": "“There is Nothing but Immortality!”: Walt Whitman and The Book of Heavenly Death (1905)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Mathilde Montpetit",
+  "read_mins": 4,
+  "words": 904,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -4410,6 +4686,18 @@
   "words": 1035,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-learned-maid",
+  "title": "“A Truer and Deeper Knowledge”: Anna Maria van Schurman’s The Learned Maid (1659)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Hugh Aldersey-Williams",
+  "read_mins": 6,
+  "words": 1254,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -5728,6 +6016,18 @@
  },
  {
   "library": true,
+  "slug": "victoria-woodhull-the-impending-revolution",
+  "title": "“Freedom! Equality!! Justice!!!”: Victoria Woodhull’s Impending Revolution (1872)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1091,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "visualising-bubbles",
   "title": "Visualising Bubbles (1500–1906)",
   "category": "Culture",
@@ -6527,6 +6827,18 @@
   "read_mins": 11,
   "words": 2486,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "william-james-stream-of-consciousness",
+  "title": "William James on the Stream of Consciousness (1890)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Hunter Dukes",
+  "read_mins": 7,
+  "words": 1388,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
