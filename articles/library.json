@@ -13,6 +13,18 @@
  },
  {
   "library": true,
+  "slug": "a-comfortable-corner-of-hell",
+  "title": "Why the demoniac stayed in his comfortable corner of hell",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "John Kaag",
+  "read_mins": 6,
+  "words": 1214,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-copyeditors-war-of-words",
   "title": "We need the singular ‘they’ – and it won’t seem wrong for long",
   "category": "Culture",
@@ -32,6 +44,18 @@
   "author": "Izzy Wisher",
   "read_mins": 5,
   "words": 1104,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "a-fish-or-a-fishing-rod",
+  "title": "Would you rather have a fish or know how to fish?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jonny Robinson",
+  "read_mins": 4,
+  "words": 909,
   "questions": 3,
   "source": "Aeon"
  },
@@ -140,6 +164,18 @@
   "author": "Philip Lubin",
   "read_mins": 6,
   "words": 1163,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "a-story-written-by-two",
+  "title": "Your love story is a narrative that gets written in tandem",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Pilar Lopez-Cantero",
+  "read_mins": 5,
+  "words": 1104,
   "questions": 3,
   "source": "Aeon"
  },
@@ -367,6 +403,18 @@
   "author": "Peter Adamson",
   "read_mins": 5,
   "words": 1067,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "art-by-machines-for-machines",
+  "title": "If machines want to make art, will humans understand it?",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Rui Penha and Miguel Carvalhais",
+  "read_mins": 6,
+  "words": 1230,
   "questions": 3,
   "source": "Aeon"
  },
@@ -605,6 +653,18 @@
   "author": "Sadie Witkowski",
   "read_mins": 6,
   "words": 1211,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "can-you-learn-to-be-creative",
+  "title": "Talent, you’re born with. Creativity, you can grow yourself",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Jyoti Mishra",
+  "read_mins": 6,
+  "words": 1246,
   "questions": 3,
   "source": "Aeon"
  },
@@ -865,6 +925,18 @@
  },
  {
   "library": true,
+  "slug": "do-vines-think",
+  "title": "If reason exists without deliberation, it cannot be uniquely human",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Justin E H Smith",
+  "read_mins": 6,
+  "words": 1160,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "does-everything-happen-for-a-reason",
   "title": "Bad things happen for a reason, and other idiocies of theodicy",
   "category": "Philosophy",
@@ -1042,6 +1114,18 @@
  },
  {
   "library": true,
+  "slug": "flowers-from-a-graveyard",
+  "title": "Misbehaving: being clever and wicked is a form of creativity",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hansika Kapoor",
+  "read_mins": 5,
+  "words": 1037,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "forever-in-two-mirrors",
   "title": "How thinking about infinity changes kids’ brains on math",
   "category": "Science",
@@ -1148,6 +1232,18 @@
  },
  {
   "library": true,
+  "slug": "getting-lost-in-the-joker",
+  "title": "Is acting hazardous? On the risks of immersing oneself in a role",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Samuel Kampa",
+  "read_mins": 5,
+  "words": 979,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "gilbert-white-a-letter-on-swifts",
   "title": "A Letter on Swifts",
   "category": "Nature",
@@ -1214,6 +1310,18 @@
   "author": "Keith Frankish",
   "read_mins": 5,
   "words": 997,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "happiness-first",
+  "title": "Happiness doesn’t follow success: it’s the other way round",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Lisa C Walsh and Julia K Boehm and Sonja Lyubomirsky",
+  "read_mins": 5,
+  "words": 1005,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1333,6 +1441,18 @@
   "author": "Rebecca Keogh",
   "read_mins": 6,
   "words": 1159,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "how-should-we-live",
+  "title": "Philosophy cannot resolve the question ‘How should we live?’",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "David Ellis",
+  "read_mins": 5,
+  "words": 990,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1559,6 +1679,18 @@
   "author": "Christina Starmans",
   "read_mins": 5,
   "words": 921,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "is-the-future-really-open",
+  "title": "The future seems wide open with possibilities – but is it?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Alison Fernandes",
+  "read_mins": 6,
+  "words": 1253,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1837,6 +1969,18 @@
  },
  {
   "library": true,
+  "slug": "making-distraction-work",
+  "title": "Living with ADHD: how I learned to make distraction work for me",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Sarah Stein Lubrano",
+  "read_mins": 5,
+  "words": 1119,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "marcus-aurelius-and-grief",
   "title": "Marcus Aurelius helped me survive grief and rebuild my life",
   "category": "Philosophy",
@@ -1977,6 +2121,18 @@
  },
  {
   "library": true,
+  "slug": "napoleon-and-the-prophet",
+  "title": "Muhammad: an anticlerical hero of the European Enlightenment",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "John Tolan",
+  "read_mins": 6,
+  "words": 1167,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "night-owls-and-dark-hearts",
   "title": "Sex, drugs and late nights: on night owls and psychopaths",
   "category": "Science",
@@ -2067,6 +2223,18 @@
   "author": "Richard Kunert",
   "read_mins": 4,
   "words": 750,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "origami-robots",
+  "title": "Robogamis are the real heirs of terminators and transformers",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Jamie Paik",
+  "read_mins": 6,
+  "words": 1265,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2206,6 +2374,18 @@
   "author": "Jacob Taylor and Emma Cohen and Arran Davis",
   "read_mins": 5,
   "words": 975,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "sartre-and-the-algorithm",
+  "title": "Existence precedes likes: how online behaviour defines us",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Francisco Mejia Uribe",
+  "read_mins": 6,
+  "words": 1242,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2673,6 +2853,18 @@
  },
  {
   "library": true,
+  "slug": "the-case-for-trusting-more",
+  "title": "The smart move: we learn more by trusting than by not trusting",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hugo Mercier",
+  "read_mins": 5,
+  "words": 1011,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-century-of-camps",
   "title": "Concentration camps reveal the nature of the modern state",
   "category": "History",
@@ -2680,6 +2872,18 @@
   "author": "Dan Stone",
   "read_mins": 5,
   "words": 1054,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-chapters-of-your-life",
+  "title": "To boost your self-esteem, write about chapters of your life",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Christian Jarrett",
+  "read_mins": 5,
+  "words": 1089,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2937,6 +3141,18 @@
  },
  {
   "library": true,
+  "slug": "the-forger-in-your-brain",
+  "title": "Is consciousness a battle between your beliefs and perceptions?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hakwan Lau",
+  "read_mins": 5,
+  "words": 1143,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-forgotten-rationalists-of-islam",
   "title": "If Aquinas is a philosopher then so are the Islamic theologians",
   "category": "Philosophy",
@@ -3004,6 +3220,18 @@
   "author": "John Potts",
   "read_mins": 5,
   "words": 1039,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-gift-of-company",
+  "title": "At times of suffering, the greatest gift is accompaniment by another",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Nicholaos Jones",
+  "read_mins": 6,
+  "words": 1164,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3381,6 +3609,18 @@
  },
  {
   "library": true,
+  "slug": "the-myth-of-the-strong-woman",
+  "title": "Why Simone de Beauvoir didn’t believe in being ‘a strong woman’",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Kate Kirkpatrick",
+  "read_mins": 6,
+  "words": 1174,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-new-status-symbols",
   "title": "Conspicuous consumption is over. It’s all about intangibles now",
   "category": "Culture",
@@ -3477,6 +3717,18 @@
  },
  {
   "library": true,
+  "slug": "the-people-who-stay-in-their-rooms",
+  "title": "How can we help the hikikomori to leave their rooms?",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Emma Young",
+  "read_mins": 5,
+  "words": 986,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-philosopher-who-forgot-to-feel",
   "title": "Suffering, not just happiness, weighs in the utilitarian calculus",
   "category": "Philosophy",
@@ -3508,6 +3760,18 @@
   "author": "Peter Adamson",
   "read_mins": 4,
   "words": 853,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-philosophy-of-mud",
+  "title": "Philosophy should care about the filthy, excessive and unclean",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Thomas White",
+  "read_mins": 5,
+  "words": 1128,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3897,6 +4161,18 @@
  },
  {
   "library": true,
+  "slug": "the-synthetic-age",
+  "title": "Forget the Anthropocene: we’ve entered the synthetic age",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Christopher Preston",
+  "read_mins": 4,
+  "words": 909,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-telescreen-in-your-pocket",
   "title": "Orwell knew: we willingly buy the screens that are used against us",
   "category": "Culture",
@@ -3904,6 +4180,30 @@
   "author": "Henry Cowles",
   "read_mins": 5,
   "words": 1095,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-therapist-who-doubts",
+  "title": "Humility and self-doubt are hallmarks of a good therapist",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Helene A Nissen-Lie",
+  "read_mins": 5,
+  "words": 1041,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-top-of-maslows-pyramid",
+  "title": "Do you have a self-actualised personality? Maslow revisited",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Christian Jarrett",
+  "read_mins": 5,
+  "words": 970,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3993,6 +4293,18 @@
  },
  {
   "library": true,
+  "slug": "the-trouble-with-sherlock",
+  "title": "To avoid moral failure, don’t see people as Sherlock does",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Rima Basu",
+  "read_mins": 6,
+  "words": 1286,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-truth-demon",
   "title": "What do you really believe? Take the Truth-Demon Test",
   "category": "Philosophy",
@@ -4000,6 +4312,18 @@
   "author": "Keith Frankish",
   "read_mins": 5,
   "words": 1136,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-unlucky-driver",
+  "title": "If all our actions are shaped by luck, are we still agents?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jake Wojtowicz",
+  "read_mins": 6,
+  "words": 1188,
   "questions": 3,
   "source": "Aeon"
  },
@@ -4160,6 +4484,18 @@
  },
  {
   "library": true,
+  "slug": "too-much-praise",
+  "title": "Let us now stop praising famous men (and women)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "David V Johnson",
+  "read_mins": 6,
+  "words": 1159,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "too-much-science-to-read",
   "title": "Science has outgrown the human mind and its limited capacities",
   "category": "Science",
@@ -4240,6 +4576,18 @@
  },
  {
   "library": true,
+  "slug": "two-kinds-of-freedom",
+  "title": "Tools for thinking: Isaiah Berlin’s two concepts of freedom",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Maria Kasmirli",
+  "read_mins": 6,
+  "words": 1169,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "walls-that-let-you-through",
   "title": "The buildings of the future will keep rearranging themselves",
   "category": "Places",
@@ -4295,6 +4643,18 @@
   "author": "Deena Skolnick Weisberg",
   "read_mins": 4,
   "words": 875,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "what-habits-used-to-mean",
+  "title": "A philosophical approach to routines can illuminate who we really are",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Solmu Anttila",
+  "read_mins": 5,
+  "words": 936,
   "questions": 3,
   "source": "Aeon"
  },
@@ -4439,6 +4799,18 @@
   "author": "Kaidi Wu",
   "read_mins": 6,
   "words": 1167,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "what-we-mean-by-soul",
+  "title": "What is the soul if not a better version of ourselves?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "John Cottingham",
+  "read_mins": 6,
+  "words": 1187,
   "questions": 3,
   "source": "Aeon"
  },
@@ -4684,6 +5056,18 @@
  },
  {
   "library": true,
+  "slug": "who-owns-adam-smith",
+  "title": "How Adam Smith became a (surprising) hero to conservative economists",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Glory M Liu",
+  "read_mins": 5,
+  "words": 1119,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "who-toppled-the-statues",
   "title": "Did Easter Island culture collapse? The answer is not simple",
   "category": "Places",
@@ -4739,6 +5123,18 @@
   "author": "Christopher Kavanagh",
   "read_mins": 6,
   "words": 1185,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-do-we-grow-old",
+  "title": "Why hasn’t evolution dealt with the inefficiency of ageing?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Jordan Pennells",
+  "read_mins": 5,
+  "words": 1115,
   "questions": 3,
   "source": "Aeon"
  },
