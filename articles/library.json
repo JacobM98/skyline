@@ -25,6 +25,18 @@
  },
  {
   "library": true,
+  "slug": "a-missing-piece-of-gilgamesh",
+  "title": "How looting in Iraq unearthed the treasures of Gilgamesh",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Andrew George",
+  "read_mins": 6,
+  "words": 1156,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-palace-of-memory",
   "title": "This ancient mnemonic technique builds a palace of memory",
   "category": "Culture",
@@ -60,6 +72,18 @@
  },
  {
   "library": true,
+  "slug": "against-black-tie",
+  "title": "Why I never want to dress up in black tie again",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Julian Baggini",
+  "read_mins": 4,
+  "words": 849,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "american-girls-in-red-russia",
   "title": "The American housewives who sought freedom in Soviet Russia",
   "category": "People",
@@ -79,6 +103,18 @@
   "author": "Deborah M Gordon",
   "read_mins": 6,
   "words": 1220,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "another-earth",
+  "title": "In space, there really might be no place like home",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Robert Hazen",
+  "read_mins": 3,
+  "words": 658,
   "questions": 3,
   "source": "Aeon"
  },
@@ -115,6 +151,18 @@
   "author": "Denholm Aspy",
   "read_mins": 5,
   "words": 1035,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "before-anyone-could-look-it-up",
+  "title": "How philosophy came to disdain the wisdom of oral cultures",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Justin E H Smith",
+  "read_mins": 6,
+  "words": 1241,
   "questions": 3,
   "source": "Aeon"
  },
@@ -440,6 +488,18 @@
  },
  {
   "library": true,
+  "slug": "galileo-without-the-cape",
+  "title": "Galileo’s reputation is more hyperbole than truth",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Thony Christie",
+  "read_mins": 6,
+  "words": 1182,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "gilbert-white-a-letter-on-swifts",
   "title": "A Letter on Swifts",
   "category": "Nature",
@@ -448,6 +508,18 @@
   "read_mins": 11,
   "words": 2473,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "good-pagans",
+  "title": "What can we learn from the mediaeval attitude to pagans?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "John Marenbon",
+  "read_mins": 5,
+  "words": 1102,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -520,6 +592,42 @@
  },
  {
   "library": true,
+  "slug": "in-love-with-concrete",
+  "title": "The concrete buildings of Brutalism are beautiful",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Barnabas Calder",
+  "read_mins": 6,
+  "words": 1294,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "in-praise-of-processed-food",
+  "title": "In praise of artificial food",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Rachel Laudan",
+  "read_mins": 5,
+  "words": 1040,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "is-chess-a-sport",
+  "title": "Chess is not a sport but a game. So what’s the difference?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "David Papineau",
+  "read_mins": 4,
+  "words": 860,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "jerome-on-being-idle",
   "title": "On Being Idle",
   "category": "Philosophy",
@@ -572,6 +680,18 @@
   "author": "Jennifer Stitt",
   "read_mins": 5,
   "words": 1093,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "learning-while-you-sleep",
+  "title": "How memory research can help you learn a new language",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Angela Grant",
+  "read_mins": 5,
+  "words": 1058,
   "questions": 3,
   "source": "Aeon"
  },
@@ -728,6 +848,18 @@
  },
  {
   "library": true,
+  "slug": "painting-by-numbers",
+  "title": "How physics and maths helped create modernist painting",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Lynn Gamwell",
+  "read_mins": 5,
+  "words": 999,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "paper-bag-inventor",
   "title": "The invention of the paper bag was a triumph of feminism",
   "category": "People",
@@ -804,6 +936,18 @@
   "read_mins": 13,
   "words": 2780,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "rowing-together",
+  "title": "Exercising together boosts performance and forges friendships",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Jacob Taylor and Emma Cohen and Arran Davis",
+  "read_mins": 5,
+  "words": 975,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -898,6 +1042,18 @@
  },
  {
   "library": true,
+  "slug": "stuck-in-my-head",
+  "title": "Why a well-crafted melody  has the power to colonise your mind",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Patrick McNamara",
+  "read_mins": 6,
+  "words": 1205,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "swift-a-modest-proposal",
   "title": "A Modest Proposal",
   "category": "History",
@@ -921,6 +1077,18 @@
  },
  {
   "library": true,
+  "slug": "the-cold-air-machine",
+  "title": "Why does air conditioning make people blow hot and cold?",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Salvatore Basile",
+  "read_mins": 6,
+  "words": 1202,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-crow-that-bent-a-wire",
   "title": "Pigs, parrots and people: the problem of animal personality",
   "category": "Nature",
@@ -933,6 +1101,18 @@
  },
  {
   "library": true,
+  "slug": "the-daring-teenage-brain",
+  "title": "Why the brains of teenagers excel at taking risks",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Adriana Galván",
+  "read_mins": 4,
+  "words": 752,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-death-of-david-hume",
   "title": "He died as he lived: David Hume, philosopher and infidel",
   "category": "People",
@@ -940,6 +1120,18 @@
   "author": "Dennis Rasmussen",
   "read_mins": 5,
   "words": 1012,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-edge-of-the-sandpile",
+  "title": "The fugue of life: why complexity matters in neuroscience",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Joel Frohlich",
+  "read_mins": 4,
+  "words": 841,
   "questions": 3,
   "source": "Aeon"
  },
@@ -993,6 +1185,18 @@
  },
  {
   "library": true,
+  "slug": "the-gift-of-charisma",
+  "title": "Charisma is a mysterious and dangerous gift",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "John Potts",
+  "read_mins": 5,
+  "words": 1039,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-horror-of-forever",
   "title": "What makes zombies so scary? Hint: it’s not the brain-eating",
   "category": "Culture",
@@ -1024,6 +1228,18 @@
   "author": "Anna Whitelock",
   "read_mins": 5,
   "words": 998,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-long-history-of-tiredness",
+  "title": "Why exhaustion is not unique to our overstimulated age",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Anna Katharina Schaffner",
+  "read_mins": 6,
+  "words": 1198,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1065,6 +1281,18 @@
  },
  {
   "library": true,
+  "slug": "the-man-who-doubted-galileo",
+  "title": "Opposition to Galileo was scientific, not just religious",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Christopher Graney",
+  "read_mins": 5,
+  "words": 985,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-man-who-respelled-america",
   "title": "Noah Webster’s civil war of words over American English",
   "category": "People",
@@ -1072,6 +1300,18 @@
   "author": "Peter Martin",
   "read_mins": 5,
   "words": 1022,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-mud-cure",
+  "title": "Everyone fails, but only the wise find humility",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Costica Bradatan",
+  "read_mins": 6,
+  "words": 1183,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1137,6 +1377,18 @@
  },
  {
   "library": true,
+  "slug": "the-redheads-difference",
+  "title": "Myths about red hair are rooted in fear of difference",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Jacky Colliss Harvey",
+  "read_mins": 5,
+  "words": 1015,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-romantic-disease",
   "title": "How a generation of consumptives defined 19th-century Romanticism",
   "category": "History",
@@ -1144,6 +1396,18 @@
   "author": "Michael Barrett",
   "read_mins": 5,
   "words": 988,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-science-of-peekaboo",
+  "title": "Why playing peekaboo with babies is a very serious matter",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Caspar Addyman",
+  "read_mins": 4,
+  "words": 914,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1185,6 +1449,18 @@
  },
  {
   "library": true,
+  "slug": "the-spots-on-a-distant-star",
+  "title": "How the face of a distant star reveals our place in the cosmos",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Rachael Roettenbacher",
+  "read_mins": 5,
+  "words": 1135,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-stowaways",
   "title": "The stowaway’s story chimes with the explorer in us all",
   "category": "People",
@@ -1192,6 +1468,18 @@
   "author": "Laurie Gwen Shapiro",
   "read_mins": 5,
   "words": 1147,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-trouble-with-compliments",
+  "title": "Why receiving compliments can feel like a high price to pay",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Shivani Radhakrishnan",
+  "read_mins": 3,
+  "words": 652,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1336,6 +1624,18 @@
  },
  {
   "library": true,
+  "slug": "what-dragons-teach",
+  "title": "Why kids can learn more from tales of fantasy than realism",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Deena Skolnick Weisberg",
+  "read_mins": 4,
+  "words": 875,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "what-kills-you-in-an-eruption",
   "title": "What kills you when a volcano erupts? It’s not what you think",
   "category": "Science",
@@ -1396,6 +1696,18 @@
  },
  {
   "library": true,
+  "slug": "where-does-your-mind-stop",
+  "title": "The mind isn’t locked in the brain but extends far beyond it",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Keith Frankish",
+  "read_mins": 6,
+  "words": 1222,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "while-you-live-drink",
   "title": "How ‘The Rubáiyát of Omar Khayyám’ inspired Victorian hedonists",
   "category": "Culture",
@@ -1415,6 +1727,30 @@
   "author": "Christopher Kavanagh",
   "read_mins": 5,
   "words": 1064,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "whose-turn-to-speak",
+  "title": "How subtle eye signals help turn-taking in conversation",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "René Müri",
+  "read_mins": 4,
+  "words": 711,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-bother-with-sex",
+  "title": "Sex is a costly molecular kind of wizardry – why evolve it?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Arunas L Radzvilavicius",
+  "read_mins": 6,
+  "words": 1205,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1451,6 +1787,18 @@
   "author": "Princess Ojiaku",
   "read_mins": 3,
   "words": 609,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-we-need-a-home",
+  "title": "The reason we like the tidy feelings of home is evolutionary",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "John Allen",
+  "read_mins": 4,
+  "words": 781,
   "questions": 3,
   "source": "Aeon"
  },
