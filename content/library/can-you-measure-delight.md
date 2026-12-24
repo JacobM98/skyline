@@ -39,7 +39,7 @@ attribution_html: This article was originally published at <a href="https://aeon
 
 <p>In trying to assess pleasures differing in quality, the evaluation of an individual’s well-being must be done by that individual alone, says the economist Eric Maskin at Harvard. There is no absolute formula for calculating the pleasures in aggregate because the value is subjective, based on individual judgment, experience, and taste.</p>
 
-<p>The mathematician Barry Mazur at Harvard concurs: treating qualitatively different pleasures as cardinally non-comparable, he says, has both descriptive as well as predictive advantages over the view that we can weigh the pleasures for a sum total of them all. A better calculus would be allowing the pleasures to coexist, each independently in the form of a vector. With this kind of maths. the weight we give to each pleasure will be more relevant and our life decisions more satisfying in the end.</p>
+<p>The mathematician Barry Mazur at Harvard concurs: treating qualitatively different pleasures as cardinally non-comparable, he says, has both descriptive as well as predictive advantages over the view that we can weigh the pleasures for a sum total of them all. A better calculus would be allowing the pleasures to coexist, each independently in the form of a vector. With this kind of maths, the weight we give to each pleasure will be more relevant and our life decisions more satisfying in the end.</p>
 
 
 
