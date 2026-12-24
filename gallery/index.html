@@ -70,9 +70,9 @@ fetch('/paintings/paintings.json',{cache:'no-cache'}).then(r=>r.json()).then(dat
   function draw(){
     const ids=SESSION.savedPaintings().filter(id=>all[id]),key=ids.join();if(key===now)return;now=key;
     $('hang').textContent='';$('none').hidden=!!ids.length;
-    for(const id of ids){const [g,w]=all[id],[s,k,rp]=data.frames[g.frame],a=document.createElement('a'),im=new Image();
+    for(const id of ids){const [g,w]=all[id],fr=w.frame||g.frame,[s,k,rp]=data.frames[fr],a=document.createElement('a'),im=new Image();
       a.className='pic';a.href='/explore/painting/?mine&at='+encodeURIComponent(id);
-      a.style.cssText='--ar:'+w.w/w.h+';--z:'+Math.sqrt(w.w/w.h)+';--k:'+k+';--s:'+s+';--rp:'+rp+';--frame:url(/paintings/frames/'+g.frame+'.webp)';
+      a.style.cssText='--ar:'+w.w/w.h+';--z:'+Math.sqrt(w.w/w.h)+';--k:'+k+';--s:'+s+';--rp:'+rp+';--frame:url(/paintings/frames/'+fr+'.webp)';
       im.loading='lazy';im.alt=w.title+', '+w.year+', by '+(w.by||g.painter);im.src='/paintings/img/'+id+'-small.webp';a.append(im);$('hang').append(a)}}
   draw();addEventListener('strivium:synced',draw);addEventListener('pageshow',draw)}).catch(()=>{});
 }
