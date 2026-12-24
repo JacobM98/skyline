@@ -25,6 +25,18 @@
  },
  {
   "library": true,
+  "slug": "a-palace-of-memory",
+  "title": "This ancient mnemonic technique builds a palace of memory",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Lynne Kelly",
+  "read_mins": 6,
+  "words": 1212,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-student-from-iran",
   "title": "What happened when a Muslim student went to Cambridge in 1816",
   "category": "People",
@@ -48,6 +60,18 @@
  },
  {
   "library": true,
+  "slug": "american-girls-in-red-russia",
+  "title": "The American housewives who sought freedom in Soviet Russia",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Julia Mickenberg",
+  "read_mins": 6,
+  "words": 1156,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "an-ant-colonys-memory",
   "title": "An ant colony has memories that its individual members don’t have",
   "category": "Nature",
@@ -67,6 +91,30 @@
   "author": "Blake Smith",
   "read_mins": 6,
   "words": 1214,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "aristotle-in-baghdad",
+  "title": "Arabic translators did far more than just preserve Greek philosophy",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Peter Adamson",
+  "read_mins": 5,
+  "words": 1067,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "awake-inside-a-dream",
+  "title": "The lucid dreaming playbook: how to take charge of your dreams",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Denholm Aspy",
+  "read_mins": 5,
+  "words": 1035,
   "questions": 3,
   "source": "Aeon"
  },
@@ -104,6 +152,18 @@
   "read_mins": 15,
   "words": 3242,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "blood-in-the-satin-shoes",
+  "title": "How ballerinas defy the corporeal in a quest for the ethereal",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Olivia Campbell",
+  "read_mins": 6,
+  "words": 1173,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -356,6 +416,18 @@
  },
  {
   "library": true,
+  "slug": "from-nantucket-to-mars",
+  "title": "How the whalers of Moby-Dick could help put humans on Mars",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Matthew Bruen",
+  "read_mins": 6,
+  "words": 1188,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "funny-words",
   "title": "Porridge is funnier than oatmeal, and booby is funnier still",
   "category": "Culture",
@@ -529,6 +601,30 @@
  },
  {
   "library": true,
+  "slug": "lost-in-the-flowerbed",
+  "title": "How pottering about in the garden creates a time warp",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Harriet Gross",
+  "read_mins": 5,
+  "words": 1150,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "loved-to-death",
+  "title": "Why we must keep the fires of the magical firefly burning",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Sara Lewis",
+  "read_mins": 6,
+  "words": 1155,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "marcus-aurelius-and-grief",
   "title": "Marcus Aurelius helped me survive grief and rebuild my life",
   "category": "Philosophy",
@@ -570,6 +666,18 @@
   "author": "Jamie Kreiner",
   "read_mins": 6,
   "words": 1270,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "missing-winter",
+  "title": "Winter is a time of regeneration: we’ll miss it when it’s gone",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Bernd Brunner",
+  "read_mins": 4,
+  "words": 913,
   "questions": 3,
   "source": "Aeon"
  },
@@ -745,6 +853,18 @@
  },
  {
   "library": true,
+  "slug": "shivers-down-the-spine",
+  "title": "Psychogenic shivers: why we get the chills when we aren’t cold",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Félix Schoeller",
+  "read_mins": 6,
+  "words": 1235,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "stevenson-a-chapter-on-dreams",
   "title": "A Chapter on Dreams",
   "category": "Culture",
@@ -873,6 +993,18 @@
  },
  {
   "library": true,
+  "slug": "the-horror-of-forever",
+  "title": "What makes zombies so scary? Hint: it’s not the brain-eating",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "David Andrew Stoler",
+  "read_mins": 5,
+  "words": 1025,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-inventor-of-monopoly",
   "title": "Monopoly was invented to demonstrate the evils of capitalism",
   "category": "History",
@@ -885,6 +1017,18 @@
  },
  {
   "library": true,
+  "slug": "the-kings-touch",
+  "title": "From the king’s touch to the princess’s hug: on magical royalty",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Anna Whitelock",
+  "read_mins": 5,
+  "words": 998,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-lost-art-of-lying-down",
   "title": "Here’s to the lost art of lying down",
   "category": "Culture",
@@ -892,6 +1036,18 @@
   "author": "Bernd Brunner",
   "read_mins": 4,
   "words": 825,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-lost-music-of-greece",
+  "title": "Can we know what music sounded like in Ancient Greece?",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Armand D’Angour",
+  "read_mins": 6,
+  "words": 1262,
   "questions": 3,
   "source": "Aeon"
  },
@@ -945,6 +1101,18 @@
  },
  {
   "library": true,
+  "slug": "the-price-of-a-feast",
+  "title": "How the village feast paved the way to empires and economics",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Brian Hayden",
+  "read_mins": 5,
+  "words": 1071,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-rainbow-over-the-river",
   "title": "How the rainbow illuminates the enduring mystery of physics",
   "category": "Science",
@@ -988,6 +1156,54 @@
   "author": "Veronique Greenwood",
   "read_mins": 4,
   "words": 843,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-slippery-earth",
+  "title": "What the Aztecs can teach us about happiness and the good life",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Sebastian Purcell",
+  "read_mins": 6,
+  "words": 1192,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-smell-of-a-saint",
+  "title": "The medieval senses were transmitters as much as receivers",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Chris Woolgar",
+  "read_mins": 5,
+  "words": 1109,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-stowaways",
+  "title": "The stowaway’s story chimes with the explorer in us all",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Laurie Gwen Shapiro",
+  "read_mins": 5,
+  "words": 1147,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-violence-of-the-flash",
+  "title": "Blinded by the light: the violence of flash photography",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Kate Flint",
+  "read_mins": 5,
+  "words": 1043,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1108,6 +1324,18 @@
  },
  {
   "library": true,
+  "slug": "weve-landed",
+  "title": "Landing on alien worlds is our highest form of exploration",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Chris McKay",
+  "read_mins": 5,
+  "words": 967,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "what-kills-you-in-an-eruption",
   "title": "What kills you when a volcano erupts? It’s not what you think",
   "category": "Science",
@@ -1168,6 +1396,30 @@
  },
  {
   "library": true,
+  "slug": "while-you-live-drink",
+  "title": "How ‘The Rubáiyát of Omar Khayyám’ inspired Victorian hedonists",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Roman Krznaric",
+  "read_mins": 5,
+  "words": 1008,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "who-toppled-the-statues",
+  "title": "Did Easter Island culture collapse? The answer is not simple",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Christopher Kavanagh",
+  "read_mins": 5,
+  "words": 1064,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "why-i-wont-buy-a-phone",
   "title": "Why I am not going to buy a cellphone",
   "category": "Philosophy",
@@ -1180,6 +1432,18 @@
  },
  {
   "library": true,
+  "slug": "why-puppies-play",
+  "title": "Dogs love to play, but they don’t do so for pleasure",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Raymond Coppinger and Mark Feinstein",
+  "read_mins": 6,
+  "words": 1182,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "why-sad-songs-feel-good",
   "title": "Why sad songs can be feel-good and noise music can be nice",
   "category": "Science",
@@ -1187,6 +1451,18 @@
   "author": "Princess Ojiaku",
   "read_mins": 3,
   "words": 609,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-we-see-red",
+  "title": "The red and green specialists: why human colour vision is so odd",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "James P Higham",
+  "read_mins": 6,
+  "words": 1224,
   "questions": 3,
   "source": "Aeon"
  },
