@@ -38,6 +38,10 @@ CAT_COLOURS = {
 }
 
 
+# library sources whose essays are offered before everything else; the rest of the library has no "source" in library.json
+FIRST = ("Aeon", "The Public Domain Review")
+
+
 def smart(text):
     """Straight quotes to curly, after HTML escaping."""
     text = re.sub(r'(^|[\s(\[—–-])"', r"\1“", text)
@@ -330,9 +334,9 @@ if __name__ == "__main__":
                          "author": meta.get("author", ""), "read_mins": max(1, math.ceil(words / 230)),
                          "words": words,  # Explore estimates reading time from each reader's own words-per-minute
                          "questions": len(parts[1]),
-                         # Explore offers Aeon's short essays first, and pieces from The Conversation last, unless the front matter
+                         # Explore offers the short modern essays (FIRST) first, and pieces from The Conversation last, unless the front matter
                          # says "offer: normal" (Jacob, 23 Dec 2026)
-                         **({"source": "Aeon"} if folder == "library" and meta.get("source") == "Aeon" else {}),
+                         **({"source": meta["source"]} if folder == "library" and meta.get("source") in FIRST else {}),
                          **({"last": True} if folder == "articles" and meta.get("source") == "The Conversation" and meta.get("offer") != "normal" else {}),
                          # one hooky question from the article, shown on the share card (falls back to the title)
                          **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})

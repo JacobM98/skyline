@@ -622,6 +622,18 @@
  },
  {
   "library": true,
+  "slug": "california-the-island",
+  "title": "When California Was an Island",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Ned Pennant-Rea",
+  "read_mins": 4,
+  "words": 751,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "can-any-code-be-unbreakable",
   "title": "Quantum cryptography is unbreakable. So is human ingenuity",
   "category": "Science",
@@ -679,6 +691,18 @@
   "words": 1163,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "capek-in-england",
+  "title": "Karel Čapek’s Letters from England",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Hugh Aldersey-Williams",
+  "read_mins": 5,
+  "words": 1045,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1020,6 +1044,18 @@
  },
  {
   "library": true,
+  "slug": "every-animal-in-hiding",
+  "title": "Peacock in the Woods: The Painter Who Saw Camouflage Everywhere",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Kevin Dann",
+  "read_mins": 4,
+  "words": 769,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "everyone-wanted-to-be-trojan",
   "title": "For centuries European aristocrats proudly claimed foreign ancestry",
   "category": "History",
@@ -1114,6 +1150,18 @@
  },
  {
   "library": true,
+  "slug": "first-tardigrade",
+  "title": "Among the Moss Piglets: The First Image of a Tardigrade",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Natalie Lawrence",
+  "read_mins": 4,
+  "words": 793,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "flowers-from-a-graveyard",
   "title": "Misbehaving: being clever and wicked is a form of creativity",
   "category": "Science",
@@ -1193,6 +1241,18 @@
   "words": 1235,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "frost-flowers",
+  "title": "Frost Flowers on the Windows",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Kevin Dann",
+  "read_mins": 4,
+  "words": 749,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2133,6 +2193,18 @@
  },
  {
   "library": true,
+  "slug": "napoleon-learns-english",
+  "title": "Napoleon’s “Englich” Lessons",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Ned Pennant-Rea",
+  "read_mins": 5,
+  "words": 1109,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "night-owls-and-dark-hearts",
   "title": "Sex, drugs and late nights: on night owls and psychopaths",
   "category": "Science",
@@ -2299,6 +2371,18 @@
  },
  {
   "library": true,
+  "slug": "picturing-yellowstone",
+  "title": "Mudpots and Fumaroles: Picturing Yellowstone",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Thea Applebaum Licht",
+  "read_mins": 4,
+  "words": 730,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "pliny-a-letter-on-ghosts",
   "title": "A Letter on Ghosts",
   "category": "History",
@@ -2340,6 +2424,18 @@
   "read_mins": 13,
   "words": 2780,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "pushball",
+  "title": "Plaything of the Gods: The Rise and Fall of Pushball",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mathilde Montpetit",
+  "read_mins": 5,
+  "words": 1056,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2411,6 +2507,18 @@
   "read_mins": 11,
   "words": 2507,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "sea-monsters-unmasked",
+  "title": "Sea Monsters Unmasked",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Ross MacFarlane",
+  "read_mins": 5,
+  "words": 984,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2649,6 +2757,18 @@
  },
  {
   "library": true,
+  "slug": "tales-of-the-catfish-god",
+  "title": "Tales of the Catfish God",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Erica X. Eisen",
+  "read_mins": 4,
+  "words": 819,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-advantage-of-an-accent",
   "title": "The unexpected benefits of getting lost in translation",
   "category": "Science",
@@ -2718,6 +2838,18 @@
   "words": 988,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-battles-of-the-bridges",
+  "title": "The Battles of the Bridges in Venice",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Thea Applebaum Licht",
+  "read_mins": 3,
+  "words": 685,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2826,6 +2958,18 @@
   "words": 1236,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-cardiff-giant",
+  "title": "A Very Tall Tale: The Cardiff Giant",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 6,
+  "words": 1163,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -3117,6 +3261,18 @@
  },
  {
   "library": true,
+  "slug": "the-feminine-monarchy",
+  "title": "The Feminine Monarchy: Charles Butler’s History of Bees",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 790,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-first-hebrew-child",
   "title": "Language dreams: an ancient tongue awakens in a Jewish baby",
   "category": "People",
@@ -3285,6 +3441,18 @@
  },
  {
   "library": true,
+  "slug": "the-headless-people",
+  "title": "Off with Their Heads: The Story of the Blemmyes",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 877,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-hobbit-and-the-grandmother",
   "title": "Investigating Homo floresiensis and the myth of the ebu gogo",
   "category": "Science",
@@ -3294,6 +3462,18 @@
   "words": 1233,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-hollow-ship",
+  "title": "The Hollow Ship: A Strange Arrival in Old Japan",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 904,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -3405,6 +3585,18 @@
  },
  {
   "library": true,
+  "slug": "the-life-of-the-snowman",
+  "title": "“How He Came to Life One Day”: A History of the Snowman",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1139,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-life-that-eats-storms",
   "title": "Biodiversity isn’t just pretty: it future-proofs our world",
   "category": "Nature",
@@ -3510,6 +3702,18 @@
   "words": 1022,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-man-who-studied-waves",
+  "title": "The Kumatologist: Vaughan Cornish and the Study of Waves",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Kevin Dann",
+  "read_mins": 4,
+  "words": 749,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -4365,6 +4569,18 @@
  },
  {
   "library": true,
+  "slug": "the-weather-prophet",
+  "title": "The Weather Prophet: Clement Wragge and His Magic Lantern",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1056,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-wild-man-of-the-woods",
   "title": "Why Sasquatch and other crypto-beasts haunt our imaginations",
   "category": "Culture",
@@ -4422,6 +4638,18 @@
   "words": 1130,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "thirty-six-views-of-the-eiffel-tower",
+  "title": "Thirty-Six Views of the Eiffel Tower",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Daisy Sainsbury",
+  "read_mins": 4,
+  "words": 874,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -5245,6 +5473,18 @@
   "words": 880,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-the-sea-is-blue",
+  "title": "Why Is the Sea Blue?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hugh Aldersey-Williams",
+  "read_mins": 5,
+  "words": 1051,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
