@@ -144,6 +144,156 @@
    {"nga":"a6a8ceef-d4ab-4318-a6d1-9d369737156e","slug":"saint-george-and-the-dragon","title":"Saint George and the Dragon","year":"about 1506","w":3097,"h":4056},
    {"nga":"314c647b-d36f-430c-8450-1ec66c05037a","slug":"the-small-cowper-madonna","title":"The Small Cowper Madonna","year":"about 1505","w":2980,"h":4056},
    {"nga":"2ac0a514-b560-4a49-b533-9b4951d5bf2c","slug":"the-niccolini-cowper-madonna","title":"The Niccolini-Cowper Madonna","year":"1508","w":2865,"h":4056},
-   {"nga":"b567bff1-506c-4c08-9689-c801fc55a35e","slug":"bindo-altoviti","title":"Bindo Altoviti","year":"about 1515","w":2950,"h":4056}]}
+   {"nga":"b567bff1-506c-4c08-9689-c801fc55a35e","slug":"bindo-altoviti","title":"Bindo Altoviti","year":"about 1515","w":2950,"h":4056}]},
+  {"slug":"sisley","painter":"Alfred Sisley","frame":"impressionist","works":[
+   {"nga":"b74f7de3-fb66-406b-80b9-3a8381097bf6","slug":"flood-at-port-marly","title":"Flood at Port-Marly","year":"1872","w":4056,"h":3016},
+   {"id":437680,"slug":"the-bridge-at-villeneuve-la-garenne","title":"The Bridge at Villeneuve-la-Garenne","year":"1872","crop":[0.018,0.023,0.022,0.025],"w":3658,"h":2771},
+   {"nga":"391cb2aa-b6d1-4417-979c-9e29337ce027","slug":"first-snow-at-veneux-nadon","title":"First Snow at Veneux-Nadon","year":"1878","w":4056,"h":3037},
+   {"id":437686,"slug":"rue-eugene-moussoir-winter","title":"Rue Eugène Moussoir at Moret: Winter","year":"1891","crop":[0.018,0.02,0.016,0.012],"w":3674,"h":3061}]},
+  {"slug":"pissarro","painter":"Camille Pissarro","frame":"impressionist","works":[
+   {"id":437310,"slug":"the-boulevard-montmartre","title":"The Boulevard Montmartre on a Winter Morning","year":"1897","crop":[0.018,0.018,0.018,0.018],"w":3673,"h":2939},
+   {"nga":"fdfa01c4-7334-4a34-a1fa-64429773e96e","slug":"two-women-chatting-by-the-sea","title":"Two Women Chatting by the Sea, St. Thomas","year":"1856","w":4056,"h":2726},
+   {"id":437299,"slug":"jalais-hill","title":"Jalais Hill, Pontoise","year":"1867","crop":[0.018,0.025,0.02,0.025],"w":3666,"h":2761},
+   {"id":437305,"slug":"a-washerwoman-at-eragny","title":"A Washerwoman at Eragny","year":"1893","crop":[0.018,0.026,0.024,0.018],"w":2954,"h":3548}]},
+  {"slug":"gauguin","painter":"Paul Gauguin","frame":"impressionist","works":[
+   {"id":438821,"slug":"ia-orana-maria","title":"Ia Orana Maria (Hail Mary)","year":"1891","crop":[0.022,0.014,0.02,0.013],"w":2805,"h":3622},
+   {"nga":"732faae9-f8fe-459b-b86e-1c6039024179","slug":"breton-girls-dancing","title":"Breton Girls Dancing, Pont-Aven","year":"1888","w":4056,"h":3181},
+   {"nga":"1e92536c-e274-4c31-bbe9-cdb6aba6c162","slug":"self-portrait","title":"Self-Portrait","year":"1889","w":2606,"h":4056},
+   {"id":436449,"slug":"the-siesta","title":"The Siesta","year":"about 1892–94","crop":[0.012,0.015,0.016,0.02],"w":3704,"h":2819}]},
+  {"slug":"henri-rousseau","painter":"Henri Rousseau","frame":"impressionist","works":[
+   {"id":438822,"slug":"the-repast-of-the-lion","title":"The Repast of the Lion","year":"about 1907","crop":[0.015,0.017,0.014,0.017],"w":3701,"h":2591},
+   {"nga":"79264fe4-9f16-4e2a-9b93-b6d021eedc8e","slug":"rendezvous-in-the-forest","title":"Rendezvous in the Forest","year":"1889","w":3188,"h":4056},
+   {"nga":"c5bb7c2b-675e-4c31-8674-2e229e22a40b","slug":"boy-on-the-rocks","title":"Boy on the Rocks","year":"1895–97","w":3348,"h":4056},
+   {"nga":"95f1ff73-c4e9-45d4-ae3a-79837c4926d8","slug":"tropical-forest-with-monkeys","title":"Tropical Forest with Monkeys","year":"1910","w":4056,"h":3240}]},
+  {"slug":"seurat","painter":"Georges Seurat","frame":"impressionist","works":[
+   {"id":437654,"slug":"circus-sideshow","title":"Circus Sideshow","year":"1887–88","crop":[0.012,0.015,0.012,0.012],"w":3826,"h":2551},
+   {"id":437655,"slug":"the-forest-at-pontaubert","title":"The Forest at Pontaubert","year":"1881","crop":[0.014,0.014,0.022,0.018],"w":2865,"h":3603},
+   {"nga":"68979753-2414-4f87-9111-8f7566d54077","slug":"the-lighthouse-at-honfleur","title":"The Lighthouse at Honfleur","year":"1886","w":4056,"h":3299},
+   {"id":438015,"slug":"gray-weather-grande-jatte","title":"Gray Weather, Grande Jatte","year":"about 1886–88","crop":[0.012,0.015,0.012,0.018],"w":3719,"h":3029}]},
+  {"slug":"toulouse-lautrec","painter":"Henri de Toulouse-Lautrec","frame":"impressionist","works":[
+   {"nga":"559cc50c-6e1b-47e3-82b0-547b14e2160a","slug":"marcelle-lender","title":"Marcelle Lender Dancing the Bolero in “Chilpéric”","year":"1895–96","w":4056,"h":4052},
+   {"nga":"bad46dd7-bc30-4517-8a0d-51ed7e867c3b","slug":"carmen-gaudin","title":"Carmen Gaudin","year":"1885","w":2514,"h":4056},
+   {"nga":"a338667a-aa34-478d-9108-d44e88acd718","slug":"quadrille-at-the-moulin-rouge","title":"Quadrille at the Moulin Rouge","year":"1892","w":2980,"h":4006,"crop":[0.012,0.01,0.024,0.012]},
+   {"id":437835,"slug":"the-englishman","title":"The Englishman at the Moulin Rouge","year":"1892","crop":[0.012,0.012,0.012,0.012],"w":2728,"h":3629}]},
+  {"slug":"whistler","painter":"James McNeill Whistler","frame":"impressionist","works":[
+   {"nga":"4133ddae-6de0-4e9f-8ded-a43b2ac6c8c1","slug":"the-white-girl","title":"Symphony in White, No. 1: The White Girl","year":"1861–63 and 1872","w":2039,"h":4056},
+   {"nga":"6ca3d2cf-0738-4644-9b72-2c5fea4eeeb0","slug":"wapping","title":"Wapping","year":"1860–64","w":4056,"h":2848},
+   {"id":13223,"slug":"cremorne-gardens","title":"Cremorne Gardens, No. 2","year":"about 1870–80","crop":[0.012,0.021,0.014,0.023],"w":3712,"h":1864},
+   {"nga":"1cda4bcd-a63a-4a4c-bbac-28e2452ffd00","slug":"self-portrait","title":"Gold and Brown: Self-Portrait","year":"about 1896–98","w":3037,"h":4056}]},
+  {"slug":"bellows","painter":"George Bellows","frame":"impressionist","works":[
+   {"nga":"6bea4e79-1320-4c0a-96b1-d5aa2f149dfe","slug":"new-york","title":"New York","year":"1911","w":4056,"h":2799},
+   {"nga":"2c09626d-8ca1-4ff8-81b7-c261dfa3522a","slug":"both-members-of-this-club","title":"Both Members of This Club","year":"1909","w":3994,"h":2867,"crop":[0.01,0.01,0.015,0.009]},
+   {"nga":"bf35b647-0355-44d7-a684-5a193a937b9d","slug":"the-lone-tenement","title":"The Lone Tenement","year":"1909","w":4056,"h":3035},
+   {"nga":"459b5285-0460-4690-928d-365ee558d635","slug":"tennis-tournament","title":"Tennis Tournament","year":"1920","w":4056,"h":3621}]},
+  {"slug":"constable","painter":"John Constable","frame":"romantic","works":[
+   {"nga":"c49fa4a0-1e3a-4038-b7dd-ad9036146e73","slug":"wivenhoe-park","title":"Wivenhoe Park, Essex","year":"1816","w":4056,"h":2196},
+   {"nga":"f43020bc-c6cb-4225-9808-f95d854f5025","slug":"the-white-horse","title":"The White Horse","year":"1818–19","w":4056,"h":2835},
+   {"nga":"83544e9a-2499-4d42-aeb1-62dbc2c2392b","slug":"cloud-study","title":"Cloud Study: Stormy Sunset","year":"1821–22","w":4056,"h":2872},
+   {"nga":"b5e701e6-b6f3-4622-9e2a-9bca9559bcc3","slug":"yarmouth-jetty","title":"Yarmouth Jetty","year":"1822","w":4056,"h":2527}]},
+  {"slug":"corot","painter":"Camille Corot","frame":"romantic","works":[
+   {"id":435991,"slug":"a-woman-reading","title":"A Woman Reading","year":"1869 and 1870","crop":[0.027,0.026,0.028,0.027],"w":2451,"h":3525},
+   {"nga":"b65ea558-0cd2-4abc-8a76-56d9b6c44f7f","slug":"the-island-and-bridge-of-san-bartolomeo","title":"The Island and Bridge of San Bartolomeo, Rome","year":"1825–28","w":4056,"h":2521},
+   {"id":435962,"slug":"hagar-in-the-wilderness","title":"Hagar in the Wilderness","year":"1835","crop":[0.014,0.018,0.014,0.018],"w":3705,"h":2715},
+   {"nga":"41830aab-b5af-45e9-84ce-4ee278f709a2","slug":"the-eel-gatherers","title":"The Eel Gatherers","year":"1860–65","w":4056,"h":3003}]},
+  {"slug":"thomas-cole","painter":"Thomas Cole","frame":"romantic","works":[
+   {"nga":"5b94c264-aaea-4f4b-bbdc-5c04bfd353b4","slug":"the-voyage-of-life-childhood","title":"The Voyage of Life: Childhood","year":"1842","w":4056,"h":2739},
+   {"nga":"1c3a0c23-3926-4475-b9b8-59cb1d72b410","slug":"the-voyage-of-life-youth","title":"The Voyage of Life: Youth","year":"1842","w":4056,"h":2774},
+   {"nga":"242acea8-e32b-4119-bd4c-2d8d87675f4b","slug":"the-voyage-of-life-manhood","title":"The Voyage of Life: Manhood","year":"1842","w":4056,"h":2668},
+   {"nga":"4db3a919-839b-4813-b159-09bab60be497","slug":"the-voyage-of-life-old-age","title":"The Voyage of Life: Old Age","year":"1842","w":4056,"h":2728}]},
+  {"slug":"frederic-church","painter":"Frederic Edwin Church","frame":"romantic","works":[
+   {"id":10481,"slug":"heart-of-the-andes","title":"Heart of the Andes","year":"1859","crop":[0.013,0.018,0.012,0.017],"w":3715,"h":2025},
+   {"nga":"10dcd16f-7fc6-4ac4-a93c-f77be29b39ec","slug":"tamaca-palms","title":"Tamaca Palms","year":"1854","w":4056,"h":2985},
+   {"nga":"4d6a4fa1-db74-4586-a753-9951bc5945a3","slug":"niagara","title":"Niagara","year":"1857","w":4056,"h":1881},
+   {"nga":"9d96691b-10b2-44c9-8670-a642e0cd9ce2","slug":"the-river-of-light","title":"El Rio de Luz (The River of Light)","year":"1877","w":4056,"h":2622}]},
+  {"slug":"bierstadt","painter":"Albert Bierstadt","frame":"romantic","works":[
+   {"id":10154,"slug":"the-rocky-mountains","title":"The Rocky Mountains, Lander’s Peak","year":"1863","crop":[0.012,0.013,0.012,0.012],"w":3719,"h":2227},
+   {"nga":"5f1692b3-d8ed-4a65-a4f5-281387550c8d","slug":"lake-lucerne","title":"Lake Lucerne","year":"1858","w":4056,"h":2422},
+   {"nga":"b5657933-52bc-4bfa-9bb9-12ea235e7198","slug":"mount-corcoran","title":"Mount Corcoran","year":"about 1876–77","w":4056,"h":2546},
+   {"nga":"d5d978ed-61c4-4c14-8c5d-1c2444d76301","slug":"the-last-of-the-buffalo","title":"The Last of the Buffalo","year":"1888–89","w":4056,"h":2391}]},
+  {"slug":"eakins","painter":"Thomas Eakins","frame":"romantic","works":[
+   {"id":10819,"slug":"the-champion-single-sculls","title":"The Champion Single Sculls (Max Schmitt in a Single Scull)","year":"1871","crop":[0.019,0.027,0.016,0.022],"w":3678,"h":2536},
+   {"id":10813,"slug":"the-chess-players","title":"The Chess Players","year":"1876","crop":[0.02,0.023,0.022,0.022],"w":3651,"h":2672},
+   {"id":10828,"slug":"the-writing-master","title":"The Writing Master","year":"1882","crop":[0.017,0.017,0.015,0.018],"w":3672,"h":3217},
+   {"id":10827,"slug":"the-thinker","title":"The Thinker: Portrait of Louis N. Kenton","year":"1900","crop":[0.026,0.019,0.027,0.015],"w":1827,"h":3595}]},
+  {"slug":"homer-2","painter":"Winslow Homer","frame":"romantic","works":[
+   {"nga":"406b5d56-d196-4bb0-b2e0-5a2f6fd52d0a","slug":"breezing-up","title":"Breezing Up (A Fair Wind)","year":"1873–76","w":4056,"h":2552},
+   {"nga":"aff699f3-2ce5-4b10-b58d-0736f1ae3760","slug":"hound-and-hunter","title":"Hound and Hunter","year":"1892","w":4056,"h":2359},
+   {"id":11127,"slug":"moonlight-wood-island-light","title":"Moonlight, Wood Island Light","year":"1894","crop":[0.012,0.014,0.014,0.017],"w":3807,"h":2878},
+   {"nga":"9ef2a890-2516-4f5a-bcc7-cc70a22125b5","slug":"right-and-left","title":"Right and Left","year":"1909","w":4056,"h":2347}]},
+  {"slug":"david","painter":"Jacques-Louis David","frame":"neoclassical","works":[
+   {"id":436105,"slug":"the-death-of-socrates","title":"The Death of Socrates","year":"1787","crop":[0.014,0.024,0.017,0.017],"w":3693,"h":2424},
+   {"id":436106,"slug":"the-lavoisiers","title":"Antoine Laurent Lavoisier and Marie Anne Lavoisier","year":"1788","crop":[0.019,0.015,0.024,0.016],"w":2697,"h":3606},
+   {"nga":"9d8f80cf-7d2c-455a-9fb9-73e5ce2012b2","slug":"napoleon-in-his-study","title":"The Emperor Napoleon in His Study at the Tuileries","year":"1812","w":2474,"h":4056},
+   {"nga":"96140f3f-0521-47de-9d75-ed0b8b7d30f1","slug":"madame-david","title":"Madame David","year":"1813","w":3293,"h":4056}]},
+  {"slug":"chardin","painter":"Jean Siméon Chardin","frame":"rococo","works":[
+   {"nga":"f6e10702-e32f-4517-9147-ee0df032d0f0","slug":"the-house-of-cards","title":"The House of Cards","year":"probably 1737","w":3242,"h":4056},
+   {"id":435888,"slug":"soap-bubbles","title":"Soap Bubbles","year":"about 1733–34","crop":[0.022,0.029,0.02,0.018],"w":3737,"h":3594},
+   {"nga":"209cd1af-4d16-442b-b196-ae7bcb3cca22","slug":"the-kitchen-maid","title":"The Kitchen Maid","year":"1738","w":3242,"h":4056},
+   {"nga":"5983913c-1ece-4631-9b32-f7b450695dc1","slug":"still-life-with-a-white-mug","title":"Still Life with a White Mug","year":"about 1764","w":4056,"h":3211}]},
+  {"slug":"canaletto","painter":"Canaletto","frame":"rococo","works":[
+   {"nga":"619045a2-672b-4e41-bf0d-f87633686d3b","slug":"entrance-to-the-grand-canal","title":"Entrance to the Grand Canal from the Molo, Venice","year":"1742–44","w":4056,"h":3020},
+   {"id":435839,"slug":"piazza-san-marco","title":"Piazza San Marco","year":"late 1720s","crop":[0.013,0.024,0.018,0.019],"w":3692,"h":2243},
+   {"nga":"dc5b44e5-2145-4e4c-b700-28194dff91d7","slug":"the-porta-portello","title":"The Porta Portello, Padua","year":"about 1741–42","w":4056,"h":2300},
+   {"nga":"c25be5bf-4592-4102-a908-17082b19542d","slug":"the-square-of-saint-marks","title":"The Square of Saint Mark’s, Venice","year":"1742–44","w":4056,"h":3002}]},
+  {"slug":"tiepolo","painter":"Giovanni Battista Tiepolo","frame":"rococo","works":[
+   {"nga":"957ccf83-e597-4668-bba0-79bdbee76bdf","slug":"young-lady-in-a-tricorn-hat","title":"Young Lady in a Tricorn Hat","year":"about 1755–60","w":3098,"h":4056},
+   {"nga":"b43cb1f3-cf38-4a59-ac3c-b8e8db2acb9b","slug":"queen-zenobia","title":"Queen Zenobia Addressing Her Soldiers","year":"1725–30","w":4056,"h":2888},
+   {"nga":"28a2367a-927b-40a2-9c33-6f0d1ca932cc","slug":"apollo-pursuing-daphne","title":"Apollo Pursuing Daphne","year":"about 1755–60","w":4056,"h":3194},
+   {"id":437789,"slug":"the-adoration-of-the-magi","title":"The Adoration of the Magi","year":"late 1750s","crop":[0.025,0.023,0.033,0.015],"w":2820,"h":3578}]},
+  {"slug":"gainsborough","painter":"Thomas Gainsborough","frame":"rococo","works":[
+   {"nga":"9f1dfa05-09b7-4730-9529-a7953130ac65","slug":"mrs-richard-brinsley-sheridan","title":"Mrs. Richard Brinsley Sheridan","year":"1785–87","w":2861,"h":4056},
+   {"nga":"360658c9-e588-4b72-933c-8d95ab53906a","slug":"mrs-thomas-graham","title":"The Hon. Mrs. Thomas Graham","year":"about 1775–77","w":3146,"h":4056},
+   {"nga":"109d9559-c6b7-4a83-929c-e3100b4993e6","slug":"seashore-with-fishermen","title":"Seashore with Fishermen","year":"about 1781–82","w":4056,"h":3231},
+   {"nga":"2998741e-e4cd-4462-9f8a-685ae0433fea","slug":"mountain-landscape-with-bridge","title":"Mountain Landscape with Bridge","year":"about 1783–84","w":4056,"h":3416}]},
+  {"slug":"claude","painter":"Claude Lorrain","frame":"baroque","works":[
+   {"nga":"6f7521dc-a2a8-4c9f-8206-f3db66eccb86","slug":"the-judgment-of-paris","title":"The Judgment of Paris","year":"1645–46","w":4056,"h":3041},
+   {"nga":"e7c96521-c176-435a-a019-3b9f012742ce","slug":"landscape-with-merchants","title":"Landscape with Merchants","year":"about 1629","w":4056,"h":2702},
+   {"id":435908,"slug":"the-trojan-women","title":"The Trojan Women Setting Fire to Their Fleet","year":"about 1643","crop":[0.019,0.026,0.017,0.031],"w":3774,"h":2564},
+   {"id":435909,"slug":"view-of-la-crescenza","title":"View of La Crescenza","year":"1648–50","crop":[0.016,0.022,0.015,0.018],"w":3693,"h":2455}]},
+  {"slug":"poussin","painter":"Nicolas Poussin","frame":"baroque","works":[
+   {"id":437326,"slug":"blind-orion","title":"Blind Orion Searching for the Rising Sun","year":"1658","crop":[0.042,0.066,0.052,0.073],"w":3624,"h":2373},
+   {"id":437327,"slug":"the-companions-of-rinaldo","title":"The Companions of Rinaldo","year":"about 1633","crop":[0.022,0.012,0.022,0.012],"w":3054,"h":3613},
+   {"nga":"0ad4855e-760a-476f-bbbb-8164f430b4ec","slug":"the-baptism-of-christ","title":"The Baptism of Christ","year":"1641–42","w":4056,"h":3191},
+   {"id":437330,"slug":"saints-peter-and-john","title":"Saints Peter and John Healing the Lame Man","year":"1655","crop":[0.012,0.018,0.012,0.013],"w":3823,"h":2869}]},
+  {"slug":"ruisdael","painter":"Jacob van Ruisdael","frame":"dutch","works":[
+   {"id":437549,"slug":"wheat-fields","title":"Wheat Fields","year":"about 1670","crop":[0.016,0.028,0.022,0.024],"w":3666,"h":2797},
+   {"nga":"325a5f6f-0f8d-42af-9710-297ef32df080","slug":"dunes-by-the-sea","title":"Dunes by the Sea","year":"1648","w":4056,"h":2984},
+   {"nga":"207a1259-910e-4519-87d6-f1ad23e6b209","slug":"forest-scene","title":"Forest Scene","year":"about 1655","w":4056,"h":3233},
+   {"id":437548,"slug":"mountain-torrent","title":"Mountain Torrent","year":"1670s","crop":[0.055,0.03,0.087,0.099],"w":2676,"h":3484}]},
+  {"slug":"de-hooch","painter":"Pieter de Hooch","frame":"dutch","works":[
+   {"nga":"1a1caf2d-5284-4849-9873-4560341a4b25","slug":"a-dutch-courtyard","title":"A Dutch Courtyard","year":"1658–60","w":3500,"h":4056},
+   {"id":436678,"slug":"the-visit","title":"The Visit","year":"about 1657","crop":[0.015,0.012,0.017,0.016],"w":3096,"h":3598},
+   {"nga":"b75ae2ae-7836-4a96-8863-9f2e1e4eea21","slug":"the-bedroom","title":"The Bedroom","year":"1658–60","w":4056,"h":3482},
+   {"id":436677,"slug":"paying-the-hostess","title":"Paying the Hostess","year":"about 1670","crop":[0.016,0.017,0.015,0.016],"w":3681,"h":3132}]},
+  {"slug":"vermeer-2","painter":"Johannes Vermeer","frame":"dutch","works":[
+   {"nga":"c948cf32-e6c7-41a0-a053-0ad0562960c4","slug":"woman-holding-a-balance","title":"Woman Holding a Balance","year":"about 1664","w":3584,"h":4056},
+   {"nga":"ea55879e-57f1-494d-9043-6dedb384bdc8","slug":"a-lady-writing","title":"A Lady Writing","year":"about 1665","w":3549,"h":4056},
+   {"nga":"b705a403-3496-42e8-abf5-a37e34c32198","slug":"girl-with-the-red-hat","title":"Girl with the Red Hat","year":"about 1669","w":3208,"h":4056},
+   {"id":437877,"slug":"allegory-of-the-catholic-faith","title":"Allegory of the Catholic Faith","year":"about 1670–72","crop":[0.023,0.019,0.023,0.02],"w":2770,"h":3576}]},
+  {"slug":"rembrandt-2","painter":"Rembrandt","frame":"dutch","works":[
+   {"nga":"b9d543b3-e55a-490c-b72e-5b038071bc9c","slug":"the-mill","title":"The Mill","year":"1645–48","w":4056,"h":3387},
+   {"nga":"4567844d-7735-4f53-93af-e6f73a6095cf","slug":"saskia","title":"Saskia van Uylenburgh, the Wife of the Artist","year":"about 1634–40","w":3150,"h":4056},
+   {"id":437394,"slug":"aristotle-with-a-bust-of-homer","title":"Aristotle with a Bust of Homer","year":"1653","crop":[0.02,0.02,0.021,0.021],"w":3497,"h":3681},
+   {"nga":"daff38f5-b88f-47b3-af99-bd1b852af522","slug":"lucretia","title":"Lucretia","year":"1664","w":3452,"h":4056}]},
+  {"slug":"botticelli","painter":"Sandro Botticelli","frame":"renaissance","works":[
+   {"nga":"0fd27212-b70a-4a0b-9e7c-ed0d8bbe7ebf","slug":"the-adoration-of-the-magi","title":"The Adoration of the Magi","year":"about 1478–82","w":4056,"h":2697},
+   {"nga":"6ef2731f-05c7-422c-be03-c49b37112e66","slug":"giuliano-de-medici","title":"Giuliano de’ Medici","year":"about 1478–80","w":2669,"h":4006,"crop":[0.014,0.012,0.017,0.01]},
+   {"nga":"fb441731-b7ea-4972-a1f4-51184adaddc9","slug":"portrait-of-a-youth","title":"Portrait of a Youth","year":"about 1482–85","w":3037,"h":4056},
+   {"id":435729,"slug":"three-miracles-of-saint-zenobius","title":"Three Miracles of Saint Zenobius","year":"about 1500","crop":[0.012,0.014,0.013,0.014],"w":3715,"h":1670}]},
+  {"slug":"bellini","painter":"Giovanni Bellini","frame":"renaissance","works":[
+   {"nga":"1aa5a852-ac13-42ad-860d-e5606c0e8587","slug":"saint-jerome-reading","title":"Saint Jerome Reading","year":"1505","w":3201,"h":4056},
+   {"id":435640,"slug":"madonna-adoring-the-sleeping-child","title":"Madonna Adoring the Sleeping Child","year":"early 1460s","crop":[0.024,0.019,0.028,0.019],"w":2289,"h":3580},
+   {"nga":"f38f8f22-620e-4ff3-a2bf-22b719002e17","slug":"portrait-of-a-young-man-in-red","title":"Portrait of a Young Man in Red","year":"about 1480","w":3332,"h":4056},
+   {"nga":"3a640014-a2f0-4cd4-b440-979f62316da2","slug":"the-feast-of-the-gods","title":"The Feast of the Gods","year":"1514–29","by":"Giovanni Bellini and Titian","w":4056,"h":3714}]},
+  {"slug":"memling","painter":"Hans Memling","frame":"renaissance","works":[
+   {"id":437054,"slug":"virgin-and-child-with-saints","title":"Virgin and Child with Saints Catherine of Alexandria and Barbara","year":"early 1480s","crop":[0.018,0.012,0.019,0.012],"w":3641,"h":3426},
+   {"id":437490,"slug":"the-annunciation","title":"The Annunciation","year":"about 1465–70","crop":[0.028,0.016,0.024,0.029],"w":2299,"h":3704},
+   {"nga":"8835af10-db33-41e3-8684-4fc3117c2a15","slug":"portrait-of-a-man-with-an-arrow","title":"Portrait of a Man with an Arrow","year":"about 1470–75","w":3136,"h":4056},
+   {"id":437055,"slug":"portrait-of-an-old-man","title":"Portrait of an Old Man","year":"about 1475","crop":[0.033,0.026,0.037,0.027],"w":2644,"h":3661}]},
+  {"slug":"van-gogh-2","painter":"Vincent van Gogh","frame":"impressionist","works":[
+   {"nga":"54ee6643-e0f9-4b92-a1d2-441e5108724d","slug":"self-portrait","title":"Self-Portrait","year":"1889","w":3110,"h":4056},
+   {"id":436531,"slug":"peasant-woman-cooking","title":"Peasant Woman Cooking by a Fireplace","year":"1885","crop":[0.034,0.029,0.039,0.029],"w":2991,"h":3484},
+   {"id":436527,"slug":"the-flowering-orchard","title":"The Flowering Orchard","year":"1888","crop":[0.026,0.019,0.025,0.019],"w":2646,"h":3580},
+   {"id":436533,"slug":"shoes","title":"Shoes","year":"1888","crop":[0.018,0.02,0.018,0.018],"w":3667,"h":3059}]}
  ]
 }
