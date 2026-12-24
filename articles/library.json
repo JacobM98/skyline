@@ -49,6 +49,18 @@
  },
  {
   "library": true,
+  "slug": "a-night-in-jail",
+  "title": "Change the world, not yourself, or how Arendt called out Thoreau",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Katie Fitzpatrick",
+  "read_mins": 6,
+  "words": 1182,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-palace-of-memory",
   "title": "This ancient mnemonic technique builds a palace of memory",
   "category": "Culture",
@@ -73,6 +85,30 @@
  },
  {
   "library": true,
+  "slug": "a-tower-into-space",
+  "title": "What would it take to build a tower as high as outer space?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Sean Sun and Dan Popescu",
+  "read_mins": 5,
+  "words": 1033,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "a-trillion-kinds-of-life",
+  "title": "There are more microbial species on Earth than stars in the galaxy",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Jay T Lennon and Kenneth J Locey",
+  "read_mins": 5,
+  "words": 1045,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "addison-the-royal-exchange",
   "title": "The Royal Exchange",
   "category": "History",
@@ -91,6 +127,18 @@
   "author": "Julian Baggini",
   "read_mins": 4,
   "words": 849,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "alone-on-an-island-with-a-doe",
+  "title": "Ibn Tufayl and the story of the feral child of philosophy",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Marwa Elshakry and Murad Idris",
+  "read_mins": 5,
+  "words": 1136,
   "questions": 3,
   "source": "Aeon"
  },
@@ -163,6 +211,18 @@
   "author": "Peter Adamson",
   "read_mins": 5,
   "words": 1067,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "attention-with-no-agenda",
+  "title": "Attention is not a resource but a way of being alive to the world",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Dan Nixon",
+  "read_mins": 6,
+  "words": 1292,
   "questions": 3,
   "source": "Aeon"
  },
@@ -262,6 +322,18 @@
  },
  {
   "library": true,
+  "slug": "born-to-dance",
+  "title": "The dancing species: how moving together in time helps make us human",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Kimerer LaMothe",
+  "read_mins": 6,
+  "words": 1255,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "born-to-the-wrong-parents",
   "title": "The strange story of inventing the ‘bastard’ in medieval Europe",
   "category": "History",
@@ -286,6 +358,18 @@
  },
  {
   "library": true,
+  "slug": "can-you-feel-your-heartbeat",
+  "title": "How the body and mind talk to one another to understand the world",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Sarah Garfinkel",
+  "read_mins": 6,
+  "words": 1154,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "centaurs-and-tailors",
   "title": "Centaur or fop? How horsemanship made the Englishman a man",
   "category": "History",
@@ -305,6 +389,18 @@
   "author": "Kate Russo",
   "read_mins": 6,
   "words": 1278,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "chaucer-the-european",
+  "title": "Chaucer was more than English: he was a great European poet",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Marion Turner",
+  "read_mins": 6,
+  "words": 1223,
   "questions": 3,
   "source": "Aeon"
  },
@@ -492,6 +588,18 @@
  },
  {
   "library": true,
+  "slug": "duck-or-rabbit",
+  "title": "Do you see a duck or a rabbit: just what is aspect perception?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Stephen Law",
+  "read_mins": 6,
+  "words": 1222,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "everyone-wanted-to-be-trojan",
   "title": "For centuries European aristocrats proudly claimed foreign ancestry",
   "category": "History",
@@ -524,6 +632,18 @@
   "read_mins": 16,
   "words": 3460,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "fan-mail-for-hamlet",
+  "title": "The pandemonium of modern celebrity began in 19th-century theatre",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Sharon Marcus",
+  "read_mins": 5,
+  "words": 996,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -884,6 +1004,18 @@
   "author": "Fiona Stafford",
   "read_mins": 5,
   "words": 986,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "language-or-dialect",
+  "title": "Why languages and dialects really are different animals",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Søren Wichmann",
+  "read_mins": 6,
+  "words": 1203,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1297,6 +1429,18 @@
  },
  {
   "library": true,
+  "slug": "socrates-in-love",
+  "title": "Was the real Socrates more worldly and amorous than we knew?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Armand D’Angour",
+  "read_mins": 5,
+  "words": 1088,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "sorry-for-your-loss",
   "title": "Why greeting-card clichés are utterly empty yet full of meaning",
   "category": "Culture",
@@ -1389,6 +1533,18 @@
  },
  {
   "library": true,
+  "slug": "the-age-of-feeling",
+  "title": "Why the Enlightenment was not the age of reason",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Henry Martyn Lloyd",
+  "read_mins": 6,
+  "words": 1294,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-art-of-pretending-to-agree",
   "title": "‘Ketman’ and doublethink: what it costs to comply with tyranny",
   "category": "History",
@@ -1425,6 +1581,18 @@
  },
  {
   "library": true,
+  "slug": "the-bright-side-of-collapse",
+  "title": "Civilisational collapse has a bright past – but a dark future",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Luke Kemp",
+  "read_mins": 6,
+  "words": 1236,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-case-for-less",
   "title": "Why the simple life is not just beautiful, it’s necessary",
   "category": "Philosophy",
@@ -1444,6 +1612,18 @@
   "author": "Salvatore Basile",
   "read_mins": 6,
   "words": 1202,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-cow-as-engine",
+  "title": "How we discovered that Europeans used cattle 8,000 years ago",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Jane Gaastra and Haskel Greenfield and Marc Vander Linden",
+  "read_mins": 5,
+  "words": 1101,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1492,6 +1672,18 @@
   "author": "Joel Frohlich",
   "read_mins": 4,
   "words": 841,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-empty-fields-that-cooled-the-earth",
+  "title": "Did European colonisation precipitate the Little Ice Age?",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Dagomar Degroot",
+  "read_mins": 5,
+  "words": 1041,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1576,6 +1768,30 @@
   "author": "John Potts",
   "read_mins": 5,
   "words": 1039,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-goby-and-the-whale-shark",
+  "title": "Is bigger always better, or will the tiny inherit the Earth?",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Klaus M Stiefel",
+  "read_mins": 6,
+  "words": 1195,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-god-who-doesnt-play-dice",
+  "title": "What Einstein meant by ‘God does not play dice’",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Jim Baggott",
+  "read_mins": 6,
+  "words": 1281,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1749,6 +1965,18 @@
  },
  {
   "library": true,
+  "slug": "the-man-who-wouldnt-plead",
+  "title": "The people vs tyranny: the secular martyrdom of John Lilburne",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Michael Braddick",
+  "read_mins": 6,
+  "words": 1238,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-monk-who-changed-english-verse",
   "title": "The 13th-century revolution that made modern poetry possible",
   "category": "Culture",
@@ -1821,6 +2049,42 @@
  },
  {
   "library": true,
+  "slug": "the-other-advice-at-delphi",
+  "title": "More than ‘know thyself’: on all the other Delphic maxims",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Charlie Huenemann",
+  "read_mins": 6,
+  "words": 1264,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-other-darwin",
+  "title": "How Erasmus Darwin’s poetry prophesied evolutionary theory",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Ed Simon",
+  "read_mins": 6,
+  "words": 1243,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-patient-jung-couldnt-help",
+  "title": "How Jung’s collective unconscious inspired Alcoholics Anonymous",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Charles Fox",
+  "read_mins": 6,
+  "words": 1165,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-philosophers-of-baghdad",
   "title": "When philosophy needed Muslims, Jews and Christians alike",
   "category": "Philosophy",
@@ -1828,6 +2092,18 @@
   "author": "Peter Adamson",
   "read_mins": 4,
   "words": 853,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-physics-of-a-crowd",
+  "title": "Can a physics of panic explain the motions of the crowd?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Sidney Perkowitz",
+  "read_mins": 6,
+  "words": 1173,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1888,6 +2164,18 @@
   "author": "Antony Cummins",
   "read_mins": 4,
   "words": 778,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-rebellious-day-of-rest",
+  "title": "Let’s bring back the Sabbath as a radical act against ‘total work’",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "William R Black",
+  "read_mins": 6,
+  "words": 1295,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2013,6 +2301,18 @@
  },
  {
   "library": true,
+  "slug": "the-snark-was-a-boojum",
+  "title": "Slaying the Snark: what nonsense verse tells us about reality",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Nina Lyon",
+  "read_mins": 6,
+  "words": 1288,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-spots-on-a-distant-star",
   "title": "How the face of a distant star reveals our place in the cosmos",
   "category": "Science",
@@ -2097,6 +2397,18 @@
  },
  {
   "library": true,
+  "slug": "the-use-of-a-blue-period",
+  "title": "Don’t worry about feeling sad: on the benefits of a blue period",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Dinsa Sachan",
+  "read_mins": 6,
+  "words": 1285,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-violence-of-the-flash",
   "title": "Blinded by the light: the violence of flash photography",
   "category": "Culture",
@@ -2163,6 +2475,18 @@
   "author": "Mikel Maria Delgado",
   "read_mins": 5,
   "words": 1113,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "tiny-and-huge",
+  "title": "At once tiny and huge: what is this feeling we call ‘sublime’?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Sandra Shapshay",
+  "read_mins": 6,
+  "words": 1292,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2255,6 +2579,18 @@
   "author": "Jamie Mackay",
   "read_mins": 5,
   "words": 994,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "welter-and-waste",
+  "title": "How translation obscured the music and wordplay of the Bible",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Robert Alter",
+  "read_mins": 6,
+  "words": 1196,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2380,6 +2716,18 @@
  },
  {
   "library": true,
+  "slug": "when-loneliness-was-invented",
+  "title": "One is the loneliest number: the history of a Western problem",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Fay Bound Alberti",
+  "read_mins": 6,
+  "words": 1246,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "when-the-rich-paid-gladly",
   "title": "Voluntary taxation: a lesson from the Ancient Greeks",
   "category": "History",
@@ -2387,6 +2735,18 @@
   "author": "Dominic Frisby",
   "read_mins": 6,
   "words": 1155,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "where-do-you-feel-it",
+  "title": "It is not all in your head. Sometimes, it’s in your legs",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Lauri Nummenmaa",
+  "read_mins": 6,
+  "words": 1157,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2591,6 +2951,18 @@
   "read_mins": 11,
   "words": 2486,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "writing-what-we-cant-imagine",
+  "title": "Can we understand other minds? Novels and stories say: no",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Kanta Dihal",
+  "read_mins": 6,
+  "words": 1187,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
