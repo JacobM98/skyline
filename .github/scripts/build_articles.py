@@ -40,6 +40,8 @@ CAT_COLOURS = {
 
 # library sources whose essays are offered before everything else; the rest of the library has no "source" in library.json
 FIRST = ("Aeon", "The Public Domain Review")
+# authors offered in that first group too, whatever the source (24 Dec 2026)
+FIRST_AUTHORS = ("A. G. Gardiner",)
 # essays with more words than this, and everything from The Conversation, are marked "unoffered": never offered in Choose or
 # Fill my time (Jacob, 24 Dec 2026). Their pages stay up, and Today still shows one on its day
 MAX_OFFERED = 1365
@@ -338,7 +340,7 @@ if __name__ == "__main__":
                          "words": words,  # Explore estimates reading time from each reader's own words-per-minute
                          "questions": len(parts[1]),
                          # Explore offers the short modern essays (FIRST) first (Jacob, 23 Dec 2026)
-                         **({"source": meta["source"]} if folder == "library" and meta.get("source") in FIRST else {}),
+                         **({"source": meta["source"]} if folder == "library" and (meta.get("source") in FIRST or meta.get("author") in FIRST_AUTHORS) else {}),
                          **({"unoffered": True} if words > MAX_OFFERED or meta.get("source") == "The Conversation" else {}),
                          # one hooky question from the article, shown on the share card (falls back to the title)
                          **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})
