@@ -3,7 +3,6 @@ title: The Royal Exchange
 slug: addison-the-royal-exchange
 category: History
 summary: In 1711 Joseph Addison loved nothing more than wandering London's busiest trading floor, listening to merchants from Japan, Armenia and Muscovy. His point: almost nothing on an English table, from tea to cherries, actually came from England.
-clue: On a crowded trading floor and where your breakfast comes from
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/12030

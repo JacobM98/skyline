@@ -3,7 +3,6 @@ title: Two Ways of Seeing a River
 slug: twain-two-ways-of-seeing-a-river
 category: Nature
 summary: As a young man Mark Twain trained as a Mississippi steamboat pilot. Learning to read the river kept the boat safe, but it came at a price he hadn't expected.
-clue: On a sunset, a steamboat and the cost of knowing too much
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/245

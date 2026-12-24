@@ -3,7 +3,6 @@ title: Samurai, spy, commando: who were the real ninja?
 slug: the-real-ninja
 category: History
 summary: No masks, no throwing stars and no special sword. Antony Cummins went to the ninja's own manuals and found something better: trained samurai agents with lock picks, landmines and silent shoes.
-clue: On silent sandals, lock picks and what the manuals leave out
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

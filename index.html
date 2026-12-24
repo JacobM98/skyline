@@ -227,11 +227,11 @@ button:active{transform:scale(.97)}
   <a class="go" href="/">Back to homepage</a>
 </div></section></template>
 <script src="/assets/share-card.js?v=3"></script>
-<script src="/assets/session.js?v=52"></script>
+<script src="/assets/session.js?v=53"></script>
 <script src="/assets/score.js"></script>
 <script src="/assets/points.js?v=9"></script>
-<script src="/assets/explore-pick.js?v=9"></script>
-<script src="/assets/fill.js?v=7"></script>
+<script src="/assets/explore-pick.js?v=10"></script>
+<script src="/assets/fill.js?v=8"></script>
 <script>
 /* Strivium is one player (Jacob, 20 Dec 2026: "Strivium should start in a player… the whole website is the player, but I
    want that to be simple"). The page opens on three choices – Today (today's read and puzzle), Choose (an article, a puzzle
@@ -349,7 +349,7 @@ if('onscrollend' in window)addEventListener('scrollend',afterScroll);
 else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(()=>{checkAim();settle();dwellCheck()},220)},{passive:true});
 addEventListener('resize',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)});
 
-/* ---- the bridge's words: what just happened, what's next (no article name or clue: Jacob, 18 Dec 2026) ---- */
+/* ---- the bridge's words: what just happened, what's next (no article name: Jacob, 18 Dec 2026) ---- */
 function verb(it){const today=!it.practice;return it.game==='skyline'?(today?'build today’s city':'build a city'):it.game==='woodcut'?(today?'carve today’s block':'carve a block'):(today?'light today’s street':'light a street')}
 function words(prev,it,resume){
   let a='',b='';
@@ -393,7 +393,7 @@ function addItems(list,fresh){
 /* a choice on the home page opens the player (Jacob, 20 Dec 2026: "Today should open a separate player… the Strivium
    wordmark should take you back to the homepage") */
 function start(list){if(!list.length)return;addItems(list,true);location.assign('/?play')}
-const artItem=(a,from)=>({type:'article',slug:a.slug,kind:a.date===key?'today':'pick',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:Math.max(1,Math.round(SESSION.articleMins(a))),read_mins:a.read_mins,from});
+const artItem=(a,from)=>({type:'article',slug:a.slug,kind:a.date===key?'today':'pick',title:a.title,questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:Math.max(1,Math.round(SESSION.articleMins(a))),read_mins:a.read_mins,from});
 const puzItem=()=>({type:'puzzle',game:todays,practice:false,est:Math.max(1,Math.round(SESSION.puzzleMins(todays,SESSION.puzzleLevel(todays,true)))),from:'today'});
 function todayItems(){const a=todayArt(),list=[];
   if(a&&!readDone())list.push(artItem(a,'today'));

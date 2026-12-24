@@ -3,7 +3,6 @@ title: What a deer-tooth necklace says about our Ice Age ancestors
 slug: a-deer-tooth-necklace
 category: History
 summary: Around 19,000 years ago a woman was buried in south-west France with 70 red-deer teeth, each pierced and carved by hand. There were hardly any red deer living nearby. Izzy Wisher follows the clues.
-clue: On seventy teeth, a long journey and a burial in the cold
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

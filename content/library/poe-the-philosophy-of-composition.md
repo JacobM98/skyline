@@ -3,7 +3,6 @@ title: The Philosophy of Composition
 slug: poe-the-philosophy-of-composition
 category: Culture
 summary: A year after "The Raven" made him famous, Edgar Allan Poe claimed to explain exactly how he wrote it: choosing its length, its mood, the word "Nevermore" and the bird itself, step by step, like solving a maths problem.
-clue: On a famous bird, a single word and a poem built backwards
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/55749

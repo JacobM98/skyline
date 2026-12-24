@@ -3,7 +3,6 @@ title: Night Walks
 slug: dickens-night-walks
 category: Places
 summary: When Charles Dickens couldn't sleep, he got up and walked London's streets until sunrise. Here he describes the city between midnight and dawn: the toll-keeper's fire, the empty theatres, the madhouse, and a man who kept his dinner in his hat.
-clue: On a sleepless writer and a city between midnight and dawn
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/914

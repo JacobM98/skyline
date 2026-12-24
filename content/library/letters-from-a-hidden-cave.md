@@ -3,7 +3,6 @@ title: A tantalising find from the Jews of medieval Afghanistan
 slug: letters-from-a-hidden-cave
 category: History
 summary: Foxes, the story goes, uncovered a cave in Afghanistan full of thousand-year-old papers. They belonged to a family of Jewish merchants on the Silk Road.
-clue: On what the foxes are said to have dug up
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

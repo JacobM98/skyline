@@ -3,7 +3,6 @@ title: Letters on the Eruption of Vesuvius
 slug: pliny-letters-on-vesuvius
 category: History
 summary: In AD 79 a teenage Pliny watched Vesuvius bury Pompeii from across the bay. Years later he wrote two letters about it: one on how his uncle sailed towards the eruption and died, and one on his own escape with his mother through the dark.
-clue: On a cloud shaped like a pine tree and an uncle who sailed towards it
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/2811

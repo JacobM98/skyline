@@ -3,7 +3,6 @@ title: The Ascent of Long's Peak
 slug: bird-the-ascent-of-longs-peak
 category: Places
 summary: In 1873 Isabella Bird, a 42-year-old Englishwoman with a bad back, climbed a 14,000-foot Colorado mountain in borrowed boots, guided by a one-eyed outlaw called Mountain Jim. She was frank that she should never have tried it.
-clue: On borrowed boots, a one-eyed guide and a terrible ridge
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/755

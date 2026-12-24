@@ -3,7 +3,6 @@ title: Insect-Musicians
 slug: hearn-insect-musicians
 category: Culture
 summary: In 1890s Tokyo, people bought crickets in tiny cages to listen to their songs, and poets had written about them for a thousand years. Lafcadio Hearn on a whole art of listening that Western visitors walked straight past.
-clue: On tiny cages, night songs and a thousand years of poems
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/42735

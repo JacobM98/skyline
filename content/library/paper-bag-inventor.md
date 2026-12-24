@@ -3,7 +3,6 @@ title: The invention of the paper bag was a triumph of feminism
 slug: paper-bag-inventor
 category: People
 summary: Margaret Knight was sent to work in the cotton mills as a child and went on to invent the machine that made the flat-bottomed paper bag. Then a man who had seen her prototype claimed it as his own.
-clue: On a girl who wanted a jack-knife and a very useful machine
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

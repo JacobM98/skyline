@@ -3,7 +3,6 @@ title: Beneath the snowpack lies a secret ecosystem: the subnivium
 slug: life-under-the-snow
 category: Nature
 summary: Between the snow and the ground lies a narrow world where the temperature barely moves all winter. Kimberly Thompson introduces the plants and animals that live in it, and why warmer winters could make it colder.
-clue: On a secret world beneath a very cold blanket
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

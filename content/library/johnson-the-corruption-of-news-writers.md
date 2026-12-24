@@ -3,7 +3,6 @@ title: The Corruption of News-Writers
 slug: johnson-the-corruption-of-news-writers
 category: History
 summary: In 1758, as Britain fought the Seven Years' War, Samuel Johnson noticed that newspapers were multiplying fast, and that the people writing them cared more about being read than about being right.
-clue: On a sudden boom in newspapers and a war of words
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/12050

@@ -3,7 +3,6 @@ title: On Running After One's Hat
 slug: chesterton-on-running-after-ones-hat
 category: Philosophy
 summary: G. K. Chesterton argues that most of life's small annoyances, a flood, a stuck drawer, a hat blowing down the street, are adventures if you choose to see them that way. A short, very funny case for reframing.
-clue: On a flooded city, a stuck drawer and a hat in the wind
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/11505

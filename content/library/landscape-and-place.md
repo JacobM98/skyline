@@ -3,7 +3,6 @@ title: It’s not easy to make landscape a place: you have to feel it
 slug: landscape-and-place
 category: Places
 summary: You can admire a landscape in an afternoon, but a place takes memories, stories and sometimes going away. Fiona Stafford follows the difference from pocket mirrors to Wordsworth and David Hockney.
-clue: On pocket mirrors, poets and why a view isn’t a home
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

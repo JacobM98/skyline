@@ -4,7 +4,6 @@ slug: princess-mary-christmas-gifts
 date: 2026-12-22
 category: History
 summary: In 1914, 17-year-old Princess Mary asked the nation to send a Christmas present to every sailor and soldier at the front. Historian Peter Doyle tells how the brass gift box was paid for, filled and delivered, and why families still treasure it.
-clue: On a brass box, a teenage princess and a dented pocket
 share_question: What did a 17-year-old princess send to 2.6 million soldiers and sailors?
 corrections: Two slips fixed: in Princess Mary’s letter, "early soldier" → "every soldier" (the same letter is quoted correctly at the top), and a doubled bracket after "Harewood House". Time reference: "Elisabeth Basford’s recent biography" → "Elisabeth Basford’s 2021 biography". Nothing else changed.
 body_format: html

@@ -3,7 +3,6 @@ title: On a Piece of Chalk
 slug: huxley-on-a-piece-of-chalk
 category: Science
 summary: In 1868 Thomas Huxley held up a piece of chalk to a room of working men in Norwich and read in it the history of the Earth: an ancient sea, uncountable tiny shells, forests full of elephants, and a world that never stopped changing.
-clue: On a carpenter's pencil, an ancient sea and elephants in Norfolk
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/10060

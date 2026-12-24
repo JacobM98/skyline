@@ -3,7 +3,6 @@ title: Porridge is funnier than oatmeal, and booby is funnier still
 slug: funny-words
 category: Culture
 summary: Is "porridge" funnier than "oatmeal"? Two psychologists asked 1,000 people to rate nearly 5,000 words, and found out something about why we laugh at all.
-clue: On breakfast, Plato and a very serious survey about jokes
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

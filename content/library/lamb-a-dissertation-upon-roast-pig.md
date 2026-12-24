@@ -3,7 +3,6 @@ title: A Dissertation upon Roast Pig
 slug: lamb-a-dissertation-upon-roast-pig
 category: History
 summary: Charles Lamb's comic tale of how cooking was discovered by accident in ancient China, when a careless boy burnt down his father's house, followed by a mouth-watering love letter to crackling.
-clue: On a burnt-down house and the invention of dinner
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/10343

@@ -3,7 +3,6 @@ title: Ten Days in a Mad-House
 slug: bly-ten-days-in-a-mad-house
 category: History
 summary: In 1887, 23-year-old reporter Nellie Bly pretended to be insane so she could be locked inside New York's women's asylum and report on it from within. What she found, from ice baths to locked doors in a fire trap, led to real change.
-clue: On a reporter who faked her way inside and an ice-cold bath
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/59899

@@ -4,7 +4,6 @@ slug: valley-end-of-world
 date: 2026-12-10
 category: Places
 summary: An ecologist returns to a remote valley on Svalbard, last mapped by a Dutch expedition in the 1970s, and finds its bare Arctic ground has turned unexpectedly green.
-clue: On the far north, an old map and something green
 share_question: Why is a remote Arctic valley turning green?
 body_format: html
 source: The Conversation

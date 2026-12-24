@@ -3,7 +3,6 @@ title: A painful lesson in Zen and the art of honeybee reverence
 slug: honeybees-and-zen
 category: Nature
 summary: Heather Swan opened a beehive in too much of a hurry and paid for it with stings from scalp to legs. The pain brought back mornings in a Zen centre, and what paying attention really means.
-clue: On a stormy morning, a long silence and a lesson in manners
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

@@ -3,7 +3,6 @@ title: When a season comes early, it has a deadly butterfly effect
 slug: butterflies-and-an-early-spring
 category: Nature
 summary: Some creatures wake with the warmth and others with the light. For centuries the two kept time together. John Pastor describes what happened to one butterfly in the year they didn't.
-clue: On wings with blue dots and a spring that came too soon
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

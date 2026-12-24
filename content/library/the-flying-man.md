@@ -3,7 +3,6 @@ title: What can Avicenna teach us about the mind-body problem?
 slug: the-flying-man
 category: Philosophy
 summary: Imagine being created in mid-air, unable to see, hear or touch anything. Would you know that you exist? A thousand-year-old puzzle about the self.
-clue: On a man who hangs in the air and feels nothing
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

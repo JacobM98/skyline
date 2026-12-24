@@ -3,7 +3,6 @@ title: The Galapagos Archipelago
 slug: darwin-the-galapagos-islands
 category: Science
 summary: In 1835 a 26-year-old Charles Darwin spent five weeks on the Galápagos. His notes on finches' beaks, giant tortoises and birds too tame to fly away hold the first hints of the idea that would make his name.
-clue: On finches, giant tortoises and birds that won't fly away
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/944

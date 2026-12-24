@@ -3,7 +3,6 @@ title: Why I am not going to buy a cellphone
 slug: why-i-wont-buy-a-phone
 category: Philosophy
 summary: Philip Reed has never owned a mobile phone and doesn't mean to start. The bill is one reason and the planet is another, but the third is the one to argue with over dinner.
-clue: On an empty pocket and being where you are
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

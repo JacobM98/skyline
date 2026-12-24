@@ -3,7 +3,6 @@ title: Maelzel's Chess-Player
 slug: poe-maelzels-chess-player
 category: Science
 summary: In the 1830s a chess-playing "automaton" dressed as a Turk toured America and beat almost everyone. Edgar Allan Poe set out to prove there was a man hidden inside. He was right about the trick, and wrong about something much bigger.
-clue: On a machine that played chess and the man who didn't believe it
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/2150

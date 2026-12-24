@@ -4,7 +4,6 @@ slug: dickens-death-and-burial
 date: 2026-12-25
 category: People
 summary: Dickens asked for a small, private funeral near his home in Kent, and was buried in Westminster Abbey instead. Using letters, journals and cathedral records, Leon Litvack shows how two ambitious men made that happen.
-clue: On a famous funeral, a dug grave and a quiet change of plan
 share_question: Where did Charles Dickens want to be buried, and why wasn't he?
 corrections: Typos fixed: "Poet’s Corner" → "Poets’ Corner" (as elsewhere in the piece), "Rickard Monckton Milnes" → "Richard", "is scheduled give" → "to give", and The Times article date "January 13 1870" → "June 13 1870" (Dickens died in June; the piece later dates the same leader to Monday June 13). Time references: "This year, on February 7" → "In 2020, on February 7"; "the new film adaptation" → "the then-new"; "is scheduled" → "was scheduled"; "will be observed … on June 8 2020" → "was to be observed". Nothing else changed.
 body_format: html

@@ -3,7 +3,6 @@ title: The Watercress Girl
 slug: mayhew-the-watercress-girl
 category: People
 summary: In about 1850 the journalist Henry Mayhew met an eight-year-old girl who sold watercress on the streets of London. He asked about her toys and games, and found she had none. So he let her tell him about her life in her own words.
-clue: On an eight-year-old, a London market and a penny a bunch
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/55998

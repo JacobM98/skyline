@@ -3,7 +3,6 @@ title: An Economical Project
 slug: franklin-an-economical-project
 category: History
 summary: In 1784 Benjamin Franklin woke at six one morning in Paris and made an astonishing discovery: the sun was already up. His tongue-in-cheek letter on what Parisians could save by getting up earlier is often called the first pitch for daylight saving time.
-clue: On a noise at six in the morning and a very bright idea
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/35508

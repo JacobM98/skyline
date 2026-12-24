@@ -3,7 +3,6 @@ title: Why you need to touch your keys to believe they’re in your bag
 slug: touching-to-be-sure
 category: Philosophy
 summary: You can see the keys in your bag, yet you still reach in to feel them. A philosopher asks why touch convinces us when sight won't do.
-clue: On a small habit you’ve probably had today
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

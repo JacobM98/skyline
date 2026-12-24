@@ -3,7 +3,6 @@ title: How the rainbow illuminates the enduring mystery of physics
 slug: the-rainbow-over-the-river
 category: Science
 summary: A physicist walks home from a riverside pub, meets a perfect double rainbow, and explains why even something this familiar still holds a few secrets.
-clue: On a walk home from the pub and a trick of the light
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

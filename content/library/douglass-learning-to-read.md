@@ -3,7 +3,6 @@ title: Learning to Read
 slug: douglass-learning-to-read
 category: People
 summary: As an enslaved boy in Baltimore, Frederick Douglass was forbidden to read. He learned anyway, by trading bread with poor white boys for lessons and copying letters chalked on ship timbers, and found that reading changed everything.
-clue: On bread for lessons and letters chalked on timber
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/23

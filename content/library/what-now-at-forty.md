@@ -3,7 +3,6 @@ title: How Schopenhauer’s thought can illuminate a midlife crisis
 slug: what-now-at-forty
 category: Philosophy
 summary: He had the career he'd worked for, and felt oddly empty. A philosopher takes his midlife crisis to history's great pessimist, and comes back with an answer.
-clue: On getting what you wanted and feeling flat
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

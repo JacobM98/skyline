@@ -3,7 +3,6 @@ title: How a generation of consumptives defined 19th-century Romanticism
 slug: the-romantic-disease
 category: History
 summary: Tuberculosis killed Keats, haunted the Brontës and gave opera its dying heroines. For a time, people even thought it looked good.
-clue: On a fashion for looking pale and unwell
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

@@ -3,7 +3,6 @@ title: Where I Lived, and What I Lived For
 slug: thoreau-where-i-lived-and-what-i-lived-for
 category: Philosophy
 summary: In 1845 Henry David Thoreau built a cabin by a pond to "live deliberately". His case against hurry, the post office and the daily news reads as if it were written about the phone in your pocket.
-clue: On a cabin by a pond and why the news can wait
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/205

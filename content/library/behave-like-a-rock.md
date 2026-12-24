@@ -3,7 +3,6 @@ title: Anger is temporary madness: the Stoics knew how to curb it
 slug: behave-like-a-rock
 category: Philosophy
 summary: Two thousand years ago, Seneca called anger a kind of madness. A modern Stoic tries his advice on the internet, and finds it still works.
-clue: On what to do when someone is rude to you
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

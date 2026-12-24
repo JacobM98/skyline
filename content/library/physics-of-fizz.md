@@ -3,7 +3,6 @@ title: Cheers! How the physics of fizz contributes to human happiness
 slug: physics-of-fizz
 category: Science
 summary: A glass of something fizzy is a small physics experiment, from the monk who tamed exploding bottles to the reason our tongues enjoy a drink that hurts a little.
-clue: On tiny explosions, a patient monk and a slightly painful drink
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

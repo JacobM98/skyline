@@ -3,7 +3,6 @@ title: It’s not that your teeth are too big: your jaw is too small
 slug: crooked-teeth
 category: Science
 summary: Most of us have crowded or crooked teeth, yet our ancestors didn't. An anthropologist who studies teeth says the fault lies in our jaws, and in our dinners.
-clue: On something you can check in the bathroom mirror
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

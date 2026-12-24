@@ -3,7 +3,6 @@ title: Why the trial by ordeal was actually an effective test of guilt
 slug: trial-by-ordeal
 category: History
 summary: For 400 years, European courts asked people to plunge a hand into boiling water to prove they were innocent. It sounds mad. Peter Leeson argues that it worked, and that the priests knew exactly what they were doing.
-clue: On boiling water, a stolen cat and a very clever trick
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

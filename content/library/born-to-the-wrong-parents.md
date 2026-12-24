@@ -3,7 +3,6 @@ title: The strange story of inventing the ‘bastard’ in medieval Europe
 slug: born-to-the-wrong-parents
 category: History
 summary: In early medieval Europe, being born outside marriage mattered far less than who your mother was. Then some clever people went to court.
-clue: On a very old insult and the lawyers who sharpened it
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

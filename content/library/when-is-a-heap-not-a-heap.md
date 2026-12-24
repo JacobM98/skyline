@@ -3,7 +3,6 @@ title: On vagueness, or, when is a heap of sand not a heap of sand?
 slug: when-is-a-heap-not-a-heap
 category: Philosophy
 summary: Take one grain from a heap of sand and it's still a heap. Keep going and you end up in trouble. Timothy Williamson explains a puzzle that has bothered philosophers since ancient Greece, and gives his own surprising answer.
-clue: On one grain of sand and the trouble it can cause
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

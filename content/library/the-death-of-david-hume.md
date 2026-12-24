@@ -3,7 +3,6 @@ title: He died as he lived: David Hume, philosopher and infidel
 slug: the-death-of-david-hume
 category: People
 summary: In 1776 half of Britain wanted to know how David Hume, the most famous unbeliever of the age, would face his end. James Boswell went round to find out, and didn't get the answer he was hoping for.
-clue: On a nosy visitor, a cheerful patient and a scandalous letter
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

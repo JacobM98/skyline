@@ -3,7 +3,6 @@ title: Before you can be with others, first learn to be alone
 slug: learning-to-be-alone
 category: Philosophy
 summary: Hannah Arendt went to the trial of Adolf Eichmann expecting a monster and found a man who had never stopped to think. Jennifer Stitt explains why she came to believe that solitude protects us all.
-clue: On a man in a crowd and the company you keep with yourself
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

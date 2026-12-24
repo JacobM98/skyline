@@ -3,7 +3,6 @@ title: A Letter on Swifts
 slug: gilbert-white-a-letter-on-swifts
 category: Nature
 summary: In 1774 a country parson in Hampshire wrote to a friend about the swifts screaming round his village church. He guessed they did almost everything on the wing. Two and a half centuries later, scientists found he hadn't guessed far enough.
-clue: On a village parson, a screaming bird and a life spent in the air
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/1408

@@ -3,7 +3,6 @@ title: Darwin on His Own Mind
 slug: darwin-on-his-own-mind
 category: People
 summary: Late in life, Charles Darwin looked back at himself: a "very ordinary boy" his father thought would disgrace the family, a student who put a beetle in his mouth, and an old man who had lost all pleasure in music and poetry and wondered why.
-clue: On a beetle in the mouth and a mind that became a machine
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/2010

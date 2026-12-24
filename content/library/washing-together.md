@@ -3,7 +3,6 @@ title: Why we need to bring back the art of communal bathing
 slug: washing-together
 category: Culture
 summary: For most of history, people bathed in company. One writer thinks we lost more than we noticed when we each got our own shower.
-clue: On something we used to do in company
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

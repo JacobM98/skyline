@@ -3,7 +3,6 @@ title: The Cup of Humanity
 slug: okakura-the-cup-of-humanity
 category: Culture
 summary: In 1906 a Japanese art scholar living in Boston wrote a short book in English about tea. It begins by asking why the West only started calling Japan civilised once it began winning wars, and answers with a cup of tea.
-clue: On a bowl of leaves, a world at war and what counts as civilised
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/769

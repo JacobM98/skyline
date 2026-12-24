@@ -3,7 +3,6 @@ title: Fenimore Cooper's Literary Offences
 slug: twain-fenimore-coopers-literary-offences
 category: Culture
 summary: Professors called James Fenimore Cooper America's greatest novelist. Mark Twain counted 114 crimes against writing on two-thirds of a single page, and then set out the 18 rules of good storytelling that Cooper broke.
-clue: On a bestselling novelist, a painted nail and 18 rules for writing
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/3172

@@ -3,7 +3,6 @@ title: Simplicity or style: what makes a sentence a masterpiece?
 slug: what-makes-a-great-sentence
 category: Culture
 summary: Some sentences you want to say again as soon as you've read them. A lifelong reader opens up her favourites to see how they work.
-clue: On a few words you can’t stop repeating
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

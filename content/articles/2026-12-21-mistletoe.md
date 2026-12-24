@@ -4,7 +4,6 @@ slug: mistletoe
 date: 2026-12-21
 category: Nature
 summary: Mistletoe is a parasite, but it gives back more than it takes. Rachel Ehrenberg meets the scientists who love the plant, and finds root blades, exploding fruits and birds built to spread its seeds.
-clue: On a thief in the treetops that pays its way
 share_question: Which Christmas plant has a cousin whose roots can slice through phone cables?
 corrections: One link made absolute so it works on our site: Knowable's own link on David Watson's name ("/article/living-world/2022/mistletoes-warming-world") now points to knowablemagazine.org. Nothing in the text changed. The republish code's image slots are left out, as their licence doesn't cover photos; the lead photo is from Wikimedia Commons.
 photo_src: https://upload.wikimedia.org/wikipedia/commons/5/52/Viscum_album_apple-tree_2011_G1.jpg

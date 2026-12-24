@@ -3,7 +3,6 @@ title: How the end of democracy made the Greeks more polite
 slug: greeks-learn-to-say-please
 category: History
 summary: The Athenians who gave us democracy had no word for "please" and didn't think it rude. Eleanor Dickey explains what happened to make Greek speakers start using one, and why it isn't entirely good news.
-clue: On the magic word and why some people never needed it
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

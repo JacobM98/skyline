@@ -3,7 +3,6 @@ title: The Last Entries
 slug: scott-the-last-entries
 category: History
 summary: In January 1912 Captain Scott's team reached the South Pole and found a Norwegian tent already there. These are his diary entries from that day and from the long walk back, written in a tent as the food and the weather ran out.
-clue: On a flag in the snow and a diary kept to the end
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/11579

@@ -335,9 +335,7 @@ if __name__ == "__main__":
                          **({"source": "Aeon"} if folder == "library" and meta.get("source") == "Aeon" else {}),
                          **({"last": True} if folder == "articles" and meta.get("source") == "The Conversation" and meta.get("offer") != "normal" else {}),
                          # one hooky question from the article, shown on the share card (falls back to the title)
-                         **({"share_q": meta["share_question"]} if meta.get("share_question") else {}),
-                         # "blind date with a book": cards show this clue instead of the title, which the article page reveals (Jacob, 13 Dec 2026)
-                         **({"clue": meta["clue"]} if meta.get("clue", "").strip() and not meta["clue"].startswith("TODO") else {})})
+                         **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})
         dest = ROOT / "articles" / meta["slug"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page)

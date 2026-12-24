@@ -4,7 +4,6 @@ slug: snowflake-man
 date: 2026-12-26
 category: Science
 summary: In 1885 a young Vermont farmer took the first photograph of a single snowflake. Keith Heidorn tells how Wilson Bentley spent the rest of his life catching snow crystals on a velvet tray, and why scientists took decades to catch up with him.
-clue: On a velvet tray, a turkey feather and a farmer’s obsession
 share_question: Who first showed that no two snowflakes are alike?
 corrections: Two typos fixed: "his breathe" → "his breath", and "W. J. Humphrey was published" → "W. J. Humphreys" (his name is Humphreys everywhere else). Left out: PDR’s page furniture (link icons, index sidebars, reading lists). Nothing else changed.
 body_format: html

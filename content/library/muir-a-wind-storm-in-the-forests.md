@@ -3,7 +3,6 @@ title: A Wind-Storm in the Forests
 slug: muir-a-wind-storm-in-the-forests
 category: Nature
 summary: In December 1874, as a gale tore through the Sierra Nevada, John Muir climbed to the top of a 100-foot tree and clung on for hours, to hear and smell the storm the way the forest did.
-clue: On a gale, a 100-foot tree and a man who climbed it on purpose
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/10012

@@ -3,7 +3,6 @@ title: What the death of an oak tree can teach us about mortality
 slug: the-old-oak
 category: Nature
 summary: When a centuries-old oak died in New Jersey, the town held a memorial service. A writer who loves trees gently suggests they've misunderstood.
-clue: On a funeral for someone who was never a person
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

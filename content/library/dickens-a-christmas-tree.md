@@ -3,7 +3,6 @@ title: A Christmas Tree
 slug: dickens-a-christmas-tree
 category: Culture
 summary: In 1850 the Christmas tree was still a new German fashion in Britain. Charles Dickens looked at one and climbed back down through his own childhood Christmases: the toys that scared him, the pantomime and the ghost stories told round the fire.
-clue: On a new German fashion, a frightening toy and ghosts by the fire
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/1467

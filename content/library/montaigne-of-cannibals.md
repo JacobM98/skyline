@@ -3,7 +3,6 @@ title: Of Cannibals
 slug: montaigne-of-cannibals
 category: Philosophy
 summary: In the 1570s, as Europeans were conquering the Americas, Michel de Montaigne talked to a man who had lived among the Tupinambá people of Brazil and asked a startling question: who are the real barbarians?
-clue: On a far-off people, a French king and who the real barbarians are
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/3600

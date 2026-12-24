@@ -3,7 +3,6 @@ title: What happened when a Muslim student went to Cambridge in 1816
 slug: a-student-from-iran
 category: People
 summary: Six young men arrived in London from Iran in 1815 to learn the new sciences. One talked his way into Cambridge, and found an unlikely friend.
-clue: On an unlikely guest at the high table
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

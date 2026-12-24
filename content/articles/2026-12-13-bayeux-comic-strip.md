@@ -4,7 +4,6 @@ slug: bayeux-comic-strip
 date: 2026-12-13
 category: Culture
 summary: A comics scholar reads the Bayeux tapestry as an embroidered comic strip, and as part of a long tradition of women telling history through needlework.
-clue: On needle and thread and a story told in panels
 share_question: Is the Bayeux tapestry really a comic strip?
 body_format: html
 source: The Conversation

@@ -3,7 +3,6 @@ title: The Method of Scientific Investigation
 slug: huxley-the-method-of-scientific-investigation
 category: Science
 summary: In 1863 Thomas Henry Huxley told a hall of working men that science is nothing mysterious: it's what you already do when you bite a sour apple, or come downstairs to find the teapot stolen and the window open.
-clue: On a sour apple, a stolen teapot and how you already think
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/2923

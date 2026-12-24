@@ -3,7 +3,6 @@ title: How chasing solar eclipses opened me up to the awe of living
 slug: chasing-eclipses
 category: People
 summary: Kate Russo joined a crowd on a French seafront in 1999 to watch the Moon cover the Sun, and wasn't ready for what it did to her. A few minutes of darkness turned into a way of life.
-clue: On a crowded beach, a sudden darkness and a changed life
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

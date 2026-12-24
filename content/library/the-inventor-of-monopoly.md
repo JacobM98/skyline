@@ -3,7 +3,6 @@ title: Monopoly was invented to demonstrate the evils of capitalism
 slug: the-inventor-of-monopoly
 category: History
 summary: Elizabeth Magie invented a board game to show how landlords grow rich while everyone else goes broke. She gave it two sets of rules. We only got one of them, and somebody else got the credit.
-clue: On a board game, a lost set of rules and who got the credit
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

@@ -3,7 +3,6 @@ title: Bananas have died out once before – don’t let it happen again
 slug: the-banana-that-vanished
 category: Nature
 summary: The banana your great-grandparents ate has all but gone. The one that replaced it has exactly the same weakness.
-clue: On a fruit that isn’t quite what it was
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

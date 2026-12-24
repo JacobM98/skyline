@@ -3,7 +3,6 @@ title: The urge to share news of our lives is neither new nor narcissistic
 slug: sharing-our-days
 category: Culture
 summary: Long before the selfie, people wrote diaries and passed them round. A media scholar on why we've always wanted others to know what we did today.
-clue: On what we did before there were followers
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

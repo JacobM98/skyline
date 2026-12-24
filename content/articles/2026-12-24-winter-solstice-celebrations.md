@@ -4,7 +4,6 @@ slug: winter-solstice-celebrations
 date: 2026-12-24
 category: Places
 summary: At Chichén Itzá, the winter solstice sun climbs one side of a Maya pyramid and a shadow splits it in two. Elizabeth Svoboda looks at why people have marked the darkest day for thousands of years, and why many still do.
-clue: On the shortest day and a shadow that splits a stone
 share_question: What happens at a Maya pyramid every 21 December?
 body_format: html
 source: SAPIENS

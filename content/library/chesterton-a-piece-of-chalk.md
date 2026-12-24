@@ -3,7 +3,6 @@ title: A Piece of Chalk
 slug: chesterton-a-piece-of-chalk
 category: Philosophy
 summary: G. K. Chesterton takes six coloured chalks and some brown paper up onto the Sussex Downs to draw, finds he has left the white one behind, and then realises what he is sitting on.
-clue: On brown paper, a missing colour and a very big hill
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/8092

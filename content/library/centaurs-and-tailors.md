@@ -3,7 +3,6 @@ title: Centaur or fop? How horsemanship made the Englishman a man
 slug: centaurs-and-tailors
 category: History
 summary: In 18th-century Britain, a man was judged by how he sat on a horse. Tailors, it was said, always fell off.
-clue: On being judged by the way you ride
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

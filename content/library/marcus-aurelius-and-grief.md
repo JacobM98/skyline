@@ -3,7 +3,6 @@ title: Marcus Aurelius helped me survive grief and rebuild my life
 slug: marcus-aurelius-and-grief
 category: Philosophy
 summary: Suddenly widowed with two small children, Jamie Lombardi went to a library looking for Plato and came away with Marcus Aurelius. The Roman emperor's private notes helped the writer start again.
-clue: On a library shelf, a terrible winter and a Roman emperor
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

@@ -3,7 +3,6 @@ title: How Camus and Sartre split up over the question of how to be free
 slug: the-end-of-a-friendship
 category: People
 summary: Camus and Sartre were the most famous friends in postwar Paris. Then Camus published a book, and an argument about freedom ended it all.
-clue: On two friends, one book and a very public row
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

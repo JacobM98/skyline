@@ -3,7 +3,6 @@ title: How the orchestra is arranged by the biology of the brain
 slug: orchestra-seating-and-the-brain
 category: Culture
 summary: Violins on the left, double basses on the right. It looks like a custom, but Richard Kunert argues that the seating plan comes from the way our brains are wired, and it suits the players better than the audience.
-clue: On violins, crossed wires and a trick you can hear
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

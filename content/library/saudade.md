@@ -3,7 +3,6 @@ title: Saudade: the untranslatable word for the presence of absence
 slug: saudade
 category: Culture
 summary: Portuguese has a word for missing someone that is painful and pleasant at once. Michael Amoruso follows saudade from a church for the hanged to a Gilberto Gil song, and asks if a feeling can belong to one language.
-clue: On a word for missing someone that’s good to feel
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

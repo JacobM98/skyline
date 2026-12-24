@@ -3,7 +3,6 @@ title: Why sad songs can be feel-good and noise music can be nice
 slug: why-sad-songs-feel-good
 category: Science
 summary: Why would anyone choose a song that makes them cry, or music that sounds like a broken machine? It may come down to the kind of person you are.
-clue: On choosing to feel a little worse
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

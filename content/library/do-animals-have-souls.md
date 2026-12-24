@@ -3,7 +3,6 @@ title: Do only humans have souls, or do animals possess them too?
 slug: do-animals-have-souls
 category: Philosophy
 summary: Rats free their trapped friends before eating chocolate, and a chimp once missed his supper to watch a sunset. Michael Jawer asks whether feeling, rather than thinking, is what a soul really is.
-clue: On a freed whale, a long sunset and what a soul might be
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

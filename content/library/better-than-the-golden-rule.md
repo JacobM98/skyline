@@ -3,7 +3,6 @@ title: How Mengzi came up with something better than the Golden Rule
 slug: better-than-the-golden-rule
 category: Philosophy
 summary: "Do as you would be done by" starts with yourself. An ancient Chinese philosopher thought there was a better place to begin.
-clue: On being kind, and where to start
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

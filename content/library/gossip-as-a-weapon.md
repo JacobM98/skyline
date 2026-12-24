@@ -3,7 +3,6 @@ title: Gossip was a powerful tool for the powerless in Ancient Greece
 slug: gossip-as-a-weapon
 category: History
 summary: If you were poor, foreign or a woman in ancient Athens, the law courts were closed to you. But you could still talk.
-clue: On getting even when you have no power at all
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

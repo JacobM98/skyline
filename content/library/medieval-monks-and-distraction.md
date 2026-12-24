@@ -3,7 +3,6 @@ title: How to reduce digital distractions: advice from medieval monks
 slug: medieval-monks-and-distraction
 category: History
 summary: Monks 1,600 years ago complained that their minds wandered as if drunk. Jamie Kreiner looks at how they fought back, with hard work, strange pictures and an ark in the middle of the cosmos.
-clue: On wandering minds, a bright red crab and a very old complaint
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

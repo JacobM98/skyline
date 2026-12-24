@@ -3,7 +3,6 @@ title: On a Certain Blindness in Human Beings
 slug: william-james-on-a-certain-blindness
 category: Philosophy
 summary: Driving through the mountains of North Carolina, William James saw only ugly clearings full of stumps. His driver saw something completely different. An essay on why we're all blind to what makes other people's lives feel worth living.
-clue: On ugly clearings, boys with lanterns and other people's joy
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/16287

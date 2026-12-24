@@ -3,7 +3,6 @@ title: How arrogance can make even an obnoxious person popular
 slug: the-man-everyone-talked-about
 category: People
 summary: In a small village community in Papua New Guinea, one man boasted, shouted and broke the rules. So why was he everybody's favourite?
-clue: On someone impossible, whom everyone adored
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

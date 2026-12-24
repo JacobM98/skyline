@@ -3,7 +3,6 @@ title: Here’s to the lost art of lying down
 slug: the-lost-art-of-lying-down
 category: Culture
 summary: From Roman dining couches to Capote writing on his back, lying down was once something people did well. Bernd Brunner wonders what we lose now that even sleep has to be useful.
-clue: On couches, daydreams and the best way to hear music
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

@@ -3,7 +3,6 @@ title: Tidy birds and neat bees: on conscientiousness in animals
 slug: tidy-birds-and-careful-bees
 category: Nature
 summary: Some bees are better undertakers than others, and some spiders make neater webs. A scientist asks whether animals can be conscientious.
-clue: On who does the housework in the animal kingdom
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

@@ -3,7 +3,6 @@ title: Why we can stop worrying and love the particle accelerator
 slug: a-head-in-the-beam
 category: Science
 summary: What would happen if you put your head inside a particle accelerator? In 1978 a Soviet scientist found out by accident, and lived.
-clue: On a question even the physicists couldn’t answer
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

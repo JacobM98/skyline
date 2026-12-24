@@ -3,7 +3,6 @@ title: Language dreams: an ancient tongue awakens in a Jewish baby
 slug: the-first-hebrew-child
 category: People
 summary: No child had grown up speaking Hebrew for almost 2,000 years. In 1885, a couple in Jerusalem decided that their son would.
-clue: On a silent child and a father’s great experiment
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

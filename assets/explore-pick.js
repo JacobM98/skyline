@@ -49,7 +49,7 @@
     let a=unread.find(fits);
     if(!a){const o=get('af-offered')||{};a=near(unread.filter(x=>!(Date.now()-o[x.slug]<864e5)))||near(unread)}
     if(!a)return null;
-    return {type:'article',slug:a.slug,kind:a===daily?'today':'new',title:a.title,...(a.clue?{clue:a.clue}:{}),questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:artMins(a,p),read_mins:a.read_mins}}
+    return {type:'article',slug:a.slug,kind:a===daily?'today':'new',title:a.title,questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:artMins(a,p),read_mins:a.read_mins}}
   /* the game picked, or a random one (not the last one picked, if it can help it). Today's puzzle if it's that game, still
      unsolved and not already played in this run, so it counts for the streak; otherwise a new one at the reader's level */
   function pickPuzzle(g){

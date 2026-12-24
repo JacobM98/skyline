@@ -3,7 +3,6 @@ title: A Modest Proposal
 slug: swift-a-modest-proposal
 category: History
 summary: In 1729 Jonathan Swift calmly suggested that Ireland's poor could solve their poverty by selling their babies to the rich as food. The most famous piece of satire in English, and still a masterclass in how deadpan outrage works.
-clue: On a very reasonable plan that nobody should follow
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/1080

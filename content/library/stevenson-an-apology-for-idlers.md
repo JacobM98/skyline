@@ -3,7 +3,6 @@ title: An Apology for Idlers
 slug: stevenson-an-apology-for-idlers
 category: Philosophy
 summary: At 26, Robert Louis Stevenson made the case that a bit of idleness is good for you: that truanting teaches more than the classroom, and that people who are always busy are often the ones who can't sit still for an hour waiting for a train.
-clue: On skipping class, waiting for a train and the trouble with being busy
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/386

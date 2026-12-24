@@ -3,7 +3,6 @@ title: What kills you when a volcano erupts? It’s not what you think
 slug: what-kills-you-in-an-eruption
 category: Science
 summary: Forget the slow river of lava. Jan Freedman explains what really killed the people of Pompeii, how fast it travels, and how a few people have lived through one.
-clue: On a black cloud, a prison cell and why you can’t outrun it
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

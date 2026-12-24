@@ -3,7 +3,6 @@ title: The Great Fire of London
 slug: pepys-great-fire-of-london
 category: History
 summary: In September 1666 a fire started in a bakery on Pudding Lane and burned for four days. Samuel Pepys watched it from the river, told the King what he saw, and buried his parmesan cheese in the garden.
-clue: On a burning city, a warning to the King and a buried cheese
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/4167

@@ -3,7 +3,6 @@ title: Habit
 slug: william-james-habit
 category: Science
 summary: William James on why habits are physical tracks worn into the brain, why your character is largely set by 30, and why a soldier carrying his dinner dropped it in the gutter when someone shouted "Attention!"
-clue: On a dropped dinner, riderless horses and the flywheel of society
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/55262

@@ -3,7 +3,6 @@ title: The Chemical History of a Candle
 slug: faraday-chemical-history-of-a-candle
 category: Science
 summary: At Christmas 1860, Michael Faraday stood in front of an audience of children with a single candle and showed how almost every law of nature can be seen at work in one small flame.
-clue: On one small flame and a room full of children
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/14474

@@ -3,7 +3,6 @@ title: Will we ever know the difference between a wolf and a dog?
 slug: the-wolf-and-the-dog
 category: Nature
 summary: Out in the snow of the Canadian Rockies, an anthropologist and a dog stand beside a line of wolf prints. What really separates a wolf from a dog?
-clue: On two sets of prints, side by side in the snow
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

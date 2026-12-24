@@ -3,7 +3,6 @@ title: Arriving at Moral Perfection
 slug: franklin-arriving-at-moral-perfection
 category: People
 summary: In 1733 Benjamin Franklin drew up 13 virtues and a little chart to track them, one week at a time: arguably the first habit tracker. He's honest about how it went, including the virtue he never managed at all.
-clue: On a little red-ruled book and a plan that half worked
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/20203

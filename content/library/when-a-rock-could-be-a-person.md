@@ -3,7 +3,6 @@ title: A rock, a human, a tree: all were persons to the Classic Maya
 slug: when-a-rock-could-be-a-person
 category: History
 summary: To the ancient Maya, a rock, a tree or an incense burner might be a person too. An archaeologist asks what it was like to live in that world.
-clue: On who counts, when the furniture might
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

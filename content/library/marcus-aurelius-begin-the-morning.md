@@ -3,7 +3,6 @@ title: Begin the Morning
 slug: marcus-aurelius-begin-the-morning
 category: Philosophy
 summary: Nearly 1,900 years ago, the most powerful man in the world wrote private notes to himself in an army camp on the Danube: how to face annoying people, why fame doesn't last, and why the present moment is all anyone ever has.
-clue: On annoying people, a tent by a river and the present moment
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/15877

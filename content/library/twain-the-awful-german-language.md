@@ -3,7 +3,6 @@ title: The Awful German Language
 slug: twain-the-awful-german-language
 category: Culture
 summary: Mark Twain spent months in Germany trying to learn German and came away with a famous complaint: sentences that hide the verb until the very end, a turnip that is "she" while a young lady is "it", and words as long as a street.
-clue: On a turnip that's female, a girl that isn't and a verb that never comes
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/119

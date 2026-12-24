@@ -3,7 +3,6 @@ title: A Letter on Ghosts
 slug: pliny-a-letter-on-ghosts
 category: History
 summary: Around AD 100, Pliny the Younger wrote to a friend to ask a simple question: do ghosts exist? Then he told him the story of a cheap house in Athens, a philosopher who wouldn't look up from his writing, and a figure rattling its chains.
-clue: On a cheap house, a rattling chain and a man who kept writing
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/2811

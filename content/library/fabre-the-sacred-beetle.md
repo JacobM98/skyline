@@ -3,7 +3,6 @@ title: The Sacred Beetle
 slug: fabre-the-sacred-beetle
 category: Nature
 summary: The ancient Egyptians saw the world in the ball of dung a scarab beetle rolls. Jean-Henri Fabre spent years in the fields of Provence watching these beetles and found they are skilled engineers, tireless eaters and shameless thieves.
-clue: On an ancient symbol, a perfect ball and a gang of thieves
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/66743

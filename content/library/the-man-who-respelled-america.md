@@ -3,7 +3,6 @@ title: Noah Webster’s civil war of words over American English
 slug: the-man-who-respelled-america
 category: People
 summary: Noah Webster wanted Americans to write "wimmen", "blud" and "dawter". He died thinking he'd failed. His name has sold dictionaries ever since.
-clue: On a stubborn man who wanted to fix spelling
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

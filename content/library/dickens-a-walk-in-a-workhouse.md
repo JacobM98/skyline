@@ -3,7 +3,6 @@ title: A Walk in a Workhouse
 slug: dickens-a-walk-in-a-workhouse
 category: History
 summary: One Sunday in 1850, Charles Dickens walked the wards of a London workhouse with the man in charge. What he found was not cruelty but something quieter: old men with nothing to do, too little bread, and one wish for an hour of fresh air.
-clue: On a Sunday visit, too little bread and an hour of fresh air
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/872

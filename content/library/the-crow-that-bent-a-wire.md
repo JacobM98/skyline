@@ -3,7 +3,6 @@ title: Pigs, parrots and people: the problem of animal personality
 slug: the-crow-that-bent-a-wire
 category: Nature
 summary: Two musicians in pyjamas play to a pair of unimpressed pigs. An animal scientist asks what one creature can tell us that a thousand can't.
-clue: On a concert for a very tough audience
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

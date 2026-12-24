@@ -3,7 +3,6 @@ title: Is ‘devouring’ books a sign of superficiality in a reader?
 slug: devouring-books
 category: Culture
 summary: We say it with pride, but for centuries "devouring" a book was a mark of bad character. An essay on what we lost when we stopped chewing.
-clue: On a compliment that used to be an insult
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

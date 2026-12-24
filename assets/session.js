@@ -157,13 +157,8 @@
     if(it.type==='poem')return 'Poem · '+it.poet;
     if(it.type==='painting')return 'Paintings · '+it.title;
     return (it.practice?'Puzzle':'Today’s puzzle')+' · '+NAMES[it.game]}
-  /* "blind date with a book" (Jacob, 13 Dec 2026): an article's card shows a vague clue ("On ...") instead of its
-     title; the article page itself always shows the real headline and credit. The clue stays on the card after
-     reading too – opening the article is the reveal (Jacob, 14 Dec 2026) */
-  function cardTitle(a){return a.clue||a.title}
-  function stepClued(it){return it.type==='article'&&!!it.clue}
   function stepTitle(it){
-    if(it.type==='article')return stepClued(it)?it.clue:it.title;
+    if(it.type==='article')return it.title;
     if(it.type==='quiz'||it.type==='poem'||it.type==='painting')return it.title;
     return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):it.game==='woodcut'?(it.practice?'Carve a new block':'Carve today’s block'):(it.practice?'Light a new street':'Light today’s street')}
 
@@ -469,7 +464,7 @@
       if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';img.width=img.height=120;el.appendChild(img)}
       const h=document.createElement('span'),p=document.createElement('span'),b=document.createElement('span');h.className='h';p.className='p';b.className='b';
       h.textContent=n?stepName(n.it):'That’s your list';
-      p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.classList.add('strong');if(n&&stepClued(n.it))p.classList.add('clue');
+      p.textContent=n?stepLede(n.it):'Nothing left – see how your '+s.mins+' minutes went.';if(n&&(n.it.type==='article'||n.it.type==='poem'))p.classList.add('strong');
       b.textContent=n&&n.it.type==='article'?'Read →':goLabel(n);
       el.append(h,p,b);el.onclick=()=>leave(me,nextFrom(session(),me),0);return}
     if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';el.appendChild(img)}
@@ -532,7 +527,7 @@
         if(btn){btn.href='/';btn.textContent='Choose what’s next →';btn.addEventListener('click',()=>track('antifeed-after-daily'))}
       }else{
         if(h)h.textContent='Now for today’s read';
-        if(p){p.textContent=cardTitle(a);p.style.fontWeight='700'}
+        if(p){p.textContent=a.title;p.style.fontWeight='700'}
         if(btn){btn.href='/articles/'+a.slug+'/';btn.textContent='Read →'}
       }}).catch(()=>{})}
 
@@ -701,7 +696,7 @@
     const pt=s.items.filter(i=>i.done&&i.type==='painting').length;if(pt)bits.push(pt>1?pt+' painters':'a painter');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,cardTitle,stepClued,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */

@@ -3,7 +3,6 @@ title: Corn-pone Opinions
 slug: twain-corn-pone-opinions
 category: Philosophy
 summary: Mark Twain argues that almost nobody thinks their opinions through. We take them from the people around us because we want their approval, and then we mistake the feeling for thinking.
-clue: On a sermon from a woodpile and where our opinions really come from
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/68604

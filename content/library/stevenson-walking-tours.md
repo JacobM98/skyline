@@ -3,7 +3,6 @@ title: Walking Tours
 slug: stevenson-walking-tours
 category: Places
 summary: Robert Louis Stevenson on why you should go walking alone, without anyone to talk to and with nothing to prove, and why the best part of the day comes after dinner, at an inn, too tired to think.
-clue: On walking alone, a pipe at the inn and a mind left empty
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/386

@@ -3,7 +3,6 @@ title: The School Days of an Indian Girl
 slug: zitkala-sa-school-days-of-an-indian-girl
 category: People
 summary: At eight, a Yankton Dakota girl was promised red apples and a ride on the "iron horse" if she went East to a missionary boarding school. She went. This is her account of what happened next, written for the Atlantic Monthly in 1900.
-clue: On a land of red apples, a pair of scissors and a jar of turnips
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/10376

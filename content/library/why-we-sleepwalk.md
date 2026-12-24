@@ -3,7 +3,6 @@ title: Sleepwalking is the result of a survival mechanism gone awry
 slug: why-we-sleepwalk
 category: Science
 summary: Sleepwalkers aren't quite asleep. Part of the brain is ready to run while the part that reasons is still switched off. Phil Jaekl explains why that odd arrangement may once have kept our ancestors alive.
-clue: On a startled deer and a brain that’s only half awake
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

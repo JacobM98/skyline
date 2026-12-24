@@ -3,7 +3,6 @@ title: Before Indiana Jones came Abraham Hyacinthe Anquetil-Duperron
 slug: anquetil-duperron
 category: People
 summary: Long before Indiana Jones, a Frenchman with a pistol went to India to learn to read a sacred book no European could understand. He told it as a story of courage. Blake Smith reads it rather differently.
-clue: On a scholar with a pistol and a very overdue book
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

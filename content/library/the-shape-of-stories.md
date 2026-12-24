@@ -3,7 +3,6 @@ title: When the stories add up: the six narrative arcs in fiction
 slug: the-shape-of-stories
 category: Culture
 summary: Mathematicians fed more than a thousand books into a computer to see what shape their feelings made. Most of them fell into just six.
-clue: On teaching a machine to feel a plot
 body_format: html
 source: Aeon
 source_url: https://aeon.co/

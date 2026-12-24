@@ -3,7 +3,6 @@ title: A Chapter on Dreams
 slug: stevenson-a-chapter-on-dreams
 category: Culture
 summary: Robert Louis Stevenson says much of his best fiction was written by tiny helpers he called his Brownies, who staged stories for him while he slept. He then gives them credit for the most famous scene he ever wrote.
-clue: On a theatre inside your head and a story written in your sleep
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/614

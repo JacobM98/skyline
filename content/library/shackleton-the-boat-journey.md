@@ -3,7 +3,6 @@ title: The Boat Journey
 slug: shackleton-the-boat-journey
 category: History
 summary: In April 1916, with his ship crushed by Antarctic ice and his men stranded on a bare island, Ernest Shackleton set out with five others in a 20-foot lifeboat to cross 800 miles of the stormiest ocean on Earth to get help.
-clue: On a crushed ship, a tiny boat and 800 miles of the worst sea on Earth
 body_format: html
 source: Project Gutenberg
 source_url: https://www.gutenberg.org/ebooks/5199
