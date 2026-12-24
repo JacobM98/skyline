@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
 <style>
-/* My profile (Jacob, 22 Dec 2026): one page for everything you've done. Your level, with points to collect; three big numbers, no boxes: articles, words read as 300-page books, and the puzzle score out of 300 (which
+/* My profile (Jacob, 22 Dec 2026): one page for everything you've done. Your level, with points to collect; three big numbers, no boxes: articles, words read as books, and the puzzle score out of 300 (which
    unfolds into each game); one quote, which changes every 8 seconds; the last painting saved, in its frame; and every article with its thumbs.
    It took over from /level/ and /reading/, which now lead here. Opened from the emblem in the top bar and from Settings.
    Nothing is stored by this page: it only reads what the other pages keep. */
@@ -233,8 +233,8 @@ function drawLevel(){
   const won=P.STEPS.filter(s=>s.j===6&&s.r<st.r);$('won').hidden=!won.length;
   $('won').replaceChildren('Finished',...won.map(s=>pic(s.small,s.full)))}
 
-/* ---- words read, as 300-page books of 82,500 words (Jacob, 22 Dec 2026) ---- */
-const BOOK=82500;
+/* ---- words read, as books of 68,750 words, about 250 pages (Jacob, 24 Dec 2026) ---- */
+const BOOK=68750;
 /* in numbers, never words (Jacob): 0.7, 2.5 */
 function booksRead(read){
   const words=read.reduce((t,a)=>t+wordsIn(a),0),n=words?Math.max(.1,Math.round(words/BOOK*10)/10):0;
