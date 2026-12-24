@@ -1,6 +1,7 @@
 ---
 title: Delphic priestesses were the world’s first political risk consultants
 slug: the-oracle-gave-good-advice
+unoffered: true
 category: History
 summary: When Athens faced a vast Persian army, its leaders asked a priestess in a cloud of strange vapours what to do. Her answer may have saved them.
 body_format: html

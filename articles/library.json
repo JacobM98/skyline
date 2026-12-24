@@ -2998,7 +2998,8 @@
   "read_mins": 5,
   "words": 1013,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "unoffered": true
  },
  {
   "library": true,
@@ -4679,7 +4680,8 @@
   "read_mins": 4,
   "words": 900,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "unoffered": true
  },
  {
   "library": true,
@@ -6233,7 +6235,8 @@
   "read_mins": 5,
   "words": 1107,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "unoffered": true
  },
  {
   "library": true,
@@ -6833,7 +6836,8 @@
   "read_mins": 5,
   "words": 1122,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "unoffered": true
  },
  {
   "library": true,
@@ -7073,7 +7077,8 @@
   "read_mins": 5,
   "words": 1130,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "unoffered": true
  },
  {
   "library": true,
@@ -7852,7 +7857,8 @@
   "read_mins": 5,
   "words": 1066,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "unoffered": true
  },
  {
   "library": true,

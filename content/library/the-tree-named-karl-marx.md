@@ -1,6 +1,7 @@
 ---
 title: A future just, green and free, under a tree named Karl Marx
 slug: the-tree-named-karl-marx
+unoffered: true
 category: History
 summary: In 1885, a band of radicals moved into California's giant sequoias and renamed the biggest tree on Earth. It didn't end well.
 body_format: html
