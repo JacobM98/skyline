@@ -13,6 +13,18 @@
  },
  {
   "library": true,
+  "slug": "a-copyeditors-war-of-words",
+  "title": "We need the singular ‘they’ – and it won’t seem wrong for long",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Stephanie Golden",
+  "read_mins": 6,
+  "words": 1160,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-deer-tooth-necklace",
   "title": "What a deer-tooth necklace says about our Ice Age ancestors",
   "category": "History",
@@ -133,6 +145,18 @@
  },
  {
   "library": true,
+  "slug": "a-world-of-total-work",
+  "title": "If work dominated your every moment would life be worth living?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Andrew Taggart",
+  "read_mins": 6,
+  "words": 1154,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "addison-the-royal-exchange",
   "title": "The Royal Exchange",
   "category": "History",
@@ -235,6 +259,18 @@
   "author": "Matt Limmer",
   "read_mins": 4,
   "words": 845,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "are-you-a-scientist",
+  "title": "Why philosophy is so important in science education",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Subrena E Smith",
+  "read_mins": 6,
+  "words": 1288,
   "questions": 3,
   "source": "Aeon"
  },
@@ -466,6 +502,18 @@
  },
  {
   "library": true,
+  "slug": "can-you-learn-in-your-sleep",
+  "title": "How sound and smell cues can enhance learning while you sleep",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Sadie Witkowski",
+  "read_mins": 6,
+  "words": 1211,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "catching-rudeness",
   "title": "Why rudeness at work is contagious and difficult to stop",
   "category": "Science",
@@ -533,6 +581,18 @@
   "read_mins": 6,
   "words": 1330,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "citizens-of-the-world",
+  "title": "When I help you, I also help myself: on being a cosmopolitan",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Massimo Pigliucci",
+  "read_mins": 5,
+  "words": 1005,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -848,6 +908,18 @@
  },
  {
   "library": true,
+  "slug": "freud-in-cairo",
+  "title": "How midcentury Arab thinkers embraced the ideas of Freud",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Omnia El Shakry",
+  "read_mins": 5,
+  "words": 1133,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "from-nantucket-to-mars",
   "title": "How the whalers of Moby-Dick could help put humans on Mars",
   "category": "Science",
@@ -1062,6 +1134,18 @@
  },
  {
   "library": true,
+  "slug": "how-do-you-know-we-went-to-the-moon",
+  "title": "Say goodbye to the information age: it’s all about reputation now",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Gloria Origgi",
+  "read_mins": 5,
+  "words": 1139,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "how-much-can-you-imagine-at-once",
   "title": "The human brain’s bandwidth for visual images is severely limited",
   "category": "Science",
@@ -1069,6 +1153,18 @@
   "author": "Rebecca Keogh",
   "read_mins": 6,
   "words": 1159,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "how-to-dress-like-a-doctor",
+  "title": "White coats and mild manners: how to style a good doctor",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Jessica Baron",
+  "read_mins": 5,
+  "words": 1079,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1247,6 +1343,18 @@
   "author": "Christina Starmans",
   "read_mins": 5,
   "words": 921,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "is-the-world-made-of-things",
+  "title": "Which is more fundamental: processes or things?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Celso Vieira",
+  "read_mins": 5,
+  "words": 1118,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1591,6 +1699,18 @@
   "read_mins": 15,
   "words": 3329,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "montesquieus-warning",
+  "title": "Despotism is all around us: the warnings of Montesquieu",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Vickie B Sullivan",
+  "read_mins": 5,
+  "words": 1136,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -2097,6 +2217,18 @@
  },
  {
   "library": true,
+  "slug": "the-advantage-of-an-accent",
+  "title": "The unexpected benefits of getting lost in translation",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Edward Gibson",
+  "read_mins": 4,
+  "words": 755,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-age-of-feeling",
   "title": "Why the Enlightenment was not the age of reason",
   "category": "History",
@@ -2277,6 +2409,18 @@
  },
  {
   "library": true,
+  "slug": "the-century-of-camps",
+  "title": "Concentration camps reveal the nature of the modern state",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Dan Stone",
+  "read_mins": 5,
+  "words": 1054,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-child-beneath-the-elder",
   "title": "Want less parent-child conflict? Follow the path of Confucius",
   "category": "Culture",
@@ -2284,6 +2428,18 @@
   "author": "Ryan Nichols",
   "read_mins": 5,
   "words": 958,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-city-the-records-miss",
+  "title": "This striking feature of Manila makes it an emblematic global city",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Nancy Kwak",
+  "read_mins": 5,
+  "words": 1137,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2337,6 +2493,18 @@
  },
  {
   "library": true,
+  "slug": "the-dangerous-charm-of-doom",
+  "title": "Why the idea that the world is in terminal decline is so dangerous",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Jeremy Adelman",
+  "read_mins": 6,
+  "words": 1265,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-daring-teenage-brain",
   "title": "Why the brains of teenagers excel at taking risks",
   "category": "Science",
@@ -2361,6 +2529,30 @@
  },
  {
   "library": true,
+  "slug": "the-doctor-who-taped-minds",
+  "title": "The history of brainwashing is a red flag for techno-therapy",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "David Saunders",
+  "read_mins": 5,
+  "words": 954,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-economist-who-saw-both-sides",
+  "title": "Why Amartya Sen remains the century’s great critic of capitalism",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Tim Rogan",
+  "read_mins": 5,
+  "words": 1106,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-edge-of-the-sandpile",
   "title": "The fugue of life: why complexity matters in neuroscience",
   "category": "Science",
@@ -2368,6 +2560,18 @@
   "author": "Joel Frohlich",
   "read_mins": 4,
   "words": 841,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-elf-ranger-test",
+  "title": "Dungeons and Dragons, not chess and Go: why AI needs roleplay",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Beth Singler",
+  "read_mins": 4,
+  "words": 871,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2697,6 +2901,18 @@
  },
  {
   "library": true,
+  "slug": "the-life-that-eats-storms",
+  "title": "Biodiversity isn’t just pretty: it future-proofs our world",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Elizabeth Boakes",
+  "read_mins": 5,
+  "words": 1150,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-light-still-on-inside",
   "title": "Some patients in a vegetative state can still communicate",
   "category": "Science",
@@ -2805,6 +3021,18 @@
  },
  {
   "library": true,
+  "slug": "the-maths-of-helping-each-other",
+  "title": "Global cooperation depends on the strength of local connections",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Benjamin Allen",
+  "read_mins": 4,
+  "words": 919,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-microbes-we-miss",
   "title": "The very microbes that helped us evolve now make us sick",
   "category": "Science",
@@ -2896,6 +3124,18 @@
   "author": "Gabriel Popkin",
   "read_mins": 6,
   "words": 1191,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-options-you-never-consider",
+  "title": "‘But you can’t do that!’ Why immoral actions seem impossible",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Jonathan Phillips",
+  "read_mins": 5,
+  "words": 1123,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3225,6 +3465,18 @@
  },
  {
   "library": true,
+  "slug": "the-slowing-marathon",
+  "title": "Why marathon runners in the United States are getting slower",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Jens Jakob Andersen",
+  "read_mins": 5,
+  "words": 1079,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-smallest-life-ever-made",
   "title": "We made a minimal cell and began a synthetic-life revolution",
   "category": "Science",
@@ -3273,6 +3525,18 @@
  },
  {
   "library": true,
+  "slug": "the-stories-we-tell-ourselves",
+  "title": "Confabulation: why telling ourselves stories makes us feel ok",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Lisa Bortolotti",
+  "read_mins": 6,
+  "words": 1194,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-stowaways",
   "title": "The stowaway’s story chimes with the explorer in us all",
   "category": "People",
@@ -3292,6 +3556,30 @@
   "author": "David Bentley Hart",
   "read_mins": 6,
   "words": 1225,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-tree-named-karl-marx",
+  "title": "A future just, green and free, under a tree named Karl Marx",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Daegan Miller",
+  "read_mins": 5,
+  "words": 1122,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-trial-and-the-torture-lie",
+  "title": "The Malmedy trial: how the truth trumped fake torture stories",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Steven P Remy",
+  "read_mins": 6,
+  "words": 1184,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3712,6 +4000,18 @@
  },
  {
   "library": true,
+  "slug": "what-psychopaths-feel",
+  "title": "Psychopaths have feelings: can they learn how to use them?",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Arielle Baskin-Sommers",
+  "read_mins": 5,
+  "words": 1054,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "what-summer-camp-teaches",
   "title": "How summer camps and Scout groups turn children into citizens",
   "category": "History",
@@ -3808,6 +4108,18 @@
  },
  {
   "library": true,
+  "slug": "when-every-choice-is-wrong",
+  "title": "Sometimes giving a person a choice is an act of terrible cruelty",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Lisa Tessman",
+  "read_mins": 6,
+  "words": 1214,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "when-is-a-heap-not-a-heap",
   "title": "On vagueness, or, when is a heap of sand not a heap of sand?",
   "category": "Philosophy",
@@ -3839,6 +4151,18 @@
   "author": "Ian Lekus",
   "read_mins": 5,
   "words": 1014,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "when-socialists-spoke-to-spirits",
+  "title": "How socialism helped to seed the landscape of modern religion",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Julian Strube",
+  "read_mins": 5,
+  "words": 1055,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3880,6 +4204,30 @@
  },
  {
   "library": true,
+  "slug": "where-our-values-come-from",
+  "title": "Whence comes nihilism, the uncanniest of all guests?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Lou Keep",
+  "read_mins": 5,
+  "words": 1125,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "which-experts-should-you-trust",
+  "title": "The triage of truth: do not take expert opinion lying down",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Julian Baggini",
+  "read_mins": 4,
+  "words": 918,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "while-you-live-drink",
   "title": "How ‘The Rubáiyát of Omar Khayyám’ inspired Victorian hedonists",
   "category": "Culture",
@@ -3892,6 +4240,18 @@
  },
  {
   "library": true,
+  "slug": "who-gets-to-choose-a-country",
+  "title": "The French revolutionary origins of national self-determination",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Edward Kolla",
+  "read_mins": 5,
+  "words": 1098,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "who-toppled-the-statues",
   "title": "Did Easter Island culture collapse? The answer is not simple",
   "category": "Places",
@@ -3899,6 +4259,18 @@
   "author": "Christopher Kavanagh",
   "read_mins": 5,
   "words": 1064,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "who-will-look-at-the-old-masters",
+  "title": "Why does contemporary art make for wildly popular blockbusters?",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Judith H Dobrzynski",
+  "read_mins": 6,
+  "words": 1180,
   "questions": 3,
   "source": "Aeon"
  },
@@ -3976,6 +4348,30 @@
  },
  {
   "library": true,
+  "slug": "why-philosophers-fear-imagination",
+  "title": "Imagination is a powerful tool: why is philosophy afraid of it?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Amy Kind",
+  "read_mins": 5,
+  "words": 956,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-polar-bears-must-be-fat",
+  "title": "Polar bears need to be fat, and they can’t be without sea ice",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Thea Bechshoft",
+  "read_mins": 5,
+  "words": 1025,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "why-puppies-play",
   "title": "Dogs love to play, but they don’t do so for pleasure",
   "category": "Nature",
@@ -3983,6 +4379,18 @@
   "author": "Raymond Coppinger and Mark Feinstein",
   "read_mins": 6,
   "words": 1182,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-robots-need-feelings",
+  "title": "Robot cognition requires machines that both think and feel",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Luiz Pessoa",
+  "read_mins": 5,
+  "words": 930,
   "questions": 3,
   "source": "Aeon"
  },
