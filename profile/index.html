@@ -285,11 +285,11 @@ setInterval(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce
 let hung='';
 function hang(id){
   if(!ART||hung===id)return;
-  const [g,slug]=id.split('/'),G=ART.galleries.find(x=>x.slug===g),w=G&&G.works.find(x=>x.slug===slug);hung=id;
+  const at=(x,w)=>(w.in||x.slug)+'/'+w.slug===id,G=ART.galleries.find(x=>x.works.some(w=>at(x,w))),w=G&&G.works.find(w=>at(G,w));hung=id;
   if(!w){$('gallery').replaceChildren();return}
   const fr=w.frame||G.frame,[cutAt,k,rp]=ART.frames[fr],a=el('a','pic');a.href='/gallery/';
   a.style.cssText='--ar:'+w.w/w.h+';--s:'+cutAt+';--rp:'+rp+';--frame:url(/paintings/frames/'+fr+'.webp)';$('gallery').style.setProperty('--k',k);
-  a.append(pic('/paintings/img/'+g+'/'+slug+(devicePixelRatio>1.3?'':'-small')+'.webp',w.title+' by '+(w.by||G.painter)));   /* the small copies are too soft on a sharp screen */
+  a.append(pic('/paintings/img/'+id+(devicePixelRatio>1.3?'':'-small')+'.webp',w.title+' by '+(w.by||G.painter)));   /* the small copies are too soft on a sharp screen */
   $('gallery').replaceChildren(a)}
 function drawSaved(){
   const q=QUOTES.list(),ids=S.savedPaintings(),more=(id,href,t)=>{const a=$(id);a.hidden=!t;a.href=href;a.textContent=t};

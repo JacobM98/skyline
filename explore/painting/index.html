@@ -228,7 +228,7 @@ addEventListener('keydown',e=>{
 /* ---- start ---- */
 fetch('/paintings/paintings.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
   FRAMES=data.frames;
-  if(MINE){const all={};for(const g of data.galleries)for(const w of g.works)all[g.slug+'/'+w.slug]={...w,in:g.slug,frame:w.frame||g.frame,by:w.by||g.painter};
+  if(MINE){const all={};for(const g of data.galleries)for(const w of g.works)all[(w.in||g.slug)+'/'+w.slug]={...w,in:w.in||g.slug,frame:w.frame||g.frame,by:w.by||g.painter};
     G={painter:'My gallery',works:SESSION.savedPaintings().map(id=>all[id]).filter(Boolean)};
     if(!G.works.length){location.replace('/gallery/');return}
     document.title='My gallery – Strivium';const l=document.querySelector('.to-puzzle');l.textContent='← My gallery';l.href='/gallery/';$('go').hidden=true;
