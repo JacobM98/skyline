@@ -13,6 +13,18 @@
  },
  {
   "library": true,
+  "slug": "a-fur-coat-in-summer",
+  "title": "Is meditating on death like putting on a fur coat in summer?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Antonia Macaro",
+  "read_mins": 6,
+  "words": 1184,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-head-in-the-beam",
   "title": "Why we can stop worrying and love the particle accelerator",
   "category": "Science",
@@ -108,6 +120,18 @@
  },
  {
   "library": true,
+  "slug": "an-ornery-fella",
+  "title": "Is the death of an elder worse than the death of a young person?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Amy Olberding",
+  "read_mins": 5,
+  "words": 1067,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "another-earth",
   "title": "In space, there really might be no place like home",
   "category": "Science",
@@ -187,6 +211,18 @@
   "author": "Eric Schwitzgebel",
   "read_mins": 5,
   "words": 1009,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "better-to-die-than-lose-your-honour",
+  "title": "The early moderns had their work cut out curating their honour",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Courtney Erin Thomas",
+  "read_mins": 5,
+  "words": 1006,
   "questions": 3,
   "source": "Aeon"
  },
@@ -293,6 +329,18 @@
   "read_mins": 6,
   "words": 1330,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "comets-monsters-and-signs",
+  "title": "Betwixt nature and God dwelt the medieval ‘preternatural’",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Laura Bland",
+  "read_mins": 5,
+  "words": 1145,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -409,6 +457,18 @@
  },
  {
   "library": true,
+  "slug": "does-your-boyfriend-look-like-your-brother",
+  "title": "Keeping it in the family: why we pick the partners we do",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Tamsin Saxton",
+  "read_mins": 5,
+  "words": 1122,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "douglass-learning-to-read",
   "title": "Learning to Read",
   "category": "People",
@@ -420,6 +480,18 @@
  },
  {
   "library": true,
+  "slug": "draw-me-the-cabin",
+  "title": "In the gap between writer and reader the novel comes to life",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Claire Fuller",
+  "read_mins": 5,
+  "words": 1108,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "everyone-wanted-to-be-trojan",
   "title": "For centuries European aristocrats proudly claimed foreign ancestry",
   "category": "History",
@@ -427,6 +499,18 @@
   "author": "Blake Smith",
   "read_mins": 6,
   "words": 1216,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "evolution-in-a-hurry",
+  "title": "When evolution is not a slow dance but a fast race to survive",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Wendy Orent",
+  "read_mins": 5,
+  "words": 1047,
   "questions": 3,
   "source": "Aeon"
  },
@@ -483,6 +567,18 @@
   "author": "Matthew Bruen",
   "read_mins": 6,
   "words": 1188,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "from-the-cradle-to-the-grave-in-dreams",
+  "title": "Our dreams have many purposes, changing across the lifespan",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Patrick McNamara",
+  "read_mins": 6,
+  "words": 1235,
   "questions": 3,
   "source": "Aeon"
  },
@@ -594,6 +690,30 @@
  },
  {
   "library": true,
+  "slug": "hitchhiking-on-empire",
+  "title": "The Scandinavians ‘hitchhiked’ their way to the boons of empire",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Miles Macallister",
+  "read_mins": 5,
+  "words": 974,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "hold-my-hand",
+  "title": "Holding your partner’s hand can ease their pain",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Pavel Goldstein",
+  "read_mins": 4,
+  "words": 822,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "honeybees-and-zen",
   "title": "A painful lesson in Zen and the art of honeybee reverence",
   "category": "Nature",
@@ -601,6 +721,30 @@
   "author": "Heather Swan",
   "read_mins": 6,
   "words": 1265,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "how-can-a-voice-be-rough",
+  "title": "Rough, smooth or deep: why the sound of a voice is multisensory",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Pavlo Shopin",
+  "read_mins": 4,
+  "words": 817,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "how-much-can-you-imagine-at-once",
+  "title": "The human brain’s bandwidth for visual images is severely limited",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Rebecca Keogh",
+  "read_mins": 6,
+  "words": 1159,
   "questions": 3,
   "source": "Aeon"
  },
@@ -698,6 +842,30 @@
  },
  {
   "library": true,
+  "slug": "jungs-shaggy-dog-story",
+  "title": "What was the beguiling spell of Jung’s ‘collective unconscious’?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Antonio Melechi",
+  "read_mins": 5,
+  "words": 1010,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "ladyland-and-the-elixir-of-life",
+  "title": "This is the Muslim tradition of sci-fi and speculative fiction",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Muhammad Aurangzeb Ahmad",
+  "read_mins": 5,
+  "words": 957,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "lamb-a-dissertation-upon-roast-pig",
   "title": "A Dissertation upon Roast Pig",
   "category": "History",
@@ -745,6 +913,18 @@
  },
  {
   "library": true,
+  "slug": "let-the-soul-dangle",
+  "title": "‘Let the soul dangle’: how mind-wandering spurs creativity",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Julia F Christensen and Guido Giglioni and Manos Tsakiris",
+  "read_mins": 5,
+  "words": 1137,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "letters-from-a-hidden-cave",
   "title": "A tantalising find from the Jews of medieval Afghanistan",
   "category": "History",
@@ -752,6 +932,18 @@
   "author": "Samuel Thrope and Domenico Agostini",
   "read_mins": 5,
   "words": 1020,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "life-as-we-dont-know-it",
+  "title": "To find aliens, we must think of life as we don’t know it",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Ramin Skibba",
+  "read_mins": 5,
+  "words": 1062,
   "questions": 3,
   "source": "Aeon"
  },
@@ -893,6 +1085,18 @@
   "read_mins": 11,
   "words": 2359,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "one-brain-cut-in-two",
+  "title": "When you split the brain, do you split the person?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Yaïr Pinto",
+  "read_mins": 5,
+  "words": 923,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -1093,6 +1297,30 @@
  },
  {
   "library": true,
+  "slug": "sorry-for-your-loss",
+  "title": "Why greeting-card clichés are utterly empty yet full of meaning",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Daniel Fraser",
+  "read_mins": 5,
+  "words": 1129,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "stars-and-empire",
+  "title": "The Madras Observatory: from Jesuit cooperation to British rule",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Blake Smith",
+  "read_mins": 5,
+  "words": 992,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "stealing-time-from-the-night",
   "title": "How the 24-hour society is stealing time from the night",
   "category": "Science",
@@ -1161,6 +1389,18 @@
  },
  {
   "library": true,
+  "slug": "the-art-of-pretending-to-agree",
+  "title": "‘Ketman’ and doublethink: what it costs to comply with tyranny",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Jacob Mikanowski",
+  "read_mins": 6,
+  "words": 1221,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-banana-that-vanished",
   "title": "Bananas have died out once before – don’t let it happen again",
   "category": "Nature",
@@ -1168,6 +1408,18 @@
   "author": "Jackie Turner",
   "read_mins": 5,
   "words": 988,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-beautiful-soul",
+  "title": "The revolutionary figure of the beautiful, self-improved soul",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Justine Kolata",
+  "read_mins": 5,
+  "words": 1112,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1497,6 +1749,18 @@
  },
  {
   "library": true,
+  "slug": "the-monk-who-changed-english-verse",
+  "title": "The 13th-century revolution that made modern poetry possible",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Eric Weiskott",
+  "read_mins": 6,
+  "words": 1259,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-mud-cure",
   "title": "Everyone fails, but only the wise find humility",
   "category": "Philosophy",
@@ -1641,6 +1905,18 @@
  },
  {
   "library": true,
+  "slug": "the-relief-of-not-being-special",
+  "title": "You’re simply not that big a deal: now isn’t that a relief?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Melissa Dahl",
+  "read_mins": 6,
+  "words": 1160,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-romantic-disease",
   "title": "How a generation of consumptives defined 19th-century Romanticism",
   "category": "History",
@@ -1701,6 +1977,18 @@
  },
  {
   "library": true,
+  "slug": "the-she-husbands-of-china",
+  "title": "Cotton textile production in medieval China unravelled patriarchy",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Melanie Meng Xue",
+  "read_mins": 5,
+  "words": 1009,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-slippery-earth",
   "title": "What the Aztecs can teach us about happiness and the good life",
   "category": "Philosophy",
@@ -1749,6 +2037,18 @@
  },
  {
   "library": true,
+  "slug": "the-strange-gospel-of-paul",
+  "title": "Everything you know about the Gospel of Paul is likely wrong",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "David Bentley Hart",
+  "read_mins": 6,
+  "words": 1225,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-trouble-with-compliments",
   "title": "Why receiving compliments can feel like a high price to pay",
   "category": "Philosophy",
@@ -1768,6 +2068,30 @@
   "author": "Simson L Garfinkel",
   "read_mins": 5,
   "words": 953,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-trouble-with-know-thyself",
+  "title": "‘Know thyself’ is not just silly advice: it’s actively dangerous",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Bence Nanay",
+  "read_mins": 5,
+  "words": 1046,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-truth-demon",
+  "title": "What do you really believe? Take the Truth-Demon Test",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Keith Frankish",
+  "read_mins": 5,
+  "words": 1136,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1996,6 +2320,18 @@
  },
  {
   "library": true,
+  "slug": "what-the-eyes-give-away",
+  "title": "How we learn to read another’s mind by looking into their eyes",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Tobias Grossmann",
+  "read_mins": 4,
+  "words": 696,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "what-the-ghosts-want",
   "title": "Ghosts and ghouls haunt the living with a message about life",
   "category": "History",
@@ -2003,6 +2339,18 @@
   "author": "Thomas W Laqueur",
   "read_mins": 5,
   "words": 1131,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "what-the-reference-left-out",
+  "title": "What we say vs what we mean: what is conversational implicature?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Maria Kasmirli",
+  "read_mins": 6,
+  "words": 1191,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2128,6 +2476,18 @@
  },
  {
   "library": true,
+  "slug": "why-lambs-cry",
+  "title": "Animal pain is about communication, not just feeling",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Mirjam Guesgen",
+  "read_mins": 5,
+  "words": 1003,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "why-puppies-play",
   "title": "Dogs love to play, but they don’t do so for pleasure",
   "category": "Nature",
@@ -2200,6 +2560,18 @@
  },
  {
   "library": true,
+  "slug": "why-we-think-in-pictures",
+  "title": "Picture this: why mental representations evolved",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Armin W Schulz",
+  "read_mins": 5,
+  "words": 1079,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "william-james-habit",
   "title": "Habit",
   "category": "Science",
@@ -2219,6 +2591,18 @@
   "read_mins": 11,
   "words": 2486,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "your-double-is-out-there",
+  "title": "Haven’t we met before? On doppelgängers and perception",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Jordan Suchow",
+  "read_mins": 5,
+  "words": 1052,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,

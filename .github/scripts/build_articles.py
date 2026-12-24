@@ -291,7 +291,7 @@ def render(meta, body, questions, src_items, credit):
     intro = f'\n  <div class="intro">{meta["intro_html"]}</div>' if meta.get("intro_html") else ""
     light, dark = CAT_COLOURS[cat]
     values = {**og, "lead": lead, "meta": meta_html, "attribution": attribution,
-        "sources_section": sources_section, "title_class": ' class="long"' if len(meta["title"]) > 60 or max(map(len, meta["title"].split())) > 13 else "",
+        "sources_section": sources_section, "title_class": ' class="long"' if len(meta["title"]) > 60 or max(map(len, meta["title"].split())) > 12 else "",
         "title": inline(meta["title"]), "summary": html.escape(smart(meta["summary"])),
         "site_name": html.escape(SITE["name"]), "site_url": SITE["url"], "url": url,
         # some licences (Knowable's) ask that the canonical link points at the original
