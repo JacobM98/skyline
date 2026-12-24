@@ -1,5 +1,5 @@
-/* Explore, pick it yourself (Jacob, 20 Dec 2026): Article | Puzzle | Glimpse (was Vignette until 22 Dec), then a second row (a length, a game, or
-   Poem/Painting). Poems and paintings share one button, as the short things (Jacob, 22 Dec 2026). Shared by the Explore tab (index.html, the first choice) and the player (/explore/play/), where the same
+/* Explore, pick it yourself (Jacob, 20 Dec 2026): Article | Puzzle | Glimpse (was Vignette until 22 Dec), then for the last two a second row (a game, or
+   Poem/Painting). Article opens one straight away: its length buttons went when the word limit made every essay 7 minutes or less (Jacob, 24 Dec 2026). Poems and paintings share one button, as the short things (Jacob, 22 Dec 2026). Shared by the Explore tab (index.html, the first choice) and the player (/explore/play/), where the same
    choice comes back underneath each finished thing ("once you've completed that, it scrolls down again and asks what you
    want to do next"). Needs assets/session.js first. Bump ?v=N wherever it's loaded when this file changes.
 
@@ -19,34 +19,27 @@
   function load(){return ready||(ready=Promise.all([j('/articles/index.json').then(l=>LIST=l||[]),j('/articles/library.json').then(l=>LIBRARY=l||[]),j('/poems/poems.json').then(d=>POEMS=d),j('/paintings/paintings.json').then(d=>ART=d)]))}
 
   const OPTS={
-    article:[['5','~5 min'],['10','~10 min'],['15','~15 min'],['20','20+ min']],
     puzzle:[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut'],['random','Random']],
     short:[['poem','Poem'],['painting','Painting']]};
-  const ROW={article:'How long',puzzle:'Which puzzle',short:'A poem or a painting'};
+  const ROW={puzzle:'Which puzzle',short:'A poem or a painting'};
   const ICON={skyline:'games/skyline-256.webp',lamplight:'games/lamplight-256.webp',woodcut:'games/woodcut-256.webp',poem:'antifeed/poem-256.webp?v=2',painting:'antifeed/painting-256.webp'};
   const KINDS=[['article','Article','/assets/icons/antifeed/article-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['short','Glimpse','/assets/icons/antifeed/poem-painting-256.webp']];
 
   /* things already in this run of picks aren't offered again */
   function taken(){const s=S.session();return s&&s.pick?s.items:[]}
 
-  /* an article of about the length picked: today's if it's unread, then unread ones: Aeon's essays, back issues, then the rest
-     of the library, favourite topics first in each; when none of this length is left unread, the one closest to it that is, leaving out any that came up in the last
-     day while there are others. Never one they've read: with none left unread there's nothing to give (Jacob, 22 Dec 2026) */
-  const bucket=m=>m<=7?'5':m<=12?'10':m<=17?'15':'20';
-  function pickArticle(b){
+  /* an article: today's if it's unread, then unread ones: Aeon's essays, back issues, then the rest of the library, favourite
+     topics first in each, the ones never offered before those that were. Never one they've read: with none left unread there's nothing to give (Jacob, 22 Dec 2026) */
+  function pickArticle(){
     const key=ymd(new Date()),p=S.model(),list=LIST||[],aff=S.affinity(list),readDone=S.wasRead;
     const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>!a.unoffered&&!had.has(a.slug)&&!S.partRead(a);   /* "unoffered" = over the word limit or from The Conversation (Jacob, 24 Dec 2026) */   /* articles in progress wait in Settings → My data (Jacob, 22 Dec 2026) */
     const live=list.filter(a=>a.date<=key&&S.topicOn(a.cat_slug)&&ok(a)),daily=live.find(a=>a.date===key);
     const lib=(LIBRARY||[]).filter(a=>S.topicOn(a.cat_slug)&&ok(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
     /* The short modern essays (Aeon, The Public Domain Review) come first, then Today's back issues, then the rest of the library (Jacob, 23 Dec 2026) */
     const fresh=lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b));
-    const unread=S.byOffered([...(daily&&!readDone(daily)?[daily]:[]),...fresh.filter(a=>a.source),
+    const a=S.byOffered([...(daily&&!readDone(daily)?[daily]:[]),...fresh.filter(a=>a.source),
       ...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-      ...fresh.filter(a=>!a.source)]);
-    const T={'5':5,'10':10,'15':15,'20':24}[b],fits=a=>bucket(artMins(a,p))===b,off=a=>Math.abs(artMins(a,p)-T);
-    const near=x=>[...x].sort((y,z)=>off(y)-off(z))[0];
-    let a=unread.find(fits);
-    if(!a){const o=get('af-offered')||{};a=near(unread.filter(x=>!(Date.now()-o[x.slug]<864e5)))||near(unread)}
+      ...fresh.filter(a=>!a.source)])[0];
     if(!a)return null;
     return {type:'article',slug:a.slug,kind:a===daily?'today':'new',title:a.title,questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:artMins(a,p),read_mins:a.read_mins}}
   /* the game picked, or a random one (not the last one picked, if it can help it). Today's puzzle if it's that game, still
@@ -62,7 +55,7 @@
     return all.find(x=>!had.has(x.slug))||all[0]||null}
   /* a painter: one not in this run if there is one */
   function pickPainting(){return S.pickGallery(ART,new Set(taken().filter(x=>x.type==='painting').map(x=>x.slug)))||S.pickGallery(ART)}
-  async function pick(k,v){await load();return k==='article'?pickArticle(v):k==='puzzle'?pickPuzzle(v):v==='painting'?pickPainting():pickPoem()}
+  async function pick(k,v){await load();return k==='article'?pickArticle():k==='puzzle'?pickPuzzle(v):v==='painting'?pickPainting():pickPoem()}
 
   /* add a pick to the running run of picks (or start one): anything left unfinished before it counts as skipped.
      Returns the session and the new item's place in it. */
@@ -75,7 +68,7 @@
     S.track('explore-pick-'+it.type+'-'+(it.game||''));
     return {s,i:s.items.length-1}}
 
-  /* the two rows of buttons, in el. onPick(item, k, v) is called once with what was chosen. */
+  /* the buttons, in el. onPick(item, k, v) is called once with what was chosen (no v for an article). */
   const CSS='.xp-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}'+
     '.xp-kinds button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;padding:14px 8px 12px;border-radius:20px;border:1px solid var(--line);background:light-dark(#ffffff,#1a1c22);color:inherit;font:700 17px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}'+
     '.xp-kinds button:hover{border-color:color-mix(in srgb,#ff5a36 50%,var(--line))}'+
@@ -99,24 +92,24 @@
     let kind=null,done=false;
     function show(k){kind=k;
       [...kinds.children].forEach(b=>b.setAttribute('aria-checked',String(b.dataset.kind===k)));
-      opts.textContent='';opts.hidden=!k;if(!k)return;opts.classList.toggle('two',OPTS[k].length===2);
+      opts.textContent='';opts.hidden=!OPTS[k];if(opts.hidden)return;opts.classList.toggle('two',OPTS[k].length===2);
       opts.setAttribute('aria-label',ROW[k]);
       for(const [v,label] of OPTS[k]){const b=document.createElement('button');b.type='button';b.dataset.v=v;
         if(ICON[v]){const i=document.createElement('img');i.src='/assets/icons/'+ICON[v];i.alt='';b.appendChild(i)}
         b.append(label);b.addEventListener('click',()=>go(k,v,b));opts.appendChild(b)}}
     for(const [k,label,src] of KINDS){const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.kind=k;
       const i=document.createElement('img');i.src=src;i.alt='';i.width=i.height=96;const sp=document.createElement('span');sp.textContent=label;b.append(i,sp);
-      b.addEventListener('click',()=>{if(done)return;show(kind===k?null:k);if(kind)put('af-last-kind',kind)});kinds.appendChild(b)}
+      b.addEventListener('click',()=>{if(done)return;show(kind===k?null:k);if(kind)put('af-last-kind',kind);if(kind==='article')go('article',null,b)});kinds.appendChild(b)}
     async function go(k,v,btn){if(done)return;done=true;
       const all=[...el.querySelectorAll('button')];all.forEach(b=>b.disabled=true);
       const it=await pick(k,v);
-      if(!it){done=false;all.forEach(b=>b.disabled=false);btn.textContent=k==='article'?'All read':'Nothing yet';return}
-      btn.setAttribute('aria-pressed','true');el.classList.add('used');
+      if(!it){done=false;all.forEach(b=>b.disabled=false);if(k==='article'){btn.querySelector('span').textContent='All read';show(null)}else btn.textContent='Nothing yet';return}
+      if(k!=='article')btn.setAttribute('aria-pressed','true');el.classList.add('used');
       onPick(it,k,v)}
     el.append(kinds,opts);
     {let k=get('af-last-kind');if(k==='poem'||k==='painting')k='short';if(OPTS[k])show(k)}
     load();
-    return {reset(){done=false;el.classList.remove('used');el.querySelectorAll('button').forEach(b=>{b.disabled=false;b.removeAttribute('aria-pressed')})}}}
+    return {reset(){done=false;if(kind==='article')show(null);el.classList.remove('used');el.querySelectorAll('button').forEach(b=>{b.disabled=false;b.removeAttribute('aria-pressed')})}}}
 
   window.PICK={mount,pick,add,load};
 })();
