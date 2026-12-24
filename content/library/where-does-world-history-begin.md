@@ -1,6 +1,7 @@
 ---
 title: Don’t let the rise of Europe steal world history
 slug: where-does-world-history-begin
+unoffered: true
 category: History
 summary: Put the Caspian Sea at the centre of the map and the story of the world looks different. A historian on what we lose when world history starts too late.
 body_format: html

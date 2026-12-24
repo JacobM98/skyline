@@ -1,6 +1,7 @@
 ---
 title: Stuck on one idea of truth or beauty? Rhizomes can help
 slug: think-like-a-potato
+unoffered: true
 category: Philosophy
 summary: Trees have one trunk. Potatoes and bamboo spread in every direction. Two French thinkers believed we should think less like trees.
 body_format: html

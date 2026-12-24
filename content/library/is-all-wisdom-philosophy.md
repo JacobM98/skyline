@@ -1,6 +1,7 @@
 ---
 title: Not all things wise and good are philosophy
 slug: is-all-wisdom-philosophy
+unoffered: true
 category: Philosophy
 summary: Was Confucius a philosopher? A scholar of Islamic thought gives an unfashionable answer, and a reason for it.
 body_format: html

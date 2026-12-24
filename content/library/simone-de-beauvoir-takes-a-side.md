@@ -1,6 +1,7 @@
 ---
 title: Simone de Beauvoir’s political philosophy resonates today
 slug: simone-de-beauvoir-takes-a-side
+unoffered: true
 category: Philosophy
 summary: Simone de Beauvoir thought that sitting on the fence was a moral fault. Freedom, for her, was something you had to use.
 body_format: html
