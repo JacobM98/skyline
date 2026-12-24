@@ -29,7 +29,7 @@ photo_licence_url: https://creativecommons.org/publicdomain/mark/1.0/
 <figure><img src="https://images.aeonmedia.co/user_image_upload/659/sharp-dots-Untitled-1.jpg" alt="Minimalist design with four small vertical black rectangles on a white background." title="" class="ld-image-block" width="500" height="313"><figcaption class="ld-image-caption"></figcaption></figure>
 <p>You can also see the arrangement of lines below as a cube orientated one way, then the other:</p>
 
-<figure><img src="https://images.aeonmedia.co/user_image_upload/660/Necker_cube.svg" alt="" title="" class="ld-image-block"><figcaption class="ld-image-caption"><p>The Necker Cube (1832) by Louis Albert Necker.</p>
+<figure><img src="https://images.aeonmedia.co/user_image_upload/660/Necker_cube.svg" alt="Line drawing of a see-through cube, which can seem to face either of two ways." title="" class="ld-image-block"><figcaption class="ld-image-caption"><p>The Necker Cube (1832) by Louis Albert Necker.</p>
 
 </figcaption></figure>
 <p>What’s philosophically significant about this sort of experience? One interesting question such images raise is: what happens when the aspect changes? What happens when we shift from seeing a box orientated one way to a box orientated another? Clearly, it’s neither the image on the page, nor indeed on the back of your retina, that changes. The change, it appears, is in you. What sort of change is that?</p>

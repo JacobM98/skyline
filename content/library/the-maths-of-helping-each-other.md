@@ -23,7 +23,7 @@ attribution_html: This article was originally published at <a href="https://aeon
 
 <p>Recently, I led a team of investigators to mathematically model how the structure of a society can encourage or suppress the evolution of cooperative behaviour. We represented structure as a network, in which every individual is linked to a certain set of ‘neighbours’. Links can be strong, as in the case of a close friend or family member, or weak, as for a rarely seen acquaintance.</p>
 
-<figure><img src="https://images.aeonmedia.co/user_image_upload/405/sized-Graphic1.jpg" alt="Diagram showing two chemical structures with red nitrogen atoms and blue carbon atoms. The right structure has an arrow pointing to a carbon atom." class="ld-image-block" width="481" height="442"><figcaption class="ld-image-caption"><p>Fig 1. The two strategies, cooperation and non-cooperation, spread through the network as individuals imitate their neighbours</p>
+<figure><img src="https://images.aeonmedia.co/user_image_upload/405/sized-Graphic1.jpg" alt="Two network diagrams of red and blue dots joined by lines. In the right-hand one, an arrow points to a dot that has changed colour." class="ld-image-block" width="481" height="442"><figcaption class="ld-image-caption"><p>Fig 1. The two strategies, cooperation and non-cooperation, spread through the network as individuals imitate their neighbours</p>
 
 </figcaption></figure>
 <p>Individuals can cooperate, helping their neighbours at a cost to themselves, or not. This choice is an example of what game theory calls the ‘prisoner’s dilemma’. Each individual, if acting in pure self-interest, would choose not to cooperate. Yet cooperation by everyone leads to greater prosperity for all.</p>

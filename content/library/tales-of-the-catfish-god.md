@@ -49,12 +49,12 @@ photo_h: 513
 - He lures the great fish far out to sea
 - He sings the fish to sleep
 
-**2. Why were most of the catfish prints left unsigned?**
+**2. Why did people hang catfish prints in their homes?**
 
-- The artists had died in the disaster
-- Printers thought the subject unlucky
-- They were published illegally ✅
-- They were made by large teams
+- To raise money for new houses
+- To protect the building and those in it ✅
+- To remember relatives they had lost
+- To hide the cracks in their damaged walls
 
 **3. Why did some prints show the catfish showering people with coins?**
 

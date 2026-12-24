@@ -48,7 +48,7 @@ photo_h: 923
 
 - From sketches made on a journey to India
 - From a live peacock kept in a zoo in New York
-- From a stuffed bird propped on a garden wall ✅
+- From a stuffed bird propped on a stone wall ✅
 - From photographs sent by Alfred Russel Wallace
 
 **2. Which of Darwin's ideas did Thayer reject?**

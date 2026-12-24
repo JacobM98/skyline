@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/carroll-illustrations-for-alice-undergound/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/carroll-illustrations-for-alice-undergound/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Line pointing to the gallery reworded; typos fixed: “starling” → “startling”, “paving the way” → “paving of the way”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Line pointing to the gallery reworded; typos fixed: “starling” → “startling”, “paving the way” → “paving of the way”. Caption: “Lidell” → “Liddell”.
 photo_src: https://pdr-assets.b-cdn.net/collections/carroll-illustrations-for-alice-undergound/Lewis-Carroll-Alice-Under-Ground-17.jpg
 photo_size_param: width
 photo_alt: Ink drawing of a long-haired girl grown so large that she fills a small room, lying on her side.
@@ -30,7 +30,7 @@ photo_h: 439
 <figure class="inline">
 <img alt="Two ink drawings of a girl’s face: one with long wavy hair, the other with a short dark fringe." loading="lazy" src="https://pdr-assets.b-cdn.net/collections/carroll-illustrations-for-alice-undergound/Lewis-Carroll-Alice-Under-Ground-alice-compare.jpeg?width=754" width="754" height="342"/>
 <figcaption>
-<span class="caption">On the left, Alice as Carroll draws her in the mushroom scene, and on the right, Carroll’s portrait of Alice Lidell on the final page.</span>
+<span class="caption">On the left, Alice as Carroll draws her in the mushroom scene, and on the right, Carroll’s portrait of Alice Liddell on the final page.</span>
 </figcaption>
 </figure>
 
