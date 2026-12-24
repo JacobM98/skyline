@@ -7,10 +7,10 @@ body_format: html
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/the-urge-to-explore-is-what-drives-us-to-land-on-alien-worlds
-original_date: 2014-11-12
+original_date: 2016-02-10
 author: Chris McKay
 byline_html: <a href="https://aeon.co/users/chris-mckay" rel="noopener">Chris McKay</a>
-attribution_html: This article was originally published at <a href="https://aeon.co?utm_campaign=republished-article" target="_blank" rel="noopener">Aeon</a> on 12 November 2014 and has been republished under Creative Commons (<a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noopener license">CC BY-ND 4.0</a>). Read the <a href="https://aeon.co/ideas/the-urge-to-explore-is-what-drives-us-to-land-on-alien-worlds" rel="noopener">original article</a>.
+attribution_html: This article was originally published at <a href="https://aeon.co?utm_campaign=republished-article" target="_blank" rel="noopener">Aeon</a> on 10 February 2016 and has been republished under Creative Commons (<a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noopener license">CC BY-ND 4.0</a>). Read the <a href="https://aeon.co/ideas/the-urge-to-explore-is-what-drives-us-to-land-on-alien-worlds" rel="noopener">original article</a>.
 ---
 
 <p>The expression ‘We’ve landed!’ connects to something deep and instinctive in the human psyche. Those words mean that we have crossed an inhospitable expanse and staked our place on the other side. At first, the expression referred only to voyages across the ocean, then also across the sky, and now across space as well. Through all those leaps, the essential elements have remained the same: a specially built craft, a long and daunting journey, a burst of fresh danger on arrival – and a pause to celebrate merely surviving. Then comes the magical moment when we look up and cast our eyes over an unfamiliar horizon. We become a species of explorers all over again.</p>

@@ -7,10 +7,10 @@ body_format: html
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/can-a-physics-of-panic-explain-the-motions-of-the-crowd
-original_date: 2010-07-24
+original_date: 2018-11-28
 author: Sidney Perkowitz
 byline_html: <a href="https://aeon.co/users/sidney-perkowitz" rel="noopener">Sidney Perkowitz</a>
-attribution_html: This article was originally published at <a href="https://aeon.co?utm_campaign=republished-article" target="_blank" rel="noopener">Aeon</a> on 24 July 2010 and has been republished under Creative Commons (<a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noopener license">CC BY-ND 4.0</a>). Read the <a href="https://aeon.co/ideas/can-a-physics-of-panic-explain-the-motions-of-the-crowd" rel="noopener">original article</a>.
+attribution_html: This article was originally published at <a href="https://aeon.co?utm_campaign=republished-article" target="_blank" rel="noopener">Aeon</a> on 28 November 2018 and has been republished under Creative Commons (<a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noopener license">CC BY-ND 4.0</a>). Read the <a href="https://aeon.co/ideas/can-a-physics-of-panic-explain-the-motions-of-the-crowd" rel="noopener">original article</a>.
 ---
 
 <p>When people come together in a crowd, physical and emotional connections define their movement, state of mind and will to act. Understanding crowds can help us manage the panic caused by a terrorist attack; a science of crowds is vital to managing many emergencies, especially when density becomes dangerously high. Panic or chaos in a crowd can kill or injure hundreds, as happened at the Love Parade in Germany in 2010 when thousands of attendees to an electronic dance music festival piled up as they tried to enter a narrow tunnel; 21 people died of suffocation.</p>

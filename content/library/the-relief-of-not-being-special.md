@@ -7,10 +7,10 @@ body_format: html
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/youre-simply-not-that-big-a-deal-now-isnt-that-a-relief
-original_date: 2018-03-23
+original_date: 2018-06-08
 author: Melissa Dahl
 byline_html: <a href="https://aeon.co/users/melissa-dahl" rel="noopener">Melissa Dahl</a>
-attribution_html: This article was originally published at <a href="https://aeon.co?utm_campaign=republished-article" target="_blank" rel="noopener">Aeon</a> on 23 March 2018 and has been republished under Creative Commons (<a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noopener license">CC BY-ND 4.0</a>). Read the <a href="https://aeon.co/ideas/youre-simply-not-that-big-a-deal-now-isnt-that-a-relief" rel="noopener">original article</a>.
+attribution_html: This article was originally published at <a href="https://aeon.co?utm_campaign=republished-article" target="_blank" rel="noopener">Aeon</a> on 8 June 2018 and has been republished under Creative Commons (<a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noopener license">CC BY-ND 4.0</a>). Read the <a href="https://aeon.co/ideas/youre-simply-not-that-big-a-deal-now-isnt-that-a-relief" rel="noopener">original article</a>.
 ---
 
 <p>There is a meme that speaks directly to the hearts and minds of the overly self-conscious. Perhaps you’ve seen it; it goes something like this: ‘Brain: “I see you are trying to sleep. May I offer you a selection of your most embarrassing memories from the past 10 years?”’</p>

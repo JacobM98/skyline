@@ -7,10 +7,10 @@ body_format: html
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/the-human-brains-bandwidth-for-visual-images-is-severely-limited
-original_date: 2014-07-06
+original_date: 2017-12-18
 author: Rebecca Keogh
 byline_html: <a href="https://aeon.co/users/rebecca-keogh" rel="noopener">Rebecca Keogh</a>
-attribution_html: This article was originally published at <a href="https://aeon.co?utm_campaign=republished-article" target="_blank" rel="noopener">Aeon</a> on 6 July 2014 and has been republished under Creative Commons (<a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noopener license">CC BY-ND 4.0</a>). Read the <a href="https://aeon.co/ideas/the-human-brains-bandwidth-for-visual-images-is-severely-limited" rel="noopener">original article</a>.
+attribution_html: This article was originally published at <a href="https://aeon.co?utm_campaign=republished-article" target="_blank" rel="noopener">Aeon</a> on 18 December 2017 and has been republished under Creative Commons (<a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="noopener license">CC BY-ND 4.0</a>). Read the <a href="https://aeon.co/ideas/the-human-brains-bandwidth-for-visual-images-is-severely-limited" rel="noopener">original article</a>.
 ---
 
 <p>Imagine you are at Ikea to pick up a sofa for your new flat. You see one you like, a wine-coloured two-seater with big soft cushions. You imagine what it would look like with your current furniture, and decide that’s the sofa you want. As you continue meandering through the store you find a nice industrial-style lamp and coffee table, so you try to imagine what they might look like with the sofa. But imagining all three items together is more difficult than just imagining the sofa alone. How many pieces of furniture do you think you could rearrange in your mind? Is there a limit to how much we can imagine at once, or is our imagination truly unlimited?</p>

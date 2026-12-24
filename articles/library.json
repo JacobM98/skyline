@@ -1,6 +1,18 @@
 [
  {
   "library": true,
+  "slug": "a-back-shop-all-our-own",
+  "title": "Don’t take life so seriously: Montaigne’s lessons on the inner life",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Dorian Rolston",
+  "read_mins": 6,
+  "words": 1284,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "a-deer-tooth-necklace",
   "title": "What a deer-tooth necklace says about our Ice Age ancestors",
   "category": "History",
@@ -204,6 +216,18 @@
  },
  {
   "library": true,
+  "slug": "are-we-full-of-toxins",
+  "title": "Do human bodies carry more toxins now than 50 years ago?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Matt Limmer",
+  "read_mins": 4,
+  "words": 845,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "aristotle-in-baghdad",
   "title": "Arabic translators did far more than just preserve Greek philosophy",
   "category": "Philosophy",
@@ -235,6 +259,18 @@
   "author": "Denholm Aspy",
   "read_mins": 5,
   "words": 1035,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "be-happy-she-wrote",
+  "title": "The happy emotions are not necessarily what they appear",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Rob Boddice",
+  "read_mins": 6,
+  "words": 1253,
   "questions": 3,
   "source": "Aeon"
  },
@@ -346,6 +382,18 @@
  },
  {
   "library": true,
+  "slug": "breaking-the-habit",
+  "title": "How dancing helps me think, and thinking helps me dance",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Glory M Liu",
+  "read_mins": 6,
+  "words": 1232,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "butterflies-and-an-early-spring",
   "title": "When a season comes early, it has a deadly butterfly effect",
   "category": "Nature",
@@ -365,6 +413,18 @@
   "author": "Sarah Garfinkel",
   "read_mins": 6,
   "words": 1154,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "catching-rudeness",
+  "title": "Why rudeness at work is contagious and difficult to stop",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Trevor Foulk",
+  "read_mins": 5,
+  "words": 966,
   "questions": 3,
   "source": "Aeon"
  },
@@ -548,6 +608,18 @@
   "author": "Michael Jawer",
   "read_mins": 4,
   "words": 904,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "does-it-dance",
+  "title": "For Nietzsche, life’s ultimate question was: ‘Does it dance?’",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Kimerer LaMothe",
+  "read_mins": 6,
+  "words": 1190,
   "questions": 3,
   "source": "Aeon"
  },
@@ -870,6 +942,18 @@
  },
  {
   "library": true,
+  "slug": "how-to-party-like-an-existentialist",
+  "title": "Being and drunkenness: how to party like an existentialist",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Skye C Cleary",
+  "read_mins": 6,
+  "words": 1292,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "huxley-on-a-piece-of-chalk",
   "title": "On a Piece of Chalk",
   "category": "Science",
@@ -899,6 +983,18 @@
   "author": "Abeba Birhane",
   "read_mins": 6,
   "words": 1290,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "idols-of-the-dark",
+  "title": "Cosmologists should be more skeptical of dark matter",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Stuart Clark",
+  "read_mins": 3,
+  "words": 641,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1117,6 +1213,18 @@
  },
  {
   "library": true,
+  "slug": "lost-in-the-role",
+  "title": "Acting changes the brain: it’s how actors get lost in a role",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Christian Jarrett",
+  "read_mins": 6,
+  "words": 1283,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "loved-to-death",
   "title": "Why we must keep the fires of the magical firefly burning",
   "category": "Nature",
@@ -1198,6 +1306,18 @@
  },
  {
   "library": true,
+  "slug": "more-possible-than-can-ever-happen",
+  "title": "Why science needs to break the spell of reductive materialism",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Stuart Kauffman",
+  "read_mins": 5,
+  "words": 1018,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "muir-a-wind-storm-in-the-forests",
   "title": "A Wind-Storm in the Forests",
   "category": "Nature",
@@ -1206,6 +1326,30 @@
   "read_mins": 11,
   "words": 2400,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "must-philosophy-be-difficult",
+  "title": "Is great philosophy, by its nature, difficult and obscure?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Keith Frankish",
+  "read_mins": 5,
+  "words": 1005,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "night-owls-and-dark-hearts",
+  "title": "Sex, drugs and late nights: on night owls and psychopaths",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Minna Lyons",
+  "read_mins": 4,
+  "words": 844,
+  "questions": 3,
+  "source": "Aeon"
  },
  {
   "library": true,
@@ -1220,6 +1364,18 @@
  },
  {
   "library": true,
+  "slug": "once-you-were-not",
+  "title": "Thinking about one’s birth is as uncanny as thinking of death",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Alison Stone",
+  "read_mins": 6,
+  "words": 1211,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "one-brain-cut-in-two",
   "title": "When you split the brain, do you split the person?",
   "category": "Science",
@@ -1227,6 +1383,18 @@
   "author": "Yaïr Pinto",
   "read_mins": 5,
   "words": 923,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "one-star-for-crater-lake",
+  "title": "Bucket lists are a good way to ruin the experience of nature",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Tom Winterbottom",
+  "read_mins": 4,
+  "words": 751,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1370,6 +1538,18 @@
  },
  {
   "library": true,
+  "slug": "send-back-the-soup",
+  "title": "Why Epicurean ideas suit the challenges of modern secular life",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Temma Ehrenfeld",
+  "read_mins": 5,
+  "words": 1079,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "shackleton-the-boat-journey",
   "title": "The Boat Journey",
   "category": "History",
@@ -1448,6 +1628,18 @@
   "author": "Daniel Fraser",
   "read_mins": 5,
   "words": 1129,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "speaking-of-oneself",
+  "title": "Why speaking to yourself in the third person makes you wiser",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "David Robson",
+  "read_mins": 5,
+  "words": 1146,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1545,6 +1737,18 @@
  },
  {
   "library": true,
+  "slug": "the-art-of-looking-out-of-the-window",
+  "title": "To make laziness work for you, put some effort into it",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Neel Burton",
+  "read_mins": 6,
+  "words": 1238,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-art-of-pretending-to-agree",
   "title": "‘Ketman’ and doublethink: what it costs to comply with tyranny",
   "category": "History",
@@ -1576,6 +1780,30 @@
   "author": "Justine Kolata",
   "read_mins": 5,
   "words": 1112,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-beautiful-theory-problem",
+  "title": "Richard Feynman was wrong about beauty and truth in science",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Massimo Pigliucci",
+  "read_mins": 5,
+  "words": 943,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-blue-box-problem",
+  "title": "Trying to simulate the human brain is a waste of energy",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Peter Hankins",
+  "read_mins": 5,
+  "words": 992,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1713,6 +1941,18 @@
  },
  {
   "library": true,
+  "slug": "the-feeling-with-no-name",
+  "title": "Kama muta: a new term for that warm, fuzzy feeling we all get",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Alan Fiske",
+  "read_mins": 6,
+  "words": 1216,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-first-hebrew-child",
   "title": "Language dreams: an ancient tongue awakens in a Jewish baby",
   "category": "People",
@@ -1744,6 +1984,18 @@
   "author": "Adrian Currie and Derek Turner",
   "read_mins": 5,
   "words": 1027,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-frozen-dream",
+  "title": "We’re closer to Alpha Centauri than to cryopreserving humans",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Brian Hanley",
+  "read_mins": 5,
+  "words": 1091,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1797,6 +2049,18 @@
  },
  {
   "library": true,
+  "slug": "the-gold-in-our-rubbish",
+  "title": "Could mining gold from waste reduce its great cost?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Wendy Lee Queen and Mirko Bischofberger",
+  "read_mins": 4,
+  "words": 917,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-good-old-days-of-athens",
   "title": "Even the ancient Greeks thought their best days were history",
   "category": "History",
@@ -1809,6 +2073,18 @@
  },
  {
   "library": true,
+  "slug": "the-hobbit-and-the-grandmother",
+  "title": "Investigating Homo floresiensis and the myth of the ebu gogo",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Paige Madison",
+  "read_mins": 6,
+  "words": 1233,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-horror-of-forever",
   "title": "What makes zombies so scary? Hint: it’s not the brain-eating",
   "category": "Culture",
@@ -1816,6 +2092,18 @@
   "author": "David Andrew Stoler",
   "read_mins": 5,
   "words": 1025,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-hypersane",
+  "title": "The hypersane are among us, if only we are prepared to look",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Neel Burton",
+  "read_mins": 6,
+  "words": 1239,
   "questions": 3,
   "source": "Aeon"
  },
@@ -1989,6 +2277,18 @@
  },
  {
   "library": true,
+  "slug": "the-monster-that-smiled",
+  "title": "Does technological analysis destroy the romance of art history?",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Noah Charney",
+  "read_mins": 6,
+  "words": 1231,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-mud-cure",
   "title": "Everyone fails, but only the wise find humility",
   "category": "Philosophy",
@@ -2073,6 +2373,18 @@
  },
  {
   "library": true,
+  "slug": "the-owl-under-the-seat",
+  "title": "To see the antisemitism of medieval bestiaries, look for the owl",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Erika Harlitz-Kern",
+  "read_mins": 5,
+  "words": 1011,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-patient-jung-couldnt-help",
   "title": "How Jung’s collective unconscious inspired Alcoholics Anonymous",
   "category": "History",
@@ -2128,6 +2440,18 @@
   "author": "Joel Frohlich",
   "read_mins": 6,
   "words": 1154,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-power-of-queens",
+  "title": "What big history says about how royal women exercise power",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Laura Spinney",
+  "read_mins": 6,
+  "words": 1251,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2385,6 +2709,18 @@
  },
  {
   "library": true,
+  "slug": "the-trouble-with-plan-b",
+  "title": "Having a backup plan might be the very reason you failed",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Chris Napolitano",
+  "read_mins": 4,
+  "words": 871,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-truth-demon",
   "title": "What do you really believe? Take the Truth-Demon Test",
   "category": "Philosophy",
@@ -2452,6 +2788,18 @@
   "author": "Katja Pettinen",
   "read_mins": 6,
   "words": 1276,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-wrong-question-about-god",
+  "title": "How much does it matter whether God exists?",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Nathan Schneider",
+  "read_mins": 6,
+  "words": 1184,
   "questions": 3,
   "source": "Aeon"
  },
@@ -2572,6 +2920,18 @@
  },
  {
   "library": true,
+  "slug": "walls-that-let-you-through",
+  "title": "The buildings of the future will keep rearranging themselves",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Darran Anderson",
+  "read_mins": 5,
+  "words": 980,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "washing-together",
   "title": "Why we need to bring back the art of communal bathing",
   "category": "Culture",
@@ -2687,6 +3047,30 @@
   "author": "Maria Kasmirli",
   "read_mins": 6,
   "words": 1191,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "what-we-have-no-word-for",
+  "title": "Hypocognition is a censorship tool that mutes what we can feel",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Kaidi Wu",
+  "read_mins": 6,
+  "words": 1167,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "whats-in-a-banana",
+  "title": "‘Chemophobia’ is irrational, harmful – and hard to break",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "James Kennedy",
+  "read_mins": 5,
+  "words": 1108,
   "questions": 3,
   "source": "Aeon"
  },
