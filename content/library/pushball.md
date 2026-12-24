@@ -1,5 +1,5 @@
 ---
-title: Plaything of the Gods: The Rise and Fall of Pushball
+title: “Plaything of the Gods”: Photographs of Pushball (early 1900s)
 slug: pushball
 category: Culture
 summary: The ball was taller than the players, weighed as much as a child and needed a horse and cart to move it. Mathilde Montpetit on the American sport that was sure it was here to stay.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#mathilde-montpetit
 byline_html: <a href="https://publicdomainreview.org/contributors/#mathilde-montpetit" rel="noopener">Mathilde Montpetit</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/pushball/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/pushball/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
 photo_src: https://pdr-assets.b-cdn.net/collections/pushball/Push_ball_competition_at_Miami_University_freshman-sophomore_contest_1910_%283191738392%29.jpg
 photo_size_param: width
 photo_alt: A crowd of young men reaching up to push a ball far taller than themselves.

@@ -1,5 +1,5 @@
 ---
-title: The Battles of the Bridges in Venice
+title: Venetian Bridge Brawls in 17th and 18th Century Art
 slug: the-battles-of-the-bridges
 category: Places
 summary: Long before the gondola rides, Venetians spent their Sundays and holidays punching each other off bridges while thousands cheered. Thea Applebaum Licht on a city’s favourite fight.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#thea-applebaum-licht
 byline_html: <a href="https://publicdomainreview.org/contributors/#thea-applebaum-licht" rel="noopener">Thea Applebaum Licht</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/venice-bridge-fights/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/venice-bridge-fights/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “genta” → “gente”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “genta” → “gente”.
 photo_src: https://pdr-assets.b-cdn.net/collections/venice-bridge-fights/venice-bridge-fights-00007.jpg
 photo_size_param: width
 photo_alt: Painting of a huge crowd fighting on a bridge without railings, with men tumbling into the canal.

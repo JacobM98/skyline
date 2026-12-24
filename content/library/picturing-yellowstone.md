@@ -1,5 +1,5 @@
 ---
-title: Mudpots and Fumaroles: Picturing Yellowstone
+title: Mudpots and Fumaroles: Lithographs of Yellowstone’s Thermal Springs (1883)
 slug: picturing-yellowstone
 category: Places
 summary: Yellowstone became the world’s first national park partly because of its pictures. Thea Applebaum Licht on the artists and engravers who tried to put boiling mud and rainbow springs on paper.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#thea-applebaum-licht
 byline_html: <a href="https://publicdomainreview.org/contributors/#thea-applebaum-licht" rel="noopener">Thea Applebaum Licht</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/yellowstone-thermal-springs/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/yellowstone-thermal-springs/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “Yellowtone’s”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “Yellowtone’s”.
 photo_src: https://pdr-assets.b-cdn.net/collections/yellowstone-thermal-springs/annualreport1st1122geol_0194.jpg
 photo_size_param: width
 photo_alt: Colour lithograph of a turquoise pool ringed with orange and rust-red ground, with a geyser erupting behind.

@@ -1,5 +1,5 @@
 ---
-title: Karel Čapek’s Letters from England
+title: Karel Čapek’s Letters from England (1925)
 slug: capek-in-england
 category: Places
 summary: The writer who gave the world the word “robot” toured Britain in 1924 and was charmed by its trees and policemen and appalled by its Sundays. Hugh Aldersey-Williams reads his letters home.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hugh-aldersey-williams
 byline_html: <a href="https://publicdomainreview.org/contributors/#hugh-aldersey-williams" rel="noopener">Hugh Aldersey-Williams</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/karel-capek-letters-from-england/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/karel-capek-letters-from-england/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
 photo_src: https://pdr-assets.b-cdn.net/collections/karel-capek-letters-from-england/lettersfromengla0000cape_0021.jpg
 photo_size_param: width
 photo_alt: Ink drawing of a small walker in a wide park between two enormous trees, labelled “Engl. Park”.

@@ -1,5 +1,5 @@
 ---
-title: “How He Came to Life One Day”: A History of the Snowman
+title: “How He Came to Life One Day”: Photographs of Snowmen (1854–1950)
 slug: the-life-of-the-snowman
 category: Culture
 summary: Michelangelo made one, a medieval artist drew one being roasted, and Brussels once filled its streets with rude ones. Hunter Dukes looks back on the snowman, and on the camera that stopped him melting.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/photographs-of-snowmen/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/photographs-of-snowmen/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “Dalmation”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “Dalmation”.
 photo_src: https://pdr-assets.b-cdn.net/collections/photographs-of-snowmen/fx719n493_content-crop.jpg
 photo_size_param: width
 photo_alt: Photograph of a towering snowman with outstretched arms, with four people standing at its feet.

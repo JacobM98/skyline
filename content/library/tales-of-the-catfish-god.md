@@ -1,5 +1,5 @@
 ---
-title: Tales of the Catfish God
+title: Tales of the Catfish God: Earthquakes in Japanese Woodblock Prints (1855)
 slug: tales-of-the-catfish-god
 category: Culture
 summary: After an earthquake flattened much of Edo in 1855, its printmakers blamed a giant catfish and made it grin. Erica X. Eisen on the art that a city laughed at while it was still shaking.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#erica-x-eisen
 byline_html: <a href="https://publicdomainreview.org/contributors/#erica-x-eisen" rel="noopener">Erica X. Eisen</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/earthquakes-in-japanese-woodblock-prints/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/earthquakes-in-japanese-woodblock-prints/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
 photo_src: https://pdr-assets.b-cdn.net/collections/earthquakes-in-japanese-woodblock-prints/NDL-DC-10.jpg
 photo_size_param: width
 photo_alt: Colourful woodblock print of a crowd tumbling and celebrating around a giant catfish.

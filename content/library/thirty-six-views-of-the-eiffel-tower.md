@@ -1,5 +1,5 @@
 ---
-title: Thirty-Six Views of the Eiffel Tower
+title: Henri Rivière’s Thirty-Six Views of the Eiffel Tower (1888–1902)
 slug: thirty-six-views-of-the-eiffel-tower
 category: Places
 summary: As the Eiffel Tower went up, critics called it a tragic streetlamp. Henri Rivière saw something closer to Mount Fuji. Daisy Sainsbury on the Paris artist who borrowed Hokusai’s way of looking.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#daisy-sainsbury
 byline_html: <a href="https://publicdomainreview.org/contributors/#daisy-sainsbury" rel="noopener">Daisy Sainsbury</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/36-views-of-the-eiffel-tower/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/36-views-of-the-eiffel-tower/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “monstruous”, “Delauney”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “monstruous”, “Delauney”.
 photo_src: https://pdr-assets.b-cdn.net/collections/36-views-of-the-eiffel-tower/31-image_riviere_henri_du_quai_de_pass_g.22392-31_2023178.jpg
 photo_size_param: width
 photo_alt: Lithograph of a horse and cart on a muddy riverbank with the Eiffel Tower pale in the distance.

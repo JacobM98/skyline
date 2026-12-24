@@ -1,5 +1,5 @@
 ---
-title: Sea Monsters Unmasked
+title: Sea Monsters Unmasked and Sea Fables Explained by Henry Lee (1883)
 slug: sea-monsters-unmasked
 category: Nature
 summary: At a London fisheries exhibition in 1883, a naturalist set out to explain away the kraken, the great sea serpent and the mermaid. Ross MacFarlane on what he got right, and what he feared losing.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#ross-macfarlane
 byline_html: <a href="https://publicdomainreview.org/contributors/#ross-macfarlane" rel="noopener">Ross MacFarlane</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/sea-monsters-sea-fables/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/sea-monsters-sea-fables/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Fixed: Chicago’s fair was in 1893, not 1890; “System Naturae” → “Systema”; Denys de Montfort wrote in the early 1800s, not 1680.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Fixed: Chicago’s fair was in 1893, not 1890; “System Naturae” → “Systema”; Denys de Montfort wrote in the early 1800s, not 1680.
 photo_src: https://pdr-assets.b-cdn.net/collections/sea-monsters-sea-fables/seamonstersunmas00leeh_0048-edit.jpg
 photo_size_param: width
 photo_alt: Engraving of a giant octopus rising from the waves and wrapping its arms around the masts of a sailing ship.

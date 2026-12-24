@@ -1,5 +1,5 @@
 ---
-title: A Very Tall Tale: The Cardiff Giant
+title: A Very Tall Tale: Photograph of the Cardiff Giant (ca. 1869)
 slug: the-cardiff-giant
 category: History
 summary: In 1869 two men digging a well in New York State struck an enormous stone foot. Hunter Dukes on the petrified giant that fooled America, and the grudge that made it.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/cardiff-giant/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/cardiff-giant/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “ingenuous”, “it’s mastermind”, “Nicohols”, “printed collect”, “Hewell’s”; “Montana” clarified as the town in Iowa.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “ingenuous”, “it’s mastermind”, “Nicohols”, “printed collect”, “Hewell’s”; “Montana” clarified as the town in Iowa.
 photo_src: https://pdr-assets.b-cdn.net/collections/cardiff-giant/master-pnp-ggbain-13700-13790u-edit-final.jpg
 photo_size_param: width
 photo_alt: Black-and-white photograph of a huge stone figure of a man lying on his back in a pit.

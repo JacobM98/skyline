@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#ned-pennant-rea
 byline_html: <a href="https://publicdomainreview.org/contributors/#ned-pennant-rea" rel="noopener">Ned Pennant-Rea</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/napoleons-englich-lessons/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/napoleons-englich-lessons/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
 ---
 <p>Napoleon had had a rollercoaster eighteen months. First he had been forced to abdicate as Emperor of France and exiled to the island of Elba. Then he had managed to escape, march on Paris, and retake the throne. Finally a crushing loss at Waterloo had led to exile once again, this time to a far more remote island called Saint Helena. The watery walls of his new South Atlantic prison were at least a thousand miles thick in every direction.</p>
 

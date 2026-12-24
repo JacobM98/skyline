@@ -1,5 +1,5 @@
 ---
-title: Off with Their Heads: The Story of the Blemmyes
+title: Off with Their Heads: Illustrations of Blemmyes (ca. 1175–1724)
 slug: the-headless-people
 category: History
 summary: For two thousand years, travellers swore that somewhere, just over the horizon, lived a people with faces in their chests. Hunter Dukes traces the headless Blemmyes from Herodotus to Shakespeare.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/blemmyes/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/blemmyes/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Fixed: Herodotus wrote in the fifth century BCE, not the fourth; “eyes are mouths are” → “eyes and mouths are”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Fixed: Herodotus wrote in the fifth century BCE, not the fourth; “eyes are mouths are” → “eyes and mouths are”.
 photo_src: https://pdr-assets.b-cdn.net/collections/blemmyes/blemmyes-mandeville.jpg
 photo_size_param: width
 photo_alt: Medieval painting of naked, headless people with faces on their chests, standing among green hills.

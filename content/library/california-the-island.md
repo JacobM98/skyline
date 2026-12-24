@@ -1,5 +1,5 @@
 ---
-title: When California Was an Island
+title: Maps Showing California as an Island
 slug: california-the-island
 category: Places
 summary: For more than a century, Europe’s mapmakers drew California floating free of America, even though explorers knew better. Ned Pennant-Rea on how a mistake set sail.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#ned-pennant-rea
 byline_html: <a href="https://publicdomainreview.org/contributors/#ned-pennant-rea" rel="noopener">Ned Pennant-Rea</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/maps-showing-california-as-an-island/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/maps-showing-california-as-an-island/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Dated 2018 lines on the economy and “Calexit” reworded; “Acensión” → “Ascensión”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Dated 2018 lines on the economy and “Calexit” reworded; “Acensión” → “Ascensión”.
 photo_src: https://pdr-assets.b-cdn.net/collections/maps-showing-california-as-an-island/40316516640_2ed1a5be9d_o.jpg
 photo_size_param: width
 photo_alt: Old hand-coloured map showing California as a long island separated from the mainland by a strait.

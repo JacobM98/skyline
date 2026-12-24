@@ -1,5 +1,5 @@
 ---
-title: The Weather Prophet: Clement Wragge and His Magic Lantern
+title: A Prophet of the Weather: Lantern Slides by Clement Lindley Wragge (ca. 1900–22)
 slug: the-weather-prophet
 category: People
 summary: He climbed Ben Nevis every day to read the weather, fired cannons at the clouds to make it rain and lectured on the soul with pictures of the moon. Hunter Dukes on the unlikely life of Clement Wragge.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/wragge-lantern-slides/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/wragge-lantern-slides/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “canons”, “daily assent”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “canons”, “daily assent”.
 photo_src: https://pdr-assets.b-cdn.net/collections/wragge-lantern-slides/54960306316_1cafe6c761_o.jpg
 photo_size_param: width
 photo_alt: Glass lantern slide of Saturn and its rings, seen from a rocky moon.

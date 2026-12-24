@@ -1,5 +1,5 @@
 ---
-title: The Kumatologist: Vaughan Cornish and the Study of Waves
+title: The Kumatologist: Vaughan Cornish’s Wave Studies (1910–14)
 slug: the-man-who-studied-waves
 category: Nature
 summary: One autumn day in 1895 a geographer saw two sets of waves pass through each other on a Devon beach. He spent the rest of his life chasing waves in water, sand and snow. Kevin Dann tells his story.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#kevin-dann
 byline_html: <a href="https://publicdomainreview.org/contributors/#kevin-dann" rel="noopener">Kevin Dann</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/cornish-waves/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/cornish-waves/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
 photo_src: https://pdr-assets.b-cdn.net/collections/cornish-waves/cornish-waves-1.jpg
 photo_size_param: width
 photo_alt: Black-and-white photograph of long, rippling sand dunes with sails in the distance.

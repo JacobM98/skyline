@@ -1,5 +1,5 @@
 ---
-title: Why Is the Sea Blue?
+title: A Distinct Phenomenon in Itself: C. V. Raman’s Discovery of Why the Sea is Blue (1921)
 slug: why-the-sea-is-blue
 category: Science
 summary: Lord Rayleigh said the sea was only reflecting the sky. On a voyage home in 1921, C. V. Raman looked over the rail with a prism and saw otherwise. Hugh Aldersey-Williams on a very good question.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hugh-aldersey-williams
 byline_html: <a href="https://publicdomainreview.org/contributors/#hugh-aldersey-williams" rel="noopener">Hugh Aldersey-Williams</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/raman-sea/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/raman-sea/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
 ---
 <p>In September 1921, a largely unknown Indian scientist was returning from his first trip overseas where he had attended an international universities congress in Oxford. He had ample time as his ship, SS <em>Narkunda</em>, made its way to Bombay via the Suez Canal to consider more deeply a question that had begun to concern him ever since his first voyages shuttling between Calcutta and Rangoon as a young civil servant in British-ruled India: why is the sea blue?</p>
 

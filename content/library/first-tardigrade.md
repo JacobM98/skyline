@@ -1,5 +1,5 @@
 ---
-title: Among the Moss Piglets: The First Image of a Tardigrade
+title: Among the Moss Piglets: The First Image of a Tardigrade (1773)
 slug: first-tardigrade
 category: Nature
 summary: In 1773 a German pastor with a new microscope found a tiny clawed creature in some duckweed and called it a “little water bear”. Natalie Lawrence on the first person to draw a tardigrade.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#natalie-lawrence
 byline_html: <a href="https://publicdomainreview.org/contributors/#natalie-lawrence" rel="noopener">Natalie Lawrence</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/tardigrade/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/tardigrade/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Fixed: “December 1722” → “1772”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Fixed: “December 1722” → “1772”.
 photo_src: https://pdr-assets.b-cdn.net/collections/tardigrade/7549243-maximum-edit-2.jpeg
 photo_size_param: width
 photo_alt: Engraving of a plump, bear-like creature with stubby legs ending in long claws, labelled with small letters.

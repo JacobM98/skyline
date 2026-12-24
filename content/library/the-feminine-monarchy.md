@@ -1,5 +1,5 @@
 ---
-title: The Feminine Monarchy: Charles Butler’s History of Bees
+title: Charles Butler’s The Feminine Monarchie, or the History of Bees (1634 edition)
 slug: the-feminine-monarchy
 category: Nature
 summary: A Hampshire priest spent years watching his hives and wrote the first English book of its kind, praising a perfect kingdom ruled by a queen. Hunter Dukes opens a very odd classic of beekeeping.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/history-of-bees/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/history-of-bees/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
 photo_src: https://pdr-assets.b-cdn.net/collections/history-of-bees/2023-1081_0049-edit.jpg
 photo_size_param: width
 photo_alt: Old woodcut diagram of beehives drawn in neat rows, marked with letters and numerals.

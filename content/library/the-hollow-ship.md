@@ -1,5 +1,5 @@
 ---
-title: The Hollow Ship: A Strange Arrival in Old Japan
+title: Unidentified Floating Object: Edo Images of Utsuro-bune
 slug: the-hollow-ship
 category: History
 summary: In 1803, the story goes, a round metal boat washed up in Japan with a red-haired woman inside, clutching a box. Hunter Dukes on a tale that some still take for a flying saucer.
@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/utsuro-bune/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/utsuro-bune/" rel="noopener">original</a>.
-corrections: Title adapted. Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
 photo_src: https://pdr-assets.b-cdn.net/collections/utsuro-bune/utsuro-bune-manjudo.jpg
 photo_size_param: width
 photo_alt: Painted manuscript page with a woman holding a box beside a wide, saucer-shaped vessel in red and grey.
