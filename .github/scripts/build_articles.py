@@ -39,7 +39,7 @@ CAT_COLOURS = {
 
 
 # library sources whose essays are offered before everything else; the rest of the library has no "source" in library.json
-FIRST = ("Aeon", "The Public Domain Review")
+FIRST = ("Aeon", "The Public Domain Review", "SAPIENS")
 # authors offered in that first group too, whatever the source (24 Dec 2026)
 FIRST_AUTHORS = ("A. G. Gardiner",)
 # essays with more words than this, and everything from The Conversation, are marked "unoffered": never offered in Choose or

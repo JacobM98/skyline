@@ -420,6 +420,18 @@
  },
  {
   "library": true,
+  "slug": "ancient-goat-teeth",
+  "title": "What Ancient Goat Teeth Reveal About Animal Care",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Melina Seabrook",
+  "read_mins": 5,
+  "words": 1140,
+  "questions": 3,
+  "source": "SAPIENS"
+ },
+ {
+  "library": true,
   "slug": "anciente-mappe-of-fairyland",
   "title": "Bernard Sleigh’s Anciente Mappe of Fairyland (ca. 1920 edition)",
   "category": "Culture",
@@ -1005,6 +1017,18 @@
   "words": 966,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "caves-full-of-shoes",
+  "title": "Why Are Some Caves Full of Shoes?",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Stephen E. Nash",
+  "read_mins": 6,
+  "words": 1232,
+  "questions": 3,
+  "source": "SAPIENS"
  },
  {
   "library": true,
@@ -1775,6 +1799,18 @@
  },
  {
   "library": true,
+  "slug": "excavating-my-dads-life",
+  "title": "Excavating My Dad’s Life",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Charlotte Williams",
+  "read_mins": 5,
+  "words": 1035,
+  "questions": 3,
+  "source": "SAPIENS"
+ },
+ {
+  "library": true,
   "slug": "fabre-the-sacred-beetle",
   "title": "The Sacred Beetle",
   "category": "Nature",
@@ -2396,6 +2432,18 @@
   "words": 865,
   "questions": 3,
   "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "giving-winter-a-funeral",
+  "title": "Giving Winter a Funeral in Transylvania",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "István Darabán and Anna Lakó",
+  "read_mins": 5,
+  "words": 1043,
+  "questions": 3,
+  "source": "SAPIENS"
  },
  {
   "library": true,
@@ -3563,6 +3611,18 @@
  },
  {
   "library": true,
+  "slug": "margaret-mead-healed-femur",
+  "title": "Did Margaret Mead Think a Healed Femur Was the Earliest Sign of Civilization?",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Gideon Lasco",
+  "read_mins": 5,
+  "words": 1023,
+  "questions": 3,
+  "source": "SAPIENS"
+ },
+ {
+  "library": true,
   "slug": "marnameh",
   "title": "“The Persian Mâr-Nâmeh or, The Book for Taking Omens from Snakes” (1892)",
   "category": "Culture",
@@ -3572,6 +3632,18 @@
   "words": 697,
   "questions": 3,
   "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "marshall-islands-stick-chart",
+  "title": "Lost or Found? A Stick Chart From the Marshall Islands",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Stephen E. Nash",
+  "read_mins": 4,
+  "words": 834,
+  "questions": 3,
+  "source": "SAPIENS"
  },
  {
   "library": true,
@@ -5698,6 +5770,18 @@
  },
  {
   "library": true,
+  "slug": "the-human-roots-of-cherry-blossoms",
+  "title": "The Human Roots of Japan’s Cherry Blossoms",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Gideon Lasco",
+  "read_mins": 6,
+  "words": 1319,
+  "questions": 3,
+  "source": "SAPIENS"
+ },
+ {
+  "library": true,
   "slug": "the-hypersane",
   "title": "The hypersane are among us, if only we are prepared to look",
   "category": "People",
@@ -5863,6 +5947,18 @@
   "words": 1064,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-long-count",
+  "title": "The Long Count",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Stephen E. Nash",
+  "read_mins": 5,
+  "words": 991,
+  "questions": 3,
+  "source": "SAPIENS"
  },
  {
   "library": true,
@@ -6067,6 +6163,18 @@
   "words": 1174,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-neanderthal-arm",
+  "title": "The Neanderthal Arm—Hints About Handedness",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Anna Goldfield",
+  "read_mins": 4,
+  "words": 844,
+  "questions": 3,
+  "source": "SAPIENS"
  },
  {
   "library": true,
@@ -7090,6 +7198,18 @@
  },
  {
   "library": true,
+  "slug": "transcontinental-travel-2000-years-ago",
+  "title": "Transcontinental Travel—2,000 Years Ago",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Stephen E. Nash",
+  "read_mins": 5,
+  "words": 1124,
+  "questions": 3,
+  "source": "SAPIENS"
+ },
+ {
+  "library": true,
   "slug": "travels-in-the-air",
   "title": "Vertiginous Accounts: Travels in the Air (1871 edition)",
   "category": "History",
@@ -7341,6 +7461,18 @@
  },
  {
   "library": true,
+  "slug": "what-ancient-egyptians-knew-about-meteorites",
+  "title": "What Ancient Egyptians Knew About Meteorites—Long Before Modern Astronomers",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Victoria Almansa-Villatoro",
+  "read_mins": 6,
+  "words": 1217,
+  "questions": 3,
+  "source": "SAPIENS"
+ },
+ {
+  "library": true,
   "slug": "what-dragons-teach",
   "title": "Why kids can learn more from tales of fantasy than realism",
   "category": "Science",
@@ -7446,6 +7578,18 @@
   "words": 1054,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "what-spider-games-say",
+  "title": "What Spider Games Say About Arachnophobia",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Gideon Lasco",
+  "read_mins": 6,
+  "words": 1202,
+  "questions": 3,
+  "source": "SAPIENS"
  },
  {
   "library": true,
@@ -7737,6 +7881,18 @@
  },
  {
   "library": true,
+  "slug": "which-historical-accounts-are-true",
+  "title": "How Do We Know Which Historical Accounts Are True?",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Stephen E. Nash",
+  "read_mins": 6,
+  "words": 1187,
+  "questions": 3,
+  "source": "SAPIENS"
+ },
+ {
+  "library": true,
   "slug": "while-you-live-drink",
   "title": "How ‘The Rubáiyát of Omar Khayyám’ inspired Victorian hedonists",
   "category": "Culture",
@@ -7881,6 +8037,18 @@
  },
  {
   "library": true,
+  "slug": "why-do-some-humans-love-chili-peppers",
+  "title": "Why Do (Some) Humans Love Chili Peppers?",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Gideon Lasco",
+  "read_mins": 6,
+  "words": 1255,
+  "questions": 3,
+  "source": "SAPIENS"
+ },
+ {
+  "library": true,
   "slug": "why-do-we-grow-old",
   "title": "Why hasn’t evolution dealt with the inefficiency of ageing?",
   "category": "Science",
@@ -7890,6 +8058,18 @@
   "words": 1115,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "why-dont-westerners-eat-off-one-plate",
+  "title": "Why Don’t Westerners Eat Off One Plate?",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Laura DeLuca",
+  "read_mins": 5,
+  "words": 964,
+  "questions": 3,
+  "source": "SAPIENS"
  },
  {
   "library": true,
