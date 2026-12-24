@@ -576,6 +576,18 @@
  },
  {
   "library": true,
+  "slug": "aubrey-beardsley",
+  "title": "Perverse, Grotesque, Sensuous, Inimitable: A Selection of Works by Aubrey Beardsley",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Urte Laukaityte",
+  "read_mins": 4,
+  "words": 800,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "aurora-borealis-in-art",
   "title": "“Firelight Flickering on the Ceiling of the World”: The Aurora Borealis in Art",
   "category": "Nature",
@@ -705,6 +717,18 @@
   "words": 3242,
   "questions": 3,
   "unoffered": true
+ },
+ {
+  "library": true,
+  "slug": "blights-of-the-bookish",
+  "title": "Blights of the Bookish: An Essay on Diseases Incidental to Literary and Sedentary Persons (1768)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 962,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -888,6 +912,18 @@
  },
  {
   "library": true,
+  "slug": "burke-and-hare",
+  "title": "The History of Burke and Hare and of the Resurrectionist Times (1884)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "The Public Domain Review",
+  "read_mins": 5,
+  "words": 982,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "butterflies-and-an-early-spring",
   "title": "When a season comes early, it has a deadly butterfly effect",
   "category": "Nature",
@@ -1056,6 +1092,18 @@
  },
  {
   "library": true,
+  "slug": "chaim-soutine-still-lifes",
+  "title": "Nature Morte: Chaïm Soutine’s Still Lifes (ca. 1920s)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Mathilde Montpetit",
+  "read_mins": 5,
+  "words": 1126,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "charles-rabot-arctic",
   "title": "Masters of the Ice: Charles Rabot’s Arctic Photographs (ca. 1881)",
   "category": "Places",
@@ -1147,6 +1195,18 @@
   "author": "Ross MacFarlane",
   "read_mins": 4,
   "words": 849,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "christine-de-pizan-epistle-of-othea",
+  "title": "Miniatures from Christine de Pizan’s Epistle of Othea (ca. 1460)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Thea Applebaum Licht",
+  "read_mins": 5,
+  "words": 1035,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -1981,6 +2041,18 @@
  },
  {
   "library": true,
+  "slug": "francis-picabia-391",
+  "title": "Perpetual Movement: Francis Picabia’s 391 Review (1917–1924)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Daisy Sainsbury",
+  "read_mins": 6,
+  "words": 1282,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "frankenstein-is-about-art",
   "title": "My odious handiwork: Frankenstein is about art, not science",
   "category": "Culture",
@@ -2545,6 +2617,18 @@
  },
  {
   "library": true,
+  "slug": "harris-list-of-covent-garden-ladies",
+  "title": "Harris’s List of Covent-Garden Ladies (1757–95)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 928,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "have-you-done-enough",
   "title": "Being moral means you can never do enough",
   "category": "Philosophy",
@@ -2906,6 +2990,18 @@
  },
  {
   "library": true,
+  "slug": "ikkyu-in-hell",
+  "title": "Ikkyū in Hell: Skeletons (1692)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Erica X. Eisen",
+  "read_mins": 4,
+  "words": 870,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "in-defence-of-showing-off",
   "title": "Showing off is easy to condemn, but is it always bad?",
   "category": "Philosophy",
@@ -3182,6 +3278,18 @@
  },
  {
   "library": true,
+  "slug": "kaspar-hauser-art",
+  "title": "Kaspar Hauser’s Art (1828–1833)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 800,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "krishna-and-radha-exchanging-clothes",
   "title": "Immortal Beloved: Krishna and Rādhā Exchanging Clothes (ca. 1700–1900)",
   "category": "Culture",
@@ -3410,6 +3518,18 @@
  },
  {
   "library": true,
+  "slug": "lolly-willowes",
+  "title": "“That’s Why We Become Witches”: Sylvia Townsend Warner’s Lolly Willowes (1926)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 895,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "londons-dreadful-visitation",
   "title": "London's Dreadful Visitation: A Year of Weekly Death Statistics during the Great Plague (1665)",
   "category": "History",
@@ -3543,6 +3663,18 @@
  },
  {
   "library": true,
+  "slug": "man-and-his-desire",
+  "title": "Modernity in the Rainforest: Man and his Desire (1917)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hugh Aldersey-Williams",
+  "read_mins": 6,
+  "words": 1293,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "mandrakes",
   "title": "Love Spells and Deadly Shrieks: Illustrations of Mandrakes (ca. 650–1927)",
   "category": "Nature",
@@ -3659,6 +3791,18 @@
   "author": "Hunter Dukes",
   "read_mins": 4,
   "words": 713,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "mary-wollstonecraft-in-scandinavia",
+  "title": "Mary Wollstonecraft’s Adventures in Scandinavia",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Ned Pennant-Rea",
+  "read_mins": 4,
+  "words": 869,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -4049,6 +4193,30 @@
  },
  {
   "library": true,
+  "slug": "on-the-writing-of-the-insane",
+  "title": "On the Writing of the Insane (1870)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hunter Dukes and Adam Green",
+  "read_mins": 5,
+  "words": 1110,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "on-this-desolate-island",
+  "title": "“On This Desolate Island”: Sodomy Punish’d (1726)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 6,
+  "words": 1177,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "once-you-were-not",
   "title": "Thinking about one’s birth is as uncanny as thinking of death",
   "category": "Philosophy",
@@ -4289,6 +4457,18 @@
  },
  {
   "library": true,
+  "slug": "plain-home-talk",
+  "title": "Uncommon Sense: Edward B. Foote’s Plain Home Talk (1896 edition)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Thea Applebaum Licht",
+  "read_mins": 5,
+  "words": 1055,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "plasma-the-fourth-phase-of-matter",
   "title": "Plasma, the mysterious (and powerful) fourth phase of matter",
   "category": "Science",
@@ -4357,6 +4537,18 @@
   "words": 2780,
   "questions": 3,
   "unoffered": true
+ },
+ {
+  "library": true,
+  "slug": "posada-unusual-births",
+  "title": "José Guadalupe Posada’s Engravings of Unusual Births (ca. 1880–1910)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Thea Applebaum Licht",
+  "read_mins": 4,
+  "words": 802,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -4480,6 +4672,18 @@
  },
  {
   "library": true,
+  "slug": "rock-crystal",
+  "title": "Adalbert Stifter’s Rock Crystal (1846)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 776,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "roger-fenton-valley-of-the-shadow-of-death",
   "title": "Of Chickens, Eggs, and Cannonballs: Roger Fenton’s Valley of the Shadow of Death (1855)",
   "category": "History",
@@ -4501,6 +4705,18 @@
   "words": 975,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "russian-portraits",
+  "title": "Russian Portraits (1921)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Ned Pennant-Rea",
+  "read_mins": 4,
+  "words": 818,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -4537,6 +4753,18 @@
   "words": 1032,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "scatalogic-rites",
+  "title": "Law and Ordure: Scatalogic Rites of All Nations (1891)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 821,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -4669,6 +4897,18 @@
   "words": 821,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "shy-guy",
+  "title": "Shy Guy (1947)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 871,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -4922,6 +5162,18 @@
   "author": "Mathilde Montpetit",
   "read_mins": 5,
   "words": 1026,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "tanzmasken",
+  "title": "The Tanzmasken of Lavinia Schulz and Walter Holdt (ca. 1924)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Sasha Archibald",
+  "read_mins": 5,
+  "words": 1086,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -5311,6 +5563,18 @@
  },
  {
   "library": true,
+  "slug": "the-cheese-mites",
+  "title": "Through the Magnifying Glass: The Cheese Mites (1903)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Thea Applebaum Licht",
+  "read_mins": 4,
+  "words": 914,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-child-beneath-the-elder",
   "title": "Want less parent-child conflict? Follow the path of Confucius",
   "category": "Culture",
@@ -5417,6 +5681,18 @@
   "words": 1012,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-decameron",
+  "title": "Giovanni Boccaccio’s The Decameron (ca. 1353)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 5,
+  "words": 970,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -5537,6 +5813,18 @@
   "words": 852,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-fall-of-the-house-of-usher",
+  "title": "Broken Ground: The Fall of the House of Usher (1928)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mathilde Montpetit",
+  "read_mins": 4,
+  "words": 839,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -5851,6 +6139,18 @@
   "words": 926,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-joys-of-young-werther",
+  "title": "The Joys of Young Werther (1775)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Sam Dolbear",
+  "read_mins": 5,
+  "words": 934,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -6405,6 +6705,18 @@
   "words": 1184,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-plague-of-lust",
+  "title": "The Plague of Lust: Being a History of Venereal Disease in Classical Antiquity (1901 edition)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 820,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -7166,6 +7478,18 @@
  },
  {
   "library": true,
+  "slug": "tom-seidmann-freud-hare-stories",
+  "title": "Tom Seidmann-Freud’s Book of Hare Stories (1924)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 860,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "too-big-for-science-fiction",
   "title": "Our Universe is too vast for even the most imaginative sci-fi",
   "category": "Science",
@@ -7510,6 +7834,18 @@
   "words": 937,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "what-is-it-like-to-be-a-bass",
+  "title": "What Is It Like to Be a Bass? Fish-Eye View Photography (1919–22)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Thea Applebaum Licht",
+  "read_mins": 4,
+  "words": 816,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -8350,6 +8686,18 @@
   "author": "Mathilde Montpetit",
   "read_mins": 4,
   "words": 714,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "yaggys-geographical-maps",
+  "title": "Levi Walter Yaggy’s Geographical Maps and Charts (1887/93)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Sasha Archibald",
+  "read_mins": 5,
+  "words": 1030,
   "questions": 3,
   "source": "The Public Domain Review"
  },
