@@ -408,6 +408,18 @@
  },
  {
   "library": true,
+  "slug": "anecdotes-of-painters",
+  "title": "Anecdotes of Painters, Engravers, Sculptors and Architects, and Curiosities of Art (1853)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 783,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "another-earth",
   "title": "In space, there really might be no place like home",
   "category": "Science",
@@ -492,6 +504,18 @@
  },
  {
   "library": true,
+  "slug": "astrologer-of-the-nineteenth-century",
+  "title": "The Astrologer of the Nineteenth Century (1825)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Ned Pennant-Rea",
+  "read_mins": 4,
+  "words": 737,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "attention-with-no-agenda",
   "title": "Attention is not a resource but a way of being alive to the world",
   "category": "Philosophy",
@@ -501,6 +525,18 @@
   "words": 1292,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "aurora-borealis-in-art",
+  "title": "“Firelight Flickering on the Ceiling of the World”: The Aurora Borealis in Art",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 696,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -634,6 +670,18 @@
  },
  {
   "library": true,
+  "slug": "body-as-house-diagram",
+  "title": "My Body is a T̶e̶m̶p̶l̶e̶ Four-Story House: Analogical Diagram from Tobias Cohen’s Ma’aseh Tuviyah (1708)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hunter Dukes",
+  "read_mins": 3,
+  "words": 688,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "book-of-fate",
   "title": "Hieroglyphics of a Rope-Dancer: The Book of Fate (1822)",
   "category": "History",
@@ -641,6 +689,18 @@
   "author": "Kevin Dann",
   "read_mins": 5,
   "words": 1081,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "book-of-marionettes",
+  "title": "Strings Attached: Helen Haiman Joseph’s A Book of Marionettes (1920)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 716,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -958,6 +1018,18 @@
  },
  {
   "library": true,
+  "slug": "chester-harding-my-egotistigraphy",
+  "title": "Chester Harding’s My Egotistigraphy (1866)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 848,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "chesterton-a-piece-of-chalk",
   "title": "A Piece of Chalk",
   "category": "Philosophy",
@@ -987,6 +1059,18 @@
   "author": "Ross MacFarlane",
   "read_mins": 4,
   "words": 849,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "christmas-garland",
+  "title": "Wreathed in Pastiche: Max Beerbohm’s Christmas Garland (1912)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 822,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -1025,6 +1109,30 @@
   "words": 1222,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "comic-natural-history",
+  "title": "The Comic Natural History of the Human Race (1851)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1016,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "conversations-with-walt-whitman",
+  "title": "Sadakichi Hartmann’s Conversations with Walt Whitman (1895)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 838,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1083,6 +1191,18 @@
   "author": "Ross MacFarlane",
   "read_mins": 4,
   "words": 838,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "daniel-murray-preliminary-list",
+  "title": "Black Bibliography: Daniel Murray’s Preliminary List (1900)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 748,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -1193,6 +1313,18 @@
  },
  {
   "library": true,
+  "slug": "diagrams-for-travel",
+  "title": "Diagrams for Travel from the Qanoon-e-Islam (1832)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mathilde Montpetit",
+  "read_mins": 4,
+  "words": 812,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "dickens-a-christmas-tree",
   "title": "A Christmas Tree",
   "category": "Culture",
@@ -1234,6 +1366,18 @@
   "read_mins": 12,
   "words": 2621,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "dictionary-of-modern-slang",
+  "title": "A Dictionary of Modern Slang, Cant, and Vulgar Words (1860)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 6,
+  "words": 1198,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1333,6 +1477,18 @@
  },
  {
   "library": true,
+  "slug": "dora-wordsworth-in-portugal",
+  "title": "Dorothy Wordsworth’s Journal of a Few Months’ Residence in Portugal (1847)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 709,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "dore-new-zealander",
   "title": "“When London is in Ruins”: Gustave Doré’s The New Zealander (1872)",
   "category": "Places",
@@ -1404,6 +1560,18 @@
  },
  {
   "library": true,
+  "slug": "emily-noyes-vanderpoel-colour-charts",
+  "title": "The Music of Light: Emily Noyes Vanderpoel’s Colour Analysis Charts (1902)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 765,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "equality-of-the-sexes",
   "title": "Judith Sargent Murray’s On the Equality of the Sexes (1790)",
   "category": "Philosophy",
@@ -1411,6 +1579,18 @@
   "author": "Paloma Ruiz",
   "read_mins": 4,
   "words": 902,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "eskimo-folktales",
+  "title": "Eskimo Folktales (1913)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 913,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -1630,6 +1810,18 @@
  },
  {
   "library": true,
+  "slug": "fraktur-folk-art",
+  "title": "Fraktur Folk Art (ca. 1750–1820)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Sasha Archibald",
+  "read_mins": 3,
+  "words": 688,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "frankenstein-monster-reading-list",
   "title": "Humanity 101: The Syllabus of Frankenstein's Monster",
   "category": "Philosophy",
@@ -1772,6 +1964,18 @@
  },
  {
   "library": true,
+  "slug": "garland-blood-collages",
+  "title": "The Blood Collages of John Bingley Garland (ca. 1850–60)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Sasha Archibald",
+  "read_mins": 4,
+  "words": 729,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "gerrit-schouten-dioramas",
   "title": "Paramaribo and the Plantation: Gerrit Schouten’s Dioramas of Suriname (1810–30)",
   "category": "Places",
@@ -1840,6 +2044,18 @@
   "words": 933,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "golgi-and-cajal-nervous-system",
+  "title": "Early Illustrations of the Nervous System by Camillo Golgi and Santiago Ramón y Cajal",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 915,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -1938,6 +2154,30 @@
  },
  {
   "library": true,
+  "slug": "history-and-antiquities-of-eyam",
+  "title": "William Wood’s The History and Antiquities of Eyam (1848)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 710,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "history-of-the-devil",
+  "title": "Paul Carus’ The History of the Devil and the Idea of Evil (1899)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Ross MacFarlane",
+  "read_mins": 5,
+  "words": 969,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "hitchhiking-on-empire",
   "title": "The Scandinavians ‘hitchhiked’ their way to the boons of empire",
   "category": "History",
@@ -1947,6 +2187,18 @@
   "words": 974,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "hogarth-satire-on-false-perspective",
+  "title": "William Hogarth’s Satire on False Perspective (1754)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Melissa McCarthy",
+  "read_mins": 4,
+  "words": 794,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2320,6 +2572,18 @@
  },
  {
   "library": true,
+  "slug": "jap-herron",
+  "title": "Jap Herron: A Novel written from the Ouija Board (1917)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 830,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "jerome-on-being-idle",
   "title": "On Being Idle",
   "category": "Philosophy",
@@ -2397,6 +2661,30 @@
   "author": "Hunter Dukes",
   "read_mins": 4,
   "words": 827,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "karl-blossfeldt-urformen-der-kunst",
+  "title": "Karl Blossfeldt’s Urformen der Kunst (1928)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Sam Dolbear",
+  "read_mins": 4,
+  "words": 756,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "krishna-and-radha-exchanging-clothes",
+  "title": "Immortal Beloved: Krishna and Rādhā Exchanging Clothes (ca. 1700–1900)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Erica X. Eisen",
+  "read_mins": 4,
+  "words": 740,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -2605,6 +2893,18 @@
  },
  {
   "library": true,
+  "slug": "londons-dreadful-visitation",
+  "title": "London's Dreadful Visitation: A Year of Weekly Death Statistics during the Great Plague (1665)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 725,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "lord-make-me-rich-but-not-yet",
   "title": "The secret of my shameless love for money real and imagined",
   "category": "Culture",
@@ -2677,6 +2977,30 @@
  },
  {
   "library": true,
+  "slug": "lyon-woven-prayer-book",
+  "title": "Programming Prayer: The Woven Book of Hours (1886–87)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Miya Tokumitsu",
+  "read_mins": 4,
+  "words": 696,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "magic-stage-illusions",
+  "title": "Magic: Stage Illusions and Scientific Diversions (1897)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hunter Dukes",
+  "read_mins": 3,
+  "words": 687,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "making-distraction-work",
   "title": "Living with ADHD: how I learned to make distraction work for me",
   "category": "People",
@@ -2708,6 +3032,42 @@
   "author": "Natalie Lawrence",
   "read_mins": 4,
   "words": 885,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "manhattans-last-arcadia",
+  "title": "Manhattan’s Last Arcadia: Estate Plans from the Index of American Design (1936)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Kevin Dann",
+  "read_mins": 4,
+  "words": 825,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "manifesto-antropofago",
+  "title": "Cannibal Modernity: Oswald de Andrade’s Manifesto Antropófago (1928)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hugh Aldersey-Williams",
+  "read_mins": 7,
+  "words": 1407,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "march-of-the-intellect",
+  "title": "“March of Intellect” Cartoons (1828–29)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 3,
+  "words": 689,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -2902,6 +3262,18 @@
  },
  {
   "library": true,
+  "slug": "monument-to-the-vanquished-peasants",
+  "title": "Albrecht Dürer’s Monument to the Vanquished Peasants (1525)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Thom Sliwowski",
+  "read_mins": 4,
+  "words": 817,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "more-possible-than-can-ever-happen",
   "title": "Why science needs to break the spell of reductive materialism",
   "category": "Philosophy",
@@ -2934,6 +3306,18 @@
   "read_mins": 11,
   "words": 2400,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "munsell-atlas",
+  "title": "Atlas of the Munsell Color System (1915)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Kevin Dann",
+  "read_mins": 3,
+  "words": 682,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2997,6 +3381,18 @@
  },
  {
   "library": true,
+  "slug": "narrative-of-henry-box-brown",
+  "title": "The Narrative of Henry Box Brown (1849)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 836,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "night-owls-and-dark-hearts",
   "title": "Sex, drugs and late nights: on night owls and psychopaths",
   "category": "Science",
@@ -3045,6 +3441,18 @@
  },
  {
   "library": true,
+  "slug": "occult-chemistry",
+  "title": "Annie Besant and Charles Leadbeater’s Occult Chemistry (1908)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Hugh Aldersey-Williams",
+  "read_mins": 4,
+  "words": 808,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "of-the-sympathetick-powder",
   "title": "Longitude by Way of Wounded Hounds: Kenelm Digby’s Sympathetick Powder (1669 edition)",
   "category": "Science",
@@ -3065,6 +3473,30 @@
   "read_mins": 11,
   "words": 2359,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "olafur-brynjulfsson-edda",
+  "title": "Ólafur Brynjúlfsson’s Illustrations of the Icelandic Edda (1760)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mathilde Montpetit",
+  "read_mins": 4,
+  "words": 707,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "old-english-customs",
+  "title": "Old English Customs Extant at the Present Time (1896)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 752,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -3200,6 +3632,18 @@
  },
  {
   "library": true,
+  "slug": "paul-nash-genesis",
+  "title": "“Light from the Darkness”: Paul Nash’s Genesis (1924)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Sasha Archibald",
+  "read_mins": 5,
+  "words": 931,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "pepys-great-fire-of-london",
   "title": "The Great Fire of London",
   "category": "History",
@@ -3259,6 +3703,18 @@
  },
  {
   "library": true,
+  "slug": "plague-doctor-costumes",
+  "title": "Plague Doctor Costumes",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 708,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "pliny-a-letter-on-ghosts",
   "title": "A Letter on Ghosts",
   "category": "History",
@@ -3289,6 +3745,18 @@
   "read_mins": 12,
   "words": 2634,
   "questions": 3
+ },
+ {
+  "library": true,
+  "slug": "poe-the-gold-bug",
+  "title": "Edgar Allan Poe’s “The Gold-Bug” (1843)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 771,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -3339,6 +3807,18 @@
  },
  {
   "library": true,
+  "slug": "pyle-mermaid",
+  "title": "Howard Pyle's The Mermaid (1910)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Kevin Dann",
+  "read_mins": 4,
+  "words": 727,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "quaint-dessert-dishes",
   "title": "“Quaint Dessert Dishes” in American Homes and Gardens (1911)",
   "category": "Culture",
@@ -3370,6 +3850,18 @@
   "author": "Hunter Dukes",
   "read_mins": 5,
   "words": 1073,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "reverse-of-a-framed-painting",
+  "title": "The Reverse of a Framed Painting, and Other Trompe L’oeil by Cornelis Norbertus Gijsbrechts (ca. 1670)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Melissa McCarthy",
+  "read_mins": 4,
+  "words": 789,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -3589,6 +4081,18 @@
  },
  {
   "library": true,
+  "slug": "six-plays-of-the-yiddish-theatre",
+  "title": "Six Plays of the Yiddish Theatre (1916)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 837,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "slavery-and-the-ledger",
   "title": "The new history of slavery and capitalism",
   "category": "History",
@@ -3751,6 +4255,18 @@
   "words": 1205,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "sutherland-macdonald-tattoos",
+  "title": "The Art of Sutherland Macdonald, Victorian England’s “Michelangelo of Tattooing” (ca. 1905)",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 731,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -4338,6 +4854,18 @@
   "words": 1256,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-end-of-books",
+  "title": "Octave Uzanne’s “The End of Books” (1894)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 701,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -5061,6 +5589,18 @@
  },
  {
   "library": true,
+  "slug": "the-peak-in-darien",
+  "title": "Frances Power Cobbe’s “The Peak in Darien: The Riddle of Death” (1882)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 812,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "the-people-who-stay-in-their-rooms",
   "title": "How can we help the hikikomori to leave their rooms?",
   "category": "People",
@@ -5370,6 +5910,18 @@
   "words": 1009,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "the-slant-book",
+  "title": "Downhill from Here: The Slant Book (1910)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 703,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -5828,6 +6380,18 @@
  },
  {
   "library": true,
+  "slug": "through-the-first-antarctic-night",
+  "title": "Through the First Antarctic Night (1900)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 780,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "tidy-birds-and-careful-bees",
   "title": "Tidy birds and neat bees: on conscientiousness in animals",
   "category": "Nature",
@@ -5849,6 +6413,18 @@
   "words": 1292,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "tlingit-myths-and-texts",
+  "title": "Tlingit Myths and Texts (1909)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 860,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -6001,6 +6577,18 @@
   "words": 1169,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "unicorn-tapestries",
+  "title": "The Unicorn Tapestries (1495–1505)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "The Public Domain Review",
+  "read_mins": 4,
+  "words": 836,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -6229,6 +6817,18 @@
   "words": 1054,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "what-spiritualism-really-is",
+  "title": "The Discarnates: Thomas Carlyle in the Spirit-World (1920)",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Anna Della Subin",
+  "read_mins": 4,
+  "words": 788,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -6842,6 +7442,18 @@
  },
  {
   "library": true,
+  "slug": "worlds-first-costume-book",
+  "title": "The World's First Costume Book: François Desprez's Collection of Various Clothing Styles (1562)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 782,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "writing-what-we-cant-imagine",
   "title": "Can we understand other minds? Novels and stories say: no",
   "category": "Culture",
@@ -6851,6 +7463,18 @@
   "words": 1187,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "xenions",
+  "title": "“Wretches, Speak Evil of Me”: Goethe and Schiller’s Xenions (1896 edition)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Mathilde Montpetit",
+  "read_mins": 4,
+  "words": 714,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -6875,6 +7499,18 @@
   "words": 1052,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "zetetic-astronomy",
+  "title": "“Earth Not a Globe”: Parallax’s Zetetic Astronomy (1865)",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Mathilde Montpetit",
+  "read_mins": 5,
+  "words": 1075,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
