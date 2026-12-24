@@ -350,7 +350,7 @@
     /* in the player: the last answer opens the way on. An essay with no questions just lets the next step follow below. */
     if(EMBED){const box=document.querySelector('section.next');if(box)box.textContent='';tell({next:1,wait:900,soft:!document.querySelectorAll('.q').length})}}
   /* puzzles solved from Choose or Fill my time, for each game's Stats (Jacob, 22 Dec 2026: Stats only counted the day's puzzle).
-     '<game>-extra' = {id: {t ms, h hints, m moves, p fewest possible, l level}}, the same fields as '<game>-results', which holds the
+     '<game>-extra' = {id: {t ms, h hints, m moves, p fewest possible, l level, at when (since 24 Dec 2026)}}, the same fields as '<game>-results', which holds the
      days' puzzles. Kept apart from the diary, so it doesn't depend on the learning switch; solves from before it existed are
      filled in from the diary, whose line ids it shares. Those lines have no fewest possible, so it's given only where the level
      fixes it: Woodcut on Normal (always 15 letters given) and Lamplight since one lamp per block (19 Dec 2026). */
@@ -366,7 +366,7 @@
     o=o||{};const l=log();const act=o.act>0?Math.round(o.act):undefined;if(secs>0&&learning()){l.puzzles.push({game:g,secs:Math.round(secs),act,at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
     const info=stepInfo();
     const line=secs>0?note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved',score:o.score,par:o.par},info)):null;
-    if(!o.daily){const x=extraSolves(g);x[line?line.id:uid()]={t:Math.round((secs||0)*1000),h:o.hints||0,m:o.moves||0,p:o.par,l:o.level||0};put(g+'-extra',x)}
+    if(!o.daily){const x=extraSolves(g);x[line?line.id:uid()]={t:Math.round((secs||0)*1000),h:o.hints||0,m:o.moves||0,p:o.par,l:o.level||0,at:Date.now()};put(g+'-extra',x)}
     /* the game has just added its own day to its solved list, which is right even if midnight has passed since it was opened */
     const pid=o.daily?'p:'+g+':'+((get(g+'-solved')||[]).slice(-1)[0]||todayKey()):'x:'+(line?line.id:uid());
     earn([[pid,pointsFor.puzzle(o.score,o.level)]]);if(o.daily)dayBonus();
@@ -670,6 +670,11 @@
   const SP='saved-painting:';
   const paintingSaved=id=>!!(get(SP+id)||{}).on;
   function savePainting(id,on){put(SP+id,{at:Date.now(),on:on?1:0});track('painting-'+(on?'saved':'unsaved'))}
+  /* poems kept the same way (Jacob, 24 Dec 2026): saved-poem:<slug> = {at,on}, listed at /poems/ */
+  const SM='saved-poem:';
+  const poemSaved=slug=>!!(get(SM+slug)||{}).on;
+  function savePoem(slug,on){put(SM+slug,{at:Date.now(),on:on?1:0});track('poem-'+(on?'saved':'unsaved'))}
+  const savedPoems=()=>Object.keys(localStorage).filter(k=>k.startsWith(SM)).map(k=>[k.slice(SM.length),get(k)]).filter(x=>x[1]&&x[1].on).sort((x,y)=>y[1].at-x[1].at).map(x=>x[0]);
   /* the ids of the saved ones, latest first */
   function savedPaintings(){const out=[];
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(SP)){const v=get(k);if(v&&v.on)out.push([v.at||0,k.slice(SP.length)])}}
@@ -696,7 +701,7 @@
     const pt=s.items.filter(i=>i.done&&i.type==='painting').length;if(pt)bits.push(pt>1?pt+' painters':'a painter');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,poemSaved,savePoem,savedPoems,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
@@ -708,4 +713,4 @@
 })();
 /* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,
    so everyone else's pages stay exactly as light as before. Bump its ?v=N here (and on /settings/ and /reading/) when it changes. */
-(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=7';s.async=true;document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=8';s.async=true;document.head.appendChild(s)}}catch(e){}})();
