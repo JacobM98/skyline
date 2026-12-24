@@ -217,6 +217,18 @@
  },
  {
   "library": true,
+  "slug": "a-true-and-wonderful-narrative",
+  "title": "“A Sword was Seen in the Sky”: A True and Wonderful Narrative (1763)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Kevin Dann",
+  "read_mins": 4,
+  "words": 713,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "a-week-of-acting-extraverted",
   "title": "Acting like an extravert has benefits, but not for introverts",
   "category": "Science",
@@ -417,6 +429,18 @@
   "words": 1214,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "antiquities-of-mexico",
+  "title": "Antiquities of Mexico (1831–48)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Erica X. Eisen",
+  "read_mins": 4,
+  "words": 806,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -694,6 +718,30 @@
  },
  {
   "library": true,
+  "slug": "briefe-and-true-report-de-bry-engravings",
+  "title": "Theodor de Bry’s Engravings for Thomas Harriot’s Briefe and True Report (1590)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 761,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "bruegel-big-fish-little-fish",
+  "title": "Bruegel the Elder’s Big Fish Eat Little Fish (1556)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Paloma Ruiz",
+  "read_mins": 4,
+  "words": 857,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "butterflies-and-an-early-spring",
   "title": "When a season comes early, it has a deadly butterfly effect",
   "category": "Nature",
@@ -713,6 +761,18 @@
   "author": "Ned Pennant-Rea",
   "read_mins": 4,
   "words": 751,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
+  "slug": "campi-phlegraei",
+  "title": "Peter Fabris’ Illustrations for William Hamilton’s Campi Phlegraei (1776–79)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 727,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -1248,6 +1308,18 @@
  },
  {
   "library": true,
+  "slug": "etching-of-a-sami-drum",
+  "title": "Etching of a Sámi Drum from the Dutch Edition of Johannes Schefferus’ Lapponia (1682)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1043,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "every-animal-in-hiding",
   "title": "Many-Colored Misdirection: Concealing-Coloration in the Animal Kingdom (1909)",
   "category": "Nature",
@@ -1469,6 +1541,18 @@
   "words": 1133,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "frogs-to-apollo",
+  "title": "Between Frogs and Gods: Illustrations of Physiognomy",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Paloma Ruiz and Hunter Dukes",
+  "read_mins": 5,
+  "words": 935,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2460,6 +2544,18 @@
  },
  {
   "library": true,
+  "slug": "marnameh",
+  "title": "“The Persian Mâr-Nâmeh or, The Book for Taking Omens from Snakes” (1892)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Joobin Bekhrad",
+  "read_mins": 4,
+  "words": 697,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "martian-canal-maps",
   "title": "Alien Aqueducts: The Maps of Martian Canals",
   "category": "Science",
@@ -2516,6 +2612,18 @@
   "words": 1270,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "merian-metamorphosis",
+  "title": "Maria Sibylla Merian’s Metamorphosis Insectorum Surinamensium (1705)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Paloma Ruiz",
+  "read_mins": 4,
+  "words": 796,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -2828,6 +2936,18 @@
  },
  {
   "library": true,
+  "slug": "pantographia",
+  "title": "Pantographia: A Specimen Book of All the Alphabets Known on Earth (1799)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 817,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "paper-bag-inventor",
   "title": "The invention of the paper bag was a triumph of feminism",
   "category": "People",
@@ -3012,6 +3132,18 @@
   "words": 1105,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "roger-fenton-valley-of-the-shadow-of-death",
+  "title": "Of Chickens, Eggs, and Cannonballs: Roger Fenton’s Valley of the Shadow of Death (1855)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Adam Green",
+  "read_mins": 5,
+  "words": 959,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -5492,6 +5624,18 @@
  },
  {
   "library": true,
+  "slug": "treatise-of-buggs",
+  "title": "“Those Disturbers of my Rest”: The First Treatise on Bedbugs (1730)",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Hunter Dukes",
+  "read_mins": 4,
+  "words": 797,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "trial-by-ordeal",
   "title": "Why the trial by ordeal was actually an effective test of guilt",
   "category": "History",
@@ -5548,6 +5692,18 @@
  },
  {
   "library": true,
+  "slug": "twenty-eight-years-of-co-partnership-at-guise",
+  "title": "Twenty-eight Years of Co-partnership at Guise (1908)",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Melissa McCarthy",
+  "read_mins": 4,
+  "words": 711,
+  "questions": 3,
+  "source": "The Public Domain Review"
+ },
+ {
+  "library": true,
   "slug": "two-kinds-of-freedom",
   "title": "Tools for thinking: Isaiah Berlin’s two concepts of freedom",
   "category": "Philosophy",
@@ -5557,6 +5713,18 @@
   "words": 1169,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "unionization-of-central-europe",
+  "title": "Divide and Concur: A Radical Plan for Peace in Europe (1920)",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Hunter Dukes",
+  "read_mins": 5,
+  "words": 1054,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -5593,6 +5761,18 @@
   "words": 980,
   "questions": 3,
   "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "wari-tie-dye",
+  "title": "Pied Beauty: Wari Tie-Dye Textiles (ca. 425–1100)",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Erica X. Eisen",
+  "read_mins": 4,
+  "words": 855,
+  "questions": 3,
+  "source": "The Public Domain Review"
  },
  {
   "library": true,
