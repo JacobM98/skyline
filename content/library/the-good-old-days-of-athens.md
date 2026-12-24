@@ -4,6 +4,7 @@ slug: the-good-old-days-of-athens
 category: History
 summary: We look back on ancient Athens as a golden age. The Athenians were looking back too, and complaining that things weren't what they used to be.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/even-the-ancient-greeks-thought-their-best-days-were-history

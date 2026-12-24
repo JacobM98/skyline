@@ -4,6 +4,7 @@ slug: the-invention-of-judeo-christian
 category: History
 summary: It sounds as old as the Bible. In fact the phrase 'Judeo-Christian' only caught on in the 1930s, and has changed sides since.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/the-strange-short-career-of-judeo-christianity

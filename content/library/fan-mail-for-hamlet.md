@@ -4,6 +4,7 @@ slug: fan-mail-for-hamlet
 category: Culture
 summary: In 1866 a stranger wrote to tell a famous actor that his hump was too small. Celebrity, fans and trolls are older than the internet.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/the-pandemonium-of-modern-celebrity-began-in-19th-century-theatre

@@ -4,6 +4,7 @@ slug: slavery-and-the-ledger
 category: History
 summary: Was slavery in the American South an enemy of capitalism, or one of its engines? Historians have argued about it for a century.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/how-capitalist-was-american-slavery

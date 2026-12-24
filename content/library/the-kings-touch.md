@@ -4,6 +4,7 @@ slug: the-kings-touch
 category: History
 summary: For centuries people queued to be touched by the king, in the hope of a cure. The belief faded, but perhaps not completely.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/from-the-kings-touch-to-the-princesss-hug-on-magical-royalty

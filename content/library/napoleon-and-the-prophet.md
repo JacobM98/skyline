@@ -4,6 +4,7 @@ slug: napoleon-and-the-prophet
 category: History
 summary: Napoleon read the Quran on the ship to Egypt and imagined himself a new Muhammad. He wasn't the only European of his age to find a hero in the Prophet.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/muhammad-an-anticlerical-hero-of-the-european-enlightenment

@@ -44,6 +44,7 @@ FIRST = ("Aeon", "The Public Domain Review", "SAPIENS")
 FIRST_AUTHORS = ("A. G. Gardiner",)
 # essays with more words than this, and everything from The Conversation, are marked "unoffered": never offered in Choose or
 # Fill my time (Jacob, 24 Dec 2026). Their pages stay up, and Today still shows one on its day
+# "unoffered: true" in an essay's front matter does the same for a single essay, such as one that leans on old politics
 MAX_OFFERED = 1365
 
 
@@ -341,7 +342,7 @@ if __name__ == "__main__":
                          "questions": len(parts[1]),
                          # Explore offers the short modern essays (FIRST) first (Jacob, 23 Dec 2026)
                          **({"source": meta["source"]} if folder == "library" and (meta.get("source") in FIRST or meta.get("author") in FIRST_AUTHORS) else {}),
-                         **({"unoffered": True} if words > MAX_OFFERED or meta.get("source") == "The Conversation" else {}),
+                         **({"unoffered": True} if words > MAX_OFFERED or meta.get("source") == "The Conversation" or meta.get("unoffered") else {}),
                          # one hooky question from the article, shown on the share card (falls back to the title)
                          **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})
         dest = ROOT / "articles" / meta["slug"] / "index.html"

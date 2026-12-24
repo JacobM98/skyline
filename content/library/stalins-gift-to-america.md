@@ -4,6 +4,7 @@ slug: stalins-gift-to-america
 category: History
 summary: Politicians use the phrase to praise the United States. It began as an insult, and it came from Moscow.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/american-exceptionalism-from-stalin-with-love

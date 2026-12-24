@@ -4,6 +4,7 @@ slug: the-dangerous-charm-of-doom
 category: History
 summary: Every age suspects it is living through the end. One economist fled Berlin and learned what that belief can do.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/why-the-idea-that-the-world-is-in-terminal-decline-is-so-dangerous

@@ -4,6 +4,7 @@ slug: how-the-church-became-modern
 category: History
 summary: The Catholic Church is usually said to have joined the modern world in the 1960s. A historian argues that the real change came 30 years earlier, out of fear.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/how-the-crisis-of-the-1930s-made-the-catholic-church-modern

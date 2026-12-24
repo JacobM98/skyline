@@ -4,6 +4,7 @@ slug: chaucer-the-european
 category: Culture
 summary: He's called the father of English literature. But his stories came from Italy and France, and he spent his life crossing borders.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/chaucer-was-more-than-english-he-was-a-great-european-poet

@@ -4,6 +4,7 @@ slug: lord-make-me-rich-but-not-yet
 category: Culture
 summary: A writer confesses to loving money: the coins, the banknotes, the deposits. Then he explains why he must resist it.
 body_format: html
+unoffered: true
 source: Aeon
 source_url: https://aeon.co/
 original_url: https://aeon.co/ideas/the-secret-of-my-shameless-love-for-money-real-and-imagined
