@@ -7,7 +7,6 @@ summary: A rich medieval port rose out of the Humber estuary, sent two MPs to Pa
 share_question: Which English town rose out of the sea and sank again in 130 years?
 body_format: html
 source: The Conversation
-offer: normal
 source_url: https://theconversation.com/uk
 original_url: https://theconversation.com/ravenser-odd-the-sunken-medieval-island-that-continues-to-inspire-and-obsess-291398
 original_date: 2026-09-23

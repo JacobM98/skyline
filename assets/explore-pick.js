@@ -35,15 +35,14 @@
   const bucket=m=>m<=7?'5':m<=12?'10':m<=17?'15':'20';
   function pickArticle(b){
     const key=ymd(new Date()),p=S.model(),list=LIST||[],aff=S.affinity(list),readDone=S.wasRead;
-    const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>!a.long&&!had.has(a.slug)&&!S.partRead(a);   /* "long" = over the word limit, never offered (Jacob, 24 Dec 2026) */   /* articles in progress wait in Settings → My data (Jacob, 22 Dec 2026) */
+    const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>!a.unoffered&&!had.has(a.slug)&&!S.partRead(a);   /* "unoffered" = over the word limit or from The Conversation (Jacob, 24 Dec 2026) */   /* articles in progress wait in Settings → My data (Jacob, 22 Dec 2026) */
     const live=list.filter(a=>a.date<=key&&S.topicOn(a.cat_slug)&&ok(a)),daily=live.find(a=>a.date===key);
     const lib=(LIBRARY||[]).filter(a=>S.topicOn(a.cat_slug)&&ok(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
-    /* The short modern essays (Aeon, The Public Domain Review) come first, then Today's back issues, then the rest of the library, and last of all the pieces
-     from The Conversation ("last" in index.json), except on their own day (Jacob, 23 Dec 2026) */
+    /* The short modern essays (Aeon, The Public Domain Review) come first, then Today's back issues, then the rest of the library (Jacob, 23 Dec 2026) */
     const fresh=lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b));
     const unread=S.byOffered([...(daily&&!readDone(daily)?[daily]:[]),...fresh.filter(a=>a.source),
-      ...live.filter(a=>a!==daily&&!a.last&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-      ...fresh.filter(a=>!a.source)]).concat(S.byOffered(live.filter(a=>a!==daily&&a.last&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1))));
+      ...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
+      ...fresh.filter(a=>!a.source)]);
     const T={'5':5,'10':10,'15':15,'20':24}[b],fits=a=>bucket(artMins(a,p))===b,off=a=>Math.abs(artMins(a,p)-T);
     const near=x=>[...x].sort((y,z)=>off(y)-off(z))[0];
     let a=unread.find(fits);
