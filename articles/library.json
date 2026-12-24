@@ -1018,6 +1018,18 @@
  },
  {
   "library": true,
+  "slug": "cheetah-supermoms",
+  "title": "Bad mothers and why they make a difference to cheetah survival",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Anne Hilborn",
+  "read_mins": 6,
+  "words": 1288,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "chester-harding-my-egotistigraphy",
   "title": "Chester Harding’s My Egotistigraphy (1866)",
   "category": "People",
@@ -5757,6 +5769,18 @@
  },
  {
   "library": true,
+  "slug": "the-real-william-penn",
+  "title": "He’s not the guy on Quaker Oats: he’s much more interesting",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Andrew Murphy",
+  "read_mins": 6,
+  "words": 1258,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
   "slug": "the-rebellious-day-of-rest",
   "title": "Let’s bring back the Sabbath as a radical act against ‘total work’",
   "category": "Philosophy",
@@ -7127,6 +7151,18 @@
   "author": "Brett Colasacco",
   "read_mins": 6,
   "words": 1157,
+  "questions": 3,
+  "source": "Aeon"
+ },
+ {
+  "library": true,
+  "slug": "who-invented-the-telescope",
+  "title": "How many great minds does it take to invent a telescope?",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Thony Christie",
+  "read_mins": 6,
+  "words": 1222,
   "questions": 3,
   "source": "Aeon"
  },
