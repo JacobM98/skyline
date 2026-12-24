@@ -1,0 +1,30 @@
+{
+ "breaks": [
+ "I look back twenty years",
+ "Never again to have",
+ "Do not suppose, young fellow",
+ "Holmes never admitted",
+ "We have been avid",
+ "Presently the Archdeacon",
+ "And I have a strong conviction"
+],
+ "words": [
+  ["[tedium]", "boredom"],
+  ["[the Psalmist]", "the writer of the Psalms in the Bible"],
+  ["[sere]", "dried up"],
+  ["an [antiquity].<", "very old thing"],
+  ["[slips]", "fielding spots beside the batsman"],
+  ["[Holmes]", "Oliver Wendell Holmes, an American writer"],
+  ["[Johnson]", "Dr Samuel Johnson, who wrote a famous dictionary"],
+  ["[envoi]", "closing words"],
+  ["[Asolando]", "Browning’s last book of poems"],
+  ["[maltreated]", "treated badly"],
+  ["[avid]", "hungry"],
+  ["“topless [grandeurs]” of life", "splendours"],
+  ["want to [sermonise], though", "preach"],
+  ["[antidote]", "cure"],
+  ["days associated with [Archdeacon] Jones of Liverpool.", "senior clergyman"],
+  ["[Gladstone]", "a Victorian prime minister"],
+  ["[reminiscent]", "looking back to the past"]
+ ]
+}

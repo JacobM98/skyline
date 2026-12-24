@@ -1,0 +1,30 @@
+{
+ "breaks": [
+ "The fact is, the umbrella is not",
+ "I imagine him flaunting",
+ "Perhaps he takes your umbrella at random",
+ "I once hung a silk hat up",
+ "It is possible, of course",
+ "My most memorable exchange",
+ "Before its golden splendours"
+],
+ "words": [
+  ["[travesty]", "ridiculous imitation"],
+  ["[Falstaff]", "Shakespeare’s fat, boastful knight"],
+  ["[ragamuffins]", "people in dirty, ragged clothes"],
+  ["[communings]", "private thoughts"],
+  ["[take a rise out of]", "get the better of"],
+  ["[impeccable]", "faultless"],
+  ["[divine]", "clergyman"],
+  ["[precedents]", "earlier court decisions"],
+  ["[Gil Blas]", "a French adventure novel"],
+  ["[dissemble]", "hide what they really are"],
+  ["[Tory]", "Conservative"],
+  ["[Radical]", "Liberal who wanted big reforms"],
+  ["[abstraction]", "absent-mindedness"],
+  ["[Will Crooks]", "a Labour politician who grew up in poverty"],
+  ["[impious]", "disrespectful to religion"],
+  ["[flunkeys]", "uniformed servants"],
+  ["[circumvent]", "outwit"]
+ ]
+}

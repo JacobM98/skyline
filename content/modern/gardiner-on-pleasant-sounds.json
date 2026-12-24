@@ -1,0 +1,31 @@
+{
+ "breaks": [
+ "It brought me news from the farm",
+ "Betsy Trotwood was angry",
+ "I have heard of men who have",
+ "It is the oldest song of humanity"
+],
+ "words": [
+  ["[reverberations]", "echoes"],
+  ["[nocturnal]", "night-time"],
+  ["[immemorial]", "older than anyone can remember"],
+  ["let us say, [Tottenham Court Road]. Wordsworth", "a busy street in London"],
+  ["[Poor Susan]", "a homesick servant girl in a poem"],
+  ["[Cheapside]", "an old street in the City of London"],
+  ["[incommunicable]", "impossible to put into words"],
+  ["[prosaic]", "ordinary"],
+  ["the [rook]. It", "large black bird of the crow family"],
+  ["[slovenly]", "messy"],
+  ["[Betsy Trotwood]", "the great-aunt in Dickens’s “David Copperfield”"],
+  ["[prima facie]", "at first sight"],
+  ["[ribald]", "rude and mocking"],
+  ["humble [concertina]. That", "small squeezebox"],
+  ["[depravity]", "wickedness"],
+  ["[Dante]", "the poet who described the circles of Hell"],
+  ["[Omar]", "the Persian poet Omar Khayyam"],
+  ["the [smithy] at", "blacksmith’s workshop"],
+  ["[bellows]", "air pump for a fire"],
+  ["[primeval]", "from the earliest times"],
+  ["[lineage]", "family line"]
+ ]
+}
