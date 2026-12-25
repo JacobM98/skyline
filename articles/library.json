@@ -396,18 +396,6 @@
  },
  {
   "library": true,
-  "slug": "an-original-theory-of-the-universe",
-  "title": "Thomas Wright’s An Original Theory or New Hypothesis of the Universe (1750)",
-  "category": "Science",
-  "cat_slug": "science",
-  "author": "Melissa McCarthy",
-  "read_mins": 4,
-  "words": 696,
-  "questions": 3,
-  "source": "The Public Domain Review"
- },
- {
-  "library": true,
   "slug": "an-ornery-fella",
   "title": "Is the death of an elder worse than the death of a young person?",
   "category": "Philosophy",
@@ -1207,18 +1195,6 @@
   "author": "Thea Applebaum Licht",
   "read_mins": 5,
   "words": 1035,
-  "questions": 3,
-  "source": "The Public Domain Review"
- },
- {
-  "library": true,
-  "slug": "christmas-garland",
-  "title": "Wreathed in Pastiche: Max Beerbohm’s Christmas Garland (1912)",
-  "category": "Culture",
-  "cat_slug": "culture",
-  "author": "Hunter Dukes",
-  "read_mins": 4,
-  "words": 822,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -2036,18 +2012,6 @@
   "author": "Sasha Archibald",
   "read_mins": 3,
   "words": 688,
-  "questions": 3,
-  "source": "The Public Domain Review"
- },
- {
-  "library": true,
-  "slug": "francis-picabia-391",
-  "title": "Perpetual Movement: Francis Picabia’s 391 Review (1917–1924)",
-  "category": "Culture",
-  "cat_slug": "culture",
-  "author": "Daisy Sainsbury",
-  "read_mins": 6,
-  "words": 1282,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -4024,18 +3988,6 @@
  },
  {
   "library": true,
-  "slug": "mutus-liber",
-  "title": "The Alchemical Transformations of the Mutus Liber (1677)",
-  "category": "Science",
-  "cat_slug": "science",
-  "author": "Mathilde Montpetit",
-  "read_mins": 5,
-  "words": 959,
-  "questions": 3,
-  "source": "The Public Domain Review"
- },
- {
-  "library": true,
   "slug": "my-lady-nicotine",
   "title": "Never-again Land: J. M. Barrie's My Lady Nicotine (1896)",
   "category": "Culture",
@@ -4947,18 +4899,6 @@
   "questions": 3,
   "source": "Aeon",
   "unoffered": true
- },
- {
-  "library": true,
-  "slug": "snowball-fights-in-art",
-  "title": "Snowball Fights in Art (1400–1946)",
-  "category": "Culture",
-  "cat_slug": "culture",
-  "author": "Hunter Dukes",
-  "read_mins": 4,
-  "words": 733,
-  "questions": 3,
-  "source": "The Public Domain Review"
  },
  {
   "library": true,
@@ -7394,18 +7334,6 @@
  },
  {
   "library": true,
-  "slug": "thirty-six-views-of-the-eiffel-tower",
-  "title": "Henri Rivière’s Thirty-Six Views of the Eiffel Tower (1888–1902)",
-  "category": "Places",
-  "cat_slug": "places",
-  "author": "Daisy Sainsbury",
-  "read_mins": 4,
-  "words": 874,
-  "questions": 3,
-  "source": "The Public Domain Review"
- },
- {
-  "library": true,
   "slug": "thoreau-where-i-lived-and-what-i-lived-for",
   "title": "Where I Lived, and What I Lived For",
   "category": "Philosophy",
@@ -7688,18 +7616,6 @@
   "author": "Hunter Dukes",
   "read_mins": 5,
   "words": 1091,
-  "questions": 3,
-  "source": "The Public Domain Review"
- },
- {
-  "library": true,
-  "slug": "visualising-bubbles",
-  "title": "Visualising Bubbles (1500–1906)",
-  "category": "Culture",
-  "cat_slug": "culture",
-  "author": "Hunter Dukes",
-  "read_mins": 6,
-  "words": 1187,
   "questions": 3,
   "source": "The Public Domain Review"
  },
