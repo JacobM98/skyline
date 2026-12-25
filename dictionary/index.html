@@ -15,7 +15,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 /* A reader's own dictionary (Jacob, 25 Dec 2026): the words they've looked up and said Yes to, latest first, each with its meaning
-   and the sentence they met it in. Opened from My profile. How they're kept is in assets/words.js. */
+   and the sentence they met it in. Opened from My profile. How they're kept is in assets/words.js.
+   Practise turns them into cue cards, up to ten at a time: the word in its sentence, then its meaning, then "Not yet" or "I knew it".
+   A word you knew comes back after 1, 3, 7, 16, then 35 days; one you didn't comes back at the end of the round and stays due.
+   Where each word has got to is word-card:<id> = {at, step, due}. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);--line:light-dark(#ebe2da,#2b2e36);
   --coral:#ff5a36;--coral-ink:light-dark(#d93d1b,#ff7a5c);--serif:"Newsreader",Georgia,serif;--display:"Big Shoulders Display",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -52,6 +55,24 @@ h1{font:800 clamp(40px,8vw,56px)/1 var(--display);text-transform:uppercase;text-
 .sitefoot{text-align:center;font-size:13px;color:var(--soft);padding:0 22px 40px}
 .sitefoot a{text-decoration:none}
 .sitefoot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.go{text-align:center;margin:0 0 10px}
+.btn.quiet{background:none;color:var(--ink);border:1.5px solid var(--line)}
+button.btn{font:700 16px/1.2 "Figtree",system-ui,sans-serif;border:0;cursor:pointer;touch-action:manipulation}
+button.btn.quiet{border:1.5px solid var(--line)}
+/* cue cards */
+.card{border:1px solid var(--line);border-radius:20px;padding:34px 24px;min-height:330px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card h2{font:500 38px/1.15 var(--serif);margin:0;overflow-wrap:anywhere}
+.card blockquote{margin:14px 0 0;font:italic 400 20px/1.5 var(--serif);color:var(--soft);overflow-wrap:break-word;text-wrap:pretty}
+.card mark{background:none;color:var(--coral-ink);font-weight:500}
+.card ul{list-style:none;margin:22px 0 0;padding:22px 0 0;border-top:1px solid var(--line);font-size:20px;line-height:1.4}
+.card li+li{margin-top:6px}
+.card li i{color:var(--soft);font-size:15px}
+.count{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:14.5px;color:var(--soft)}
+.count button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 0 0 12px;cursor:pointer}
+.count button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.acts{display:flex;justify-content:center;gap:12px;margin-top:18px}
+.acts .btn{flex:0 1 190px;min-height:52px;padding:0 16px}
+.end p{font:400 24px/1.4 var(--serif);margin:0;text-wrap:balance}
 .src{margin:44px 0 0;font-size:13px;color:var(--soft);text-align:center}
 .src a{text-underline-offset:3px}
 </style>
@@ -63,28 +84,67 @@ h1{font:800 clamp(40px,8vw,56px)/1 var(--display);text-transform:uppercase;text-
 </header>
 <main>
 <h1>My dictionary</h1>
-<div id="list"></div>
+<div id="words"><p class="go" id="go" hidden><button class="btn" id="start" type="button"></button></p>
+<div id="list"></div></div>
+<section id="cards" aria-label="Practice" hidden></section>
 <section class="none" id="none" hidden><p>Nothing here yet. Select any word in an article or a poem, tap Meaning, then Yes to add it.</p><a class="btn" href="/">Find something to read</a></section>
-<p class="src">Meanings come from <a href="https://en-word.net/" rel="noopener">Open English WordNet</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>), <a href="https://wordnet.princeton.edu/" rel="noopener">Princeton WordNet</a>, Webster’s dictionary of 1913 and Strivium.</p>
+<p class="src">Meanings come from <a href="https://en-word.net/" rel="noopener">Open English WordNet</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>), <a href="https://wordnet.princeton.edu/" rel="noopener">Princeton WordNet</a>, Webster’s dictionary of 1913 and Strivium. Meanings for one sentence are written by AI and can be wrong.</p>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=56"></script>
-<script src="/assets/words.js?v=1"></script>
+<script src="/assets/session.js?v=57"></script>
+<script src="/assets/words.js?v=2"></script>
 <script>
 {
 const GOAT="jacobm";
 if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}
 const $=id=>document.getElementById(id);
+const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids);return e};
+const button=(cls,t,go)=>{const b=el('button',cls,t);b.type='button';b.addEventListener('click',go);return b};
+function meanings(w){const ul=el('ul');let was='';
+  for(const [part,means] of w.means){const li=el('li');if(WORDS.PARTS[part]&&part!==was)li.append(el('i','',WORDS.PARTS[part]),' ');was=part;li.append(means);ul.append(li)}
+  return ul}
+
+/* ---- cue cards ---- */
+const DAY=864e5,WAIT=[1,3,7,16,35],ROUND=10;
+const step=id=>{try{return JSON.parse(localStorage.getItem('word-card:'+id))||{}}catch(e){return {}}};
+const isDue=w=>(step(w.id).due||0)<=Date.now();
+/* due from the start of that day, so a word practised in the evening is ready the next morning */
+const after=days=>{const d=new Date(Date.now()+days*DAY);d.setHours(0,0,0,0);return d.getTime()};
+function mark(w,knew){const s=step(w.id);if(knew&&!isDue(w))return;   /* going over one early doesn't push it further away */
+  const n=knew?Math.min((s.step||0)+1,WAIT.length):0;
+  try{localStorage.setItem('word-card:'+w.id,JSON.stringify({at:Date.now(),step:n,due:knew?after(WAIT[n-1]):0}))}catch(e){}}
+function offer(){const ws=WORDS.list(),n=Math.min(ws.filter(isDue).length,ROUND);
+  $('go').hidden=!ws.length;$('start').textContent=n?'Practise '+n+(n>1?' words':' word'):'Practise again'}
+function practise(){
+  const ws=WORDS.list(),due=ws.filter(isDue).sort((a,b)=>(step(a.id).due||0)-(step(b.id).due||0)),deck=(due.length?due:ws).slice(0,ROUND);
+  if(!deck.length)return;
+  for(let i=deck.length;--i>0;){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  const total=deck.length,missed=new Set();let done=0;
+  $('words').hidden=true;$('cards').hidden=false;document.querySelector('.src').hidden=true;
+  try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'words-practised',title:'words-practised',event:true})}catch(e){}
+  const stop=()=>{$('cards').hidden=true;$('words').hidden=false;document.querySelector('.src').hidden=false;offer();$('start').focus()};
+  function next(){
+    const w=deck[0];
+    if(!w){const n=total-missed.size,again=button('btn quiet','Practise again',practise),back=button('btn','My dictionary',stop);
+      $('cards').replaceChildren(el('div','card end',el('p','',n===total?(total>1?'You knew all '+total+'.':'You knew it.'):'You knew '+n+' of '+total+' first time.')),el('div','acts',again,back));back.focus();return}
+    const card=el('div','card',el('h2','',w.word)),acts=el('div','acts'),line=w.line||'';card.setAttribute('aria-live','polite');
+    if(line){const q=el('blockquote'),m=new RegExp('(?<![\\p{L}\\p{N}])'+w.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}\\p{N}])','iu').exec(line);
+      if(m)q.append(line.slice(0,m.index),el('mark','',m[0]),line.slice(m.index+m[0].length));else q.append(line);card.append(q)}
+    const said=knew=>{deck.shift();if(knew){if(!missed.has(w.id))mark(w,true);done++}else{missed.add(w.id);mark(w,false);deck.push(w)}next()};
+    const show=button('btn','Show meaning',()=>{card.append(meanings(w));const yes=button('btn','I knew it',()=>said(true));acts.replaceChildren(button('btn quiet','Not yet',()=>said(false)),yes);yes.focus({preventScroll:true});acts.scrollIntoView({block:'nearest'})});
+    acts.append(show);
+    $('cards').replaceChildren(el('div','count',el('span','',(done+1)+' of '+total),button('','Stop',stop)),card,acts);show.focus({preventScroll:true})}
+  next()}
+$('start').addEventListener('click',practise);
+
 let now=null;
 function draw(){
+  offer();
   const ws=WORDS.list(),key=ws.map(w=>w.id).join();if(key===now)return;now=key;
   $('list').textContent='';$('none').hidden=!!ws.length;
   for(const w of ws){
     const f=document.createElement('article');f.className='q';
-    const h=document.createElement('h2'),ul=document.createElement('ul');h.textContent=w.word;let was='';
-    for(const [part,means] of w.means){const li=document.createElement('li'),i=document.createElement('i');
-      if(WORDS.PARTS[part]&&part!==was){i.textContent=WORDS.PARTS[part];li.append(i,' ')}was=part;li.append(means);ul.append(li)}
-    f.append(h,ul);
+    f.append(el('h2','',w.word),meanings(w));
     if(w.line){const b=document.createElement('blockquote');b.textContent=w.line;f.append(b)}
     const c=document.createElement('div'),t=document.createElement('span'),a=document.createElement('a');c.className='c';t.className='from';
     a.href=w.type==='poem'?'/explore/poem/?p='+encodeURIComponent(w.slug):'/articles/'+encodeURIComponent(w.slug)+'/';a.textContent=w.title||'Read it';t.append(a);
@@ -93,7 +153,7 @@ function draw(){
     x.addEventListener('click',()=>{const gone=!f.classList.contains('gone');
       if(gone)WORDS.remove(w.id);else WORDS.save(w.id,w);
       f.classList.toggle('gone',gone);x.textContent=gone?'Undo':'Remove';x.setAttribute('aria-label',(gone?'Put back ':'Remove ')+w.word);
-      now=WORDS.list().map(y=>y.id).join()});
+      now=WORDS.list().map(y=>y.id).join();offer()});
     c.append(t,x);f.append(c);$('list').append(f)}
 }
 draw();addEventListener('strivium:synced',draw);addEventListener('pageshow',e=>{if(e.persisted)draw()});
