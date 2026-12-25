@@ -1,5 +1,5 @@
 {
- "_about": "Explore poems (Jacob, 12 Dec 2026; 40 more added 22 Dec 2026; 92 more added 24 Dec 2026, chosen by how many respected anthologies include them): public domain only – the poet died over 70 years ago and the poem was published before 1931, so it's free in the UK and the US. No longer than 350 words (Jacob, 22 Dec 2026). Text from public-domain editions (the first ten via Wikisource, the rest via Project Gutenberg); notes are our own words. season: 'christmas' = 1 Dec–6 Jan only, 'winter' = Nov–Feb only.",
+ "_about": "Explore poems (Jacob, 12 Dec 2026; 40 more added 22 Dec 2026; 92 more added 24 Dec 2026 and 125 on 25 Dec 2026, chosen by how many respected anthologies include them): public domain only – the poet died over 70 years ago and the poem was published before 1931, so it's free in the UK and the US. No longer than 350 words (Jacob, 22 Dec 2026). Text from public-domain editions (the first ten via Wikisource, the rest via Project Gutenberg); notes are our own words. season: 'christmas' = 1 Dec–6 Jan only, 'winter' = Nov–Feb only.",
  "poems": [
   {
    "slug": "leisure",
@@ -5396,6 +5396,4543 @@
     ]
    ],
    "words": 288
+  },
+  {
+   "slug": "bird-came-down",
+   "title": "A Bird Came Down the Walk",
+   "poet": "Emily Dickinson",
+   "life": "1830–1886",
+   "year": 1891,
+   "source": "Poems: Second Series (1891)",
+   "note": "A tiny scene watched very closely: a bird eats a worm, drinks some dew and is frightened off by kindness. The last lines turn its wings into oars rowing through an ocean of air.",
+   "stanzas": [
+    [
+     "A bird came down the walk:",
+     "He did not know I saw;",
+     "He bit an angle-worm in halves",
+     "And ate the fellow, raw."
+    ],
+    [
+     "And then he drank a dew",
+     "From a convenient grass,",
+     "And then hopped sidewise to the wall",
+     "To let a beetle pass."
+    ],
+    [
+     "He glanced with rapid eyes",
+     "That hurried all abroad,—",
+     "They looked like frightened beads, I thought;",
+     "He stirred his velvet head"
+    ],
+    [
+     "Like one in danger; cautious,",
+     "I offered him a crumb,",
+     "And he unrolled his feathers",
+     "And rowed him softer home"
+    ],
+    [
+     "Than oars divide the ocean,",
+     "Too silver for a seam,",
+     "Or butterflies, off banks of noon,",
+     "Leap, splashless, as they swim."
+    ]
+   ],
+   "words": 107
+  },
+  {
+   "slug": "valediction",
+   "title": "A Valediction: Forbidding Mourning",
+   "poet": "John Donne",
+   "life": "1572–1631",
+   "year": 1633,
+   "source": "Grierson’s edition of The Poems of John Donne (1912), with the spelling modernised",
+   "note": "Donne wrote this for his wife, Anne, in 1611 or 1612, as he got ready to travel in Europe. A “valediction” is a farewell. The compasses are the kind used for drawing circles: one foot stays still and leans after the other.",
+   "stanzas": [
+    [
+     "As virtuous men pass mildly away,",
+     "   And whisper to their souls to go,",
+     "Whilst some of their sad friends do say,",
+     "   The breath goes now, and some say, no:"
+    ],
+    [
+     "So let us melt, and make no noise,",
+     "   No tear-floods, nor sigh-tempests move,",
+     "’Twere profanation of our joys",
+     "   To tell the laity our love."
+    ],
+    [
+     "Moving of th’earth brings harms and fears,",
+     "   Men reckon what it did and meant,",
+     "But trepidation of the spheres,",
+     "   Though greater far, is innocent."
+    ],
+    [
+     "Dull sublunary lovers’ love",
+     "   (Whose soul is sense) cannot admit",
+     "Absence, because it doth remove",
+     "   Those things which elemented it."
+    ],
+    [
+     "But we by a love so much refined,",
+     "   That our selves know not what it is,",
+     "Inter-assured of the mind,",
+     "   Care less, eyes, lips, and hands to miss."
+    ],
+    [
+     "Our two souls therefore, which are one,",
+     "   Though I must go, endure not yet",
+     "A breach, but an expansion,",
+     "   Like gold to airy thinness beat."
+    ],
+    [
+     "If they be two, they are two so",
+     "   As stiff twin compasses are two,",
+     "Thy soul the fixed foot, makes no show",
+     "   To move, but doth, if th’other do."
+    ],
+    [
+     "And though it in the centre sit,",
+     "   Yet when the other far doth roam,",
+     "It leans, and hearkens after it,",
+     "   And grows erect, as that comes home."
+    ],
+    [
+     "Such wilt thou be to me, who must",
+     "   Like th’other foot, obliquely run;",
+     "Thy firmness makes my circle just,",
+     "   And makes me end, where I begun."
+    ]
+   ],
+   "words": 232
+  },
+  {
+   "slug": "america-mckay",
+   "title": "America",
+   "poet": "Claude McKay",
+   "life": "1890–1948",
+   "year": 1921,
+   "source": "Harlem Shadows (1922)",
+   "note": "McKay came to the United States from Jamaica. This is a love poem and an accusation at once, squeezed into the strict fourteen lines of a sonnet.",
+   "stanzas": [
+    [
+     "Although she feeds me bread of bitterness,",
+     "And sinks into my throat her tiger’s tooth,",
+     "Stealing my breath of life, I will confess",
+     "I love this cultured hell that tests my youth!",
+     "Her vigor flows like tides into my blood,",
+     "Giving me strength erect against her hate.",
+     "Her bigness sweeps my being like a flood.",
+     "Yet as a rebel fronts a king in state,",
+     "I stand within her walls with not a shred",
+     "Of terror, malice, not a word of jeer.",
+     "Darkly I gaze into the days ahead,",
+     "And see her might and granite wonders there,",
+     "Beneath the touch of Time’s unerring hand,",
+     "Like priceless treasures sinking in the sand."
+    ]
+   ],
+   "words": 110
+  },
+  {
+   "slug": "batter-my-heart",
+   "title": "Batter My Heart",
+   "poet": "John Donne",
+   "life": "1572–1631",
+   "year": 1633,
+   "source": "Grierson’s edition of The Poems of John Donne (1912), with the spelling modernised",
+   "note": "A prayer that sounds like a siege, with the speaker as a captured town begging God to break in. “Fain” means gladly. The physicist Robert Oppenheimer is said to have had this poem in mind when he named the first atomic bomb test “Trinity”.",
+   "stanzas": [
+    [
+     "Batter my heart, three-personed God; for you",
+     "As yet but knock, breathe, shine, and seek to mend;",
+     "That I may rise, and stand, o’erthrow me, and bend",
+     "Your force, to break, blow, burn and make me new.",
+     "I, like an usurped town, to another due,",
+     "Labour to admit you, but oh, to no end,",
+     "Reason your viceroy in me, me should defend,",
+     "But is captived, and proves weak or untrue.",
+     "Yet dearly I love you, and would be loved fain,",
+     "But am betrothed unto your enemy:",
+     "Divorce me, untie, or break that knot again,",
+     "Take me to you, imprison me, for I",
+     "Except you enthral me, never shall be free,",
+     "Nor ever chaste, except you ravish me."
+    ]
+   ],
+   "words": 117
+  },
+  {
+   "slug": "before-the-birth",
+   "title": "Before the Birth of One of Her Children",
+   "poet": "Anne Bradstreet",
+   "life": "1612–1672",
+   "year": 1678,
+   "source": "Anne Bradstreet and Her Time, by Helen Campbell (1891)",
+   "note": "Bradstreet writes to her husband while pregnant, in case she doesn’t survive. She asks him to forget her faults, protect the children from a stepmother and kiss the page.",
+   "stanzas": [
+    [
+     "All things within this fading world hath end,",
+     "Adversity doth still our joys attend;",
+     "No ties so strong, no friends so dear and sweet",
+     "But with death’s parting blow is sure to meet.",
+     "The sentence passed is most irrevocable",
+     "A common thing, yet oh, inevitable;",
+     "How soon, my dear, death may my steps attend,",
+     "How soon ’t may be thy lot to lose thy friend!",
+     "We both are ignorant, yet love bids me",
+     "These farewell lines to recommend to thee,",
+     "That when that knot’s untied that made us one,",
+     "I may seem thine, who in effect am none.",
+     "And if I see not half my days that’s due,",
+     "What nature would, God grant to yours and you;",
+     "The many faults that well you know I have,",
+     "Let be interred in my oblivious grave;",
+     "If any worth or virtue were in me,",
+     "Let that live freshly in thy memory,",
+     "And when thou feel’st no grief as I no harms,",
+     "Yet love thy dead, who long lay in thine arms:",
+     "And when thy loss shall be repaid with gains",
+     "Look to my little babes my dear remains,",
+     "And if thou love thyself, or loved’st me,",
+     "These O protect from step-dame’s injury.",
+     "And if chance to thine eyes shall bring this verse,",
+     "With some sad sighs honor my absent hearse;",
+     "And kiss this paper for thy love’s dear sake",
+     "Who with salt tears this last farewell did take."
+    ]
+   ],
+   "words": 235
+  },
+  {
+   "slug": "break-of-day",
+   "title": "Break of Day in the Trenches",
+   "poet": "Isaac Rosenberg",
+   "life": "1890–1918",
+   "year": 1916,
+   "source": "Poems by Isaac Rosenberg",
+   "note": "Rosenberg wrote this while serving on the Western Front, where he was killed in 1918. The rat crosses no man’s land freely, on good terms with both armies. The critic Paul Fussell called it the greatest poem of the war.",
+   "stanzas": [
+    [
+     "The darkness crumbles away—",
+     "It is the same old druid Time as ever.",
+     "Only a live thing leaps my hand—",
+     "A queer sardonic rat—",
+     "As I pull the parapet’s poppy",
+     "To stick behind my ear.",
+     "Droll rat, they would shoot you if they knew",
+     "Your cosmopolitan sympathies",
+     "(And God knows what antipathies).",
+     "Now you have touched this English hand",
+     "You will do the same to a German—",
+     "Soon, no doubt, if it be your pleasure",
+     "To cross the sleeping green between.",
+     "It seems you inwardly grin as you pass",
+     "Strong eyes, fine limbs, haughty athletes",
+     "Less chanced than you for life,",
+     "Bonds to the whims of murder,",
+     "Sprawled in the bowels of the earth,",
+     "The torn fields of France.",
+     "What do you see in our eyes",
+     "At the shrieking iron and flame",
+     "Hurled through still heavens?",
+     "What quaver—what heart aghast?",
+     "Poppies whose roots are in man’s veins",
+     "Drop, and are ever dropping;",
+     "But mine in my ear is safe,",
+     "Just a little white with the dust."
+    ]
+   ],
+   "words": 167
+  },
+  {
+   "slug": "carrion-comfort",
+   "title": "Carrion Comfort",
+   "poet": "Gerard Manley Hopkins",
+   "life": "1844–1889",
+   "year": 1918,
+   "source": "Poems of Gerard Manley Hopkins (1918)",
+   "note": "Hopkins refuses to give in to despair, which he calls “carrion comfort”: feeding on something dead. His editor, Robert Bridges, dated it to 1885 and added the title. “Coil” here means turmoil.",
+   "stanzas": [
+    [
+     "Not, I’ll not, carrion comfort, Despair, not feast on thee;",
+     "Not untwist—slack they may be—these last strands of man",
+     "In me or, most weary, cry I can no more. I can;",
+     "Can something, hope, wish day come, not choose not to be.",
+     "But ah, but O thou terrible, why wouldst thou rude on me",
+     "Thy wring-world right foot rock? lay a lionlimb against me? scan",
+     "With darksome devouring eyes my bruised bones? and fan,",
+     "O in turns of tempest, me heaped there; me frantic to avoid thee and flee?"
+    ],
+    [
+     "Why? That my chaff might fly; my grain lie, sheer and clear.",
+     "Nay in all that toil, that coil, since (seems) I kissed the rod,",
+     "Hand rather, my heart lo! lapped strength, stole joy, would laugh, cheer.",
+     "Cheer whom though? the hero whose heaven-handling flung me, foot trod",
+     "Me? or me that fought him? O which one? is it each one? That night, that year",
+     "Of now done darkness I wretch lay wrestling with (my God!) my God."
+    ]
+   ],
+   "words": 169
+  },
+  {
+   "slug": "days-emerson",
+   "title": "Days",
+   "poet": "Ralph Waldo Emerson",
+   "life": "1803–1882",
+   "year": 1857,
+   "source": "Poems (1904 edition)",
+   "note": "The days file past offering anything you like, and the speaker takes a few herbs and apples. “Fagots” are bundles of sticks, “pleached” means with branches woven together, and a “fillet” is a headband.",
+   "stanzas": [
+    [
+     "Daughters of Time, the hypocritic Days,",
+     "Muffled and dumb like barefoot dervishes,",
+     "And marching single in an endless file,",
+     "Bring diadems and fagots in their hands.",
+     "To each they offer gifts after his will,",
+     "Bread, kingdoms, stars, and sky that holds them all.",
+     "I, in my pleached garden, watched the pomp,",
+     "Forgot my morning wishes, hastily",
+     "Took a few herbs and apples, and the Day",
+     "Turned and departed silent. I, too late,",
+     "Under her solemn fillet saw the scorn."
+    ]
+   ],
+   "words": 79
+  },
+  {
+   "slug": "domination-of-black",
+   "title": "Domination of Black",
+   "poet": "Wallace Stevens",
+   "life": "1879–1955",
+   "year": 1916,
+   "source": "Harmonium (1923)",
+   "note": "Leaves, flames and peacocks’ tails all turn in the same slow circle while the dark comes on. Stevens once picked this as his best poem for an anthology called This Is My Best.",
+   "stanzas": [
+    [
+     "At night, by the fire,",
+     "The colors of the bushes",
+     "And of the fallen leaves,",
+     "Repeating themselves,",
+     "Turned in the room,",
+     "Like the leaves themselves",
+     "Turning in the wind.",
+     "Yes: but the color of the heavy hemlocks",
+     "Came striding.",
+     "And I remembered the cry of the peacocks."
+    ],
+    [
+     "The colors of their tails",
+     "Were like the leaves themselves",
+     "Turning in the wind,",
+     "In the twilight wind.",
+     "They swept over the room,",
+     "Just as they flew from the boughs of the hemlocks",
+     "Down to the ground.",
+     "I heard them cry—the peacocks.",
+     "Was it a cry against the twilight",
+     "Or against the leaves themselves",
+     "Turning in the wind,",
+     "Turning as the flames",
+     "Turned in the fire,",
+     "Turning as the tails of the peacocks",
+     "Turned in the loud fire,",
+     "Loud as the hemlocks",
+     "Full of the cry of the peacocks?",
+     "Or was it a cry against the hemlocks?"
+    ],
+    [
+     "Out of the window,",
+     "I saw how the planets gathered",
+     "Like the leaves themselves",
+     "Turning in the wind.",
+     "I saw how the night came,",
+     "Came striding like the color of the heavy hemlocks.",
+     "I felt afraid.",
+     "And I remembered the cry of the peacocks."
+    ]
+   ],
+   "words": 189
+  },
+  {
+   "slug": "wind-and-rain",
+   "title": "During Wind and Rain",
+   "poet": "Thomas Hardy",
+   "life": "1840–1928",
+   "year": 1917,
+   "source": "Moments of Vision (1917)",
+   "note": "Each verse opens on a happy family scene, and each last line brings the storm. The final one shows where it has been heading: rain running down the names on their graves.",
+   "stanzas": [
+    [
+     "   They sing their dearest songs—",
+     "   He, she, all of them—yea,",
+     "   Treble and tenor and bass,",
+     "   And one to play;",
+     "   With the candles mooning each face…",
+     "   Ah, no; the years O!",
+     "How the sick leaves reel down in throngs!"
+    ],
+    [
+     "   They clear the creeping moss—",
+     "   Elders and juniors—aye,",
+     "   Making the pathways neat",
+     "   And the garden gay;",
+     "   And they build a shady seat…",
+     "   Ah, no; the years, the years;",
+     "See, the white storm-birds wing across!"
+    ],
+    [
+     "   They are blithely breakfasting all—",
+     "   Men and maidens—yea,",
+     "   Under the summer tree,",
+     "   With a glimpse of the bay,",
+     "   While pet fowl come to the knee…",
+     "   Ah, no; the years O!",
+     "And the rotten rose is ript from the wall."
+    ],
+    [
+     "   They change to a high new house,",
+     "   He, she, all of them—aye,",
+     "   Clocks and carpets and chairs",
+     "   On the lawn all day,",
+     "   And brightest things that are theirs…",
+     "   Ah, no; the years, the years;",
+     "Down their carved names the rain-drop ploughs."
+    ]
+   ],
+   "words": 156
+  },
+  {
+   "slug": "eros-turannos",
+   "title": "Eros Turannos",
+   "poet": "Edwin Arlington Robinson",
+   "life": "1869–1935",
+   "year": 1914,
+   "source": "The Man Against the Sky (1916)",
+   "note": "The title is Greek for “Love, the tyrant”. A woman knows what her husband is and stays with him, while the town, the “we” of the poem, gossips and admits it is guessing.",
+   "stanzas": [
+    [
+     "She fears him, and will always ask",
+     "   What fated her to choose him;",
+     "She meets in his engaging mask",
+     "   All reasons to refuse him;",
+     "But what she meets and what she fears",
+     "Are less than are the downward years,",
+     "Drawn slowly to the foamless weirs",
+     "   Of age, were she to lose him."
+    ],
+    [
+     "Between a blurred sagacity",
+     "   That once had power to sound him,",
+     "And Love, that will not let him be",
+     "   The Judas that she found him,",
+     "Her pride assuages her almost,",
+     "As if it were alone the cost.—",
+     "He sees that he will not be lost,",
+     "   And waits and looks around him."
+    ],
+    [
+     "A sense of ocean and old trees",
+     "   Envelops and allures him;",
+     "Tradition, touching all he sees,",
+     "   Beguiles and reassures him;",
+     "And all her doubts of what he says",
+     "Are dimmed of what she knows of days—",
+     "Till even prejudice delays",
+     "   And fades, and she secures him."
+    ],
+    [
+     "The falling leaf inaugurates",
+     "   The reign of her confusion;",
+     "The pounding wave reverberates",
+     "   The dirge of her illusion;",
+     "And home, where passion lived and died,",
+     "Becomes a place where she can hide,",
+     "While all the town and harbor side",
+     "   Vibrate with her seclusion."
+    ],
+    [
+     "We tell you, tapping on our brows,",
+     "   The story as it should be,—",
+     "As if the story of a house",
+     "   Were told, or ever could be;",
+     "We’ll have no kindly veil between",
+     "Her visions and those we have seen,—",
+     "As if we guessed what hers have been,",
+     "   Or what they are or would be."
+    ],
+    [
+     "Meanwhile we do no harm; for they",
+     "   That with a god have striven,",
+     "Not hearing much of what we say,",
+     "   Take what the god has given;",
+     "Though like waves breaking it may be,",
+     "Or like a changed familiar tree,",
+     "Or like a stairway to the sea",
+     "   Where down the blind are driven."
+    ]
+   ],
+   "words": 298
+  },
+  {
+   "slug": "for-a-dead-lady",
+   "title": "For a Dead Lady",
+   "poet": "Edwin Arlington Robinson",
+   "life": "1869–1935",
+   "year": 1910,
+   "source": "The Town Down the River (1910)",
+   "note": "Robinson never says who she was. He lists what has gone, from her laugh to her “little ears”, and admits that nothing we know explains why time should be so cruel.",
+   "stanzas": [
+    [
+     "No more with overflowing light",
+     "Shall fill the eyes that now are faded,",
+     "Nor shall another’s fringe with night",
+     "Their woman-hidden world as they did.",
+     "No more shall quiver down the days",
+     "The flowing wonder of her ways,",
+     "Whereof no language may requite",
+     "The shifting and the many-shaded."
+    ],
+    [
+     "The grace, divine, definitive,",
+     "Clings only as a faint forestalling;",
+     "The laugh that love could not forgive",
+     "Is hushed, and answers to no calling;",
+     "The forehead and the little ears",
+     "Have gone where Saturn keeps the years;",
+     "The breast where roses could not live",
+     "Has done with rising and with falling."
+    ],
+    [
+     "The beauty, shattered by the laws",
+     "That have creation in their keeping,",
+     "No longer trembles at applause,",
+     "Or over children that are sleeping;",
+     "And we who delve in beauty’s lore",
+     "Know all that we have known before",
+     "Of what inexorable cause",
+     "Makes Time so vicious in his reaping."
+    ]
+   ],
+   "words": 147
+  },
+  {
+   "slug": "dark-tower",
+   "title": "From the Dark Tower",
+   "poet": "Countee Cullen",
+   "life": "1903–1946",
+   "year": 1926,
+   "source": "Caroling Dusk (1927)",
+   "note": "A sonnet about people who plant and never get to reap. It was printed in 1926, during the Harlem Renaissance. “Increment” means what is gained, here the harvest.",
+   "stanzas": [
+    [
+     "We shall not always plant while others reap",
+     "The golden increment of bursting fruit,",
+     "Not always countenance, abject and mute,",
+     "That lesser men should hold their brothers cheap;",
+     "Not everlastingly while others sleep",
+     "Shall we beguile their limbs with mellow flute,",
+     "Not always bend to some more subtle brute;",
+     "We were not made eternally to weep."
+    ],
+    [
+     "The night whose sable breast relieves the stark",
+     "White stars is no less lovely, being dark;",
+     "And there are buds that cannot bloom at all",
+     "In light, but crumple, piteous, and fall;",
+     "So in the dark we hide the heart that bleeds,",
+     "And wait, and tend our agonizing seeds."
+    ]
+   ],
+   "words": 105
+  },
+  {
+   "slug": "fell-of-dark",
+   "title": "I Wake and Feel the Fell of Dark",
+   "poet": "Gerard Manley Hopkins",
+   "life": "1844–1889",
+   "year": 1918,
+   "source": "Poems of Gerard Manley Hopkins (1918)",
+   "note": "A sleepless night in which prayers feel like “dead letters”, the kind that can’t be delivered. A “fell” is an animal’s hide, so the darkness is something he can touch. It was published after his death.",
+   "stanzas": [
+    [
+     "I wake and feel the fell of dark, not day.",
+     "What hours, O what black hours we have spent",
+     "This night! What sights you, heart, saw; ways you went!",
+     "And more must, in yet longer light’s delay.",
+     "With witness I speak this. But where I say",
+     "Hours I mean years, mean life. And my lament",
+     "Is cries countless, cries like dead letters sent",
+     "To dearest him that lives alas! away."
+    ],
+    [
+     "I am gall, I am heartburn. God’s most deep decree",
+     "Bitter would have me taste: my taste was me;",
+     "Bones built in me, flesh filled, blood brimmed the curse.",
+     "Selfyeast of spirit a dull dough sours. I see",
+     "The lost are like this, and their scourge to be",
+     "As I am mine, their sweating selves; but worse."
+    ]
+   ],
+   "words": 127
+  },
+  {
+   "slug": "born-a-woman",
+   "title": "I, Being Born a Woman and Distressed",
+   "poet": "Edna St. Vincent Millay",
+   "life": "1892–1950",
+   "year": 1923,
+   "source": "The Harp-Weaver, and Other Poems",
+   "note": "A sonnet that sounds like a love poem and turns out to be a brush-off. “Propinquity” means nearness. The speaker admits the attraction and says it’s no reason to talk.",
+   "stanzas": [
+    [
+     "I, being born a woman and distressed",
+     "By all the needs and notions of my kind,",
+     "Am urged by your propinquity to find",
+     "Your person fair, and feel a certain zest",
+     "To bear your body’s weight upon my breast:",
+     "So subtly is the fume of life designed,",
+     "To clarify the pulse and cloud the mind,",
+     "And leave me once again undone, possessed.",
+     "Think not for this, however, the poor treason",
+     "Of my stout blood against my staggering brain,",
+     "I shall remember you with love, or season",
+     "My scorn with pity,—let me make it plain:",
+     "I find this frenzy insufficient reason",
+     "For conversation when we meet again."
+    ]
+   ],
+   "words": 107
+  },
+  {
+   "slug": "luke-havergal",
+   "title": "Luke Havergal",
+   "poet": "Edwin Arlington Robinson",
+   "life": "1869–1935",
+   "year": 1896,
+   "source": "The Children of the Night (1897)",
+   "note": "A voice “out of a grave” tells a grieving man that there is one way back to the woman he has lost. The poem never says outright what lies beyond the western gate.",
+   "stanzas": [
+    [
+     "Go to the western gate, Luke Havergal,—",
+     "There where the vines cling crimson on the wall,—",
+     "And in the twilight wait for what will come.",
+     "The wind will moan, the leaves will whisper some—",
+     "Whisper of her, and strike you as they fall;",
+     "But go, and if you trust her she will call.",
+     "Go to the western gate, Luke Havergal—",
+     "Luke Havergal."
+    ],
+    [
+     "No, there is not a dawn in eastern skies",
+     "To rift the fiery night that’s in your eyes;",
+     "But there, where western glooms are gathering,",
+     "The dark will end the dark, if anything:",
+     "God slays Himself with every leaf that flies,",
+     "And hell is more than half of paradise.",
+     "No, there is not a dawn in eastern skies—",
+     "In eastern skies."
+    ],
+    [
+     "Out of a grave I come to tell you this,—",
+     "Out of a grave I come to quench the kiss",
+     "That flames upon your forehead with a glow",
+     "That blinds you to the way that you must go.",
+     "Yes, there is yet one way to where she is,—",
+     "Bitter, but one that faith can never miss.",
+     "Out of a grave I come to tell you this—",
+     "To tell you this."
+    ],
+    [
+     "There is the western gate, Luke Havergal,",
+     "There are the crimson leaves upon the wall.",
+     "Go,—for the winds are tearing them away,—",
+     "Nor think to riddle the dead words they say,",
+     "Nor any more to feel them as they fall;",
+     "But go! and if you trust her she will call.",
+     "There is the western gate, Luke Havergal—",
+     "Luke Havergal."
+    ]
+   ],
+   "words": 253
+  },
+  {
+   "slug": "neutral-tones",
+   "title": "Neutral Tones",
+   "poet": "Thomas Hardy",
+   "life": "1840–1928",
+   "year": 1898,
+   "source": "Wessex Poems, and Other Verses",
+   "note": "The end of a love affair, remembered as a pond, a white sun and a few grey leaves. “Chidden” means scolded.",
+   "stanzas": [
+    [
+     "We stood by a pond that winter day,",
+     "And the sun was white, as though chidden of God,",
+     "And a few leaves lay on the starving sod,",
+     "   —They had fallen from an ash, and were gray."
+    ],
+    [
+     "Your eyes on me were as eyes that rove",
+     "Over tedious riddles solved years ago;",
+     "And some words played between us to and fro—",
+     "   On which lost the more by our love."
+    ],
+    [
+     "The smile on your mouth was the deadest thing",
+     "Alive enough to have strength to die;",
+     "And a grin of bitterness swept thereby",
+     "   Like an ominous bird a-wing…"
+    ],
+    [
+     "Since then, keen lessons that love deceives,",
+     "And wrings with wrong, have shaped to me",
+     "Your face, and the God-curst sun, and a tree,",
+     "   And a pond edged with grayish leaves."
+    ]
+   ],
+   "words": 127
+  },
+  {
+   "slug": "wenlock-edge",
+   "title": "On Wenlock Edge",
+   "poet": "A.E. Housman",
+   "life": "1859–1936",
+   "year": 1896,
+   "source": "A Shropshire Lad (1896)",
+   "note": "Wenlock Edge and the Wrekin are hills in Shropshire, and Uricon was a Roman city nearby. The same gale that blew on the Romans blows on the speaker, and will soon be done with him too. A “holt” is a wood.",
+   "stanzas": [
+    [
+     "On Wenlock Edge the wood’s in trouble;",
+     "   His forest fleece the Wrekin heaves;",
+     "The gale, it plies the saplings double,",
+     "   And thick on Severn snow the leaves."
+    ],
+    [
+     "’Twould blow like this through holt and hanger",
+     "   When Uricon the city stood:",
+     "’Tis the old wind in the old anger,",
+     "   But then it threshed another wood."
+    ],
+    [
+     "Then, ’twas before my time, the Roman",
+     "   At yonder heaving hill would stare:",
+     "The blood that warms an English yeoman,",
+     "   The thoughts that hurt him, they were there."
+    ],
+    [
+     "There, like the wind through woods in riot,",
+     "   Through him the gale of life blew high;",
+     "The tree of man was never quiet:",
+     "   Then ’twas the Roman, now ’tis I."
+    ],
+    [
+     "The gale, it plies the saplings double,",
+     "   It blows so hard, ’twill soon be gone:",
+     "To-day the Roman and his trouble",
+     "   Are ashes under Uricon."
+    ]
+   ],
+   "words": 137
+  },
+  {
+   "slug": "sonnet-129",
+   "title": "Sonnet 129: The Expense of Spirit",
+   "poet": "William Shakespeare",
+   "life": "1564–1616",
+   "year": 1609,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "A furious poem about lust, which hunts, is satisfied and at once hates what it caught. The last two lines shrug: everybody knows this, and nobody knows how to stop.",
+   "stanzas": [
+    [
+     "Th’ expense of Spirit in a waste of shame",
+     "Is lust in action; and till action, lust",
+     "Is perjured, murderous, bloody, full of blame,",
+     "Savage, extreme, rude, cruel, not to trust;",
+     "Enjoy’d no sooner but despisèd straight;",
+     "Past reason hunted; and, no sooner had,",
+     "Past reason hated, as a swallow’d bait",
+     "On purpose laid to make the taker mad:",
+     "Mad in pursuit, and in possession so;",
+     "Had, having, and in quest to have, extreme;",
+     "A bliss in proof, and proved, a very woe;",
+     "Before, a joy proposed; behind, a dream.",
+     "   All this the world well knows; yet none knows well",
+     "   To shun the heaven that leads men to this hell."
+    ]
+   ],
+   "words": 110
+  },
+  {
+   "slug": "success-is-counted",
+   "title": "Success Is Counted Sweetest",
+   "poet": "Emily Dickinson",
+   "life": "1830–1886",
+   "year": 1864,
+   "source": "Poems by Emily Dickinson (1890)",
+   "note": "The people who understand victory best are the ones who lost. This was printed anonymously in Dickinson’s lifetime, and when it appeared in an 1878 anthology many readers thought it was by Emerson.",
+   "stanzas": [
+    [
+     "Success is counted sweetest",
+     "By those who ne’er succeed.",
+     "To comprehend a nectar",
+     "Requires sorest need."
+    ],
+    [
+     "Not one of all the purple host",
+     "Who took the flag to-day",
+     "Can tell the definition,",
+     "So clear, of victory,"
+    ],
+    [
+     "As he, defeated, dying,",
+     "On whose forbidden ear",
+     "The distant strains of triumph",
+     "Break, agonized and clear!"
+    ]
+   ],
+   "words": 53
+  },
+  {
+   "slug": "palaz-of-hoon",
+   "title": "Tea at the Palaz of Hoon",
+   "poet": "Wallace Stevens",
+   "life": "1879–1955",
+   "year": 1921,
+   "source": "Harmonium (1923)",
+   "note": "Hoon is an invented figure who comes down through the sunset dressed in purple and finds that the whole world he walks in comes from himself. Read it for the sound first.",
+   "stanzas": [
+    [
+     "Not less because in purple I descended",
+     "The western day through what you called",
+     "The loneliest air, not less was I myself."
+    ],
+    [
+     "What was the ointment sprinkled on my beard?",
+     "What were the hymns that buzzed beside my ears?",
+     "What was the sea whose tide swept through me there?"
+    ],
+    [
+     "Out of my mind the golden ointment rained,",
+     "And my ears made the blowing hymns they heard.",
+     "I was myself the compass of that sea:"
+    ],
+    [
+     "I was the world in which I walked, and what I saw",
+     "Or heard or felt came not but from myself;",
+     "And there I found myself more truly and more strange."
+    ]
+   ],
+   "words": 105
+  },
+  {
+   "slug": "chambered-nautilus",
+   "title": "The Chambered Nautilus",
+   "poet": "Oliver Wendell Holmes",
+   "life": "1809–1894",
+   "year": 1858,
+   "source": "The Autocrat of the Breakfast-Table",
+   "note": "A nautilus is a sea creature that adds a bigger room to its shell each time it grows, then seals off the old one. Holmes takes it as advice. In Greek myth, Triton is a sea god who blows a shell as a horn.",
+   "stanzas": [
+    [
+     "This is the ship of pearl, which, poets feign,",
+     "   Sails the unshadowed main,—",
+     "   The venturous bark that flings",
+     "On the sweet summer wind its purpled wings",
+     "In gulfs enchanted, where the siren sings,",
+     "   And coral reefs lie bare,",
+     "Where the cold sea-maids rise to sun their streaming hair."
+    ],
+    [
+     "Its webs of living gauze no more unfurl;",
+     "   Wrecked is the ship of pearl!",
+     "   And every clambered cell,",
+     "Where its dim dreaming life was wont to dwell,",
+     "As the frail tenant shaped his growing shell,",
+     "   Before thee lies revealed,—",
+     "Its irised ceiling rent, its sunless crypt unsealed!"
+    ],
+    [
+     "Year after year beheld the silent toil",
+     "   That spread his lustrous coil;",
+     "   Still, as the spiral grew,",
+     "He left the past year’s dwelling for the new,",
+     "Stole with soft step its shining archway through,",
+     "   Built up its idle door,",
+     "Stretched in his last-found home, and knew the old no more."
+    ],
+    [
+     "Thanks for the heavenly message brought by thee,",
+     "   Child of the wandering sea,",
+     "   Cast from her lap forlorn!",
+     "From thy dead lips a clearer note is born",
+     "Than ever Triton blew from wreathèd horn!",
+     "   While on mine ear it rings,",
+     "Through the deep caves of thought I hear a voice that sings:—"
+    ],
+    [
+     "Build thee more stately mansions, O my soul,",
+     "   As the swift seasons roll!",
+     "   Leave thy low-vaulted past!",
+     "Let each new temple, nobler than the last,",
+     "Shut thee from heaven with a dome more vast,",
+     "   Till thou at length art free,",
+     "Leaving thine outgrown shell by life’s unresting sea!"
+    ]
+   ],
+   "words": 245
+  },
+  {
+   "slug": "chimney-sweeper",
+   "title": "The Chimney Sweeper",
+   "poet": "William Blake",
+   "life": "1757–1827",
+   "year": 1789,
+   "source": "Songs of Innocence and of Experience (1901 edition)",
+   "note": "Boys as young as four or five were sold to work in chimneys because they were small enough to fit. The child can only just say “weep”, his attempt at the street cry “sweep”. Listen for how little the last line comforts.",
+   "stanzas": [
+    [
+     "When my mother died I was very young,",
+     "And my father sold me while yet my tongue",
+     "Could scarcely cry ‘Weep! weep! weep! weep!’",
+     "So your chimneys I sweep, and in soot I sleep."
+    ],
+    [
+     "There’s little Tom Dacre, who cried when his head,",
+     "That curled like a lamb’s back, was shaved; so I said,",
+     "‘Hush, Tom! never mind it, for, when your head’s bare,",
+     "You know that the soot cannot spoil your white hair.’"
+    ],
+    [
+     "And so he was quiet, and that very night,",
+     "As Tom was a-sleeping, he had such a sight!—",
+     "That thousands of sweepers, Dick, Joe, Ned, and Jack,",
+     "Were all of them locked up in coffins of black."
+    ],
+    [
+     "And by came an angel, who had a bright key,",
+     "And he opened the coffins, and set them all free;",
+     "Then down a green plain, leaping, laughing, they run",
+     "And wash in a river, and shine in the sun."
+    ],
+    [
+     "Then naked and white, all their bags left behind,",
+     "They rise upon clouds, and sport in the wind:",
+     "And the angel told Tom, if he’d be a good boy,",
+     "He’d have God for his father, and never want joy."
+    ],
+    [
+     "And so Tom awoke, and we rose in the dark,",
+     "And got with our bags and our brushes to work.",
+     "Though the morning was cold, Tom was happy and warm:",
+     "So, if all do their duty, they need not fear harm."
+    ]
+   ],
+   "words": 230
+  },
+  {
+   "slug": "harlem-dancer",
+   "title": "The Harlem Dancer",
+   "poet": "Claude McKay",
+   "life": "1890–1948",
+   "year": 1917,
+   "source": "Harlem Shadows (1922)",
+   "note": "Everyone in the club looks at the dancer, and only the speaker notices that she isn’t really there. McKay first published this sonnet under a made-up name, Eli Edwards.",
+   "stanzas": [
+    [
+     "Applauding youths laughed with young prostitutes",
+     "And watched her perfect, half-clothed body sway;",
+     "Her voice was like the sound of blended flutes",
+     "Blown by black players upon a picnic day.",
+     "She sang and danced on gracefully and calm,",
+     "The light gauze hanging loose about her form;",
+     "To me she seemed a proudly-swaying palm",
+     "Grown lovelier for passing through a storm.",
+     "Upon her swarthy neck black shiny curls",
+     "Luxuriant fell; and tossing coins in praise,",
+     "The wine-flushed, bold-eyed boys, and even the girls,",
+     "Devoured her shape with eager, passionate gaze;",
+     "But looking at her falsely-smiling face,",
+     "I knew her self was not in that strange place."
+    ]
+   ],
+   "words": 105
+  },
+  {
+   "slug": "the-owl",
+   "title": "The Owl",
+   "poet": "Edward Thomas",
+   "life": "1878–1917",
+   "year": 1917,
+   "source": "Poems by Edward Thomas (1917)",
+   "note": "Thomas comes in from the cold to food, fire and rest, and an owl’s cry reminds him who doesn’t have them. “Salted” here means both flavoured and stung. He was killed near Arras in 1917.",
+   "stanzas": [
+    [
+     "Downhill I came, hungry, and yet not starved;",
+     "Cold, yet had heat within me that was proof",
+     "Against the North wind; tired, yet so that rest",
+     "Had seemed the sweetest thing under a roof."
+    ],
+    [
+     "Then at the inn I had food, fire, and rest,",
+     "Knowing how hungry, cold, and tired was I.",
+     "All of the night was quite barred out except",
+     "An owl’s cry, a most melancholy cry"
+    ],
+    [
+     "Shaken out long and clear upon the hill,",
+     "No merry note, nor cause of merriment,",
+     "But one telling me plain what I escaped",
+     "And others could not, that night, as in I went."
+    ],
+    [
+     "And salted was my food, and my repose,",
+     "Salted and sobered, too, by the bird’s voice",
+     "Speaking for all who lay under the stars,",
+     "Soldiers and poor, unable to rejoice."
+    ]
+   ],
+   "words": 131
+  },
+  {
+   "slug": "wild-swans",
+   "title": "The Wild Swans at Coole",
+   "poet": "W.B. Yeats",
+   "life": "1865–1939",
+   "year": 1917,
+   "source": "The Wild Swans at Coole (1919)",
+   "note": "Coole Park, in the west of Ireland, was the home of Yeats’s friend Lady Gregory. He has counted the swans there for nineteen years. They seem not to have aged, and he has.",
+   "stanzas": [
+    [
+     "The trees are in their autumn beauty,",
+     "The woodland paths are dry,",
+     "Under the October twilight the water",
+     "Mirrors a still sky;",
+     "Upon the brimming water among the stones",
+     "Are nine and fifty swans."
+    ],
+    [
+     "The nineteenth Autumn has come upon me",
+     "Since I first made my count;",
+     "I saw, before I had well finished,",
+     "All suddenly mount",
+     "And scatter wheeling in great broken rings",
+     "Upon their clamorous wings."
+    ],
+    [
+     "I have looked upon those brilliant creatures,",
+     "And now my heart is sore.",
+     "All’s changed since I, hearing at twilight,",
+     "The first time on this shore,",
+     "The bell-beat of their wings above my head,",
+     "Trod with a lighter tread."
+    ],
+    [
+     "Unwearied still, lover by lover,",
+     "They paddle in the cold,",
+     "Companionable streams or climb the air;",
+     "Their hearts have not grown old;",
+     "Passion or conquest, wander where they will,",
+     "Attend upon them still."
+    ],
+    [
+     "But now they drift on the still water",
+     "Mysterious, beautiful;",
+     "Among what rushes will they build,",
+     "By what lake’s edge or pool",
+     "Delight men’s eyes, when I awake some day",
+     "To find they have flown away?"
+    ]
+   ],
+   "words": 176
+  },
+  {
+   "slug": "indeed-just",
+   "title": "Thou Art Indeed Just, Lord",
+   "poet": "Gerard Manley Hopkins",
+   "life": "1844–1889",
+   "year": 1918,
+   "source": "Poems of Gerard Manley Hopkins (1918)",
+   "note": "Hopkins, a priest, argues with God as if in court: why do the wicked do well while his own work comes to nothing? “Fretty” means lacy and “chervil” is a wild plant with fern-like leaves.",
+   "stanzas": [
+    [
+     "Thou art indeed just, Lord, if I contend",
+     "With thee; but, sir, so what I plead is just.",
+     "Why do sinners’ ways prosper? and why must",
+     "Disappointment all I endeavour end?"
+    ],
+    [
+     "Wert thou my enemy, O thou my friend,",
+     "How wouldst thou worse, I wonder, than thou dost",
+     "Defeat, thwart me? Oh, the sots and thralls of lust",
+     "Do in spare hours more thrive than I that spend,",
+     "Sir, life upon thy cause. See, banks and brakes",
+     "Now, leaved how thick! laced they are again",
+     "With fretty chervil, look, and fresh wind shakes",
+     "Them; birds build—but not I build; no, but strain,",
+     "Time’s eunuch, and not breed one work that wakes.",
+     "Mine, O thou lord of life, send my roots rain."
+    ]
+   ],
+   "words": 122
+  },
+  {
+   "slug": "hymn-to-god-the-father",
+   "title": "A Hymn to God the Father",
+   "poet": "John Donne",
+   "life": "1572–1631",
+   "year": 1633,
+   "source": "Grierson’s edition of The Poems of John Donne (1912), with the spelling modernised",
+   "note": "Listen for the poet’s name. “When thou hast done, thou hast not done” is also “thou hast not Donne”, and only in the last verse does God have him.",
+   "stanzas": [
+    [
+     "Wilt thou forgive that sin where I begun,",
+     "   Which was my sin, though it were done before?",
+     "Wilt thou forgive that sin; through which I run,",
+     "   And do run still: though still I do deplore?",
+     "   When thou hast done, thou hast not done,",
+     "   For, I have more."
+    ],
+    [
+     "Wilt thou forgive that sin which I have won",
+     "   Others to sin? and, made my sin their door?",
+     "Wilt thou forgive that sin which I did shun",
+     "   A year, or two: but wallowed in, a score?",
+     "   When thou hast done, thou hast not done,",
+     "   For I have more."
+    ],
+    [
+     "I have a sin of fear, that when I have spun",
+     "   My last thread, I shall perish on the shore;",
+     "But swear by thy self, that at my death thy son",
+     "   Shall shine as he shines now, and heretofore;",
+     "   And, having done that, thou hast done,",
+     "   I fear no more."
+    ]
+   ],
+   "words": 145
+  },
+  {
+   "slug": "time-of-plague",
+   "title": "A Litany in Time of Plague",
+   "poet": "Thomas Nashe",
+   "life": "1567–1601",
+   "year": 1600,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "This song comes from a play by Nashe that was probably performed in 1592, a plague year. “Fond” means foolish and “physic” means medicine. A litany is a prayer with a repeated response.",
+   "stanzas": [
+    [
+     "Adieu, farewell earth’s bliss!",
+     "This world uncertain is:",
+     "Fond are life’s lustful joys,",
+     "Death proves them all but toys.",
+     "None from his darts can fly;",
+     "I am sick, I must die—",
+     "   Lord, have mercy on us!"
+    ],
+    [
+     "Rich men, trust not in wealth,",
+     "Gold cannot buy you health;",
+     "Physic himself must fade;",
+     "All things to end are made;",
+     "The plague full swift goes by;",
+     "I am sick, I must die—",
+     "   Lord, have mercy on us!"
+    ],
+    [
+     "Beauty is but a flower",
+     "Which wrinkles will devour;",
+     "Brightness falls from the air;",
+     "Queens have died young and fair;",
+     "Dust hath closed Helen’s eye;",
+     "I am sick, I must die—",
+     "   Lord, have mercy on us!"
+    ],
+    [
+     "Strength stoops unto the grave,",
+     "Worms feed on Hector brave;",
+     "Swords may not fight with fate;",
+     "Earth still holds ope her gate;",
+     "Come, come! the bells do cry;",
+     "I am sick, I must die—",
+     "   Lord, have mercy on us!"
+    ],
+    [
+     "Wit with his wantonness",
+     "Tasteth death’s bitterness;",
+     "Hell’s executioner",
+     "Hath no ears for to hear",
+     "What vain art can reply;",
+     "I am sick, I must die—",
+     "   Lord, have mercy on us!"
+    ],
+    [
+     "Haste therefore each degree",
+     "To welcome destiny;",
+     "Heaven is our heritage,",
+     "Earth but a player’s stage.",
+     "Mount we unto the sky;",
+     "I am sick, I must die—",
+     "   Lord, have mercy on us!"
+    ]
+   ],
+   "words": 212
+  },
+  {
+   "slug": "ah-sunflower",
+   "title": "Ah! Sun-flower",
+   "poet": "William Blake",
+   "life": "1757–1827",
+   "year": 1794,
+   "source": "Songs of Innocence and of Experience (1901 edition)",
+   "note": "A sunflower is rooted to the spot and can only follow the sun with its face. Blake sees two young people in the same position, longing for somewhere they can’t reach.",
+   "stanzas": [
+    [
+     "Ah, sunflower, weary of time,",
+     "   Who countest the steps of the sun;",
+     "Seeking after that sweet golden clime",
+     "   Where the traveller’s journey is done;"
+    ],
+    [
+     "Where the Youth pined away with desire,",
+     "   And the pale virgin shrouded in snow,",
+     "Arise from their graves, and aspire",
+     "   Where my Sunflower wishes to go!"
+    ]
+   ],
+   "words": 50
+  },
+  {
+   "slug": "anne-rutledge",
+   "title": "Anne Rutledge",
+   "poet": "Edgar Lee Masters",
+   "life": "1868–1950",
+   "year": 1915,
+   "source": "Spoon River Anthology",
+   "note": "Spoon River Anthology is a book of poems spoken by the dead of a small town. According to a local legend that has never been proved, Anne Rutledge was Abraham Lincoln’s first love. The line in quotation marks is Lincoln’s.",
+   "stanzas": [
+    [
+     "Out of me unworthy and unknown",
+     "The vibrations of deathless music;",
+     "“With malice toward none, with charity for all.”",
+     "Out of me the forgiveness of millions toward millions,",
+     "And the beneficent face of a nation",
+     "Shining with justice and truth.",
+     "I am Anne Rutledge who sleep beneath these weeds,",
+     "Beloved in life of Abraham Lincoln,",
+     "Wedded to him, not through union,",
+     "But through separation.",
+     "Bloom forever, O Republic,",
+     "From the dust of my bosom!"
+    ]
+   ],
+   "words": 74
+  },
+  {
+   "slug": "brahma",
+   "title": "Brahma",
+   "poet": "Ralph Waldo Emerson",
+   "life": "1803–1882",
+   "year": 1857,
+   "source": "Poems (1904 edition)",
+   "note": "The speaker is Brahman, the spirit that Hindu scripture says runs through everything, so killer and killed, doubter and doubt, are all the same being. It appeared in The Atlantic in November 1857.",
+   "stanzas": [
+    [
+     "If the red slayer think he slays,",
+     "   Or if the slain think he is slain,",
+     "They know not well the subtle ways",
+     "   I keep, and pass, and turn again."
+    ],
+    [
+     "Far or forgot to me is near;",
+     "   Shadow and sunlight are the same;",
+     "The vanished gods to me appear;",
+     "   And one to me are shame and fame."
+    ],
+    [
+     "They reckon ill who leave me out;",
+     "   When me they fly, I am the wings;",
+     "I am the doubter and the doubt,",
+     "   And I the hymn the Brahmin sings."
+    ],
+    [
+     "The strong gods pine for my abode,",
+     "   And pine in vain the sacred Seven;",
+     "But thou, meek lover of the good!",
+     "   Find me, and turn thy back on heaven."
+    ]
+   ],
+   "words": 114
+  },
+  {
+   "slug": "dirce",
+   "title": "Dirce",
+   "poet": "Walter Savage Landor",
+   "life": "1775–1864",
+   "year": 1831,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "In Greek myth Charon ferries the dead across the river Styx, which is why the passengers are “Stygian”. Dirce is so beautiful that the other ghosts must hide her from him. A “shade” is a ghost.",
+   "stanzas": [
+    [
+     "Stand close around, ye Stygian set,",
+     "   With Dirce in one boat convey’d!",
+     "Or Charon, seeing, may forget",
+     "   That he is old and she a shade."
+    ]
+   ],
+   "words": 25
+  },
+  {
+   "slug": "futility",
+   "title": "Futility",
+   "poet": "Wilfred Owen",
+   "life": "1893–1918",
+   "year": 1918,
+   "source": "Poems (1920)",
+   "note": "Owen wrote this in May 1918. A dead soldier is carried into the sun, as if it might wake him the way it once did at home. Benjamin Britten later set it to music in his War Requiem.",
+   "stanzas": [
+    [
+     "Move him into the sun—",
+     "Gently its touch awoke him once,",
+     "At home, whispering of fields unsown.",
+     "Always it woke him, even in France,",
+     "Until this morning and this snow.",
+     "If anything might rouse him now",
+     "The kind old sun will know."
+    ],
+    [
+     "Think how it wakes the seeds—",
+     "Woke, once, the clays of a cold star.",
+     "Are limbs so dear-achieved, are sides",
+     "Full-nerved,—still warm,—too hard to stir?",
+     "Was it for this the clay grew tall?",
+     "—O what made fatuous sunbeams toil",
+     "To break earth’s sleep at all?"
+    ]
+   ],
+   "words": 89
+  },
+  {
+   "slug": "lucifer-in-starlight",
+   "title": "Lucifer in Starlight",
+   "poet": "George Meredith",
+   "life": "1828–1909",
+   "year": 1883,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Satan flies up from hell to try again, looks at the stars and gives up. Their steady order beats him without a fight.",
+   "stanzas": [
+    [
+     "On a starr’d night Prince Lucifer uprose.",
+     "   Tired of his dark dominion swung the fiend",
+     "   Above the rolling ball in cloud part screen’d,",
+     "Where sinners hugg’d their spectre of repose.",
+     "Poor prey to his hot fit of pride were those.",
+     "   And now upon his western wing he lean’d,",
+     "   Now his huge bulk o’er Afric’s sands careen’d,",
+     "Now the black planet shadow’d Arctic snows.",
+     "Soaring through wider zones that prick’d his scars",
+     "   With memory of the old revolt from Awe,",
+     "He reach’d a middle height, and at the stars,",
+     "Which are the brain of heaven, he look’d, and sank.",
+     "Around the ancient track march’d, rank on rank,",
+     "   The army of unalterable law."
+    ]
+   ],
+   "words": 111
+  },
+  {
+   "slug": "grandmothers-love-letters",
+   "title": "My Grandmother’s Love Letters",
+   "poet": "Hart Crane",
+   "life": "1899–1932",
+   "year": 1920,
+   "source": "White Buildings (1926)",
+   "note": "Crane finds his grandmother’s letters in the roof, so fragile that even reading them seems rough. He isn’t sure he can cross the years between them, or that she would like where he led her.",
+   "stanzas": [
+    [
+     "There are no stars to-night",
+     "But those of memory.",
+     "Yet how much room for memory there is",
+     "In the loose girdle of soft rain."
+    ],
+    [
+     "There is even room enough",
+     "For the letters of my mother’s mother,",
+     "Elizabeth,",
+     "That have been pressed so long",
+     "Into a corner of the roof",
+     "That they are brown and soft,",
+     "And liable to melt as snow."
+    ],
+    [
+     "Over the greatness of such space",
+     "Steps must be gentle.",
+     "It is all hung by an invisible white hair.",
+     "It trembles as birch limbs webbing the air."
+    ],
+    [
+     "And I ask myself:"
+    ],
+    [
+     "“Are your fingers long enough to play",
+     "Old keys that are but echoes:",
+     "Is the silence strong enough",
+     "To carry back the music to its source",
+     "And back to you again",
+     "As though to her?”"
+    ],
+    [
+     "Yet I would lead my grandmother by the hand",
+     "Through much of what she would not understand;",
+     "And so I stumble. And the rain continues on the roof",
+     "With such a sound of gently pitying laughter."
+    ]
+   ],
+   "words": 163
+  },
+  {
+   "slug": "no-coward-soul",
+   "title": "No Coward Soul Is Mine",
+   "poet": "Emily Brontë",
+   "life": "1818–1848",
+   "year": 1850,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "A statement of faith that has no time for churches or creeds. The God it speaks to is inside the speaker’s own chest. It was published two years after Brontë died at 30.",
+   "stanzas": [
+    [
+     "   No coward soul is mine,",
+     "No trembler in the world’s storm-troubled sphere:",
+     "   I see Heaven’s glories shine,",
+     "And faith shines equal, arming me from fear."
+    ],
+    [
+     "   O God within my breast,",
+     "Almighty, ever-present Deity!",
+     "   Life—that in me has rest,",
+     "As I—undying Life—have power in Thee!"
+    ],
+    [
+     "   Vain are the thousand creeds",
+     "That move men’s hearts: unutterably vain;",
+     "   Worthless as wither’d weeds,",
+     "Or idlest froth amid the boundless main,"
+    ],
+    [
+     "   To waken doubt in one",
+     "Holding so fast by Thine infinity;",
+     "   So surely anchor’d on",
+     "The steadfast rock of immortality."
+    ],
+    [
+     "   With wide-embracing love",
+     "Thy Spirit animates eternal years,",
+     "   Pervades and broods above,",
+     "Changes, sustains, dissolves, creates, and rears."
+    ],
+    [
+     "   Though earth and man were gone,",
+     "And suns and universes cease to be,",
+     "   And Thou were left alone,",
+     "Every existence would exist in Thee."
+    ],
+    [
+     "   There is not room for Death,",
+     "Nor atom that his might could render void:",
+     "   Thou—Thou art Being and Breath,",
+     "And what Thou art may never be destroyed."
+    ]
+   ],
+   "words": 159
+  },
+  {
+   "slug": "o-captain",
+   "title": "O Captain! My Captain!",
+   "poet": "Walt Whitman",
+   "life": "1819–1892",
+   "year": 1865,
+   "source": "Leaves of Grass",
+   "note": "The captain is Abraham Lincoln, shot just as the Civil War, the “fearful trip”, was ending. It was Whitman’s most popular poem in his lifetime, and he grew tired of it: “I’m almost sorry I ever wrote the poem,” he said.",
+   "stanzas": [
+    [
+     "O Captain! my Captain! our fearful trip is done,",
+     "The ship has weather’d every rack, the prize we sought is won,",
+     "The port is near, the bells I hear, the people all exulting,",
+     "While follow eyes the steady keel, the vessel grim and daring;",
+     "   But O heart! heart! heart!",
+     "   O the bleeding drops of red,",
+     "   Where on the deck my Captain lies,",
+     "   Fallen cold and dead."
+    ],
+    [
+     "O Captain! my Captain! rise up and hear the bells;",
+     "Rise up—for you the flag is flung—for you the bugle trills,",
+     "For you bouquets and ribbon’d wreaths—for you the shores a-crowding,",
+     "For you they call, the swaying mass, their eager faces turning;",
+     "   Here Captain! dear father!",
+     "   This arm beneath your head!",
+     "   It is some dream that on the deck,",
+     "   You’ve fallen cold and dead."
+    ],
+    [
+     "My Captain does not answer, his lips are pale and still,",
+     "My father does not feel my arm, he has no pulse nor will,",
+     "The ship is anchor’d safe and sound, its voyage closed and done,",
+     "From fearful trip the victor ship comes in with object won;",
+     "   Exult O shores, and ring O bells!",
+     "   But I with mournful tread,",
+     "   Walk the deck my Captain lies,",
+     "   Fallen cold and dead."
+    ]
+   ],
+   "words": 202
+  },
+  {
+   "slug": "petit-the-poet",
+   "title": "Petit, the Poet",
+   "poet": "Edgar Lee Masters",
+   "life": "1868–1950",
+   "year": 1915,
+   "source": "Spoon River Anthology",
+   "note": "One of the dead of Spoon River looks back on a life spent writing tidy little poems about nothing. Triolets, villanelles, rondels, rondeaus and ballades are all old fixed forms of verse.",
+   "stanzas": [
+    [
+     "Seeds in a dry pod, tick, tick, tick,",
+     "Tick, tick, tick, like mites in a quarrel—",
+     "Faint iambics that the full breeze wakens—",
+     "But the pine tree makes a symphony thereof.",
+     "Triolets, villanelles, rondels, rondeaus,",
+     "Ballades by the score with the same old thought:",
+     "The snows and the roses of yesterday are vanished;",
+     "And what is love but a rose that fades?",
+     "Life all around me here in the village:",
+     "Tragedy, comedy, valor and truth,",
+     "Courage, constancy, heroism, failure—",
+     "All in the loom, and oh what patterns!",
+     "Woodlands, meadows, streams and rivers—",
+     "Blind to all of it all my life long.",
+     "Triolets, villanelles, rondels, rondeaus,",
+     "Seeds in a dry pod, tick, tick, tick,",
+     "Tick, tick, tick, what little iambics,",
+     "While Homer and Whitman roared in the pines?"
+    ]
+   ],
+   "words": 127
+  },
+  {
+   "slug": "remembrance",
+   "title": "Remembrance",
+   "poet": "Emily Brontë",
+   "life": "1818–1848",
+   "year": 1846,
+   "source": "Poems by Currer, Ellis, and Acton Bell",
+   "note": "A woman speaks to a man fifteen years dead. She has learned to live without him, and won’t let herself remember too fully in case she can’t come back from it. Brontë published it under the name Ellis Bell.",
+   "stanzas": [
+    [
+     "Cold in the earth—and the deep snow piled above thee,",
+     "Far, far, removed, cold in the dreary grave!",
+     "Have I forgot, my only Love, to love thee,",
+     "Severed at last by Time’s all-severing wave?"
+    ],
+    [
+     "Now, when alone, do my thoughts no longer hover",
+     "Over the mountains, on that northern shore,",
+     "Resting their wings where heath and fern-leaves cover",
+     "Thy noble heart for ever, ever more?"
+    ],
+    [
+     "Cold in the earth—and fifteen wild Decembers,",
+     "From those brown hills, have melted into spring:",
+     "Faithful, indeed, is the spirit that remembers",
+     "After such years of change and suffering!"
+    ],
+    [
+     "Sweet Love of youth, forgive, if I forget thee,",
+     "While the world’s tide is bearing me along;",
+     "Other desires and other hopes beset me,",
+     "Hopes which obscure, but cannot do thee wrong!"
+    ],
+    [
+     "No later light has lightened up my heaven,",
+     "No second morn has ever shone for me;",
+     "All my life’s bliss from thy dear life was given,",
+     "All my life’s bliss is in the grave with thee."
+    ],
+    [
+     "But, when the days of golden dreams had perished,",
+     "And even Despair was powerless to destroy;",
+     "Then did I learn how existence could be cherished,",
+     "Strengthened, and fed without the aid of joy."
+    ],
+    [
+     "Then did I check the tears of useless passion—",
+     "Weaned my young soul from yearning after thine;",
+     "Sternly denied its burning wish to hasten",
+     "Down to that tomb already more than mine."
+    ],
+    [
+     "And, even yet, I dare not let it languish,",
+     "Dare not indulge in memory’s rapturous pain;",
+     "Once drinking deep of that divinest anguish,",
+     "How could I seek the empty world again?"
+    ]
+   ],
+   "words": 260
+  },
+  {
+   "slug": "rose-aylmer",
+   "title": "Rose Aylmer",
+   "poet": "Walter Savage Landor",
+   "life": "1775–1864",
+   "year": 1806,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Rose Aylmer was a friend of Landor’s who sailed to India and died there at about 20. “Sceptred race” means a noble family: her father was a baron. Eight lines, and nearly all he does is say her name.",
+   "stanzas": [
+    [
+     "Ah, what avails the sceptred race!",
+     "   Ah, what the form divine!",
+     "What every virtue, every grace!",
+     "   Rose Aylmer, all were thine."
+    ],
+    [
+     "Rose Aylmer, whom these wakeful eyes",
+     "   May weep, but never see,",
+     "A night of memories and sighs",
+     "   I consecrate to thee."
+    ]
+   ],
+   "words": 42
+  },
+  {
+   "slug": "say-not-the-struggle",
+   "title": "Say Not the Struggle Naught Availeth",
+   "poet": "Arthur Hugh Clough",
+   "life": "1819–1861",
+   "year": 1855,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "You can’t see the tide turning from where you stand. Clough wrote this in 1849, and Winston Churchill quoted the last two verses in a wartime speech in April 1941.",
+   "stanzas": [
+    [
+     "Say not the struggle naught availeth,",
+     "   The labour and the wounds are vain,",
+     "The enemy faints not, nor faileth,",
+     "   And as things have been they remain."
+    ],
+    [
+     "If hopes were dupes, fears may be liars;",
+     "   It may be, in yon smoke conceal’d,",
+     "Your comrades chase e’en now the fliers,",
+     "   And, but for you, possess the field."
+    ],
+    [
+     "For while the tired waves, vainly breaking,",
+     "   Seem here no painful inch to gain,",
+     "Far back, through creeks and inlets making,",
+     "   Comes silent, flooding in, the main."
+    ],
+    [
+     "And not by eastern windows only,",
+     "   When daylight comes, comes in the light;",
+     "In front the sun climbs slow, how slowly!",
+     "   But westward, look, the land is bright!"
+    ]
+   ],
+   "words": 110
+  },
+  {
+   "slug": "burning-babe",
+   "title": "The Burning Babe",
+   "poet": "Robert Southwell",
+   "life": "c. 1561–1595",
+   "year": 1602,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "A vision of the infant Christ on a freezing Christmas night. Southwell was a Catholic priest when that was treason in England, and was hanged for it. Ben Jonson said he’d have destroyed many of his own poems to have written this one.",
+   "stanzas": [
+    [
+     "As I in hoary winter’s night",
+     "   Stood shivering in the snow,",
+     "Surprised I was with sudden heat",
+     "   Which made my heart to glow;",
+     "And lifting up a fearful eye",
+     "   To view what fire was near,",
+     "A pretty babe all burning bright",
+     "   Did in the air appear;",
+     "Who, scorchèd with excessive heat,",
+     "   Such floods of tears did shed,",
+     "As though His floods should quench His flames,",
+     "   Which with His tears were bred:",
+     "‘Alas!’ quoth He, ‘but newly born",
+     "   In fiery heats I fry,",
+     "Yet none approach to warm their hearts",
+     "   Or feel my fire but I!"
+    ],
+    [
+     "‘My faultless breast the furnace is;",
+     "   The fuel, wounding thorns;",
+     "Love is the fire, and sighs the smoke;",
+     "   The ashes, shames and scorns;",
+     "The fuel Justice layeth on,",
+     "   And Mercy blows the coals,",
+     "The metal in this furnace wrought",
+     "   Are men’s defilèd souls:",
+     "For which, as now on fire I am",
+     "   To work them to their good,",
+     "So will I melt into a bath,",
+     "   To wash them in my blood.’",
+     "With this He vanish’d out of sight",
+     "   And swiftly shrunk away,",
+     "And straight I callèd unto mind",
+     "   That it was Christmas Day."
+    ]
+   ],
+   "words": 187,
+   "season": "christmas"
+  },
+  {
+   "slug": "little-black-boy",
+   "title": "The Little Black Boy",
+   "poet": "William Blake",
+   "life": "1757–1827",
+   "year": 1789,
+   "source": "Songs of Innocence and of Experience (1901 edition)",
+   "note": "A child repeats what his mother has taught him: skin is only a cloud, and in heaven it will lift. He starts by calling the English boy an angel, and ends as the one who shades and protects him.",
+   "stanzas": [
+    [
+     "My mother bore me in the southern wild,",
+     "   And I am black, but O my soul is white!",
+     "White as an angel is the English child,",
+     "   But I am black, as if bereaved of light."
+    ],
+    [
+     "My mother taught me underneath a tree,",
+     "   And, sitting down before the heat of day,",
+     "She took me on her lap and kissèd me,",
+     "   And, pointing to the East, began to say:"
+    ],
+    [
+     "‘Look on the rising sun: there God does live,",
+     "   And gives His light, and gives His heat away,",
+     "And flowers and trees and beasts and men receive",
+     "   Comfort in morning, joy in the noonday."
+    ],
+    [
+     "‘And we are put on earth a little space,",
+     "   That we may learn to bear the beams of love;",
+     "And these black bodies and this sunburnt face",
+     "   Are but a cloud, and like a shady grove."
+    ],
+    [
+     "‘For, when our souls have learned the heat to bear,",
+     "   The cloud will vanish, we shall hear His voice,",
+     "Saying, “Come out from the grove, my love and care,",
+     "   And round my golden tent like lambs rejoice.”’"
+    ],
+    [
+     "Thus did my mother say, and kissed me,",
+     "   And thus I say to little English boy.",
+     "When I from black, and he from white cloud free,",
+     "   And round the tent of God like lambs we joy,"
+    ],
+    [
+     "I’ll shade him from the heat till he can bear",
+     "   To lean in joy upon our Father’s knee;",
+     "And then I’ll stand and stroke his silver hair,",
+     "   And be like him, and he will then love me."
+    ]
+   ],
+   "words": 247
+  },
+  {
+   "slug": "wandering-aengus",
+   "title": "The Song of Wandering Aengus",
+   "poet": "W.B. Yeats",
+   "life": "1865–1939",
+   "year": 1897,
+   "source": "The Collected Works of W.B. Yeats (1908)",
+   "note": "A man catches a trout that turns into a girl, says his name and vanishes, and he spends his life looking for her. Yeats said a Greek folk song gave him the idea.",
+   "stanzas": [
+    [
+     "I went out to the hazel wood,",
+     "Because a fire was in my head,",
+     "And cut and peeled a hazel wand,",
+     "And hooked a berry to a thread;",
+     "And when white moths were on the wing,",
+     "And moth-like stars were flickering out,",
+     "I dropped the berry in a stream",
+     "And caught a little silver trout."
+    ],
+    [
+     "When I had laid it on the floor",
+     "I went to blow the fire aflame,",
+     "But something rustled on the floor,",
+     "And someone called me by my name:",
+     "It had become a glimmering girl",
+     "With apple blossom in her hair",
+     "Who called me by my name and ran",
+     "And faded through the brightening air."
+    ],
+    [
+     "Though I am old with wandering",
+     "Through hollow lands and hilly lands,",
+     "I will find out where she has gone,",
+     "And kiss her lips and take her hands;",
+     "And walk among long dappled grass,",
+     "And pluck till time and times are done",
+     "The silver apples of the moon,",
+     "The golden apples of the sun."
+    ]
+   ],
+   "words": 163
+  },
+  {
+   "slug": "splendour-falls",
+   "title": "The Splendour Falls",
+   "poet": "Alfred, Lord Tennyson",
+   "life": "1809–1892",
+   "year": 1850,
+   "source": "The Princess",
+   "note": "A bugle call fades across a lake while the light goes. Say the refrain aloud and it does the same thing. A “scar” is a bare rocky cliff. The song comes from Tennyson’s long poem The Princess.",
+   "stanzas": [
+    [
+     "   The splendour falls on castle walls",
+     "   And snowy summits old in story:",
+     "   The long light shakes across the lakes,",
+     "   And the wild cataract leaps in glory.",
+     "Blow, bugle, blow, set the wild echoes flying,",
+     "Blow, bugle; answer, echoes, dying, dying, dying."
+    ],
+    [
+     "   O hark, O hear! how thin and clear,",
+     "   And thinner, clearer, farther going!",
+     "   O sweet and far from cliff and scar",
+     "   The horns of Elfland faintly blowing!",
+     "Blow, let us hear the purple glens replying:",
+     "Blow, bugle; answer, echoes, dying, dying, dying."
+    ],
+    [
+     "   O love, they die in yon rich sky,",
+     "   They faint on hill or field or river:",
+     "   Our echoes roll from soul to soul,",
+     "   And grow for ever and for ever.",
+     "Blow, bugle, blow, set the wild echoes flying,",
+     "And answer, echoes, answer, dying, dying, dying."
+    ]
+   ],
+   "words": 128
+  },
+  {
+   "slug": "wild-nights",
+   "title": "Wild Nights",
+   "poet": "Emily Dickinson",
+   "life": "1830–1886",
+   "year": 1891,
+   "source": "Poems: Second Series (1891)",
+   "note": "Twelve short lines of longing. The surprise is in the middle: the storm is outside, and what the speaker wants is a harbour.",
+   "stanzas": [
+    [
+     "Wild nights! Wild nights!",
+     "Were I with thee,",
+     "Wild nights should be",
+     "Our luxury!"
+    ],
+    [
+     "Futile the winds",
+     "To a heart in port,—",
+     "Done with the compass,",
+     "Done with the chart."
+    ],
+    [
+     "Rowing in Eden!",
+     "Ah! the sea!",
+     "Might I but moor",
+     "To-night in thee!"
+    ]
+   ],
+   "words": 43
+  },
+  {
+   "slug": "rue-my-heart",
+   "title": "With Rue My Heart Is Laden",
+   "poet": "A.E. Housman",
+   "life": "1859–1936",
+   "year": 1896,
+   "source": "A Shropshire Lad (1896)",
+   "note": "“Rue” is sorrow or regret. The brooks were once too wide for the boys to jump, and now the boys lie buried beside them. The composer Samuel Barber set it to music in 1928.",
+   "stanzas": [
+    [
+     "With rue my heart is laden",
+     "   For golden friends I had,",
+     "For many a rose-lipt maiden",
+     "   And many a lightfoot lad."
+    ],
+    [
+     "By brooks too broad for leaping",
+     "   The lightfoot boys are laid;",
+     "The rose-lipt girls are sleeping",
+     "   In fields where roses fade."
+    ]
+   ],
+   "words": 42
+  },
+  {
+   "slug": "to-althea",
+   "title": "To Althea, from Prison",
+   "poet": "Richard Lovelace",
+   "life": "1618–1658",
+   "year": 1649,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Lovelace wrote this in 1642 while locked up in the Gatehouse, a prison beside Westminster Abbey, for his politics. “No allaying Thames” means wine with no water in it, and a “committed” linnet is a caged one.",
+   "stanzas": [
+    [
+     "When Love with unconfinèd wings",
+     "   Hovers within my gates,",
+     "And my divine Althea brings",
+     "   To whisper at the grates;",
+     "When I lie tangled in her hair",
+     "   And fetter’d to her eye,",
+     "The birds that wanton in the air",
+     "   Know no such liberty."
+    ],
+    [
+     "When flowing cups run swiftly round",
+     "   With no allaying Thames,",
+     "Our careless heads with roses bound,",
+     "   Our hearts with loyal flames;",
+     "When thirsty grief in wine we steep,",
+     "   When healths and draughts go free—",
+     "Fishes that tipple in the deep",
+     "   Know no such liberty."
+    ],
+    [
+     "When, like committed linnets, I",
+     "   With shriller throat shall sing",
+     "The sweetness, mercy, majesty,",
+     "   And glories of my King;",
+     "When I shall voice aloud how good",
+     "   He is, how great should be,",
+     "Enlargèd winds, that curl the flood,",
+     "   Know no such liberty."
+    ],
+    [
+     "Stone walls do not a prison make,",
+     "   Nor iron bars a cage;",
+     "Minds innocent and quiet take",
+     "   That for an hermitage;",
+     "If I have freedom in my love",
+     "   And in my soul am free,",
+     "Angels alone, that soar above,",
+     "   Enjoy such liberty."
+    ]
+   ],
+   "words": 170
+  },
+  {
+   "slug": "drink-to-me",
+   "title": "To Celia",
+   "poet": "Ben Jonson",
+   "life": "1572–1637",
+   "year": 1616,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Better known as the song “Drink to Me Only with Thine Eyes”. Nearly two centuries passed before anyone noticed that Jonson had taken much of it from the letters of an ancient Greek writer, Philostratus.",
+   "stanzas": [
+    [
+     "Drink to me only with thine eyes,",
+     "   And I will pledge with mine;",
+     "Or leave a kiss but in the cup",
+     "   And I’ll not look for wine.",
+     "The thirst that from the soul doth rise",
+     "   Doth ask a drink divine;",
+     "But might I of Jove’s nectar sup,",
+     "   I would not change for thine."
+    ],
+    [
+     "I sent thee late a rosy wreath,",
+     "   Not so much honouring thee",
+     "As giving it a hope that there",
+     "   It could not wither’d be;",
+     "But thou thereon didst only breathe,",
+     "   And sent’st it back to me;",
+     "Since when it grows, and smells, I swear,",
+     "   Not of itself but thee!"
+    ]
+   ],
+   "words": 102
+  },
+  {
+   "slug": "description-of-the-morning",
+   "title": "A Description of the Morning",
+   "poet": "Jonathan Swift",
+   "life": "1667–1745",
+   "year": 1709,
+   "source": "The Poems of Jonathan Swift, volume 1",
+   "note": "Poets were expected to describe dawn with nymphs and larks. Swift gives London instead: a maid sneaking out of her master’s bed, and a jailer whose prisoners have been let out to steal. The “kennel” is the gutter and “duns” are debt collectors.",
+   "stanzas": [
+    [
+     "Now hardly here and there an hackney-coach",
+     "Appearing, show’d the ruddy morn’s approach.",
+     "Now Betty from her master’s bed had flown,",
+     "And softly stole to discompose her own;",
+     "The slip-shod ’prentice from his master’s door",
+     "Had pared the dirt, and sprinkled round the floor.",
+     "Now Moll had whirl’d her mop with dext’rous airs,",
+     "Prepared to scrub the entry and the stairs.",
+     "The youth with broomy stumps began to trace",
+     "The kennel’s edge, where wheels had worn the place.",
+     "The small-coal man was heard with cadence deep,",
+     "Till drown’d in shriller notes of chimney-sweep:",
+     "Duns at his lordship’s gate began to meet;",
+     "And brickdust Moll had scream’d through half the street.",
+     "The turnkey now his flock returning sees,",
+     "Duly let out a-nights to steal for fees:",
+     "The watchful bailiffs take their silent stands,",
+     "And schoolboys lag with satchels in their hands."
+    ]
+   ],
+   "words": 140
+  },
+  {
+   "slug": "adams-curse",
+   "title": "Adam’s Curse",
+   "poet": "W.B. Yeats",
+   "life": "1865–1939",
+   "year": 1903,
+   "source": "The Collected Works of W.B. Yeats (1908)",
+   "note": "Adam’s curse was to have to work for a living. Yeats says that poems, beauty and love all take work too, and that the best of it mustn’t show. Then the talk stops, and he admits what is on his mind.",
+   "stanzas": [
+    [
+     "We sat together at one summer’s end,",
+     "That beautiful mild woman, your close friend,",
+     "And you and I, and talked of poetry."
+    ],
+    [
+     "I said: ‘A line will take us hours maybe;",
+     "Yet if it does not seem a moment’s thought,",
+     "Our stitching and unstitching has been naught.",
+     "Better go down upon your marrow bones",
+     "And scrub a kitchen pavement, or break stones",
+     "Like an old pauper, in all kinds of weather;",
+     "For to articulate sweet sounds together",
+     "Is to work harder than all these, and yet",
+     "Be thought an idler by the noisy set",
+     "Of bankers, schoolmasters, and clergymen",
+     "The martyrs call the world.’"
+    ],
+    [
+     "   That woman then",
+     "Murmured with her young voice, for whose mild sake",
+     "There’s many a one shall find out all heartache",
+     "In finding that it’s young and mild and low:",
+     "‘There is one thing that all we women know,",
+     "Although we never heard of it at school—",
+     "That we must labour to be beautiful.’"
+    ],
+    [
+     "I said: ‘It’s certain there is no fine thing",
+     "Since Adam’s fall but needs much labouring.",
+     "There have been lovers who thought love should be",
+     "So much compounded of high courtesy",
+     "That they would sigh and quote with learned looks",
+     "Precedents out of beautiful old books;",
+     "Yet now it seems an idle trade enough.’"
+    ],
+    [
+     "We sat grown quiet at the name of love;",
+     "We saw the last embers of daylight die,",
+     "And in the trembling blue-green of the sky",
+     "A moon, worn as if it had been a shell",
+     "Washed by time’s waters as they rose and fell",
+     "About the stars and broke in days and years."
+    ],
+    [
+     "I had a thought for no one’s but your ears;",
+     "That you were beautiful, and that I strove",
+     "To love you in the old high way of love;",
+     "That it had all seemed happy, and yet we’d grown",
+     "As weary hearted as that hollow moon."
+    ]
+   ],
+   "words": 310
+  },
+  {
+   "slug": "break-break-break",
+   "title": "Break, Break, Break",
+   "poet": "Alfred, Lord Tennyson",
+   "life": "1809–1892",
+   "year": 1842,
+   "source": "The World’s Best Poetry, volume 3",
+   "note": "Tennyson was grieving for his friend Arthur Hallam, who had died young. The sea can say what it wants over and over, and he can’t.",
+   "stanzas": [
+    [
+     "Break, break, break,",
+     "   On thy cold gray stones, O sea!",
+     "And I would that my tongue could utter",
+     "   The thoughts that arise in me."
+    ],
+    [
+     "O well for the fisherman’s boy",
+     "   That he shouts with his sister at play!",
+     "O well for the sailor lad",
+     "   That he sings in his boat on the bay!"
+    ],
+    [
+     "And the stately ships go on,",
+     "   To the haven under the hill;",
+     "But O for the touch of a vanished hand,",
+     "   And the sound of a voice that is still!"
+    ],
+    [
+     "Break, break, break,",
+     "   At the foot of thy crags, O sea!",
+     "But the tender grace of a day that is dead",
+     "   Will never come back to me."
+    ]
+   ],
+   "words": 110
+  },
+  {
+   "slug": "cynara",
+   "title": "Cynara",
+   "poet": "Ernest Dowson",
+   "life": "1867–1900",
+   "year": 1891,
+   "source": "The Poems and Prose of Ernest Dowson",
+   "note": "A man spends the night with someone else and can’t stop thinking of Cynara. The title in full is a line of Latin from Horace, whose poem has a Cynara too. The words “gone with the wind” come from the third verse.",
+   "stanzas": [
+    [
+     "Last night, ah, yesternight, betwixt her lips and mine",
+     "There fell thy shadow, Cynara! thy breath was shed",
+     "Upon my soul between the kisses and the wine;",
+     "And I was desolate and sick of an old passion,",
+     "   Yea, I was desolate and bowed my head:",
+     "I have been faithful to thee, Cynara! in my fashion."
+    ],
+    [
+     "All night upon mine heart I felt her warm heart beat,",
+     "Night-long within mine arms in love and sleep she lay;",
+     "Surely the kisses of her bought red mouth were sweet;",
+     "But I was desolate and sick of an old passion,",
+     "   When I awoke and found the dawn was gray:",
+     "I have been faithful to thee, Cynara! in my fashion."
+    ],
+    [
+     "I have forgot much, Cynara! gone with the wind,",
+     "Flung roses, roses riotously with the throng,",
+     "Dancing, to put thy pale, lost lilies out of mind;",
+     "But I was desolate and sick of an old passion,",
+     "   Yea, all the time, because the dance was long:",
+     "I have been faithful to thee, Cynara! in my fashion."
+    ],
+    [
+     "I cried for madder music and for stronger wine,",
+     "But when the feast is finished and the lamps expire,",
+     "Then falls thy shadow, Cynara! the night is thine;",
+     "And I am desolate and sick of an old passion,",
+     "   Yea, hungry for the lips of my desire:",
+     "I have been faithful to thee, Cynara! in my fashion."
+    ]
+   ],
+   "words": 226
+  },
+  {
+   "slug": "drummer-hodge",
+   "title": "Drummer Hodge",
+   "poet": "Thomas Hardy",
+   "life": "1840–1928",
+   "year": 1901,
+   "source": "Poems of the Past and the Present",
+   "note": "A country boy from Hardy’s Wessex is buried in South Africa during the Boer War, under stars he never learned the names of. A “kopje” is a small hill, and the “veldt” and “Karoo” are open plains.",
+   "stanzas": [
+    [
+     "They throw in Drummer Hodge, to rest",
+     "   Uncoffined—just as found:",
+     "His landmark is a kopje-crest",
+     "   That breaks the veldt around;",
+     "And foreign constellations west",
+     "   Each night above his mound."
+    ],
+    [
+     "Young Hodge the Drummer never knew—",
+     "   Fresh from his Wessex home—",
+     "The meaning of the broad Karoo,",
+     "   The Bush, the dusty loam,",
+     "And why uprose to nightly view",
+     "   Strange stars amid the gloam."
+    ],
+    [
+     "Yet portion of that unknown plain",
+     "   Will Hodge for ever be;",
+     "His homely Northern breast and brain",
+     "   Grow up a Southern tree.",
+     "And strange-eyed constellations reign",
+     "   His stars eternally."
+    ]
+   ],
+   "words": 92
+  },
+  {
+   "slug": "england-in-1819",
+   "title": "England in 1819",
+   "poet": "Percy Bysshe Shelley",
+   "life": "1792–1822",
+   "year": 1839,
+   "source": "The Complete Poetical Works of Percy Bysshe Shelley",
+   "note": "The king is George III. Shelley was writing after the Peterloo Massacre of August 1819, when a peaceful crowd was attacked in Manchester. “Liberticide” is the killing of freedom. It wasn’t published for twenty years.",
+   "stanzas": [
+    [
+     "An old, mad, blind, despised, and dying king,—",
+     "Princes, the dregs of their dull race, who flow",
+     "Through public scorn,—mud from a muddy spring,—",
+     "Rulers who neither see, nor feel, nor know,",
+     "But leech-like to their fainting country cling,",
+     "Till they drop, blind in blood, without a blow,—",
+     "A people starved and stabbed in the untilled field,—",
+     "An army, which liberticide and prey",
+     "Makes as a two-edged sword to all who wield,—",
+     "Golden and sanguine laws which tempt and slay;",
+     "Religion Christless, Godless—a book sealed;",
+     "A Senate,—Time’s worst statute, unrepealed,—",
+     "Are graves from which a glorious Phantom may",
+     "Burst, to illumine our tempestuous day."
+    ]
+   ],
+   "words": 107
+  },
+  {
+   "slug": "felix-randal",
+   "title": "Felix Randal",
+   "poet": "Gerard Manley Hopkins",
+   "life": "1844–1889",
+   "year": 1918,
+   "source": "Poems of Gerard Manley Hopkins (1918)",
+   "note": "A priest hears that a blacksmith he visited through a long illness has died. After all that weakness, the last lines bring him back at full strength. A “farrier” shoes horses, and to “fettle” is to make ready.",
+   "stanzas": [
+    [
+     "Felix Randal the farrier, O he is dead then? my duty all ended,",
+     "Who have watched his mould of man, big-boned and hardy-handsome",
+     "Pining, pining, till time when reason rambled in it and some",
+     "Fatal four disorders, fleshed there, all contended?"
+    ],
+    [
+     "Sickness broke him. Impatient he cursed at first, but mended",
+     "Being anointed and all; though a heavenlier heart began some",
+     "Months earlier, since I had our sweet reprieve and ransom",
+     "Tendered to him. Ah well, God rest him all road ever he offended!"
+    ],
+    [
+     "This seeing the sick endears them to us, us too it endears.",
+     "My tongue had taught thee comfort, touch had quenched thy tears,",
+     "Thy tears that touched my heart, child, Felix, poor Felix Randal;"
+    ],
+    [
+     "How far from then forethought of, all thy more boisterous years,",
+     "When thou at the random grim forge, powerful amidst peers,",
+     "Didst fettle for the great grey drayhorse his bright and battering sandal!"
+    ]
+   ],
+   "words": 151
+  },
+  {
+   "slug": "hap",
+   "title": "Hap",
+   "poet": "Thomas Hardy",
+   "life": "1840–1928",
+   "year": 1898,
+   "source": "Wessex Poems, and Other Verses",
+   "note": "“Hap” means chance. Hardy could bear his bad luck if a cruel god had planned it. What he can’t bear is that nobody did. “Purblind” means nearly blind, and “casualty” here also means chance.",
+   "stanzas": [
+    [
+     "If but some vengeful god would call to me",
+     "From up the sky, and laugh: “Thou suffering thing,",
+     "Know that thy sorrow is my ecstasy,",
+     "That thy love’s loss is my hate’s profiting!”"
+    ],
+    [
+     "Then would I bear, and clench myself, and die,",
+     "Steeled by the sense of ire unmerited;",
+     "Half-eased in that a Powerfuller than I",
+     "Had willed and meted me the tears I shed."
+    ],
+    [
+     "But not so. How arrives it joy lies slain,",
+     "And why unblooms the best hope ever sown?",
+     "—Crass Casualty obstructs the sun and rain,",
+     "And dicing Time for gladness casts a moan…",
+     "These purblind Doomsters had as readily strown",
+     "Blisses about my pilgrimage as pain."
+    ]
+   ],
+   "words": 110
+  },
+  {
+   "slug": "died-for-beauty",
+   "title": "I Died for Beauty",
+   "poet": "Emily Dickinson",
+   "life": "1830–1886",
+   "year": 1890,
+   "source": "Poems by Emily Dickinson (1890)",
+   "note": "Two strangers in neighbouring graves discover they died for the same thing. The friendship is lovely, and then the moss arrives.",
+   "stanzas": [
+    [
+     "I died for beauty, but was scarce",
+     "Adjusted in the tomb,",
+     "When one who died for truth was lain",
+     "In an adjoining room."
+    ],
+    [
+     "He questioned softly why I failed?",
+     "“For beauty,” I replied.",
+     "“And I for truth,—the two are one;",
+     "We brethren are,” he said."
+    ],
+    [
+     "And so, as kinsmen met a night,",
+     "We talked between the rooms,",
+     "Until the moss had reached our lips,",
+     "And covered up our names."
+    ]
+   ],
+   "words": 70
+  },
+  {
+   "slug": "team-ploughing",
+   "title": "Is My Team Ploughing",
+   "poet": "A.E. Housman",
+   "life": "1859–1936",
+   "year": 1896,
+   "source": "A Shropshire Lad (1896)",
+   "note": "A dead man asks a living friend for news, and the friend answers every question kindly. Watch what happens to the answers at the end.",
+   "stanzas": [
+    [
+     "“Is my team ploughing,",
+     "   That I was used to drive",
+     "And hear the harness jingle",
+     "   When I was man alive?”"
+    ],
+    [
+     "Ay, the horses trample,",
+     "   The harness jingles now;",
+     "No change though you lie under",
+     "   The land you used to plough."
+    ],
+    [
+     "“Is football playing",
+     "   Along the river shore,",
+     "With lads to chase the leather,",
+     "   Now I stand up no more?”"
+    ],
+    [
+     "Ay, the ball is flying,",
+     "   The lads play heart and soul;",
+     "The goal stands up, the keeper",
+     "   Stands up to keep the goal."
+    ],
+    [
+     "“Is my girl happy,",
+     "   That I thought hard to leave,",
+     "And has she tired of weeping",
+     "   As she lies down at eve?”"
+    ],
+    [
+     "Ay, she lies down lightly,",
+     "   She lies not down to weep:",
+     "Your girl is well contented.",
+     "   Be still, my lad, and sleep."
+    ],
+    [
+     "“Is my friend hearty,",
+     "   Now I am thin and pine,",
+     "And has he found to sleep in",
+     "   A better bed than mine?”"
+    ],
+    [
+     "Yes, lad, I lie easy,",
+     "   I lie as lads would choose;",
+     "I cheer a dead man’s sweetheart,",
+     "   Never ask me whose."
+    ]
+   ],
+   "words": 169
+  },
+  {
+   "slug": "sweetest-lesbia",
+   "title": "My Sweetest Lesbia",
+   "poet": "Thomas Campion",
+   "life": "1567–1620",
+   "year": 1601,
+   "source": "The Home Book of Verse",
+   "note": "The first verse is a loose version of a poem by the Roman poet Catullus, who called the woman he loved Lesbia. “Ever-during” means everlasting. Campion wrote music as well as words, and this is a song.",
+   "stanzas": [
+    [
+     "My sweetest Lesbia, let us live and love,",
+     "And though the sager sort our deeds reprove,",
+     "Let us not weigh them. Heaven’s great lamps do dive",
+     "Into their west, and straight again revive:",
+     "But soon as once set is our little light,",
+     "Then must we sleep one ever-during night."
+    ],
+    [
+     "If all would lead their lives in love like me,",
+     "Then bloody swords and armor should not be;",
+     "No drum nor trumpet peaceful sleeps should move,",
+     "Unless alarm came from the Camp of Love:",
+     "But fools do live and waste their little light,",
+     "And seek with pain their ever-during night."
+    ],
+    [
+     "When timely death my life and fortune ends,",
+     "Let not my hearse be vexed with mourning friends;",
+     "But let all lovers, rich in triumph, come",
+     "And with sweet pastimes grace my happy tomb:",
+     "And, Lesbia, close up thou my little light,",
+     "And crown with love my ever-during night."
+    ]
+   ],
+   "words": 147
+  },
+  {
+   "slug": "no-second-troy",
+   "title": "No Second Troy",
+   "poet": "W.B. Yeats",
+   "life": "1865–1939",
+   "year": 1910,
+   "source": "Responsibilities, and Other Poems",
+   "note": "The woman is Maud Gonne, the Irish revolutionary who turned down Yeats’s proposals again and again. He compares her to Helen, whose beauty started the Trojan War, and decides she couldn’t have been anyone else.",
+   "stanzas": [
+    [
+     "Why should I blame her that she filled my days",
+     "With misery, or that she would of late",
+     "Have taught to ignorant men most violent ways,",
+     "Or hurled the little streets upon the great,",
+     "Had they but courage equal to desire?",
+     "What could have made her peaceful with a mind",
+     "That nobleness made simple as a fire,",
+     "With beauty like a tightened bow, a kind",
+     "That is not natural in an age like this,",
+     "Being high and solitary and most stern?",
+     "Why, what could she have done being what she is?",
+     "Was there another Troy for her to burn?"
+    ]
+   ],
+   "words": 99
+  },
+  {
+   "slug": "brought-from-africa",
+   "title": "On Being Brought from Africa to America",
+   "poet": "Phillis Wheatley",
+   "life": "c. 1753–1784",
+   "year": 1773,
+   "source": "Poems on Various Subjects, Religious and Moral (1773)",
+   "note": "Wheatley was taken from Africa as a child and enslaved in Boston, and named after the ship that brought her. She thanks God for her faith, then turns on the Christians who look down on her. “Benighted” means in darkness, or ignorant.",
+   "stanzas": [
+    [
+     "’Twas mercy brought me from my Pagan land,",
+     "Taught my benighted soul to understand",
+     "That there’s a God, that there’s a Saviour too:",
+     "Once I redemption neither sought nor knew,",
+     "Some view our sable race with scornful eye,",
+     "“Their colour is a diabolic die.”",
+     "Remember, Christians, Negroes, black as Cain,",
+     "May be refined, and join th’ angelic train."
+    ]
+   ],
+   "words": 58
+  },
+  {
+   "slug": "name-upon-the-strand",
+   "title": "One Day I Wrote Her Name upon the Strand",
+   "poet": "Edmund Spenser",
+   "life": "1552–1599",
+   "year": 1595,
+   "source": "The Home Book of Verse",
+   "note": "Spenser wrote this sonnet while courting Elizabeth Boyle, whom he married in 1594. A “strand” is a beach. She says writing her name in sand is vain, and he says he’ll write it somewhere better. “Eke” means also.",
+   "stanzas": [
+    [
+     "One day I wrote her name upon the strand,",
+     "But came the waves and washed it away:",
+     "Again I wrote it with a second hand,",
+     "But came the tide and made my pains his prey.",
+     "“Vain man,” said she, “that dost in vain essay",
+     "A mortal thing so to immortalize;",
+     "For I myself shall like to this decay,",
+     "And eke my name be wiped out likewise.”",
+     "“Not so,” quoth I; “let baser things devise",
+     "To die in dust, but you shall live by fame;",
+     "My verse your virtues rare shall eternize,",
+     "And in the heavens write your glorious name:",
+     "Where, whenas Death shall all the world subdue,",
+     "Our love shall live, and later life renew.”"
+    ]
+   ],
+   "words": 115
+  },
+  {
+   "slug": "rain-thomas",
+   "title": "Rain",
+   "poet": "Edward Thomas",
+   "life": "1878–1917",
+   "year": 1917,
+   "source": "Poems by Edward Thomas (1917)",
+   "note": "Alone in a hut at night, Thomas listens to the rain and hopes that nobody he once loved is lying awake in it. He had joined the army in 1915.",
+   "stanzas": [
+    [
+     "Rain, midnight rain, nothing but the wild rain",
+     "On this bleak hut, and solitude, and me",
+     "Remembering again that I shall die",
+     "And neither hear the rain nor give it thanks",
+     "For washing me cleaner than I have been",
+     "Since I was born into this solitude.",
+     "Blessed are the dead that the rain rains upon:",
+     "But here I pray that none whom once I loved",
+     "Is dying to-night or lying still awake",
+     "Solitary, listening to the rain,",
+     "Either in pain or thus in sympathy",
+     "Helpless among the living and the dead,",
+     "Like a cold water among broken reeds,",
+     "Myriads of broken reeds all still and stiff,",
+     "Like me who have no love which this wild rain",
+     "Has not dissolved except the love of death,",
+     "If love it be towards what is perfect and",
+     "Cannot, the tempest tells me, disappoint."
+    ]
+   ],
+   "words": 139
+  },
+  {
+   "slug": "reuben-bright",
+   "title": "Reuben Bright",
+   "poet": "Edwin Arlington Robinson",
+   "life": "1869–1935",
+   "year": 1897,
+   "source": "The Children of the Night (1897)",
+   "note": "You might expect a butcher to be hardened to death. Robinson tells you otherwise in fourteen plain lines and leaves the last thing he does unexplained.",
+   "stanzas": [
+    [
+     "Because he was a butcher and thereby",
+     "Did earn an honest living (and did right),",
+     "I would not have you think that Reuben Bright",
+     "Was any more a brute than you or I;",
+     "For when they told him that his wife must die,",
+     "He stared at them, and shook with grief and fright,",
+     "And cried like a great baby half that night,",
+     "And made the women cry to see him cry."
+    ],
+    [
+     "And after she was dead, and he had paid",
+     "The singers and the sexton and the rest,",
+     "He packed a lot of things that she had made",
+     "Most mournfully away in an old chest",
+     "Of hers, and put some chopped-up cedar boughs",
+     "In with them, and tore down the slaughter-house."
+    ]
+   ],
+   "words": 121
+  },
+  {
+   "slug": "snow-flakes",
+   "title": "Snow-Flakes",
+   "poet": "Henry Wadsworth Longfellow",
+   "life": "1807–1882",
+   "year": 1858,
+   "source": "The Complete Poetical Works of Henry Wadsworth Longfellow",
+   "note": "The sky, like a person, holds on to its sadness until it has to let it go, and what comes out is snow. Read it slowly: the short lines at the end of each verse fall like flakes.",
+   "stanzas": [
+    [
+     "Out of the bosom of the Air,",
+     "   Out of the cloud-folds of her garments shaken,",
+     "Over the woodlands brown and bare,",
+     "   Over the harvest-fields forsaken,",
+     "   Silent, and soft, and slow",
+     "   Descends the snow."
+    ],
+    [
+     "Even as our cloudy fancies take",
+     "   Suddenly shape in some divine expression,",
+     "Even as the troubled heart doth make",
+     "   In the white countenance confession,",
+     "   The troubled sky reveals",
+     "   The grief it feels."
+    ],
+    [
+     "This is the poem of the air,",
+     "   Slowly in silent syllables recorded;",
+     "This is the secret of despair,",
+     "   Long in its cloudy bosom hoarded,",
+     "   Now whispered and revealed",
+     "   To wood and field."
+    ]
+   ],
+   "words": 97,
+   "season": "winter"
+  },
+  {
+   "slug": "spring-millay",
+   "title": "Spring",
+   "poet": "Edna St. Vincent Millay",
+   "life": "1892–1950",
+   "year": 1921,
+   "source": "Second April",
+   "note": "Millay looks at the crocuses and isn’t persuaded. Everything about spring is lovely, and she says it isn’t enough.",
+   "stanzas": [
+    [
+     "To what purpose, April, do you return again?",
+     "Beauty is not enough.",
+     "You can no longer quiet me with the redness",
+     "Of little leaves opening stickily.",
+     "I know what I know.",
+     "The sun is hot on my neck as I observe",
+     "The spikes of the crocus.",
+     "The smell of the earth is good.",
+     "It is apparent that there is no death.",
+     "But what does that signify?",
+     "Not only under ground are the brains of men",
+     "Eaten by maggots,",
+     "Life in itself",
+     "Is nothing,",
+     "An empty cup, a flight of uncarpeted stairs.",
+     "It is not enough that yearly, down this hill,",
+     "April",
+     "Comes like an idiot, babbling and strewing flowers."
+    ]
+   ],
+   "words": 109
+  },
+  {
+   "slug": "caged-bird",
+   "title": "Sympathy",
+   "poet": "Paul Laurence Dunbar",
+   "life": "1872–1906",
+   "year": 1899,
+   "source": "The Complete Poems of Paul Laurence Dunbar",
+   "note": "Dunbar wrote this while working at the Library of Congress, in a job that made him feel trapped. Maya Angelou took the title of her autobiography, I Know Why the Caged Bird Sings, from the last verse.",
+   "stanzas": [
+    [
+     "I know what the caged bird feels, alas!",
+     "   When the sun is bright on the upland slopes;",
+     "When the wind stirs soft through the springing grass,",
+     "And the river flows like a stream of glass;",
+     "   When the first bird sings and the first bud opes,",
+     "And the faint perfume from its chalice steals—",
+     "I know what the caged bird feels!"
+    ],
+    [
+     "I know why the caged bird beats his wing",
+     "   Till its blood is red on the cruel bars;",
+     "For he must fly back to his perch and cling",
+     "When he fain would be on the bough a-swing;",
+     "   And a pain still throbs in the old, old scars",
+     "And they pulse again with a keener sting—",
+     "I know why he beats his wing!"
+    ],
+    [
+     "I know why the caged bird sings, ah me,",
+     "   When his wing is bruised and his bosom sore,—",
+     "When he beats his bars and he would be free;",
+     "It is not a carol of joy or glee,",
+     "   But a prayer that he sends from his heart’s deep core,",
+     "But a plea, that upward to Heaven he flings—",
+     "I know why the caged bird sings!"
+    ]
+   ],
+   "words": 186
+  },
+  {
+   "slug": "tears-idle-tears",
+   "title": "Tears, Idle Tears",
+   "poet": "Alfred, Lord Tennyson",
+   "life": "1809–1892",
+   "year": 1847,
+   "source": "The Princess",
+   "note": "Tennyson said this came to him at Tintern Abbey, a ruined monastery in Monmouthshire that was full of memories for him. “Idle” means without a cause he can name. It’s from his long poem The Princess.",
+   "stanzas": [
+    [
+     "Tears, idle tears, I know not what they mean,",
+     "Tears from the depth of some divine despair",
+     "Rise in the heart, and gather to the eyes,",
+     "In looking on the happy Autumn-fields,",
+     "And thinking of the days that are no more."
+    ],
+    [
+     "Fresh as the first beam glittering on a sail,",
+     "That brings our friends up from the underworld,",
+     "Sad as the last which reddens over one",
+     "That sinks with all we love below the verge;",
+     "So sad, so fresh, the days that are no more."
+    ],
+    [
+     "Ah, sad and strange as in dark summer dawns",
+     "The earliest pipe of half-awakened birds",
+     "To dying ears, when unto dying eyes",
+     "The casement slowly grows a glimmering square;",
+     "So sad, so strange, the days that are no more."
+    ],
+    [
+     "Dear as remembered kisses after death,",
+     "And sweet as those by hopeless fancy feigned",
+     "On lips that are for others; deep as love,",
+     "Deep as first love, and wild with all regret;",
+     "O Death in Life, the days that are no more."
+    ]
+   ],
+   "words": 166
+  },
+  {
+   "slug": "sennacherib",
+   "title": "The Destruction of Sennacherib",
+   "poet": "Lord Byron",
+   "life": "1788–1824",
+   "year": 1815,
+   "source": "The Works of Lord Byron: Poetry, volume 3",
+   "note": "In the Bible, the Assyrian king Sennacherib besieges Jerusalem and his army is struck dead overnight. The rhythm is meant to gallop like horses. “Ashur” is Assyria and “Baal” is a pagan god.",
+   "stanzas": [
+    [
+     "The Assyrian came down like the wolf on the fold,",
+     "And his cohorts were gleaming in purple and gold;",
+     "And the sheen of their spears was like stars on the sea,",
+     "When the blue wave rolls nightly on deep Galilee."
+    ],
+    [
+     "Like the leaves of the forest when Summer is green,",
+     "That host with their banners at sunset were seen:",
+     "Like the leaves of the forest when Autumn hath blown,",
+     "That host on the morrow lay withered and strown."
+    ],
+    [
+     "For the Angel of Death spread his wings on the blast,",
+     "And breathed in the face of the foe as he passed;",
+     "And the eyes of the sleepers waxed deadly and chill,",
+     "And their hearts but once heaved—and for ever grew still!"
+    ],
+    [
+     "And there lay the steed with his nostril all wide,",
+     "But through it there rolled not the breath of his pride;",
+     "And the foam of his gasping lay white on the turf,",
+     "And cold as the spray of the rock-beating surf."
+    ],
+    [
+     "And there lay the rider distorted and pale,",
+     "With the dew on his brow, and the rust on his mail:",
+     "And the tents were all silent—the banners alone—",
+     "The lances unlifted—the trumpet unblown."
+    ],
+    [
+     "And the widows of Ashur are loud in their wail,",
+     "And the idols are broke in the temple of Baal;",
+     "And the might of the Gentile, unsmote by the sword,",
+     "Hath melted like snow in the glance of the Lord!"
+    ]
+   ],
+   "words": 237
+  },
+  {
+   "slug": "the-eagle",
+   "title": "The Eagle",
+   "poet": "Alfred, Lord Tennyson",
+   "life": "1809–1892",
+   "year": 1851,
+   "source": "The Early Poems of Alfred, Lord Tennyson",
+   "note": "Six lines: three of perfect stillness and three that end in a dive. From that height the sea is only a wrinkle that crawls.",
+   "stanzas": [
+    [
+     "He clasps the crag with hooked hands;",
+     "Close to the sun in lonely lands,",
+     "Ring’d with the azure world, he stands.",
+     "The wrinkled sea beneath him crawls;",
+     "He watches from his mountain walls,",
+     "And like a thunderbolt he falls."
+    ]
+   ],
+   "words": 39
+  },
+  {
+   "slug": "the-hill",
+   "title": "The Hill",
+   "poet": "Edgar Lee Masters",
+   "life": "1868–1950",
+   "year": 1915,
+   "source": "Spoon River Anthology",
+   "note": "This opens Spoon River Anthology, a book in which the dead of an imaginary town speak from their graves. It’s a roll call in the cemetery. Fiddler Jones, at the end, seems to have had the best time.",
+   "stanzas": [
+    [
+     "Where are Elmer, Herman, Bert, Tom and Charley,",
+     "The weak of will, the strong of arm, the clown, the boozer, the fighter?",
+     "All, all are sleeping on the hill."
+    ],
+    [
+     "One passed in a fever,",
+     "One was burned in a mine,",
+     "One was killed in a brawl,",
+     "One died in a jail,",
+     "One fell from a bridge toiling for children and wife—",
+     "All, all are sleeping, sleeping, sleeping on the hill."
+    ],
+    [
+     "Where are Ella, Kate, Mag, Lizzie and Edith,",
+     "The tender heart, the simple soul, the loud, the proud, the happy one?—",
+     "All, all are sleeping on the hill."
+    ],
+    [
+     "One died in shameful child-birth,",
+     "One of a thwarted love,",
+     "One at the hands of a brute in a brothel,",
+     "One of a broken pride, in the search for heart’s desire;",
+     "One after life in far-away London and Paris",
+     "Was brought to her little space by Ella and Kate and Mag—",
+     "All, all are sleeping, sleeping, sleeping on the hill."
+    ],
+    [
+     "Where are Uncle Isaac and Aunt Emily,",
+     "And old Towny Kincaid and Sevigne Houghton,",
+     "And Major Walker who had talked",
+     "With venerable men of the revolution?—",
+     "All, all are sleeping on the hill."
+    ],
+    [
+     "They brought them dead sons from the war,",
+     "And daughters whom life had crushed,",
+     "And their children fatherless, crying—",
+     "All, all are sleeping, sleeping, sleeping on the hill."
+    ],
+    [
+     "Where is Old Fiddler Jones",
+     "Who played with life all his ninety years,",
+     "Braving the sleet with bared breast,",
+     "Drinking, rioting, thinking neither of wife nor kin,",
+     "Nor gold, nor love, nor heaven?",
+     "Lo! he babbles of the fish-frys of long ago,",
+     "Of the horse-races of long ago at Clary’s Grove,",
+     "Of what Abe Lincoln said",
+     "One time at Springfield."
+    ]
+   ],
+   "words": 279
+  },
+  {
+   "slug": "house-on-the-hill",
+   "title": "The House on the Hill",
+   "poet": "Edwin Arlington Robinson",
+   "life": "1869–1935",
+   "year": 1894,
+   "source": "The Children of the Night (1897)",
+   "note": "A villanelle: a poem built on two lines that keep returning. Here they suit the subject, because the speaker keeps saying there is nothing more to say and can’t leave the empty house alone.",
+   "stanzas": [
+    [
+     "They are all gone away,",
+     "   The House is shut and still,",
+     "There is nothing more to say."
+    ],
+    [
+     "Through broken walls and gray",
+     "   The winds blow bleak and shrill:",
+     "They are all gone away."
+    ],
+    [
+     "Nor is there one to-day",
+     "   To speak them good or ill:",
+     "There is nothing more to say."
+    ],
+    [
+     "Why is it then we stray",
+     "   Around that sunken sill?",
+     "They are all gone away,"
+    ],
+    [
+     "And our poor fancy-play",
+     "   For them is wasted skill:",
+     "There is nothing more to say."
+    ],
+    [
+     "There is ruin and decay",
+     "   In the House on the Hill:",
+     "They are all gone away,",
+     "There is nothing more to say."
+    ]
+   ],
+   "words": 102
+  },
+  {
+   "slug": "latest-decalogue",
+   "title": "The Latest Decalogue",
+   "poet": "Arthur Hugh Clough",
+   "life": "1819–1861",
+   "year": 1862,
+   "source": "Poems of Arthur Hugh Clough (1898)",
+   "note": "The Decalogue is the Ten Commandments. Clough rewrites them for respectable people who keep the rules only when it pays. “Thou shalt not kill; but need’st not strive” is meant as satire, though it’s sometimes quoted as if it were advice.",
+   "stanzas": [
+    [
+     "Thou shalt have one God only; who",
+     "Would be at the expense of two?",
+     "No graven images may be",
+     "Worshipped, except the currency:",
+     "Swear not at all; for, for thy curse",
+     "Thine enemy is none the worse:",
+     "At church on Sunday to attend",
+     "Will serve to keep the world thy friend:",
+     "Honour thy parents; that is, all",
+     "From whom advancement may befall;",
+     "Thou shalt not kill; but need’st not strive",
+     "Officiously to keep alive:",
+     "Do not adultery commit;",
+     "Advantage rarely comes of it:",
+     "Thou shalt not steal; an empty feat,",
+     "When it’s so lucrative to cheat:",
+     "Bear not false witness; let the lie",
+     "Have time on its own wings to fly:",
+     "Thou shalt not covet, but tradition",
+     "Approves all forms of competition."
+    ]
+   ],
+   "words": 122
+  },
+  {
+   "slug": "the-mill",
+   "title": "The Mill",
+   "poet": "Edwin Arlington Robinson",
+   "life": "1869–1935",
+   "year": 1919,
+   "source": "The Three Taverns",
+   "note": "Robinson never states what has happened, and you have to work it out, as the miller’s wife does. “There are no millers any more” is all he said before he left. A “weir” is a dam across a river.",
+   "stanzas": [
+    [
+     "The miller’s wife had waited long,",
+     "   The tea was cold, the fire was dead;",
+     "And there might yet be nothing wrong",
+     "   In how he went and what he said:",
+     "“There are no millers any more,”",
+     "   Was all that she had heard him say;",
+     "And he had lingered at the door",
+     "   So long that it seemed yesterday."
+    ],
+    [
+     "Sick with a fear that had no form",
+     "   She knew that she was there at last;",
+     "And in the mill there was a warm",
+     "   And mealy fragrance of the past.",
+     "What else there was would only seem",
+     "   To say again what he had meant;",
+     "And what was hanging from a beam",
+     "   Would not have heeded where she went."
+    ],
+    [
+     "And if she thought it followed her,",
+     "   She may have reasoned in the dark",
+     "That one way of the few there were",
+     "   Would hide her and would leave no mark:",
+     "Black water, smooth above the weir",
+     "   Like starry velvet in the night,",
+     "Though ruffled once, would soon appear",
+     "   The same as ever to the sight."
+    ]
+   ],
+   "words": 169
+  },
+  {
+   "slug": "the-portent",
+   "title": "The Portent",
+   "poet": "Herman Melville",
+   "life": "1819–1891",
+   "year": 1866,
+   "source": "John Marr and Other Poems (1922 edition)",
+   "note": "John Brown was hanged in 1859 for leading an armed raid meant to free enslaved people. A “portent” is a sign of what’s coming, and two years later came the American Civil War. His beard streams like the tail of a meteor.",
+   "stanzas": [
+    [
+     "Hanging from the beam,",
+     "   Slowly swaying (such the law),",
+     "Gaunt the shadow on your green,",
+     "   Shenandoah!",
+     "The cut is on the crown",
+     "(Lo, John Brown),",
+     "And the stabs shall heal no more."
+    ],
+    [
+     "Hidden in the cap",
+     "   Is the anguish none can draw;",
+     "So your future veils its face,",
+     "   Shenandoah!",
+     "But the streaming beard is shown",
+     "(Weird John Brown),",
+     "The meteor of the war."
+    ]
+   ],
+   "words": 63
+  },
+  {
+   "slug": "the-voice",
+   "title": "The Voice",
+   "poet": "Thomas Hardy",
+   "life": "1840–1928",
+   "year": 1914,
+   "source": "Satires of Circumstance (1914)",
+   "note": "Hardy dated this December 1912, the month after his wife Emma died. He hears her as she was when they met, then wonders if it’s only the wind. The rhythm stumbles in the last verse as he does.",
+   "stanzas": [
+    [
+     "Woman much missed, how you call to me, call to me,",
+     "Saying that now you are not as you were",
+     "When you had changed from the one who was all to me,",
+     "But as at first, when our day was fair."
+    ],
+    [
+     "Can it be you that I hear? Let me view you, then,",
+     "Standing as when I drew near to the town",
+     "Where you would wait for me: yes, as I knew you then,",
+     "Even to the original air-blue gown!"
+    ],
+    [
+     "Or is it only the breeze, in its listlessness",
+     "Travelling across the wet mead to me here,",
+     "You being ever consigned to existlessness,",
+     "Heard no more again far or near?"
+    ],
+    [
+     "   Thus I; faltering forward,",
+     "   Leaves around me falling,",
+     "Wind oozing thin through the thorn from norward",
+     "   And the woman calling."
+    ]
+   ],
+   "words": 130
+  },
+  {
+   "slug": "white-city",
+   "title": "The White City",
+   "poet": "Claude McKay",
+   "life": "1890–1948",
+   "year": 1922,
+   "source": "Harlem Shadows (1922)",
+   "note": "McKay looks at a great city he admires and is shut out of, and finds that hating it keeps him alive. The trains and towers are described almost lovingly.",
+   "stanzas": [
+    [
+     "I will not toy with it nor bend an inch.",
+     "Deep in the secret chambers of my heart",
+     "I muse my life-long hate, and without flinch",
+     "I bear it nobly as I live my part.",
+     "My being would be a skeleton, a shell,",
+     "If this dark Passion that fills my every mood,",
+     "And makes my heaven in the white world’s hell,",
+     "Did not forever feed me vital blood.",
+     "I see the mighty city through a mist—",
+     "The strident trains that speed the goaded mass,",
+     "The poles and spires and towers vapor-kissed,",
+     "The fortressed port through which the great ships pass,",
+     "The tides, the wharves, the dens I contemplate,",
+     "Are sweet like wanton loves because I hate."
+    ]
+   ],
+   "words": 116
+  },
+  {
+   "slug": "fear-no-more",
+   "title": "Fear No More the Heat o’ the Sun",
+   "poet": "William Shakespeare",
+   "life": "1564–1616",
+   "year": 1623,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "A funeral song from the play Cymbeline. Nothing can hurt you now, it says, and that includes the good things. Virginia Woolf’s heroine keeps returning to the first two lines in Mrs Dalloway.",
+   "stanzas": [
+    [
+     "Fear no more the heat o’ the sun,",
+     "   Nor the furious winter’s rages;",
+     "Thou thy worldly task hast done,",
+     "   Home art gone, and ta’en thy wages:",
+     "Golden lads and girls all must,",
+     "As chimney-sweepers, come to dust."
+    ],
+    [
+     "Fear no more the frown o’ the great,",
+     "   Thou art past the tyrant’s stroke;",
+     "Care no more to clothe and eat;",
+     "   To thee the reed is as the oak:",
+     "The sceptre, learning, physic, must",
+     "All follow this, and come to dust."
+    ],
+    [
+     "Fear no more the lightning-flash,",
+     "   Nor the all-dreaded thunder-stone;",
+     "Fear not slander, censure rash;",
+     "   Thou hast finished joy and moan:",
+     "All lovers young, all lovers must",
+     "Consign to thee, and come to dust."
+    ],
+    [
+     "No exerciser harm thee!",
+     "Nor no witchcraft charm thee!",
+     "Ghost unlaid forbear thee!",
+     "Nothing ill come near thee!",
+     "Quiet consummation have;",
+     "And renownèd be thy grave!"
+    ]
+   ],
+   "words": 137
+  },
+  {
+   "slug": "john-anderson",
+   "title": "John Anderson, My Jo",
+   "poet": "Robert Burns",
+   "life": "1759–1796",
+   "year": 1789,
+   "source": "Poems and Songs of Robert Burns",
+   "note": "A wife talks to her husband after a long life together. “Jo” means sweetheart, “acquent” acquainted, “brent” smooth, “beld” bald, “pow” head and “cantie” cheerful. The hill is life, and now they go down it hand in hand.",
+   "stanzas": [
+    [
+     "John Anderson, my jo, John,",
+     "When we were first acquent;",
+     "Your locks were like the raven,",
+     "Your bonie brow was brent;",
+     "But now your brow is beld, John,",
+     "Your locks are like the snaw;",
+     "But blessings on your frosty pow,",
+     "John Anderson, my jo."
+    ],
+    [
+     "John Anderson, my jo, John,",
+     "We clamb the hill thegither;",
+     "And mony a cantie day, John,",
+     "We’ve had wi’ ane anither:",
+     "Now we maun totter down, John,",
+     "And hand in hand we’ll go,",
+     "And sleep thegither at the foot,",
+     "John Anderson, my jo."
+    ]
+   ],
+   "words": 87
+  },
+  {
+   "slug": "love-iii",
+   "title": "Love (III)",
+   "poet": "George Herbert",
+   "life": "1593–1633",
+   "year": 1633,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "A guest arrives, feels unworthy and tries to leave, and the host won’t hear of it. The host is God, who is called Love all the way through. Herbert was a country priest, and his poems were published just after he died.",
+   "stanzas": [
+    [
+     "Love bade me welcome; yet my soul drew back,",
+     "   Guilty of dust and sin.",
+     "But quick-eyed Love, observing me grow slack",
+     "   From my first entrance in,",
+     "Drew nearer to me, sweetly questioning",
+     "   If I lack’d anything."
+    ],
+    [
+     "‘A guest,’ I answer’d, ‘worthy to be here:’",
+     "   Love said, ‘You shall be he.’",
+     "‘I, the unkind, ungrateful? Ah, my dear,",
+     "   I cannot look on Thee.’",
+     "Love took my hand and smiling did reply,",
+     "   ‘Who made the eyes but I?’"
+    ],
+    [
+     "‘Truth, Lord; but I have marr’d them: let my shame",
+     "   Go where it doth deserve.’",
+     "‘And know you not,’ says Love, ‘Who bore the blame?’",
+     "   ‘My dear, then I will serve.’",
+     "‘You must sit down,’ says Love, ‘and taste my meat.’",
+     "   So I did sit and eat."
+    ]
+   ],
+   "words": 123
+  },
+  {
+   "slug": "soft-voices-die",
+   "title": "Music, When Soft Voices Die",
+   "poet": "Percy Bysshe Shelley",
+   "life": "1792–1822",
+   "year": 1824,
+   "source": "Palgrave’s Golden Treasury",
+   "note": "A tune stays in the mind after it stops, and scent after the flowers fade. In the same way, love will rest on the thoughts of someone who has gone. Mary Shelley published it two years after her husband drowned.",
+   "stanzas": [
+    [
+     "Music, when soft voices die,",
+     "Vibrates in the memory—",
+     "Odours, when sweet violets sicken,",
+     "Live within the sense they quicken."
+    ],
+    [
+     "Rose leaves, when the rose is dead,",
+     "Are heap’d for the beloved’s bed;",
+     "And so thy thoughts, when Thou art gone,",
+     "Love itself shall slumber on."
+    ]
+   ],
+   "words": 46
+  },
+  {
+   "slug": "true-love-hath-my-heart",
+   "title": "My True Love Hath My Heart",
+   "poet": "Philip Sidney",
+   "life": "1554–1586",
+   "year": 1593,
+   "source": "The Home Book of Verse",
+   "note": "Two people swap hearts, and Sidney follows the idea all the way through with a straight face. Sidney was a soldier as well as a poet, and died at 31 from a wound received in battle.",
+   "stanzas": [
+    [
+     "My true-love hath my heart, and I have his,",
+     "By just exchange one for the other given:",
+     "I hold his dear, and mine he cannot miss;",
+     "There never was a better bargain driven;",
+     "His heart in me keeps him and me in one,",
+     "My heart in him his thoughts and senses guides:",
+     "He loves my heart, for once it was his own,",
+     "I cherish his, because in me it bides."
+    ],
+    [
+     "His heart his wound received from my sight;",
+     "My heart was wounded from his wounded heart;",
+     "For as from me, on him his hurt did light,",
+     "So still me thought in me his heart did smart:",
+     "Both equal hurt, in this change sought our bliss,",
+     "My true love hath my heart, and I have his."
+    ]
+   ],
+   "words": 125
+  },
+  {
+   "slug": "since-theres-no-help",
+   "title": "Since There’s No Help",
+   "poet": "Michael Drayton",
+   "life": "1563–1631",
+   "year": 1619,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "For eight lines the speaker is calm, brisk and completely over it. Then comes a deathbed scene with Love as the patient, and in the last two lines he begs.",
+   "stanzas": [
+    [
+     "Since there’s no help, come let us kiss and part—",
+     "Nay, I have done, you get no more of me;",
+     "And I am glad, yea, glad with all my heart,",
+     "That thus so cleanly I myself can free.",
+     "Shake hands for ever, cancel all our vows,",
+     "And when we meet at any time again,",
+     "Be it not seen in either of our brows",
+     "That we one jot of former love retain.",
+     "Now at the last gasp of Love’s latest breath,",
+     "When, his pulse failing, Passion speechless lies,",
+     "When Faith is kneeling by his bed of death,",
+     "And Innocence is closing up his eyes,",
+     "   Now if thou wouldst, when all have given him over,",
+     "   From death to life thou might’st him yet recover."
+    ]
+   ],
+   "words": 122
+  },
+  {
+   "slug": "twa-corbies",
+   "title": "The Twa Corbies",
+   "poet": "Anonymous",
+   "life": "traditional",
+   "year": 1803,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Two crows discuss dinner, which is a murdered knight nobody is looking for. “Corbies” are crows or ravens, “fail dyke” is a turf wall, “hause-bane” is the collarbone and “theek” means thatch. Walter Scott was the first to print this old Scots ballad.",
+   "stanzas": [
+    [
+     "As I was walking all alane",
+     "I heard twa corbies making a mane:",
+     "The tane unto the tither did say,",
+     "‘Whar sall we gang and dine the day?’"
+    ],
+    [
+     "‘In behint yon auld fail dyke",
+     "I wot there lies a new-slain knight;",
+     "And naebody kens that he lies there",
+     "But his hawk, his hound, and his lady fair."
+    ],
+    [
+     "‘His hound is to the hunting gane,",
+     "His hawk to fetch the wild-fowl hame,",
+     "His lady’s ta’en anither mate,",
+     "So we may mak our dinner sweet."
+    ],
+    [
+     "‘Ye’ll sit on his white hause-bane,",
+     "And I’ll pike out his bonny blue e’en:",
+     "Wi’ ae lock o’ his gowden hair",
+     "We’ll theek our nest when it grows bare."
+    ],
+    [
+     "‘Mony a one for him maks mane,",
+     "But nane sall ken whar he is gane:",
+     "O’er his white banes, when they are bare,",
+     "The wind sall blaw for evermair.’"
+    ]
+   ],
+   "words": 141
+  },
+  {
+   "slug": "a-birthday",
+   "title": "A Birthday",
+   "poet": "Christina Rossetti",
+   "life": "1830–1894",
+   "year": 1861,
+   "source": "Goblin Market, The Prince’s Progress, and Other Poems",
+   "note": "The birthday isn’t the date she was born: it’s the day love arrived. “Halcyon” means calm, a “dais” is a raised platform and “vair” is a fur once used to trim royal robes.",
+   "stanzas": [
+    [
+     "My heart is like a singing bird",
+     "   Whose nest is in a watered shoot;",
+     "My heart is like an apple-tree",
+     "   Whose boughs are bent with thickset fruit;",
+     "My heart is like a rainbow shell",
+     "   That paddles in a halcyon sea;",
+     "My heart is gladder than all these",
+     "   Because my love is come to me."
+    ],
+    [
+     "Raise me a dais of silk and down;",
+     "   Hang it with vair and purple dyes;",
+     "Carve it in doves, and pomegranates,",
+     "   And peacocks with a hundred eyes;",
+     "Work it in gold and silver grapes,",
+     "   In leaves, and silver fleurs-de-lys;",
+     "Because the birthday of my life",
+     "   Is come, my love is come to me."
+    ]
+   ],
+   "words": 107
+  },
+  {
+   "slug": "emmonsails-heath",
+   "title": "Emmonsail’s Heath in Winter",
+   "poet": "John Clare",
+   "life": "1793–1864",
+   "year": 1920,
+   "source": "Poems Chiefly from Manuscript (1920)",
+   "note": "Clare was a farm labourer’s son who put his local words into his poems. A “bumbarrel” is a long-tailed tit, “ling” is heather and a “brig” is a bridge. This was among the poems left unpublished when he died.",
+   "stanzas": [
+    [
+     "I love to see the old heath’s withered brake",
+     "Mingle its crimpled leaves with furze and ling,",
+     "While the old heron from the lonely lake",
+     "Starts slow and flaps his melancholy wing,",
+     "And oddling crow in idle motions swing",
+     "On the half rotten ashtree’s topmost twig,",
+     "Beside whose trunk the gipsy makes his bed.",
+     "Up flies the bouncing woodcock from the brig",
+     "Where a black quagmire quakes beneath the tread,",
+     "The fieldfares chatter in the whistling thorn",
+     "And for the awe round fields and closen rove,",
+     "And coy bumbarrels twenty in a drove",
+     "Flit down the hedgerows in the frozen plain",
+     "And hang on little twigs and start again."
+    ]
+   ],
+   "words": 109,
+   "season": "winter"
+  },
+  {
+   "slug": "fair-sun",
+   "title": "Follow Thy Fair Sun",
+   "poet": "Thomas Campion",
+   "life": "1567–1620",
+   "year": 1601,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "A shadow follows the sun that burns it, the way a lover trails after someone out of reach. Campion wrote it as a song, and you can hear it in the repeated lines.",
+   "stanzas": [
+    [
+     "Follow thy fair sun, unhappy shadow!",
+     "   Though thou be black as night,",
+     "   And she made all of light,",
+     "Yet follow thy fair sun, unhappy shadow!"
+    ],
+    [
+     "Follow her, whose light thy light depriveth!",
+     "   Though here thou liv’st disgraced,",
+     "   And she in heaven is placed,",
+     "Yet follow her whose light the world reviveth!"
+    ],
+    [
+     "Follow those pure beams, whose beauty burneth!",
+     "   That so have scorchèd thee",
+     "   As thou still black must be,",
+     "Till her kind beams thy black to brightness turneth."
+    ],
+    [
+     "Follow her, while yet her glory shineth!",
+     "   There comes a luckless night",
+     "   That will dim all her light;",
+     "And this the black unhappy shade divineth."
+    ],
+    [
+     "Follow still, since so thy fates ordainèd!",
+     "   The sun must have his shade,",
+     "   Till both at once do fade,—",
+     "The sun still proud, the shadow still disdainèd."
+    ]
+   ],
+   "words": 130
+  },
+  {
+   "slug": "falling-star",
+   "title": "Go and Catch a Falling Star",
+   "poet": "John Donne",
+   "life": "1572–1631",
+   "year": 1633,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Donne sets a list of impossible jobs, then adds one more: finding a woman who is both beautiful and faithful. It’s a cynical joke told in a very pretty tune. A mandrake is a plant whose root looks like a human body.",
+   "stanzas": [
+    [
+     "Go and catch a falling star,",
+     "   Get with child a mandrake root,",
+     "Tell me where all past years are,",
+     "   Or who cleft the Devil’s foot;",
+     "Teach me to hear mermaids singing,",
+     "Or to keep off envy’s stinging,",
+     "   And find",
+     "   What wind",
+     "Serves to advance an honest mind."
+    ],
+    [
+     "If thou be’st born to strange sights,",
+     "   Things invisible to see,",
+     "Ride ten thousand days and nights",
+     "   Till Age snow white hairs on thee;",
+     "Thou, when thou return’st, wilt tell me",
+     "All strange wonders that befell thee,",
+     "   And swear",
+     "   No where",
+     "Lives a woman true and fair."
+    ],
+    [
+     "If thou find’st one, let me know;",
+     "   Such a pilgrimage were sweet,",
+     "Yet do not; I would not go,",
+     "   Though at next door we might meet.",
+     "Though she were true when you met her,",
+     "And last till you write your letter,",
+     "   Yet she",
+     "   Will be",
+     "False, ere I come, to two or three."
+    ]
+   ],
+   "words": 147
+  },
+  {
+   "slug": "i-remember",
+   "title": "I Remember, I Remember",
+   "poet": "Thomas Hood",
+   "life": "1799–1845",
+   "year": 1826,
+   "source": "Palgrave’s Golden Treasury",
+   "note": "Each verse sets something bright from childhood beside something heavy now. As a boy he thought the treetops touched the sky. He knows better now, and says it hasn’t made him happier.",
+   "stanzas": [
+    [
+     "I remember, I remember",
+     "The house where I was born,",
+     "The little window where the sun",
+     "Came peeping in at morn;",
+     "He never came a wink too soon",
+     "Nor brought too long a day;",
+     "But now, I often wish the night",
+     "Had borne my breath away."
+    ],
+    [
+     "I remember, I remember",
+     "The roses, red and white,",
+     "The violets, and the lily-cups—",
+     "Those flowers made of light!",
+     "The lilacs where the robin built,",
+     "And where my brother set",
+     "The laburnum on his birthday,—",
+     "The tree is living yet!"
+    ],
+    [
+     "I remember, I remember",
+     "Where I was used to swing,",
+     "And thought the air must rush as fresh",
+     "To swallows on the wing;",
+     "My spirit flew in feathers then",
+     "That is so heavy now,",
+     "And summer pools could hardly cool",
+     "The fever on my brow."
+    ],
+    [
+     "I remember, I remember",
+     "The fir trees dark and high;",
+     "I used to think their slender tops",
+     "Were close against the sky:",
+     "It was a childish ignorance,",
+     "But now ’tis little joy",
+     "To know I’m farther off from Heaven",
+     "Than when I was a boy."
+    ]
+   ],
+   "words": 176
+  },
+  {
+   "slug": "invictus",
+   "title": "Invictus",
+   "poet": "W.E. Henley",
+   "life": "1849–1903",
+   "year": 1888,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Henley wrote this in 1875 in an Edinburgh hospital, where doctors were trying to save his leg. “Invictus” is Latin for unconquered, a title an editor gave it later. Nelson Mandela recited it to fellow prisoners on Robben Island.",
+   "stanzas": [
+    [
+     "Out of the night that covers me,",
+     "   Black as the pit from pole to pole,",
+     "I thank whatever gods may be",
+     "   For my unconquerable soul."
+    ],
+    [
+     "In the fell clutch of circumstance",
+     "   I have not winced nor cried aloud.",
+     "Under the bludgeonings of chance",
+     "   My head is bloody, but unbow’d."
+    ],
+    [
+     "Beyond this place of wrath and tears",
+     "   Looms but the Horror of the shade,",
+     "And yet the menace of the years",
+     "   Finds and shall find me unafraid."
+    ],
+    [
+     "It matters not how strait the gate,",
+     "   How charged with punishments the scroll,",
+     "I am the master of my fate:",
+     "   I am the captain of my soul."
+    ]
+   ],
+   "words": 103
+  },
+  {
+   "slug": "jenny-kissed-me",
+   "title": "Jenny Kissed Me",
+   "poet": "Leigh Hunt",
+   "life": "1784–1859",
+   "year": 1838,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Time steals everything in the end, so Hunt hands it one thing for its list that he’s proud of.",
+   "stanzas": [
+    [
+     "Jenny kiss’d me when we met,",
+     "   Jumping from the chair she sat in;",
+     "Time, you thief, who love to get",
+     "   Sweets into your list, put that in!",
+     "Say I’m weary, say I’m sad,",
+     "   Say that health and wealth have miss’d me,",
+     "Say I’m growing old, but add,",
+     "   Jenny kiss’d me."
+    ]
+   ],
+   "words": 50
+  },
+  {
+   "slug": "loves-philosophy",
+   "title": "Love’s Philosophy",
+   "poet": "Percy Bysshe Shelley",
+   "life": "1792–1822",
+   "year": 1819,
+   "source": "Palgrave’s Golden Treasury",
+   "note": "Rivers, winds, waves and moonbeams are all called as witnesses, in order to get one kiss. It sounds like an argument from nature and it’s a chat-up line.",
+   "stanzas": [
+    [
+     "The fountains mingle with the river",
+     "And the rivers with the ocean,",
+     "The winds of heaven mix for ever",
+     "With a sweet emotion;",
+     "Nothing in the world is single,",
+     "All things by a law divine",
+     "In one another’s being mingle—",
+     "Why not I with thine?"
+    ],
+    [
+     "See the mountains kiss high heaven",
+     "And the waves clasp one another;",
+     "No sister-flower would be forgiven",
+     "If it disdain’d its brother:",
+     "And the sunlight clasps the earth,",
+     "And the moonbeams kiss the sea—",
+     "What are all these kissings worth,",
+     "If thou kiss not me?"
+    ]
+   ],
+   "words": 90
+  },
+  {
+   "slug": "meeting-at-night",
+   "title": "Meeting at Night",
+   "poet": "Robert Browning",
+   "life": "1812–1889",
+   "year": 1845,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Browning wrote this during his courtship of Elizabeth Barrett. There’s hardly a main verb in it: just boat, beach, fields, a tap on the window and a match. The word “love” never appears.",
+   "stanzas": [
+    [
+     "The gray sea and the long black land;",
+     "And the yellow half-moon large and low;",
+     "And the startled little waves that leap",
+     "In fiery ringlets from their sleep,",
+     "As I gain the cove with pushing prow,",
+     "And quench its speed i’ the slushy sand."
+    ],
+    [
+     "Then a mile of warm sea-scented beach;",
+     "Three fields to cross till a farm appears;",
+     "A tap at the pane, the quick sharp scratch",
+     "And blue spurt of a lighted match,",
+     "And a voice less loud, thro’ its joys and fears,",
+     "Than the two hearts beating each to each!"
+    ]
+   ],
+   "words": 93
+  },
+  {
+   "slug": "ode-on-solitude",
+   "title": "Ode on Solitude",
+   "poet": "Alexander Pope",
+   "life": "1688–1744",
+   "year": 1717,
+   "source": "Palgrave’s Golden Treasury",
+   "note": "Pope said he wrote this when he was twelve. A quiet life on your own land, with nobody watching and nobody to impress. Notice how the short fourth line of each verse settles like someone sitting down.",
+   "stanzas": [
+    [
+     "Happy the man, whose wish and care",
+     "A few paternal acres bound,",
+     "Content to breathe his native air",
+     "   In his own ground."
+    ],
+    [
+     "Whose herds with milk, whose fields with bread,",
+     "Whose flocks supply him with attire;",
+     "Whose trees in summer yield him shade",
+     "   In winter, fire."
+    ],
+    [
+     "Blest, who can unconcern’dly find",
+     "Hours, days, and years, slide soft away",
+     "In health of body, peace of mind,",
+     "   Quiet by day,"
+    ],
+    [
+     "Sound sleep by night; study and ease",
+     "Together mix’d; sweet recreation,",
+     "And innocence, which most does please",
+     "   With meditation."
+    ],
+    [
+     "Thus let me live, unseen, unknown;",
+     "Thus unlamented let me die;",
+     "Steal from the world, and not a stone",
+     "   Tell where I lie."
+    ]
+   ],
+   "words": 110
+  },
+  {
+   "slug": "requiem",
+   "title": "Requiem",
+   "poet": "Robert Louis Stevenson",
+   "life": "1850–1894",
+   "year": 1887,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Stevenson wrote his own epitaph, and it’s cheerful. He asks only for a grave under the open sky and a few plain words.",
+   "stanzas": [
+    [
+     "Under the wide and starry sky",
+     "   Dig the grave and let me lie:",
+     "Glad did I live and gladly die,",
+     "   And I laid me down with a will."
+    ],
+    [
+     "This be the verse you grave for me:",
+     "Here he lies where he long’d to be;",
+     "Home is the sailor, home from sea,",
+     "   And the hunter home from the hill."
+    ]
+   ],
+   "words": 58
+  },
+  {
+   "slug": "trees",
+   "title": "Trees",
+   "poet": "Joyce Kilmer",
+   "life": "1886–1918",
+   "year": 1913,
+   "source": "The Second Book of Modern Verse",
+   "note": "Kilmer wrote this one day in February 1913 at home in New Jersey. His son said it wasn’t about any particular tree. Kilmer was killed in the First World War five years later.",
+   "stanzas": [
+    [
+     "I think that I shall never see",
+     "A poem lovely as a tree."
+    ],
+    [
+     "A tree whose hungry mouth is prest",
+     "Against the earth’s sweet flowing breast;"
+    ],
+    [
+     "A tree that looks at God all day,",
+     "And lifts her leafy arms to pray;"
+    ],
+    [
+     "A tree that may in summer wear",
+     "A nest of robins in her hair;"
+    ],
+    [
+     "Upon whose bosom snow has lain;",
+     "Who intimately lives with rain."
+    ],
+    [
+     "Poems are made by fools like me,",
+     "But only God can make a tree."
+    ]
+   ],
+   "words": 80
+  },
+  {
+   "slug": "up-hill",
+   "title": "Up-Hill",
+   "poet": "Christina Rossetti",
+   "life": "1830–1894",
+   "year": 1861,
+   "source": "Goblin Market, The Prince’s Progress, and Other Poems",
+   "note": "A traveller asks nervous questions about the road and gets short, calm answers. The inn is where the journey of life ends, and there’s room for everyone.",
+   "stanzas": [
+    [
+     "Does the road wind up-hill all the way?",
+     "   Yes, to the very end.",
+     "Will the day’s journey take the whole long day?",
+     "   From morn to night, my friend."
+    ],
+    [
+     "But is there for the night a resting-place?",
+     "   A roof for when the slow dark hours begin.",
+     "May not the darkness hide it from my face?",
+     "   You cannot miss that inn."
+    ],
+    [
+     "Shall I meet other wayfarers at night?",
+     "   Those who have gone before.",
+     "Then must I knock, or call when just in sight?",
+     "   They will not keep you standing at that door."
+    ],
+    [
+     "Shall I find comfort, travel-sore and weak?",
+     "   Of labour you shall find the sum.",
+     "Will there be beds for me and all who seek?",
+     "   Yea, beds for all who come."
+    ]
+   ],
+   "words": 120
+  },
+  {
+   "slug": "virtue",
+   "title": "Virtue",
+   "poet": "George Herbert",
+   "life": "1593–1633",
+   "year": 1633,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "The day, the rose and the spring each get a verse, and each ends in “die”. “Angry” here means red. Seasoned timber has been dried so that it won’t warp, and a good soul, says Herbert, won’t either.",
+   "stanzas": [
+    [
+     "Sweet day, so cool, so calm, so bright!",
+     "The bridal of the earth and sky—",
+     "The dew shall weep thy fall to-night;",
+     "   For thou must die."
+    ],
+    [
+     "Sweet rose, whose hue angry and brave",
+     "Bids the rash gazer wipe his eye,",
+     "Thy root is ever in its grave,",
+     "   And thou must die."
+    ],
+    [
+     "Sweet spring, full of sweet days and roses,",
+     "A box where sweets compacted lie,",
+     "My music shows ye have your closes,",
+     "   And all must die."
+    ],
+    [
+     "Only a sweet and virtuous soul,",
+     "Like season’d timber, never gives;",
+     "But though the whole world turn to coal,",
+     "   Then chiefly lives."
+    ]
+   ],
+   "words": 98
+  },
+  {
+   "slug": "western-wind",
+   "title": "Western Wind",
+   "poet": "Anonymous",
+   "life": "16th century",
+   "year": 1530,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "Four lines, about five hundred years old, from someone cold and a long way from home. The song survives with its tune in a music book from around 1530. Ernest Hemingway quoted it in A Farewell to Arms.",
+   "stanzas": [
+    [
+     "O western wind, when wilt thou blow",
+     "   That the small rain down can rain?",
+     "Christ, that my love were in my arms",
+     "   And I in my bed again!"
+    ]
+   ],
+   "words": 28
+  },
+  {
+   "slug": "what-lips",
+   "title": "What Lips My Lips Have Kissed",
+   "poet": "Edna St. Vincent Millay",
+   "life": "1892–1950",
+   "year": 1920,
+   "source": "The Harp-Weaver, and Other Poems",
+   "note": "She has forgotten the names and faces, and what’s left is the feeling of something missing. The second half turns her into a tree in winter that only knows it used to be louder.",
+   "stanzas": [
+    [
+     "What lips my lips have kissed, and where, and why,",
+     "I have forgotten, and what arms have lain",
+     "Under my head till morning; but the rain",
+     "Is full of ghosts to-night, that tap and sigh",
+     "Upon the glass and listen for reply,",
+     "And in my heart there stirs a quiet pain",
+     "For unremembered lads that not again",
+     "Will turn to me at midnight with a cry.",
+     "Thus in the winter stands the lonely tree,",
+     "Nor knows what birds have vanished one by one,",
+     "Yet knows its boughs more silent than before:",
+     "I cannot say what loves have come and gone,",
+     "I only know that summer sang in me",
+     "A little while, that in me sings no more."
+    ]
+   ],
+   "words": 117
+  },
+  {
+   "slug": "one-and-twenty",
+   "title": "When I Was One-and-Twenty",
+   "poet": "A.E. Housman",
+   "life": "1859–1936",
+   "year": 1896,
+   "source": "A Shropshire Lad (1896)",
+   "note": "Good advice, ignored for exactly one year. “Rue” means regret. A crown and a guinea were both British coins.",
+   "stanzas": [
+    [
+     "When I was one-and-twenty",
+     "   I heard a wise man say,",
+     "“Give crowns and pounds and guineas",
+     "   But not your heart away;",
+     "Give pearls away and rubies",
+     "   But keep your fancy free.”",
+     "But I was one-and-twenty,",
+     "   No use to talk to me."
+    ],
+    [
+     "When I was one-and-twenty",
+     "   I heard him say again,",
+     "“The heart out of the bosom",
+     "   Was never given in vain;",
+     "’Tis paid with sighs a plenty",
+     "   And sold for endless rue.”",
+     "And I am two-and-twenty,",
+     "   And oh, ’tis true, ’tis true."
+    ]
+   ],
+   "words": 82
+  },
+  {
+   "slug": "psalm-of-life",
+   "title": "A Psalm of Life",
+   "poet": "Henry Wadsworth Longfellow",
+   "life": "1807–1882",
+   "year": 1838,
+   "source": "The Complete Poetical Works of Henry Wadsworth Longfellow",
+   "note": "A young man answers a gloomy psalm with a pep talk: life is short, so get up and do something. “Bivouac” is a soldiers’ camp without tents.",
+   "stanzas": [
+    [
+     "Tell me not, in mournful numbers,",
+     "   Life is but an empty dream!",
+     "For the soul is dead that slumbers,",
+     "   And things are not what they seem."
+    ],
+    [
+     "Life is real! Life is earnest!",
+     "   And the grave is not its goal;",
+     "Dust thou art, to dust returnest,",
+     "   Was not spoken of the soul."
+    ],
+    [
+     "Not enjoyment, and not sorrow,",
+     "   Is our destined end or way;",
+     "But to act, that each to-morrow",
+     "   Find us farther than to-day."
+    ],
+    [
+     "Art is long, and Time is fleeting,",
+     "   And our hearts, though stout and brave,",
+     "Still, like muffled drums, are beating",
+     "   Funeral marches to the grave."
+    ],
+    [
+     "In the world’s broad field of battle,",
+     "   In the bivouac of Life,",
+     "Be not like dumb, driven cattle!",
+     "   Be a hero in the strife!"
+    ],
+    [
+     "Trust no Future, howe’er pleasant!",
+     "   Let the dead Past bury its dead!",
+     "Act,—act in the living Present!",
+     "   Heart within, and God o’erhead!"
+    ],
+    [
+     "Lives of great men all remind us",
+     "   We can make our lives sublime,",
+     "And, departing, leave behind us",
+     "   Footprints on the sands of time;—"
+    ],
+    [
+     "Footprints, that perhaps another,",
+     "   Sailing o’er life’s solemn main,",
+     "A forlorn and shipwrecked brother,",
+     "   Seeing, shall take heart again."
+    ],
+    [
+     "Let us, then, be up and doing,",
+     "   With a heart for any fate;",
+     "Still achieving, still pursuing,",
+     "   Learn to labor and to wait."
+    ]
+   ],
+   "words": 211
+  },
+  {
+   "slug": "golden-slumbers",
+   "title": "Golden Slumbers",
+   "poet": "Thomas Dekker",
+   "life": "c. 1572–1632",
+   "year": 1603,
+   "source": "The Home Book of Verse",
+   "note": "A lullaby from the play Patient Grissel. More than 350 years later Paul McCartney found the words in some sheet music on his father’s piano. He couldn’t read the tune, so he wrote his own, and it became a Beatles song.",
+   "stanzas": [
+    [
+     "Golden slumbers kiss your eyes,",
+     "Smiles awake you when you rise.",
+     "Sleep, pretty wantons, do not cry,",
+     "And I will sing a lullaby.",
+     "Rock them, rock them, lullaby."
+    ],
+    [
+     "Care is heavy, therefore sleep you,",
+     "You are care, and care must keep you.",
+     "Sleep, pretty wantons, do not cry,",
+     "And I will sing a lullaby.",
+     "Rock them, rock them, lullaby."
+    ]
+   ],
+   "words": 59
+  },
+  {
+   "slug": "father-william",
+   "title": "Father William",
+   "poet": "Lewis Carroll",
+   "life": "1832–1898",
+   "year": 1865,
+   "source": "Alice’s Adventures in Wonderland",
+   "note": "Alice recites this in Wonderland when she’s trying to remember something else. It makes fun of a preachy poem by Robert Southey about a wise old man. “Suet” is hard animal fat used in cooking.",
+   "stanzas": [
+    [
+     "“You are old, Father William,” the young man said,",
+     "   “And your hair has become very white;",
+     "And yet you incessantly stand on your head—",
+     "   Do you think, at your age, it is right?”"
+    ],
+    [
+     "“In my youth,” Father William replied to his son,",
+     "   “I feared it might injure the brain;",
+     "But, now that I’m perfectly sure I have none,",
+     "   Why, I do it again and again.”"
+    ],
+    [
+     "“You are old,” said the youth, “as I mentioned before,",
+     "   And have grown most uncommonly fat;",
+     "Yet you turned a back-somersault in at the door—",
+     "   Pray, what is the reason of that?”"
+    ],
+    [
+     "“In my youth,” said the sage, as he shook his grey locks,",
+     "   “I kept all my limbs very supple",
+     "By the use of this ointment—one shilling the box—",
+     "   Allow me to sell you a couple?”"
+    ],
+    [
+     "“You are old,” said the youth, “and your jaws are too weak",
+     "   For anything tougher than suet;",
+     "Yet you finished the goose, with the bones and the beak—",
+     "   Pray, how did you manage to do it?”"
+    ],
+    [
+     "“In my youth,” said his father, “I took to the law,",
+     "   And argued each case with my wife;",
+     "And the muscular strength, which it gave to my jaw,",
+     "   Has lasted the rest of my life.”"
+    ],
+    [
+     "“You are old,” said the youth, “one would hardly suppose",
+     "   That your eye was as steady as ever;",
+     "Yet you balanced an eel on the end of your nose—",
+     "   What made you so awfully clever?”"
+    ],
+    [
+     "“I have answered three questions, and that is enough,”",
+     "   Said his father; “don’t give yourself airs!",
+     "Do you think I can listen all day to such stuff?",
+     "   Be off, or I’ll kick you down stairs!”"
+    ]
+   ],
+   "words": 274
+  },
+  {
+   "slug": "heraclitus",
+   "title": "Heraclitus",
+   "poet": "William Johnson Cory",
+   "life": "1823–1892",
+   "year": 1858,
+   "source": "The Oxford Book of English Verse, 1250–1900",
+   "note": "A translation of a Greek poem by Callimachus, who lost his friend Heraclitus more than two thousand years ago. The “nightingales” are what he leaves behind, songs that death can’t take.",
+   "stanzas": [
+    [
+     "They told me, Heraclitus, they told me you were dead,",
+     "They brought me bitter news to hear and bitter tears to shed.",
+     "I wept as I remember’d how often you and I",
+     "Had tired the sun with talking and sent him down the sky."
+    ],
+    [
+     "And now that thou art lying, my dear old Carian guest,",
+     "A handful of grey ashes, long, long ago at rest,",
+     "Still are thy pleasant voices, thy nightingales, awake;",
+     "For Death, he taketh all away, but them he cannot take."
+    ]
+   ],
+   "words": 84
+  },
+  {
+   "slug": "flanders-fields",
+   "title": "In Flanders Fields",
+   "poet": "John McCrae",
+   "life": "1872–1918",
+   "year": 1915,
+   "source": "Modern British Poetry (1920)",
+   "note": "McCrae was a Canadian army doctor who died in the last year of the First World War. The dead are speaking here, and they want something from us. The poem helped to make the poppy a symbol of remembrance.",
+   "stanzas": [
+    [
+     "In Flanders fields the poppies blow",
+     "Between the crosses, row on row,",
+     "   That mark our place; and in the sky",
+     "   The larks, still bravely singing, fly",
+     "Scarce heard amid the guns below."
+    ],
+    [
+     "We are the Dead. Short days ago",
+     "We lived, felt dawn, saw sunset glow,",
+     "   Loved and were loved, and now we lie",
+     "   In Flanders fields."
+    ],
+    [
+     "Take up our quarrel with the foe:",
+     "To you from failing hands we throw",
+     "   The torch; be yours to hold it high.",
+     "   If ye break faith with us who die",
+     "We shall not sleep, though poppies grow",
+     "   In Flanders fields."
+    ]
+   ],
+   "words": 97
+  },
+  {
+   "slug": "in-memoriam-easter",
+   "title": "In Memoriam (Easter, 1915)",
+   "poet": "Edward Thomas",
+   "life": "1878–1917",
+   "year": 1917,
+   "source": "Poems by Edward Thomas (1917)",
+   "note": "The flowers are still there because the men who would have picked them for their sweethearts are at the war. Four lines, one sentence.",
+   "stanzas": [
+    [
+     "The flowers left thick at nightfall in the wood",
+     "This Eastertide call into mind the men,",
+     "Now far from home, who, with their sweethearts, should",
+     "Have gathered them and will do never again."
+    ]
+   ],
+   "words": 33
+  },
+  {
+   "slug": "inversnaid",
+   "title": "Inversnaid",
+   "poet": "Gerard Manley Hopkins",
+   "life": "1844–1889",
+   "year": 1918,
+   "source": "Poems of Gerard Manley Hopkins (1918)",
+   "note": "Inversnaid is on Loch Lomond in Scotland. A “burn” is a stream, “degged” means sprinkled, “braes” are hillsides and “flitches” are ragged strips. Hopkins dated it September 1881.",
+   "stanzas": [
+    [
+     "This darksome burn, horseback brown,",
+     "His rollrock highroad roaring down,",
+     "In coop and in comb the fleece of his foam",
+     "Flutes and low to the lake falls home."
+    ],
+    [
+     "A windpuff-bonnet of fawn-froth",
+     "Turns and twindles over the broth",
+     "Of a pool so pitchblack, fell-frowning,",
+     "It rounds and rounds Despair to drowning."
+    ],
+    [
+     "Degged with dew, dappled with dew",
+     "Are the groins of the braes that the brook treads through,",
+     "Wiry heathpacks, flitches of fern,",
+     "And the beadbonny ash that sits over the burn."
+    ],
+    [
+     "What would the world be, once bereft",
+     "Of wet and of wildness? Let them be left,",
+     "O let them be left, wildness and wet;",
+     "Long live the weeds and the wilderness yet."
+    ]
+   ],
+   "words": 114
+  },
+  {
+   "slug": "let-it-be-forgotten",
+   "title": "Let It Be Forgotten",
+   "poet": "Sara Teasdale",
+   "life": "1884–1933",
+   "year": 1920,
+   "source": "Flame and Shadow",
+   "note": "It tells you to forget something and never says what. The comparisons get quieter and quieter until there’s only a footstep in snow.",
+   "stanzas": [
+    [
+     "Let it be forgotten, as a flower is forgotten,",
+     "   Forgotten as a fire that once was singing gold,",
+     "Let it be forgotten for ever and ever,",
+     "   Time is a kind friend, he will make us old."
+    ],
+    [
+     "If anyone asks, say it was forgotten",
+     "   Long and long ago,",
+     "As a flower, as a fire, as a hushed footfall",
+     "   In a long forgotten snow."
+    ]
+   ],
+   "words": 62
+  },
+  {
+   "slug": "mrs-kessler",
+   "title": "Mrs. Kessler",
+   "poet": "Edgar Lee Masters",
+   "life": "1868–1950",
+   "year": 1915,
+   "source": "Spoon River Anthology",
+   "note": "A washerwoman speaks from her grave in Spoon River, the invented town of the book. She learned everyone’s secrets from their laundry. “Napery” is table linen.",
+   "stanzas": [
+    [
+     "Mr. Kessler, you know, was in the army,",
+     "And he drew six dollars a month as a pension,",
+     "And stood on the corner talking politics,",
+     "Or sat at home reading Grant’s Memoirs;",
+     "And I supported the family by washing,",
+     "Learning the secrets of all the people",
+     "From their curtains, counterpanes, shirts and skirts.",
+     "For things that are new grow old at length,",
+     "They’re replaced with better or none at all:",
+     "People are prospering or falling back.",
+     "And rents and patches widen with time;",
+     "No thread or needle can pace decay,",
+     "And there are stains that baffle soap,",
+     "And there are colors that run in spite of you,",
+     "Blamed though you are for spoiling a dress.",
+     "Handkerchiefs, napery, have their secrets—",
+     "The laundress, Life, knows all about it.",
+     "And I, who went to all the funerals",
+     "Held in Spoon River, swear I never",
+     "Saw a dead face without thinking it looked",
+     "Like something washed and ironed."
+    ]
+   ],
+   "words": 155
+  },
+  {
+   "slug": "reconciliation",
+   "title": "Reconciliation",
+   "poet": "Walt Whitman",
+   "life": "1819–1892",
+   "year": 1865,
+   "source": "Leaves of Grass",
+   "note": "The American Civil War is over, and a man bends down to kiss an enemy in his coffin. Whitman had spent much of the war visiting wounded soldiers in hospital.",
+   "stanzas": [
+    [
+     "Word over all, beautiful as the sky,",
+     "Beautiful that war and all its deeds of carnage must in time be utterly lost,",
+     "That the hands of the sisters Death and Night incessantly softly wash again, and ever again, this soil’d world;",
+     "For my enemy is dead, a man divine as myself is dead,",
+     "I look where he lies white-faced and still in the coffin—I draw near,",
+     "Bend down and touch lightly with my lips the white face in the coffin."
+    ]
+   ],
+   "words": 81
+  },
+  {
+   "slug": "riches-i-hold",
+   "title": "Riches I Hold in Light Esteem",
+   "poet": "Emily Brontë",
+   "life": "1818–1848",
+   "year": 1846,
+   "source": "Poems by Currer, Ellis, and Acton Bell",
+   "note": "Money, love and fame are dismissed in four lines, which leaves the one thing she does want: to be free. In print it was called “The Old Stoic”. A stoic is someone who meets pain without complaint.",
+   "stanzas": [
+    [
+     "Riches I hold in light esteem,",
+     "And Love I laugh to scorn;",
+     "And lust of fame was but a dream,",
+     "That vanished with the morn:"
+    ],
+    [
+     "And if I pray, the only prayer",
+     "That moves my lips for me",
+     "Is, “Leave the heart that now I bear,",
+     "And give me liberty!”"
+    ],
+    [
+     "Yes, as my swift days near their goal:",
+     "’Tis all that I implore;",
+     "In life and death a chainless soul,",
+     "With courage to endure."
+    ]
+   ],
+   "words": 74
+  },
+  {
+   "slug": "sic-vita",
+   "title": "Sic Vita",
+   "poet": "Henry King",
+   "life": "1592–1669",
+   "year": 1657,
+   "source": "The World’s Best Poetry, volume 3",
+   "note": "“Sic vita” is Latin for “such is life”. King was a bishop. The first half collects beautiful things that don’t last, and the second half takes them away in the same order.",
+   "stanzas": [
+    [
+     "Like to the falling of a star,",
+     "Or as the flights of eagles are,",
+     "Or like the fresh spring’s gaudy hue,",
+     "Or silver drops of morning dew,",
+     "Or like a wind that chafes the flood,",
+     "Or bubbles which on water stood,",
+     "E’en such is man, whose borrowed light",
+     "Is straight called in, and paid to-night.",
+     "The wind blows out, the bubble dies,",
+     "The spring entombed in autumn lies,",
+     "The dew dries up, the star is shot,",
+     "The flight is past,—and man forgot!"
+    ]
+   ],
+   "words": 83
+  },
+  {
+   "slug": "symphony-in-yellow",
+   "title": "Symphony in Yellow",
+   "poet": "Oscar Wilde",
+   "life": "1854–1900",
+   "year": 1889,
+   "source": "Poems by Oscar Wilde",
+   "note": "London in fog, painted in one colour. The Temple is a district of law offices beside the Thames, and a “midge” is a tiny fly.",
+   "stanzas": [
+    [
+     "An omnibus across the bridge",
+     "   Crawls like a yellow butterfly,",
+     "   And, here and there, a passer-by",
+     "Shows like a little restless midge."
+    ],
+    [
+     "Big barges full of yellow hay",
+     "   Are moored against the shadowy wharf,",
+     "   And, like a yellow silken scarf,",
+     "The thick fog hangs along the quay."
+    ],
+    [
+     "The yellow leaves begin to fade",
+     "   And flutter from the Temple elms,",
+     "   And at my feet the pale green Thames",
+     "Lies like a rod of rippled jade."
+    ]
+   ],
+   "words": 74
+  },
+  {
+   "slug": "thaw",
+   "title": "Thaw",
+   "poet": "Edward Thomas",
+   "life": "1878–1917",
+   "year": 1917,
+   "source": "Poems by Edward Thomas (1917)",
+   "note": "The rooks can see spring coming from the treetops before the people below can. “Speculating” suggests both looking out and guessing.",
+   "stanzas": [
+    [
+     "Over the land freckled with snow half-thawed",
+     "The speculating rooks at their nests cawed",
+     "And saw from elm-tops, delicate as flower of grass,",
+     "What we below could not see, Winter pass."
+    ]
+   ],
+   "words": 31,
+   "season": "winter"
+  },
+  {
+   "slug": "the-embankment",
+   "title": "The Embankment",
+   "poet": "T.E. Hulme",
+   "life": "1883–1917",
+   "year": 1912,
+   "source": "Canzoni & Ripostes",
+   "note": "Hulme’s own subtitle was “The fantasia of a fallen gentleman on a cold, bitter night”. The man once chased beauty in ballrooms, and now he’d settle for the sky as a blanket. Hulme was killed in the First World War.",
+   "stanzas": [
+    [
+     "Once, in finesse of fiddles found I ecstasy,",
+     "In the flash of gold heels on the hard pavement.",
+     "Now see I",
+     "That warmth’s the very stuff of poesy.",
+     "Oh, God, make small",
+     "The old star-eaten blanket of the sky,",
+     "That I may fold it round me and in comfort lie."
+    ]
+   ],
+   "words": 50
+  },
+  {
+   "slug": "not-long",
+   "title": "They Are Not Long",
+   "poet": "Ernest Dowson",
+   "life": "1867–1900",
+   "year": 1896,
+   "source": "The Poems and Prose of Ernest Dowson",
+   "note": "The phrase “the days of wine and roses” comes from here. The poem’s full title is a line of Latin from Horace about how short life is. Dowson died at 32.",
+   "stanzas": [
+    [
+     "They are not long, the weeping and the laughter.",
+     "   Love and desire and hate:",
+     "I think they have no portion in us after",
+     "   We pass the gate."
+    ],
+    [
+     "They are not long, the days of wine and roses:",
+     "   Out of a misty dream",
+     "Our path emerges for a while, then closes",
+     "   Within a dream."
+    ]
+   ],
+   "words": 53
+  },
+  {
+   "slug": "where-go-the-boats",
+   "title": "Where Go the Boats?",
+   "poet": "Robert Louis Stevenson",
+   "life": "1850–1894",
+   "year": 1885,
+   "source": "A Child’s Garden of Verses (1905 edition)",
+   "note": "A child floats toy boats down a river, and will never see where they end up. Someone else will, and that’s enough.",
+   "stanzas": [
+    [
+     "Dark brown is the river,",
+     "   Golden is the sand.",
+     "It flows along for ever,",
+     "   With trees on either hand."
+    ],
+    [
+     "Green leaves a-floating,",
+     "   Castles of the foam,",
+     "Boats of mine a-boating—",
+     "   Where will all come home?"
+    ],
+    [
+     "On goes the river",
+     "   And out past the mill,",
+     "Away down the valley,",
+     "   Away down the hill."
+    ],
+    [
+     "Away down the river,",
+     "   A hundred miles or more,",
+     "Other little children",
+     "   Shall bring my boats ashore."
+    ]
+   ],
+   "words": 69
+  },
+  {
+   "slug": "the-collar",
+   "title": "The Collar",
+   "poet": "George Herbert",
+   "life": "1593–1633",
+   "year": 1633,
+   "source": "The Temple (1633), with the spelling modernised",
+   "note": "A tantrum in verse. The lines are ragged and the rhymes scattered until the last four, when one quiet word restores order. “Bays” are a laurel crown, and “cordial” means good for the heart.",
+   "stanzas": [
+    [
+     "I struck the board, and cried, No more.",
+     "   I will abroad.",
+     "What? shall I ever sigh and pine?",
+     "My lines and life are free; free as the road,",
+     "Loose as the wind, as large as store.",
+     "   Shall I be still in suit?",
+     "Have I no harvest but a thorn",
+     "To let me blood, and not restore",
+     "What I have lost with cordial fruit?",
+     "   Sure there was wine",
+     "Before my sighs did dry it: there was corn",
+     "   Before my tears did drown it.",
+     "Is the year only lost to me?",
+     "   Have I no bays to crown it?",
+     "No flowers, no garlands gay? all blasted?",
+     "   All wasted?",
+     "Not so, my heart: but there is fruit,",
+     "   And thou hast hands.",
+     "Recover all thy sigh-blown age",
+     "On double pleasures: leave thy cold dispute",
+     "Of what is fit, and not; forsake thy cage,",
+     "   Thy rope of sands,",
+     "Which petty thoughts have made, and made to thee",
+     "Good cable, to enforce and draw,",
+     "   And be thy law,",
+     "While thou didst wink and wouldst not see.",
+     "   Away; take heed:",
+     "   I will abroad.",
+     "Call in thy death’s head there: tie up thy fears.",
+     "   He that forbears",
+     "To suit and serve his need,",
+     "   Deserves his load.",
+     "But as I raved and grew more fierce and wild,",
+     "   At every word,",
+     "Methought I heard one calling, Child:",
+     "   And I replied, My Lord."
+    ]
+   ],
+   "words": 221
+  },
+  {
+   "slug": "easter-wings",
+   "title": "Easter Wings",
+   "poet": "George Herbert",
+   "life": "1593–1633",
+   "year": 1633,
+   "source": "The Temple (1633), with the spelling modernised",
+   "note": "In the first edition this was printed sideways, so that the two verses looked like two pairs of wings. The lines shrink as things get worse and widen again with hope. To “imp” is to mend a hawk’s wing by adding feathers.",
+   "stanzas": [
+    [
+     "Lord, who createdst man in wealth and store,",
+     "Though foolishly he lost the same,",
+     "Decaying more and more,",
+     "Till he became",
+     "Most poor:",
+     "With thee",
+     "O let me rise",
+     "As larks, harmoniously,",
+     "And sing this day thy victories:",
+     "Then shall the fall further the flight in me."
+    ],
+    [
+     "My tender age in sorrow did begin:",
+     "And still with sicknesses and shame",
+     "Thou didst so punish sin,",
+     "That I became",
+     "Most thin.",
+     "With thee",
+     "Let me combine,",
+     "And feel this day thy victory:",
+     "For, if I imp my wing on thine,",
+     "Affliction shall advance the flight in me."
+    ]
+   ],
+   "words": 96
+  },
+  {
+   "slug": "love-a-child",
+   "title": "Love a Child Is Ever Crying",
+   "poet": "Mary Wroth",
+   "life": "1587–c. 1651",
+   "year": 1621,
+   "source": "The Countess of Montgomery’s Urania (1621), with the spelling modernised",
+   "note": "Read it as “Love, a child, is ever crying”. Wroth had one of the first sonnet sequences by an English woman printed in 1621, along with a long romance that caused such a scandal it was withdrawn. To “cozen” is to cheat.",
+   "stanzas": [
+    [
+     "Love a child is ever crying,",
+     "Please him, and he straight is flying;",
+     "Give him, he the more is craving,",
+     "Never satisfied with having."
+    ],
+    [
+     "His desires have no measure,",
+     "Endless folly is his treasure:",
+     "What he promiseth, he breaketh,",
+     "Trust not one word that he speaketh."
+    ],
+    [
+     "He vows nothing but false matter,",
+     "And to cozen you he’ll flatter:",
+     "Let him gain the hand, he’ll leave you,",
+     "And still glory to deceive you."
+    ],
+    [
+     "He will triumph in your wailing,",
+     "And yet cause be of your failing:",
+     "These his virtues are, and slighter",
+     "Are his gifts; his favours lighter."
+    ],
+    [
+     "Feathers are as firm in staying,",
+     "Wolves no fiercer in their preying.",
+     "As a child then leave him crying,",
+     "Nor seek him so given to flying."
+    ]
+   ],
+   "words": 123
+  },
+  {
+   "slug": "glow-worms",
+   "title": "The Mower to the Glow-worms",
+   "poet": "Andrew Marvell",
+   "life": "1621–1678",
+   "year": 1681,
+   "source": "Miscellaneous Poems (1681), with the spelling modernised",
+   "note": "A man who cuts grass for a living thanks the glow-worms for lighting his way, and tells them not to bother. “Officious” here means eager to help, and “foolish fires” are lights seen over marshes at night.",
+   "stanzas": [
+    [
+     "Ye living lamps, by whose dear light",
+     "The nightingale does sit so late,",
+     "And studying all the summer night,",
+     "Her matchless songs does meditate;"
+    ],
+    [
+     "Ye country comets, that portend",
+     "No war, nor prince’s funeral,",
+     "Shining unto no higher end",
+     "Than to presage the grass’s fall;"
+    ],
+    [
+     "Ye glow-worms, whose officious flame",
+     "To wandering mowers shows the way,",
+     "That in the night have lost their aim,",
+     "And after foolish fires do stray;"
+    ],
+    [
+     "Your courteous lights in vain you waste,",
+     "Since Juliana here is come,",
+     "For she my mind hath so displaced",
+     "That I shall never find my home."
+    ]
+   ],
+   "words": 96
+  },
+  {
+   "slug": "silver-swan",
+   "title": "The Silver Swan",
+   "poet": "Anonymous",
+   "life": "17th century",
+   "year": 1612,
+   "source": "The First Set of Madrigals and Motets (1612), with the spelling modernised",
+   "note": "There’s an old legend that swans stay silent all their lives and sing just before they die. These words were set to music by Orlando Gibbons and printed in 1612. Nobody knows who wrote them.",
+   "stanzas": [
+    [
+     "The silver swan, who living had no note,",
+     "When death approached unlocked her silent throat,",
+     "Leaning her breast against the reedy shore,",
+     "Thus sung her first and last, and sung no more:",
+     "Farewell all joys, O death come close mine eyes,",
+     "More geese than swans now live, more fools than wise."
+    ]
+   ],
+   "words": 51
   }
  ]
 }
