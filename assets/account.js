@@ -39,7 +39,7 @@
      with the next one, and always when you leave the page. */
   const PLACE=/^af-place:/;
   /* the latest change wins, by its own time: your place, and the paintings, poems, quotes and words you've saved or taken down */
-  const NEWEST=/^(af-place|saved-painting|saved-poem|saved-quote|saved-word|word-card):/;
+  const NEWEST=/^(af-place|saved-painting|saved-poem|saved-article|saved-quote|saved-word|word-card):/;
   /* not a reader's data: what stays when someone else signs in (skipgc is GoatCounter's own "don't count this browser") */
   const NOT_THEIRS=[/^strivium-index$/,/^lamplight-puzzle-/,/^skipgc$/];
   const synced=k=>typeof k==='string'&&!LOCAL.some(r=>r.test(k));
