@@ -261,7 +261,7 @@
     const measure=()=>{const v=view();if(body){const r=body.getBoundingClientRect();depth=Math.max(depth,clamp((v.bottom-(r.top+scrollY))/Math.max(1,r.height),0,1))}
       if(recall&&recall.getBoundingClientRect().top+scrollY<v.top+(v.bottom-v.top)*.6)inQs=true};
     addEventListener('scroll',measure,{passive:true});viewers.push(measure);measure();
-    const box=document.getElementById('rate');if(box)mountRating(box)}
+    const box=document.getElementById('rate');if(box)mountRating(box);mountSave()}
 
   /* ---- your place in an article (Jacob, 22 Dec 2026: leave part-way, come back, and it opens where you were) ----
      af-place:<slug> = {i, f, d, at, act, read}: which paragraph (or question) was at the top of the screen and how far through
@@ -407,6 +407,19 @@
       const r=get(R)||{},v=r[art]===+b.dataset.v?0:+b.dataset.v;if(v)r[art]=v;else delete r[art];put(R,r);show();
       note('rate',{slug:art,cat:document.body.dataset.cat||'',v});track('rate-'+(v>0?'up':v<0?'down':'clear')+'-'+art)}));
     show()}
+
+  /* the heart that keeps an article in Saved Articles & Poems (/saved/), looking as it does on a poem (Jacob, 25 Dec 2026):
+     beside the author's name, and again under the article */
+  function mountSave(){
+    const by=document.querySelector('article .byline'),end=document.querySelector('article');if(!end)return;
+    const st=document.createElement('style');st.textContent='.keep{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}.keep:hover{border-color:var(--coral)}.keep svg{width:20px;height:20px;fill:none;color:var(--soft);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}.keep[aria-pressed=true] svg{color:var(--coral);fill:currentColor;transform:scale(1.08)}.keep:focus-visible{outline:3px solid var(--coral);outline-offset:2px}.byline .keep{width:44px;padding:0;margin:-12px -6px -12px 2px;border:0;vertical-align:middle}.keepline{text-align:center;margin:28px 0}@media(prefers-reduced-motion:reduce){.keep svg{transition:none}}';document.head.append(st);
+    const make=()=>{const b=document.createElement('button');b.type='button';b.className='keep';
+      b.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.300S3.500 15.200 3.500 9.100A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.400c0 6.100-8.500 11.200-8.500 11.200Z"/></svg>';
+      b.addEventListener('click',()=>{saveArticle(art,!articleSaved(art));show()});return b};
+    const top=make(),foot=make(),t=document.createElement('span'),line=document.createElement('p');foot.append(t);line.className='keepline';line.append(foot);
+    const show=()=>{const on=String(articleSaved(art));t.textContent=on==='true'?'Saved':'Save this article';for(const b of [top,foot])b.setAttribute('aria-pressed',on)};
+    top.setAttribute('aria-label','Save this article');if(by)by.append(' ',top);end.after(line);
+    show();addEventListener('strivium:synced',show)}
 
   /* in a session, the article's closing "Now for the puzzle" box points to the next step instead.
      Following it counts as finishing this article (a re-read's questions are already answered). */
@@ -678,11 +691,18 @@
   const SP='saved-painting:';
   const paintingSaved=id=>!!(get(SP+id)||{}).on;
   function savePainting(id,on){put(SP+id,{at:Date.now(),on:on?1:0});track('painting-'+(on?'saved':'unsaved'))}
-  /* poems kept the same way (Jacob, 24 Dec 2026): saved-poem:<slug> = {at,on}, listed at /poems/ */
+  /* poems kept the same way (Jacob, 24 Dec 2026): saved-poem:<slug> = {at,on}, listed at /saved/ */
   const SM='saved-poem:';
   const poemSaved=slug=>!!(get(SM+slug)||{}).on;
   function savePoem(slug,on){put(SM+slug,{at:Date.now(),on:on?1:0});track('poem-'+(on?'saved':'unsaved'))}
-  const savedPoems=()=>Object.keys(localStorage).filter(k=>k.startsWith(SM)).map(k=>[k.slice(SM.length),get(k)]).filter(x=>x[1]&&x[1].on).sort((x,y)=>y[1].at-x[1].at).map(x=>x[0]);
+  /* and articles: saved-article:<slug> = {at,on}, listed there too */
+  const SA='saved-article:';
+  const articleSaved=slug=>!!(get(SA+slug)||{}).on;
+  function saveArticle(slug,on){put(SA+slug,{at:Date.now(),on:on?1:0});track('article-'+(on?'saved':'unsaved'))}
+  /* both, latest first: [{kind: 'article' or 'poem', slug}] */
+  function savedReading(){const out=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),p=k.startsWith(SA)?SA:k.startsWith(SM)?SM:0,v=p&&get(k);if(v&&v.on)out.push({kind:p===SA?'article':'poem',slug:k.slice(p.length),at:v.at||0})}
+    return out.sort((a,b)=>b.at-a.at)}
   /* the ids of the saved ones, latest first */
   function savedPaintings(){const out=[];
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(SP)){const v=get(k);if(v&&v.on)out.push([v.at||0,k.slice(SP.length)])}}
@@ -709,7 +729,7 @@
     const pt=s.items.filter(i=>i.done&&i.type==='painting').length;if(pt)bits.push(pt>1?pt+' painters':'a painter');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,poemSaved,savePoem,savedPoems,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,poemSaved,savePoem,articleSaved,saveArticle,savedReading,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
@@ -721,4 +741,4 @@
 })();
 /* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,
    so everyone else's pages stay exactly as light as before. Bump its ?v=N here (and on /settings/ and /reading/) when it changes. */
-(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=11';s.async=true;document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=12';s.async=true;document.head.appendChild(s)}}catch(e){}})();

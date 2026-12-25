@@ -50,7 +50,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,7.5vw,54px);l
 .rate button:hover{border-color:var(--coral);color:var(--ink)}
 .rate button[aria-pressed="true"]{border-color:var(--coral);background:var(--coral);color:#fff}
 .rate svg{width:18px;height:18px}
-/* the heart keeps a poem in My poems (/poems/), as it does a painting: by the poet's name, and again at the end */
+/* the heart keeps a poem in Saved Articles & Poems (/saved/), as it does a painting: by the poet's name, and again at the end */
 .keep{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .keep:hover{border-color:var(--coral)}
 .keep svg{width:20px;height:20px;fill:none;color:var(--soft);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
@@ -99,7 +99,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,7.5vw,54px);l
   </section>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a></footer>
-<script src="/assets/session.js?v=57"></script>
+<script src="/assets/session.js?v=58"></script>
 <script src="/assets/words.js?v=2"></script>
 <script src="/assets/quotes.js?v=4"></script>
 <script>
@@ -124,8 +124,8 @@ fetch('/poems/poems.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
   btns.forEach(b=>b.addEventListener('click',()=>{const cur=(SESSION.poemSeen()[slug]||{}).v||0,v=cur===+b.dataset.v?0:+b.dataset.v;SESSION.poemRate(slug,v);show()}));
   show();
   const keeps=[...document.querySelectorAll('.keep')];
-  const heart=()=>{const on=SESSION.poemSaved(slug);$('keepT').textContent=on?'Saved to my poems':'Save to my poems';
-    keeps.forEach(b=>b.setAttribute('aria-pressed',String(on)));keeps[0].setAttribute('aria-label','Save to my poems')};
+  const heart=()=>{const on=SESSION.poemSaved(slug);$('keepT').textContent=on?'Saved':'Save this poem';
+    keeps.forEach(b=>b.setAttribute('aria-pressed',String(on)));keeps[0].setAttribute('aria-label','Save this poem')};
   keeps.forEach(b=>b.addEventListener('click',()=>{SESSION.savePoem(slug,!SESSION.poemSaved(slug));heart()}));
   heart();addEventListener('strivium:synced',heart);
   /* in a session, the next step's card (as on a puzzle's finish card); following it counts as having read the poem */
