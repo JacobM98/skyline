@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/contributors/#ned-pennant-rea
 byline_html: <a href="https://publicdomainreview.org/contributors/#ned-pennant-rea" rel="noopener">Ned Pennant-Rea</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/mary-wollstonecrafts-adventures-in-scandinavia/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/mary-wollstonecrafts-adventures-in-scandinavia/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>Letters Written during a Short Residence in Sweden, Norway, and Denmark</em>, a travel book by Mary Wollstonecraft, from 1796.</p>
 ---
 <p>In 1795 the radical philosopher Mary Wollstonecraft journeyed to Scandinavia with her infant daughter in search of stolen treasure. In letters home she mused on diverse topics from the sublime scenery to the bloody turn the French Revolution had taken. Four months later she returned to London and put together this travelogue of her adventures — an extraordinary work full of impressions and reflections that demonstrate Wollstonecraft’s hallmark freedom of mind.</p>
 

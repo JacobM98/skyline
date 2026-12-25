@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#colin-dickey
 byline_html: <a href="https://publicdomainreview.org/contributors/#colin-dickey" rel="noopener">Colin Dickey</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/journeys-to-the-planet-mars/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/journeys-to-the-planet-mars/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Date of Kenneth Arnold’s sighting corrected from 1949 to 1947.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Date of Kenneth Arnold’s sighting corrected from 1949 to 1947. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/journeys-to-the-planet-mars/journeystoplanet00weis_0100.jpg
 photo_size_param: width
 photo_alt: Drawing of a plant with star-shaped white flowers and curled, shell-like leaves, labelled Oina Mista.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://archive.org/details/JourneysplanetM00Weis/page/n3/mode/2up
 photo_w: 754
 photo_h: 639
+intro_html: <p>About <em>Journeys to the Planet Mars</em>, a book by the American spiritualist Sara Weiss, first published in 1903.</p>
 ---
 <p>A wide gulf exists in our imagination between the Spiritualism of the nineteenth century and the post–WWII era of UFOs and interplanetary visitors. One bears the gothic sheen of the Victorian era, with its séances and table rappings, its belief in a “Summerland” where the dead repose peacefully and happily, ready to reach out to us from beyond the grave and offer us solace and wisdom. The other is a world of futuristic chrome and light, of mysterious objects in the sky, of men from Mars and Venus stepping out of spacecraft to offer us friendship and untold technological advances.</p>
 

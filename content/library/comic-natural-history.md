@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/comic-natural-history/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/comic-natural-history/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Smithsonian Institute → Institution.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Smithsonian Institute → Institution. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/comic-natural-history/stephens-natural-history-7.jpeg
 photo_size_param: width
 photo_alt: Coloured print of a shark with a bearded man’s head chasing a small fish with a man’s face and hat.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://archive.org/details/comicnaturalhist00steprich/page/n7/mode/2up
 photo_w: 753
 photo_h: 496
+intro_html: <p>About <em>The Comic Natural History of the Human Race</em>, a book of caricatures by H. L. Stephens, from 1851.</p>
 ---
 <p>“Transmigration is held to be very marvelous”, reports H. L. Stephens in <em>The Comic Natural History of the Human Race</em>. And while these “kaleideiscopical” experiences are often attributed to “Hindoos, and other far-off outsiders”, he sets out to prove that metempsychosis can occur closer to home in Philadelphia. Lampooning well-known local and national personalities of the mid-nineteenth century, Stephens and the lithographer Max Rosenthal transformed them into exotic hybrid caricatures: forty human heads mounted on bugs, fish, and bats.</p>
 

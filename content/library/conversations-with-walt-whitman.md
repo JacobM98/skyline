@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/
 byline_html: <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/sadakichi-hartmann-conversations-with-walt-whitman/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/sadakichi-hartmann-conversations-with-walt-whitman/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. The Thief of Bagdad is from 1924, not 1925; a stray bracket.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. The Thief of Bagdad is from 1924, not 1925; a stray bracket. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/sadakichi-hartmann-conversations-with-walt-whitman/Walt-Whitman-sadakichi-hartmann-2.jpg
 photo_size_param: width
 photo_alt: Two old photographs side by side: a slim dark-haired man holding up a hand, and Walt Whitman with a white beard and wide hat.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://publicdomainreview.org/collection/sadakichi-hartmann-conversations-with-walt-whitman/
 photo_w: 633
 photo_h: 468
+intro_html: <p>About <em>Conversations with Walt Whitman</em>, a short book by Sadakichi Hartmann, from 1895.</p>
 ---
 <p>In 1873, when he was fifty-three years old, Walt Whitman suffered a stroke that left him partly paralyzed. Within months, he moved from Washington, DC, where he’d been living since the Civil War, to his brother’s house in Camden, New Jersey. This was the house where Whitman would receive Oscar Wilde, during Wilde’s tour of America, and where he would first get to know the American painter Thomas Eakins, who both painted and photographed the poet in his final years.</p>
 

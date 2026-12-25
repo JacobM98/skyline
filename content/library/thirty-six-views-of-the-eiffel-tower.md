@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#daisy-sainsbury
 byline_html: <a href="https://publicdomainreview.org/contributors/#daisy-sainsbury" rel="noopener">Daisy Sainsbury</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/36-views-of-the-eiffel-tower/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/36-views-of-the-eiffel-tower/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “monstruous”, “Delauney”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “monstruous”, “Delauney”. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/36-views-of-the-eiffel-tower/31-image_riviere_henri_du_quai_de_pass_g.22392-31_2023178.jpg
 photo_size_param: width
 photo_alt: Lithograph of a horse and cart on a muddy riverbank with the Eiffel Tower pale in the distance.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://www.parismuseescollections.paris.fr/fr/recherche?keywords=Les%20trente-six%20vues%20de%20la%20Tour%20Eiffel
 photo_w: 754
 photo_h: 630
+intro_html: <p>About <em>Thirty-Six Views of the Eiffel Tower</em>, a series of prints by the French artist Henri Rivière, made between 1888 and 1902.</p>
 ---
 <p>In late January 1887, construction work began on Gustave Eiffel’s eponymous tower — a process that was completed at record speed, just in time for the 1889 Exposition Universelle. At 330 metres, the tower would be the world’s tallest manmade structure to date, a beacon of France’s industrial prowess, but no sooner had the foundations been laid than the controversy began. Critics <a href="https://gallica.bnf.fr/ark:/12148/bpt6k231310n/f2.image.r=intuile" rel="noopener">feared</a> a “useless”, “monstrous” eyesore that would overshadow Notre Dame, the Pantheon, and other cherished monuments on the Parisian skyline. As the tower emerged, one iron girder after the next, the verdicts came in: a “hole-riddled suppository” (<a href="https://archive.org/details/certains00huys/page/174/mode/2up?q=suppositoire" rel="noopener">Joris-Karl Huysmans</a>), a “truly tragic streetlamp” (<a href="https://archive.org/details/belluairesetporc00bloy/page/26/mode/2up" rel="noopener">Léon Bloy</a>). Others were more positive, seeing in this unprecedented feat of engineering the same symbol of modernity that would be immortalised, decades later, in Guillaume Apollinaire’s calligrams or Marc Chagall’s and Robert Delaunay’s paintings. But what did the artists of the time make of the so-called Iron Lady, and how did they set about capturing in their art something of what the tower seemed to embody about the modern world?</p>
 

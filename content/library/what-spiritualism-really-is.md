@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#anna-della-subin
 byline_html: <a href="https://publicdomainreview.org/contributors/#anna-della-subin" rel="noopener">Anna Della Subin</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/what-spiritualism-really-is/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/what-spiritualism-really-is/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. chord → cord.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. chord → cord. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/what-spiritualism-really-is/carlyle.jpg
 photo_size_param: width
 photo_alt: Close-up of an old engraving of a bearded man’s stern face.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://publicdomainreview.org/collection/what-spiritualism-really-is/
 photo_w: 594
 photo_h: 477
+intro_html: <p>About <em>What Spiritualism Really Is</em>, a book from 1920 by William J. Bryan, who said Carlyle’s ghost had dictated it.</p>
 ---
 <p>In 1869, the Scottish philosopher Thomas Carlyle horrified legions of spiritualists with a letter, <a href="http://iapsop.com/archive/materials/spiritual_magazine_uk/spiritual_magazine_s2_v4_n12_dec_1869.pdf" rel="noopener">printed</a> in the American Scotsman, that described the new religious movement as a “Liturgy of Dead Sea Apes”. Carlyle enlisted a favorite insult: a fable held that when a wayward tribe, who lived by the Dead Sea, refused to listen to the wisdom of Moses, they were transformed into apes, “gibbering and chattering very genuine nonsense”, as Carlyle narrated in <a href="https://books.google.ie/books?id=T5LjjwhOYroC" rel="noopener"><em>Past and Present</em></a> (1843). “They sit, with… such an air of supreme tragicality as Apes may; looking out through those blinking smoke-bleared eyes of theirs, into the wonderfulest universal smoky Twilight and undecipherable disordered Dusk of Things”. For Carlyle, the notion that people could converse with the dead, encountering vaporlike spirits as they sat in the darkness, was the latest instance of ape-consciousness, the “truest, tragicalest Humbug conceivable by the mind of man”.</p>
 

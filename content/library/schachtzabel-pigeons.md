@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/schachtzabel-pigeons/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/schachtzabel-pigeons/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “pallet” → “palette”, “calling it” → “called it”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “pallet” → “palette”, “calling it” → “called it”. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/schachtzabel-pigeons/schachtzabel-0145.jpg
 photo_size_param: width
 photo_alt: Colour print of six pigeons in green, white, red and yellow, their chests blown up like balloons.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://www.biodiversitylibrary.org/item/106229
 photo_w: 754
 photo_h: 528
+intro_html: <p>About an illustrated reference book on pigeon breeds by Emil Schachtzabel, from 1906.</p>
 ---
 <p>Those who deign to class pigeons as “rats of the sky” have clearly never seen a Pigmy Pouter. Nor, for that matter, a silver Jacobin, named because its ornate headdress (composed of a “hood”, “mane”, and “chain”) resembles the cowl worn by a sect of Dominican monks. Another breed of pigeons are actual <em>nuns</em>, cousins in kind to <em>horsemen</em>, <em>barbs</em>, <em>dragoons</em>, <em>finnikins,</em> and <em>runts</em>. As fanciful as their titles, the diverse appearance of these birds makes one wonder how they can all be classed as <em>pigeon</em>. The bug-eyed Budapest <em>tumbler</em> barely resembles the peacock-like <em>fantail</em>, the <em>cropper</em>, which can balloon its breast to softball proportions, or, indeed, the bizarre <em>frillback</em>, which, at first glance, appears tangled in a mass of perm-treated hair. In the mid-nineteenth century, as Charles Darwin was substantiating his theories of artificial and natural selection, the pigeon served as a proving ground. “Among all the domesticated animals, the pigeons were the most divergent and yet the most clearly related to a single ancestor”, writes <a href="http://www.blc.arizona.edu/courses/schaffer/449/Pigeons/Secord%20-%20Darwin%20and%20Pigeons.pdf" rel="noopener">James A. Secord</a>. Poised on “a classificatory edge”, they became a “perfect case study in the power of selection”.</p>
 

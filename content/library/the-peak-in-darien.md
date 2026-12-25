@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/
 byline_html: <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/frances-power-cobbe-the-peak-in-darien-1882/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/frances-power-cobbe-the-peak-in-darien-1882/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/frances-power-cobbe-the-peak-in-darien-1882/spanishconqueror00rich_0012-edit.jpg
 photo_size_param: width
 photo_alt: Old colour illustration of a man in armour on a rocky hill, shading his eyes to look at the sea.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://publicdomainreview.org/collection/frances-power-cobbe-the-peak-in-darien-1882/
 photo_w: 754
 photo_h: 663
+intro_html: <p>About “The Peak in Darien”, an essay by the Irish writer Frances Power Cobbe, from 1882.</p>
 ---
 <p>Humans have always wondered what becomes of individual consciousness after death. Does it disappear all at once? Fade? Does it find some new existence in a dimension the living cannot see? In the nineteenth century, belief in <em>some</em> sort of unseen spiritual world was taken for granted by almost everyone. But with the Second Great Awakening in America came the birth of “spiritualism”, which held that the dead (or rather “discarnate humans”) were not only able but eager to speak to the living, with the aid of mediums, who often charged a pretty penny for their services.</p>
 

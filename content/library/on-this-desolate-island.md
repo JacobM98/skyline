@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/sodomy-punished/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/sodomy-punished/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/sodomy-punished/sodomy-feat.jpg
 photo_size_param: width
 photo_alt: Old engraving of a skeleton lying on a beach beside a tent, with a ship out at sea.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://publicdomainreview.org/collection/sodomy-punished/
 photo_w: 1072
 photo_h: 1631
+intro_html: <p>About <em>Sodomy Punish’d</em>, the published diary of the Dutch soldier Leendert Hasenbosch, from 1726.</p>
 ---
 <p>On May 5, 1724, a few years after Daniel Defoe published <em>Robinson Crusoe</em>, Leendert Hasenbosch was abandoned on Ascension, a remote volcanic island in the South Atlantic. A soldier working for the Dutch East India Company, he had seen the world by then, mooring in Jakarta and Kochi, working his way up to the status of corporal and naval bookkeeper. One day, he was caught having relations with another man, an event whose details are largely lost to the historical record. While the other man was seemingly executed, Hasenbosch was marooned to punish him for his sodomy — a cluster of sexual acts that were prosecuted with increasing frequency and severity in both the Netherlands and England as the 1700s wore on. It was a pirate’s fate for a company man.</p>
 

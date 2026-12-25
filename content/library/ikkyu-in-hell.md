@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#erica-x-eisen
 byline_html: <a href="https://publicdomainreview.org/contributors/#erica-x-eisen" rel="noopener">Erica X. Eisen</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/ikkyu-in-hell/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/ikkyu-in-hell/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/ikkyu-in-hell/skeletons-3.jpg
 photo_size_param: width
 photo_alt: Ink drawing of skeletons walking in procession, carrying a covered litter, with Japanese writing above.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://commons.wikimedia.org/w/index.php?search=Page+from+Ikky%C5%AB%27s+Skeletons+%281692%29&title=Special:MediaSearch&go=Go&type=image
 photo_w: 1600
 photo_h: 1021
+intro_html: <p>About <em>Skeletons</em>, a book by the Japanese Zen monk Ikkyū, written around 1457 and printed in this edition in 1692.</p>
 ---
 <p>“Ikkyū is my true heir, but his ways are wild”: <a href="https://brill.com/display/book/edcoll/9781848880252/BP000016.xml" rel="noopener">these words</a>, uttered by the fourteenth-century Zen master Kasō, may seem like something of an understatement to those acquainted with his chosen successor. Legends about Ikkyū abound to this day, making it difficult to separate truth from Tokugawa Period invention. The bastard son of Emperor Go-Komatsu, Ikkyū was sent to live at Ankoku-ji Temple when still a child and would soon gravitate toward the austerer strains of Buddhist thought. At twenty-one, grieving the death of his first great teacher, he paddled out to the center of Lake Biwa intending to drown himself but was stopped by the ghost of his mother. Years later, adrift in a boat on a different lake, he would hear the sound of a crow’s call and achieve enlightenment.</p>
 

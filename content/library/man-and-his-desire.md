@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/contributors/#hugh-aldersey-williams
 byline_html: <a href="https://publicdomainreview.org/contributors/#hugh-aldersey-williams" rel="noopener">Hugh Aldersey-Williams</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/man-and-his-desire/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/man-and-his-desire/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>Man and his Desire</em>, a ballet by Darius Milhaud and Paul Claudel, written in Brazil in 1917 and 1918.</p>
 ---
 <p>Where do you go to find the modern? For the French composer Darius Milhaud, the answer would lie in the rainforest of Brazil. In January 1917, having agreed to act as secretary for the poet Paul Claudel, who had just been appointed as France’s minister plenipotentiary in the country, he embarked from Lisbon on a steamer bound for Rio de Janeiro. He docked in the Brazilian capital on February 1st and disembarked into a summer heat wave.</p>
 

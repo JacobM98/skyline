@@ -7845,7 +7845,8 @@
   "read_mins": 4,
   "words": 816,
   "questions": 3,
-  "source": "The Public Domain Review"
+  "source": "The Public Domain Review",
+  "unoffered": true
  },
  {
   "library": true,
@@ -8699,7 +8700,8 @@
   "read_mins": 5,
   "words": 1030,
   "questions": 3,
-  "source": "The Public Domain Review"
+  "source": "The Public Domain Review",
+  "unoffered": true
  },
  {
   "library": true,

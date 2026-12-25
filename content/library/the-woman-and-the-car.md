@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/the-woman-and-the-car/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/the-woman-and-the-car/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Dated line on Top Gear reworded.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Dated line on Top Gear reworded. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/the-woman-and-the-car/120928_0009.jpg
 photo_size_param: width
 photo_alt: Black-and-white photograph of a woman in a fur coat and hat, smiling over a steering wheel, her veil streaming behind her.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://archive.org/details/McGillLibrary-120928-1526
 photo_w: 754
 photo_h: 507
+intro_html: <p>About <em>The Woman and the Car</em>, a motoring handbook by the racing driver Dorothy Levitt, from 1909.</p>
 ---
 <p>In the early twentieth century, Dorothy Levitt, <em>née</em> Elizabeth Levi (1882-1922) was “the premier woman motorist and botorist [motorboat driver] of the world”. The first Englishwoman to drive in a public competition, she triumphed during races in the United Kingdom, France, and Germany, defeated all challengers at the Championship of the Seas in Trouville, and set the women’s world record in the Brighton Speed Trials: a whopping 79.75 miles per hour — lightspeed, circa 1905.</p>
 

@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/contributors/#mathilde-montpetit
 byline_html: <a href="https://publicdomainreview.org/contributors/#mathilde-montpetit" rel="noopener">Mathilde Montpetit</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/herland/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/herland/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Magazine’s name corrected: “The Frontrunner” → “The Forerunner”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Magazine’s name corrected: “The Frontrunner” → “The Forerunner”. Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>Herland</em>, a novel by Charlotte Perkins Gilman, first published in 1915.</p>
 ---
 <p>When the Ancient Greeks wrote of the Amazons, that mysterious society of women who lived either in Libya or the Caucasus or Central Asia (accounts vary), they imagined a world quite like their own, only inverted. There were warriors — but they were women. There were kings — but they were women. There was war and strife and everything else, except it was women doing it all.</p>
 

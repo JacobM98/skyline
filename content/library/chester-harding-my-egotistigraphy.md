@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/
 byline_html: <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/chester-hardings-my-egotistigraphy-1866/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/chester-hardings-my-egotistigraphy-1866/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/chester-hardings-my-egotistigraphy-1866/Chester_Harding_-_Self_Portrait_-_30.108_-_Museum_of_Fine_Arts.jpg
 photo_size_param: width
 photo_alt: Painting of a bald, serious man in a dark coat and black cravat, looking straight ahead.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://publicdomainreview.org/collection/chester-hardings-my-egotistigraphy-1866/
 photo_w: 690
 photo_h: 589
+intro_html: <p>About <em>My Egotistigraphy</em>, a memoir by the American painter Chester Harding, from 1866.</p>
 ---
 <p>In the eighteenth and early nineteenth centuries, America was a land that allowed for improbable transformations. A person could, like Daniel Boone, be born to a weaver on the western frontier, fight in two wars, invade the Indian territory of Kentucky, go bankrupt as a businessman, flee to Spanish Louisiana, and end up becoming a folk hero lauded for his exploits as a hunter, trapper, and all-round honest dealer. Boone’s trajectory was, of course, out of the ordinary — but it would be hard to overestimate the importance of self-reinvention in America’s early days.</p>
 

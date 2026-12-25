@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#mathilde-montpetit
 byline_html: <a href="https://publicdomainreview.org/contributors/#mathilde-montpetit" rel="noopener">Mathilde Montpetit</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/zetetic-astronomy/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/zetetic-astronomy/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/zetetic-astronomy/21523_1H-feature.jpg
 photo_size_param: width
 photo_alt: Old printed sheet headed “Zetetic Astronomy: the Earth is not a globe, but an extended plane. By Parallax”, with small diagrams.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://archive.org/details/zeteticastronom00rowbgoog/page/n2/mode/2up
 photo_w: 754
 photo_h: 672
+intro_html: <p>About <em>Zetetic Astronomy</em>, a book by Samuel Rowbotham, who wrote as “Parallax”, from 1865.</p>
 ---
 <p>How sincere are flat earthers, really? When “Saddam Hussein” posted on the Flat Earth Society forum in November 2007, he <a href="https://www.theflatearthsociety.org/forum/index.php?topic=17903.msg313976#msg313976" rel="noopener">addressed</a> the peanut gallery. “Everything you know is a lie. A lie which has been forced so thoroughly into the masses [sic] subconcious [sic], that nobody dares to question it. This, the rotating Earth, is the centre of it! Not the Earth itself but the shape of it!. [sic] We do not live on a blue ball hurtling through the cosmos but upon the back of a great disk, thousands of miles wide. This is what the Earth looks like!”</p>
 

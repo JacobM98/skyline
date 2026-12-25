@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#mathilde-montpetit
 byline_html: <a href="https://publicdomainreview.org/contributors/#mathilde-montpetit" rel="noopener">Mathilde Montpetit</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/de-acupunctura/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/de-acupunctura/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “that had to” → “that he had to”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “that had to” → “that he had to”. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/essays/de-acupunctura/BIUSante_71050_0217-edit.jpg
 photo_size_param: width
 photo_alt: Engraving of a figure seen from behind with one arm raised, marked with long lines and dots.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://archive.org/details/BIUSante_71050/page/n5/mode/2up
 photo_w: 754
 photo_h: 1596
+intro_html: <p>About <em>De Acupunctura</em>, a book on acupuncture by the Dutch physician Willem ten Rhijne, from 1683.</p>
 ---
 <figure class="inline">
 <img alt="Engraving of a standing bearded figure marked from head to foot with lines and dots." loading="lazy" src="https://pdr-assets.b-cdn.net/essays/de-acupunctura/BIUSante_71050_0207-edit.jpg?width=754" width="754" height="1559"/>

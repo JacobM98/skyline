@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#thom-sliwowski
 byline_html: <a href="https://publicdomainreview.org/contributors/#thom-sliwowski" rel="noopener">Thom Sliwowski</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/monument-to-the-vanquished-peasants/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/monument-to-the-vanquished-peasants/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Pankofsky → Panofsky; Mühhausen → Mühlhausen; Müntzer was beheaded, not burned at the stake; “occurred very recently” → “in 2025”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Pankofsky → Panofsky; Mühhausen → Mühlhausen; Müntzer was beheaded, not burned at the stake; “occurred very recently” → “in 2025”. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/monument-to-the-vanquished-peasants/durer-peasant-monument-complete.jpg
 photo_size_param: width
 photo_alt: Line drawing of a tall, thin column of farm goods rising from a base of cows and sheep, with a slumped peasant on top, a sword in his back.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://archive.org/details/vnderweysungderm00drer/page/n101/mode/1up
 photo_w: 754
 photo_h: 1044
+intro_html: <p>About a design for a monument by the German artist Albrecht Dürer, printed in his book on measurement in 1525.</p>
 ---
 <p>The German Peasants’ War was the largest popular uprising on the European continent until it was surpassed by the French Revolution over 250 years later. Erupting in 1524 in today’s southwestern Germany and France’s Alsace region, the uprising tore across the Holy Roman Empire, eastward beyond Salzburg and northeast almost as far as Leipzig by the spring of 1525. Feeding on the energy of the Protestant Reformation, the peasants rose up against local nobles that had been increasing taxes and reducing access to common pastures and woodland in the Holy Roman Empire for several decades. They were encouraged by radical preachers like Thomas Müntzer, who saw a necessary link between social and religious upheaval.</p>
 
