@@ -104,3 +104,7 @@ On 13 December 2026 the seven category icons were replaced by a natural-colour 3
 
 `icon-motion.js` animates any `<span class="ic" data-icon="name"><img class="still" …></span>`: Lamplight flickers; Skyline's windows switch on and off; the sprout sways behind the acorn; a stone chip now and then drops from behind the column's capital and lands behind the broken stump; the hourglass drains, the neck runs empty after the top bowl, and it refills; snow falls over the peak; a soft band of light passes over the bust; the armillary's centre glows; the book's top page and ribbon lift and settle. Without the script, or with reduced motion turned on, the still shows.
 - `icons/antifeed/`: stills for kinds of thing rather than topics (quiz, poem, and `article`, the magazine used wherever an article of any topic is meant), no animation, made by the same tool.
+
+## Dictionary
+
+`dictionary/` holds the meanings shown when a reader selects a word (`words.js`). `tools/build_dictionary.py` makes it from Open English WordNet 2025 (CC BY 4.0), Princeton WordNet 3.1 (its own free licence) and Webster's Unabridged Dictionary of 1913 (out of copyright), and explains the files. All three are credited on `/dictionary/`.
