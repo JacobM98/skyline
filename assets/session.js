@@ -513,11 +513,19 @@
   function dailyDone(a){return !!a&&puzzleSolvedToday()&&articleRead(a)}
   const AF_LINE='Got more time? Choose what’s next →';
   const PICK_LINE='Pick an article, a puzzle or a poem – whatever suits the time you have.';
-  /* on an article, outside a session: once today's puzzle is solved, the closing "Now for the puzzle" box points on instead –
+  const PLAY={skyline:['Today’s city is ready to build. No luck, just logic.','Play Skyline →'],
+    lamplight:['Today’s street is waiting to be lit. No luck, just logic.','Play Lamplight →'],
+    woodcut:['Today’s block is ready to carve. No luck, just logic.','Play Woodcut →']};   /* as in build_articles.py */
+  /* on an article, outside a session: "Now for the puzzle" is built with the puzzle of the day the article ran, so on an
+     older article it's pointed at today's instead. Once today's puzzle is solved, the closing "Now for the puzzle" box points on instead –
      to Explore on today's article (or on an older one once today's is read), else to today's article */
   function mountDailyNext(){
     if(session()&&myStep(session())>=0)return;
-    const box=document.querySelector('section.next');if(!box||!puzzleSolvedToday())return;
+    const box=document.querySelector('section.next');if(!box)return;
+    const play=box.querySelector('a.btn[href*="utm_source=article"]'),g=todaysGame();
+    if(play){play.href='/'+g+'/?utm_source=article';play.textContent=PLAY[g][1];
+      const p=box.querySelector('.lede');if(p)p.textContent=PLAY[g][0]}
+    if(!puzzleSolvedToday())return;
     fetch('/articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
       const a=list.find(x=>x.date===todayKey());if(!a)return;
       const h=box.querySelector('h2'),p=box.querySelector('.lede'),btn=box.querySelector('a.btn');
@@ -713,4 +721,4 @@
 })();
 /* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,
    so everyone else's pages stay exactly as light as before. Bump its ?v=N here (and on /settings/ and /reading/) when it changes. */
-(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=8';s.async=true;document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=9';s.async=true;document.head.appendChild(s)}}catch(e){}})();

@@ -196,7 +196,7 @@ a.row{color:inherit;text-decoration:none}
 <div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=54"></script>
+<script src="/assets/session.js?v=55"></script>
 <script>
 {
 const $=id=>document.getElementById(id),S=window.SESSION;
@@ -268,28 +268,35 @@ function renderData(){
   for(const k of keys){const tr=document.createElement('tr');for(const v of [name[k]||k,T[k].fin,T[k].up,T[k].down,T[k].left]){const td=document.createElement('td');td.textContent=v;tr.appendChild(td)}$('topics').appendChild(tr)}
   if(!keys.length)$('topicsNote').textContent='Nothing yet. Finish or rate an article and its topic shows here.'}
 $('learn').addEventListener('change',e=>{const on=e.target.checked;SESSION.setPref('learn',on?undefined:false);track(on?'af-learn-on':'af-learn-off');flash();renderData()});
+/* Download and Clear go by what to leave out, so a new feature's data is covered without a change here.
+   Not yours: the sign-in and sync notes, lists and puzzles any browser would rebuild, and GoatCounter's own switch. */
+const NOT_MINE=/^(strivium-(account|sync-|owner$|index$)|lamplight-puzzle-|skipgc$)/;
+/* Clear also keeps your settings, the email sign-up, and which tours and tips you've seen */
+const KEPT=/(-level|-tour-seen|-tutorial-seen(-\d+)?)$|^(af-prefs|older-view|meanings-tapped|skyline-mail-signed|strivium-welcomed)$|^tip-seen:/;
 $('dlBtn').addEventListener('click',()=>{
-  const out={exported:new Date().toISOString(),note:'Everything Strivium keeps about your reading, from this browser only.'};
-  for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.PREFS,SESSION.LOG,'af-last-mins','af-offered','af-poems','af-paintings',...Object.keys(localStorage).filter(k=>/^(af-place|read|saved-painting|saved-poem|saved-quote):/.test(k))])out[k]=get(k);
+  const out={exported:new Date().toISOString(),note:'Everything Strivium keeps about your reading and puzzles, from this browser only.'};
+  for(const k of Object.keys(localStorage).filter(k=>!NOT_MINE.test(k)).sort())out[k]=get(k)??localStorage.getItem(k);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));
   a.download='strivium-my-data.json';document.body.appendChild(a);a.click();a.remove()});
 /* two taps to clear, so it can't happen by accident (no pop-up dialogs) */
 let clearArmed=0;
-$('clearBtn').addEventListener('click',()=>{const b=$('clearBtn');
-  if(Date.now()-clearArmed>4000){clearArmed=Date.now();b.querySelector('.nm').textContent='Tap again to clear it all';setTimeout(()=>{if(Date.now()-clearArmed>=4000)b.querySelector('.nm').textContent='Clear my data'},4100);return}
-  for(const k of [SESSION.DIARY,SESSION.RATINGS,SESSION.LOG,SESSION.KEY,'af-last-mins','af-offered','af-left-last','af-poems','af-paintings',...Object.keys(localStorage).filter(k=>/^(af-place|read|saved-painting|saved-poem|saved-quote):/.test(k))])try{localStorage.removeItem(k)}catch(e){}
-  clearArmed=0;b.querySelector('.nm').textContent='Cleared';renderData()});
+$('clearBtn').addEventListener('click',async()=>{const b=$('clearBtn'),nm=b.querySelector('.nm');
+  if(Date.now()-clearArmed>4000){clearArmed=Date.now();nm.textContent='Tap again to clear it all';setTimeout(()=>{if(clearArmed&&Date.now()-clearArmed>=4000)nm.textContent='Clear my data'},4100);return}
+  clearArmed=0;b.disabled=true;nm.textContent='Clearing…';
+  try{await window.ACCOUNT.clear(k=>!NOT_MINE.test(k)&&!KEPT.test(k));nm.textContent='Cleared'}
+  catch(e){nm.textContent='Couldn’t clear – check your connection and try again'}
+  b.disabled=false;renderData()});
 
 function show(){showLv();showTopics();$('poems').checked=S.poemsOn();$('paintings').checked=S.paintingsOn();$('learn').checked=S.learning();if($('learned').open)ready.then(renderData)}
 if(new URLSearchParams(location.search).has('data')){$('learned').open=true;requestAnimationFrame(()=>$('data').scrollIntoView())}
-show();addEventListener('pageshow',e=>{if(e.persisted)show()});
+show();addEventListener('pageshow',e=>{if(e.persisted)show()});addEventListener('strivium:synced',show);
 
 /* Done goes back to where you came from on Strivium (Today or Explore), else to Daily */
 $('done').addEventListener('click',e=>{let r=null;try{r=new URL(document.referrer)}catch(_){}
   if(r&&r.origin===location.origin&&r.pathname!==location.pathname&&history.length>1){e.preventDefault();history.back()}});
 }
 </script>
-<script src="/assets/account.js?v=8"></script>
+<script src="/assets/account.js?v=9"></script>
 <script>
 /* Account section (20 Dec 2026): Google button, or a code by email (Supabase sends 8 digits; the box takes any length); then the daily email, Sign out, Delete my account */
 {
