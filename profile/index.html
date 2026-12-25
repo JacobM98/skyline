@@ -124,9 +124,9 @@ blockquote.long{font-size:22px}
 #poems a:hover b{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:5px}
 #poems span{display:block;font:400 22px/1.45 var(--serif);font-optical-sizing:auto;text-wrap:balance}
 #poems small{display:block;font-size:14.5px;color:var(--soft);margin-top:12px}
-/* the word added to the dictionary last (assets/words.js) */
-#words b{display:block;font:500 34px/1.15 var(--serif);overflow-wrap:anywhere;margin-bottom:8px}
-#words p{margin:0 auto 6px;max-width:400px;font-size:18px;text-wrap:balance}
+/* just a button to the dictionary, not the words in it (Jacob, 25 Dec 2026) */
+#dict a{display:inline-grid;place-items:center;min-height:50px;padding:0 26px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;text-decoration:none}
+#dict a:hover{border-color:var(--coral)}
 figcaption{margin-top:12px;font-size:14.5px;color:var(--soft)}
 figcaption b{color:var(--ink)}
 .hint{color:var(--soft);margin:14px auto 0;max-width:340px}
@@ -193,7 +193,7 @@ figcaption b{color:var(--ink)}
 <section aria-label="My quotes"><div id="quotes"></div><a class="more" id="quA" hidden></a></section>
 <section aria-label="My gallery"><div id="gallery"></div><a class="more" id="gaA" hidden></a></section>
 <section aria-label="My poems"><div id="poems"></div><a class="more" id="poA" hidden></a></section>
-<section aria-label="My dictionary"><div id="words"></div><a class="more" id="woA" hidden></a></section>
+<section id="dict"><a href="/dictionary/">My dictionary</a></section>
 </div>
 
 <section id="done" aria-labelledby="doH" hidden>
@@ -316,11 +316,7 @@ function drawSaved(){
   else if(!POEMS.length)$('poems').replaceChildren();
   else none('poems','Tap the heart on a poem to keep it here.');
   more('poA','/poems/',p.length>1?'All '+p.length+' poems':p.length?'Open my poems':'');
-  const d=WORDS.list();
-  if(d.length)$('words').replaceChildren(el('b','',d[0].word),el('p','',d[0].means[0][1]));
-  else none('words','Look up a word in an article or a poem to keep it here.');
-  more('woA','/dictionary/',d.length>1?'All '+d.length+' words':d.length?'Open my dictionary':'');
-  return q.length+ids.length+p.length+d.length}
+  return q.length+ids.length+p.length+WORDS.list().length}
 const poemOf=slug=>POEMS.find(p=>p.slug===slug);
 
 /* ---- everything completed, latest first: articles, poems, painters and puzzles (Jacob, 24 Dec 2026, in place of What I've read),
