@@ -148,11 +148,12 @@ def short_byline(meta):
 
 def modernise(slug, body):
     """Help with reading an essay (Jacob, 23 Dec 2026). content/modern/<slug>.json can list "words", which any essay can have:
-    ["some [hard word] in its sentence", "meaning"] pairs, shown when the word is tapped; and "breaks", the words that start
+    ["some [hard word] in its sentence", "meaning"] pairs, shown instead of the dictionary's when the reader looks that word up
+    (assets/words.js; nothing marks them on the page: Jacob, 25 Dec 2026); and "breaks", the words that start
     each new paragraph in the "Modernised" view, for out-of-copyright texts only, as other licences forbid edits.
     "headings" (["first words of the section", "Heading"] pairs, out-of-copyright texts only) are our own, and show
     only in the "Modernised" view (Jacob, 23 Dec 2026: the original stays as it was).
-    Only marks are added here, never words (assets/older.js does the rest)."""
+    Only marks are added here, never words (assets/older.js does the rest of the "Modernised" view)."""
     path = ROOT / "content/modern" / f"{slug}.json"
     if not path.exists():
         return body, False
@@ -173,7 +174,7 @@ def modernise(slug, body):
     out = body
     for at, _, tag in sorted(marks, reverse=True):
         out = out[:at] + tag + out[at:]
-    return out, True
+    return out, bool(headed or data.get("breaks"))
 
 
 def render(meta, body, questions, src_items, credit):
@@ -307,7 +308,7 @@ def render(meta, body, questions, src_items, credit):
         # some licences (Knowable's) ask that the canonical link points at the original
         "canonical": html.escape(meta.get("canonical", url)),
         "root": "../../", "date": d.isoformat(), "next_section": next_section, "intro": intro,
-        "older": '\n<script src="/assets/older.js?v=4"></script>' if modern else "",
+        "older": '\n<script src="/assets/older.js?v=5"></script>' if modern else "",
         "category": cat, "cat_slug": cat.lower(), "cat_colour": f"light-dark({light},{dark})",
         "read_mins": max(1, math.ceil(words / 230)), "words": words, "body": "\n".join(body_html),
         "questions": "\n".join(q_html),

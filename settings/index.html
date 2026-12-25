@@ -196,7 +196,7 @@ a.row{color:inherit;text-decoration:none}
 <div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=55"></script>
+<script src="/assets/session.js?v=56"></script>
 <script>
 {
 const $=id=>document.getElementById(id),S=window.SESSION;
@@ -272,7 +272,7 @@ $('learn').addEventListener('change',e=>{const on=e.target.checked;SESSION.setPr
    Not yours: the sign-in and sync notes, lists and puzzles any browser would rebuild, and GoatCounter's own switch. */
 const NOT_MINE=/^(strivium-(account|sync-|owner$|index$)|lamplight-puzzle-|skipgc$)/;
 /* Clear also keeps your settings, the email sign-up, and which tours and tips you've seen */
-const KEPT=/(-level|-tour-seen|-tutorial-seen(-\d+)?)$|^(af-prefs|older-view|meanings-tapped|skyline-mail-signed|strivium-welcomed)$|^tip-seen:/;
+const KEPT=/(-level|-tour-seen|-tutorial-seen(-\d+)?)$|^(af-prefs|older-view|meanings-tapped|meaning-used|skyline-mail-signed|strivium-welcomed)$|^tip-seen:/;
 $('dlBtn').addEventListener('click',()=>{
   const out={exported:new Date().toISOString(),note:'Everything Strivium keeps about your reading and puzzles, from this browser only.'};
   for(const k of Object.keys(localStorage).filter(k=>!NOT_MINE.test(k)).sort())out[k]=get(k)??localStorage.getItem(k);
@@ -296,7 +296,7 @@ $('done').addEventListener('click',e=>{let r=null;try{r=new URL(document.referre
   if(r&&r.origin===location.origin&&r.pathname!==location.pathname&&history.length>1){e.preventDefault();history.back()}});
 }
 </script>
-<script src="/assets/account.js?v=9"></script>
+<script src="/assets/account.js?v=10"></script>
 <script>
 /* Account section (20 Dec 2026): Google button, or a code by email (Supabase sends 8 digits; the box takes any length); then the daily email, Sign out, Delete my account */
 {
