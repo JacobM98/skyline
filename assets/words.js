@@ -4,19 +4,23 @@
    Loaded by articles (templates/article.html), the poem page, My profile and /dictionary/. Bump its ?v=N there when it changes.
 
    Where a meaning comes from: ours, if the word is marked in content/modern/<slug>.json (the marks are invisible), because ours are
-   written for that sentence; otherwise the dictionary in assets/dictionary/, which is our own copy, so no other service is told
-   which words a reader looks up. assets/tools/build_dictionary.py makes it and explains the files.
+   written for that sentence; otherwise what the word means in that sentence, worked out by an AI through our own service
+   (supabase/functions/meaning/), with the dictionary's meanings behind "Other meanings". If that service can't answer within a few
+   seconds, the dictionary's are shown instead. The dictionary, assets/dictionary/, is our own copy: assets/tools/build_dictionary.py
+   makes it and explains the files.
 
-   Each word kept is a key of its own, saved-word:<word> = {at, on, word, means: [[part of speech, meaning]...], line, title, src},
-   where line is the sentence it was in and src is article/<slug> or poem/<slug>. Taking one down keeps the key as {at, on:0}, so
-   the newest choice reaches a signed-in reader's other devices (assets/account.js, NEWEST). */
+   Each word kept is a key of its own, saved-word:<id> = {at, on, word, means: [[part of speech, meaning]...], line, title, src},
+   where line is the sentence it was in and src is article/<slug> or poem/<slug>. The id is the word, and for a meaning that belongs
+   to one sentence also a hash of the sentence, so the same word can be kept twice in two senses. Taking one down keeps the key as
+   {at, on:0}, so the newest choice reaches a signed-in reader's other devices (assets/account.js, NEWEST). */
 (function(){
   if(window.WORDS)return;
   const SW='saved-word:',USED='meaning-used';
   const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
   const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
   const track=n=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true})}catch(e){}};
-  const idOf=w=>w.toLowerCase().replace(/\s+/g,' ');
+  const hash=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31^c)>>>0}return a.toString(36)+b.toString(36)};
+  const idOf=(w,line)=>w.toLowerCase().replace(/\s+/g,' ')+(line?'~'+hash(line):'');
   const has=id=>!!(get(SW+id)||{}).on;
   function save(id,w){const ok=put(SW+id,{at:Date.now(),on:1,word:w.word,means:w.means,line:w.line,title:w.title,src:w.src});if(ok)track('word-saved');return ok}
   function remove(id){track('word-removed');return put(SW+id,{at:Date.now(),on:0})}
@@ -90,6 +94,14 @@
     if(a.bit)return groups;
     const two=b&&(b.n>=a.n*.15||a.n<5);
     return [{...a,means:a.means.slice(0,two?2:3)},...(two?[{...b,means:b.means.slice(0,1)}]:[])]}
+  /* what the word means where it is, or null. Sent as plain text so that the browser needn't ask permission first */
+  const MEANING='https://nnajfzkeeskgaqifutzm.supabase.co/functions/v1/meaning';
+  async function exact(w){
+    if(w.before==null||!w.src)return null;
+    const word=w.text.replace(/[’']s$/,''),stop=new AbortController(),t=setTimeout(()=>stop.abort(),6000);
+    try{const r=await fetch(MEANING,{method:'POST',signal:stop.signal,body:JSON.stringify({src:w.src,word,before:w.before,after:w.text.slice(word.length)+w.after})});
+      const m=r.ok&&(await r.json()).meaning;return typeof m==='string'&&m?m:null}
+    catch(e){return null}finally{clearTimeout(t)}}
   window.WORDS={list,save,remove,has,lookup,first,PARTS,close:()=>{},open};
 
   /* ---- the two boxes ---- */
@@ -110,7 +122,7 @@
     '.wd .a button{min-width:58px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:inherit;font-weight:700}'+
     '.wd .a .yes{background:#ff5a36;border-color:#ff5a36;color:#fff}';
   const TICK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
-  /* w: {text, ours: {word, means} or null, starts, line, title, src}; at: {doc, host, mouse, spot()} where spot() is the word's place
+  /* w: {text, before, after, ours: {word, means} or null, starts, line, title, src}; at: {doc, host, mouse, spot()} where spot() is the word's place
      on the screen; done() is called when the boxes close */
   function open(w,at,done){
     WORDS.close();
@@ -134,7 +146,7 @@
     const groups=gs=>gs.map(g=>make('div','',...(PARTS[g.part]||g.word.toLowerCase()!==word.toLowerCase()?[make('p','p',[g.word.toLowerCase()!==word.toLowerCase()?g.word:'',PARTS[g.part]||''].filter(Boolean).join(', '))]:[]),make('ul','',...g.means.map(m=>make('li','',m)))));
     let kept=null;
     function offer(){
-      const id=idOf(kept.word),b=make('div','a'),said=t=>{const s=make('span');s.innerHTML=TICK;s.append(t);b.replaceChildren(s)};
+      const id=idOf(kept.word,kept.here&&kept.line),b=make('div','a'),said=t=>{const s=make('span');s.innerHTML=TICK;s.append(t);b.replaceChildren(s)};
       b.setAttribute('aria-live','polite');
       if(has(id))said('In your dictionary');
       else{
@@ -143,17 +155,28 @@
         no.addEventListener('click',()=>{b.remove();if(!mouse)place()});
         const both=make('span','',yes,no);b.append('Add to your dictionary?',both)}
       all.append(b)}
-    function ask(shown,name){kept={word:name,means:shown.flatMap(g=>g.means.map(m=>[g.part,m])),line:w.line,title:w.title,src:w.src};offer()}
+    /* here: the meaning is for this sentence only */
+    function ask(shown,name,here){kept={here,word:name,means:shown.flatMap(g=>g.means.map(m=>[g.part,m])),line:w.line,title:w.title,src:w.src};offer()}
     const look=(t,site)=>{const a=make('a','',t);a.href='https://en.'+site+'.org/wiki/Special:Search?search='+encodeURIComponent(w.text.replace(/[’']s$/,''));a.target='_blank';a.rel='noopener';return a};
-    function find(){
-      lookup(w.text,w.starts).then(gs=>{
+    const count=l=>l.reduce((t,g)=>t+g.means.length,0);
+    async function find(){
+      const other=lookup(w.text,w.starts);other.catch(()=>{});
+      const m=await exact(w);if(!all.isConnected)return;
+      if(!m){fromDictionary(other);return}
+      const gs=await other.catch(()=>[]);if(!all.isConnected)return;
+      const bare=w.text.replace(/[’']s$/,''),mine=[{word,part:'',means:[m]}];body.replaceChildren(...groups(mine));
+      if(count(gs)){const b=make('button','more','Other meanings');b.type='button';
+        b.addEventListener('click',()=>{b.replaceWith(make('p','p','In the dictionary'),...groups(gs));place()});body.append(b)}
+      ask(mine,w.starts&&gs[0]&&!gs[0].cap?bare.toLowerCase():bare,true);place()}
+    function fromDictionary(got){
+      got.then(gs=>{
         if(!all.isConnected)return;
         if(!gs.length&&w.spare){body.replaceChildren(...groups([{word,part:'',means:[w.spare]}]));ask([{part:'',means:[w.spare]}],word);place();return}
         if(!gs.length){
           const name=w.text!==w.text.toLowerCase();
           body.replaceChildren(make('p','p',name?'Not in the dictionary. It may be a name.':'Not in the dictionary.'),
             name?look('Look it up on Wikipedia','wikipedia'):look('Look it up on Wiktionary','wiktionary'));place();return}
-        const few=first(gs),count=l=>l.reduce((t,g)=>t+g.means.length,0);
+        const few=first(gs);
         body.replaceChildren(...groups(few));
         if(count(gs)>count(few)){const m=make('button','more','More meanings');m.type='button';
           m.addEventListener('click',()=>{body.replaceChildren(...groups(gs));place()});body.append(m)}
@@ -165,7 +188,7 @@
         place()
       },()=>{if(!all.isConnected)return;const again=make('button','more','Try again');again.type='button';again.addEventListener('click',()=>{body.replaceChildren(make('p','p','Looking it up…'));find()});
         body.replaceChildren(make('p','p','Couldn’t load the meaning. Check your connection.'),again);place()})}
-    if(w.ours){body.replaceChildren(...groups([{word,part:'',means:[w.ours.means]}]));ask([{part:'',means:[w.ours.means]}],word)}else find();
+    if(w.ours){body.replaceChildren(...groups([{word,part:'',means:[w.ours.means]}]));ask([{part:'',means:[w.ours.means]}],word,true)}else find();
     place();
     const out=e=>{if(!all.contains(e.target))close()},esc=e=>{if(e.key==='Escape')close()},move=()=>{if(mouse)place()};
     const docs=[...new Set([document,doc])];

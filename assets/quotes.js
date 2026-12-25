@@ -56,14 +56,14 @@
     let el=null;while(walk.nextNode()){const n=walk.currentNode;if(!r.intersectsNode(n))continue;
       const a=n===r.startContainer?r.startOffset:0,b=n===r.endContainer?r.endOffset:n.length;if(n.data.slice(a,b).trim()){el=at(n);break}}
     if(!el||!page.contains(el))return null;
-    const nodes=[],w=document.createTreeWalker(el,4);let all='',from=-1,to=-1;
-    while(w.nextNode()){const n=w.currentNode;nodes.push([n,all.length]);
+    const nodes=[],lines=new Set(),w=document.createTreeWalker(el,4);let all='',from=-1,to=-1;
+    while(w.nextNode()){const n=w.currentNode;nodes.push([n,all.length]);if((n.previousSibling||{}).nodeName==='BR')lines.add(all.length);
       if(r.intersectsNode(n)){const a=n===r.startContainer?r.startOffset:0,b=n===r.endContainer?r.endOffset:n.length;
         if(b>a){if(from<0)from=all.length+a;to=all.length+b}}
       all+=n.data}
     if(from<0)return null;
     while(from<to&&/\s/.test(all[from]))from++;while(to>from&&/\s/.test(all[to-1]))to--;
-    while(from>0&&L.test(all[from-1]))from--;while(to<all.length&&L.test(all[to]))to++;
+    while(from>0&&!lines.has(from)&&L.test(all[from-1]))from--;while(to<all.length&&!lines.has(to)&&L.test(all[to]))to++;   /* not across a line break */
     while(from<to&&!/[\p{L}\p{N}]/u.test(all[from]))from++;while(to>from&&!/[\p{L}\p{N}]/u.test(all[to-1]))to--;
     const text=all.slice(from,to);if(!text||!/\p{L}/u.test(text))return null;
     const put=(o,end)=>{const x=nodes.findLast(([,s])=>end?s<o:s<=o)||nodes[0];return [x[0],o-x[1]]};
@@ -79,7 +79,8 @@
     let line=s.all.slice(a,b);const starts=!/[\p{L}\p{N}]/u.test(s.all.slice(a,s.from))||/^H/.test(s.el.tagName);
     if(line.length>260){const i=s.from-a,f=i>130?line.indexOf(' ',i-130)+1:0,cut=line.slice(f,f+250),t=f+250<line.length;
       line=(f?'…':'')+(t?cut.slice(0,cut.lastIndexOf(' '))+'…':cut)}
-    return {text:s.text,ours:here?{word:plain(here.textContent),means:here.dataset.means}:null,spare:again&&again.dataset.means,starts,line:plain(line),title:document.querySelector('h1').textContent.trim(),src}}
+    const end=s.from+s.text.length;
+    return {text:s.text,before:s.all.slice(Math.max(0,s.from-60),s.from),after:s.all.slice(end,end+60),ours:here?{word:plain(here.textContent),means:here.dataset.means}:null,spare:again&&again.dataset.means,starts,line:plain(line),title:document.querySelector('h1').textContent.trim(),src}}
   function meaning(s){
     const w=about(s),box=()=>{const r=[...s.range.getClientRects()].filter(r=>r.width)[0]||s.range.getBoundingClientRect(),f=frame();
       return {left:f.left+r.left,top:f.top+r.top,bottom:f.top+r.bottom,width:r.width}};
