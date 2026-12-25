@@ -261,7 +261,7 @@
     const measure=()=>{const v=view();if(body){const r=body.getBoundingClientRect();depth=Math.max(depth,clamp((v.bottom-(r.top+scrollY))/Math.max(1,r.height),0,1))}
       if(recall&&recall.getBoundingClientRect().top+scrollY<v.top+(v.bottom-v.top)*.6)inQs=true};
     addEventListener('scroll',measure,{passive:true});viewers.push(measure);measure();
-    const box=document.getElementById('rate');if(box)mountRating(box)}
+    const box=document.getElementById('rate');if(box)mountRating(box);mountSave()}
 
   /* ---- your place in an article (Jacob, 22 Dec 2026: leave part-way, come back, and it opens where you were) ----
      af-place:<slug> = {i, f, d, at, act, read}: which paragraph (or question) was at the top of the screen and how far through
@@ -350,7 +350,7 @@
     /* in the player: the last answer opens the way on. An essay with no questions just lets the next step follow below. */
     if(EMBED){const box=document.querySelector('section.next');if(box)box.textContent='';tell({next:1,wait:900,soft:!document.querySelectorAll('.q').length})}}
   /* puzzles solved from Choose or Fill my time, for each game's Stats (Jacob, 22 Dec 2026: Stats only counted the day's puzzle).
-     '<game>-extra' = {id: {t ms, h hints, m moves, p fewest possible, l level}}, the same fields as '<game>-results', which holds the
+     '<game>-extra' = {id: {t ms, h hints, m moves, p fewest possible, l level, at when (since 24 Dec 2026)}}, the same fields as '<game>-results', which holds the
      days' puzzles. Kept apart from the diary, so it doesn't depend on the learning switch; solves from before it existed are
      filled in from the diary, whose line ids it shares. Those lines have no fewest possible, so it's given only where the level
      fixes it: Woodcut on Normal (always 15 letters given) and Lamplight since one lamp per block (19 Dec 2026). */
@@ -366,7 +366,7 @@
     o=o||{};const l=log();const act=o.act>0?Math.round(o.act):undefined;if(secs>0&&learning()){l.puzzles.push({game:g,secs:Math.round(secs),act,at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
     const info=stepInfo();
     const line=secs>0?note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved',score:o.score,par:o.par},info)):null;
-    if(!o.daily){const x=extraSolves(g);x[line?line.id:uid()]={t:Math.round((secs||0)*1000),h:o.hints||0,m:o.moves||0,p:o.par,l:o.level||0};put(g+'-extra',x)}
+    if(!o.daily){const x=extraSolves(g);x[line?line.id:uid()]={t:Math.round((secs||0)*1000),h:o.hints||0,m:o.moves||0,p:o.par,l:o.level||0,at:Date.now()};put(g+'-extra',x)}
     /* the game has just added its own day to its solved list, which is right even if midnight has passed since it was opened */
     const pid=o.daily?'p:'+g+':'+((get(g+'-solved')||[]).slice(-1)[0]||todayKey()):'x:'+(line?line.id:uid());
     earn([[pid,pointsFor.puzzle(o.score,o.level)]]);if(o.daily)dayBonus();
@@ -407,6 +407,19 @@
       const r=get(R)||{},v=r[art]===+b.dataset.v?0:+b.dataset.v;if(v)r[art]=v;else delete r[art];put(R,r);show();
       note('rate',{slug:art,cat:document.body.dataset.cat||'',v});track('rate-'+(v>0?'up':v<0?'down':'clear')+'-'+art)}));
     show()}
+
+  /* the heart that keeps an article in Saved Articles & Poems (/saved/), looking as it does on a poem (Jacob, 25 Dec 2026):
+     beside the author's name, and again under the article */
+  function mountSave(){
+    const by=document.querySelector('article .byline'),end=document.querySelector('article');if(!end)return;
+    const st=document.createElement('style');st.textContent='.keep{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}.keep:hover{border-color:var(--coral)}.keep svg{width:20px;height:20px;fill:none;color:var(--soft);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}.keep[aria-pressed=true] svg{color:var(--coral);fill:currentColor;transform:scale(1.08)}.keep:focus-visible{outline:3px solid var(--coral);outline-offset:2px}.byline .keep{width:44px;padding:0;margin:-12px -6px -12px 2px;border:0;vertical-align:middle}.keepline{text-align:center;margin:28px 0}@media(prefers-reduced-motion:reduce){.keep svg{transition:none}}';document.head.append(st);
+    const make=()=>{const b=document.createElement('button');b.type='button';b.className='keep';
+      b.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.300S3.500 15.200 3.500 9.100A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.400c0 6.100-8.500 11.200-8.500 11.200Z"/></svg>';
+      b.addEventListener('click',()=>{saveArticle(art,!articleSaved(art));show()});return b};
+    const top=make(),foot=make(),t=document.createElement('span'),line=document.createElement('p');foot.append(t);line.className='keepline';line.append(foot);
+    const show=()=>{const on=String(articleSaved(art));t.textContent=on==='true'?'Saved':'Save this article';for(const b of [top,foot])b.setAttribute('aria-pressed',on)};
+    top.setAttribute('aria-label','Save this article');if(by)by.append(' ',top);end.after(line);
+    show();addEventListener('strivium:synced',show)}
 
   /* in a session, the article's closing "Now for the puzzle" box points to the next step instead.
      Following it counts as finishing this article (a re-read's questions are already answered). */
@@ -513,11 +526,19 @@
   function dailyDone(a){return !!a&&puzzleSolvedToday()&&articleRead(a)}
   const AF_LINE='Got more time? Choose what’s next →';
   const PICK_LINE='Pick an article, a puzzle or a poem – whatever suits the time you have.';
-  /* on an article, outside a session: once today's puzzle is solved, the closing "Now for the puzzle" box points on instead –
+  const PLAY={skyline:['Today’s city is ready to build. No luck, just logic.','Play Skyline →'],
+    lamplight:['Today’s street is waiting to be lit. No luck, just logic.','Play Lamplight →'],
+    woodcut:['Today’s block is ready to carve. No luck, just logic.','Play Woodcut →']};   /* as in build_articles.py */
+  /* on an article, outside a session: "Now for the puzzle" is built with the puzzle of the day the article ran, so on an
+     older article it's pointed at today's instead. Once today's puzzle is solved, the closing "Now for the puzzle" box points on instead –
      to Explore on today's article (or on an older one once today's is read), else to today's article */
   function mountDailyNext(){
     if(session()&&myStep(session())>=0)return;
-    const box=document.querySelector('section.next');if(!box||!puzzleSolvedToday())return;
+    const box=document.querySelector('section.next');if(!box)return;
+    const play=box.querySelector('a.btn[href*="utm_source=article"]'),g=todaysGame();
+    if(play){play.href='/'+g+'/?utm_source=article';play.textContent=PLAY[g][1];
+      const p=box.querySelector('.lede');if(p)p.textContent=PLAY[g][0]}
+    if(!puzzleSolvedToday())return;
     fetch('/articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(list=>{
       const a=list.find(x=>x.date===todayKey());if(!a)return;
       const h=box.querySelector('h2'),p=box.querySelector('.lede'),btn=box.querySelector('a.btn');
@@ -670,6 +691,18 @@
   const SP='saved-painting:';
   const paintingSaved=id=>!!(get(SP+id)||{}).on;
   function savePainting(id,on){put(SP+id,{at:Date.now(),on:on?1:0});track('painting-'+(on?'saved':'unsaved'))}
+  /* poems kept the same way (Jacob, 24 Dec 2026): saved-poem:<slug> = {at,on}, listed at /saved/ */
+  const SM='saved-poem:';
+  const poemSaved=slug=>!!(get(SM+slug)||{}).on;
+  function savePoem(slug,on){put(SM+slug,{at:Date.now(),on:on?1:0});track('poem-'+(on?'saved':'unsaved'))}
+  /* and articles: saved-article:<slug> = {at,on}, listed there too */
+  const SA='saved-article:';
+  const articleSaved=slug=>!!(get(SA+slug)||{}).on;
+  function saveArticle(slug,on){put(SA+slug,{at:Date.now(),on:on?1:0});track('article-'+(on?'saved':'unsaved'))}
+  /* both, latest first: [{kind: 'article' or 'poem', slug}] */
+  function savedReading(){const out=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),p=k.startsWith(SA)?SA:k.startsWith(SM)?SM:0,v=p&&get(k);if(v&&v.on)out.push({kind:p===SA?'article':'poem',slug:k.slice(p.length),at:v.at||0})}
+    return out.sort((a,b)=>b.at-a.at)}
   /* the ids of the saved ones, latest first */
   function savedPaintings(){const out=[];
     for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(SP)){const v=get(k);if(v&&v.on)out.push([v.at||0,k.slice(SP.length)])}}
@@ -696,7 +729,7 @@
     const pt=s.items.filter(i=>i.done&&i.type==='painting').length;if(pt)bits.push(pt>1?pt+' painters':'a painter');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,poemSaved,savePoem,articleSaved,saveArticle,savedReading,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
@@ -708,4 +741,4 @@
 })();
 /* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,
    so everyone else's pages stay exactly as light as before. Bump its ?v=N here (and on /settings/ and /reading/) when it changes. */
-(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=7';s.async=true;document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=12';s.async=true;document.head.appendChild(s)}}catch(e){}})();

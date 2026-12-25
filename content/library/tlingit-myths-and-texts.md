@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/
 byline_html: <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/tlingit-myths-and-texts-1909/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/tlingit-myths-and-texts-1909/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>Tlingit Myths and Texts</em>, a collection of stories from the Tlingit people of Alaska, recorded by John Reed Swanton and published in 1909.</p>
 ---
 <p>“No one knows just how the story of Raven really begins,” says Dekinā’k of the Box House people in Sitka, Alaska, “so each starts from the point where he does know it.” Could there be a more perfect way of introducing a creation myth than this?</p>
 

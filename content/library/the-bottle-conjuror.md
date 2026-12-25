@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/bottleman/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/bottleman/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “diffusing” → “defusing”. Pictures left out: the museum’s licence is non-commercial.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “diffusing” → “defusing”. Pictures left out: the museum’s licence is non-commercial. Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>A Modest Apology for the Man in the Bottle</em>, a pamphlet from 1749.</p>
 ---
 <p>A message in a bottle? Sure. A five-masted model ship, running downwind, enclosed within a flask? Difficult, but it can be done. What about a lithe harlequin, squeezing himself into a jug? That <em>must</em> be an impossible feat . . . right? Scheduled to appear at London’s Haymarket Theatre in January 1749, the Bottle Conjuror promised exactly this: not so much an act of conjuring, but a feat of human condensation.</p>
 

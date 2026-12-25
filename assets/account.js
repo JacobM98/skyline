@@ -15,6 +15,8 @@
    localStorage
      strivium-account    {at, rt, exp, email, name, pulled}  (access token, refresh token, expiry in ms, server time of the last pull)
      strivium-sync-sent  {key: value-as-sent}  what the server is known to hold, so only changes are pushed
+     strivium-owner      a hash of the email whose account this browser's data belongs to. It outlives signing out, so that if
+                         someone else signs in next, the first person's data is taken off this browser, not added to theirs
 */
 (function(){
   if(window.ACCOUNT)return;
@@ -24,26 +26,31 @@
   const GOOGLE_CLIENT='674246364550-86m6kbuvn7jkb0m96ce7s4algpoonolk.apps.googleusercontent.com';
   const READY=!/SUPABASE-PROJECT|SUPABASE-PUBLISHABLE/.test(URL_+KEY_),GOOGLE=!/GOOGLE-CLIENT-ID/.test(GOOGLE_CLIENT);
 
-  const A='strivium-account',SENT='strivium-sync-sent';
+  const A='strivium-account',SENT='strivium-sync-sent',OWNER='strivium-owner';
   /* Everything a reader builds up is kept in their account (Jacob, 20 Dec 2026: "all your data needs to be held in the account"):
      reading and answers, puzzles (days solved, stats, boards, best scores, levels), the Explore diary, ratings, log and
      settings, which tours and welcome screens you've seen. So this lists what is NOT synced: this file's own keys, caches that
      each device rebuilds, and things that only make sense on one device (a session in progress, an extra puzzle being played). */
-  const LOCAL=[/^strivium-account$/,/^strivium-sync-/,/^strivium-index$/,/^af-session$/,
+  const LOCAL=[/^strivium-account$/,/^strivium-owner$/,/^strivium-sync-/,/^strivium-index$/,/^af-session$/,
     /^(skyline|lamplight|woodcut)-new(-|$)/,/-practice-/,/^lamplight-puzzle-/];
   /* settings: the newest choice wins outright rather than being merged */
   const SETTING=[/-level$/,/^af-prefs$/];
   /* your place in an article: the latest wins. It changes as you scroll, so it doesn't set off a sync of its own; it goes
      with the next one, and always when you leave the page. */
   const PLACE=/^af-place:/;
-  /* the latest change wins, by its own time: your place, and the paintings and quotes you've saved or taken down */
-  const NEWEST=/^(af-place|saved-painting|saved-quote):/;
+  /* the latest change wins, by its own time: your place, and the paintings, poems, quotes and words you've saved or taken down */
+  const NEWEST=/^(af-place|saved-painting|saved-poem|saved-article|saved-quote|saved-word|word-card):/;
+  /* not a reader's data: what stays when someone else signs in (skipgc is GoatCounter's own "don't count this browser") */
+  const NOT_THEIRS=[/^strivium-index$/,/^lamplight-puzzle-/,/^skipgc$/];
   const synced=k=>typeof k==='string'&&!LOCAL.some(r=>r.test(k));
   const raw=Storage.prototype.getItem,rawSet=Storage.prototype.setItem,rawDel=Storage.prototype.removeItem;
   const ls=window.localStorage;
   const jget=k=>{try{return JSON.parse(raw.call(ls,k)||'null')}catch(e){return null}};
   const jput=(k,v)=>{try{rawSet.call(ls,k,JSON.stringify(v))}catch(e){}};
   const acct=()=>jget(A);
+  const keys=()=>Array.from({length:ls.length},(_,i)=>ls.key(i));
+  /* is the same person still signed in as when a request set off? */
+  const still=a=>{const b=acct();return !!b&&b.email===a.email};
   const fire=(name,detail)=>{try{window.dispatchEvent(new CustomEvent(name,{detail}))}catch(e){}};
 
   /* ---- talking to Supabase ---- */
@@ -68,11 +75,11 @@
     const a=acct();if(!a)return null;
     if(Date.now()<a.exp)return a.at;
     if(!refreshing)refreshing=(async()=>{
-      try{const s=await call('/auth/v1/token?grant_type=refresh_token',{method:'POST',auth:false,body:{refresh_token:a.rt}});return keep(s).at}
+      try{const s=await call('/auth/v1/token?grant_type=refresh_token',{method:'POST',auth:false,body:{refresh_token:a.rt}});return still(a)?keep(s).at:null}
       catch(e){
         /* another tab may have refreshed (and rotated the token) a moment ago */
-        const b=acct();if(b&&b.rt!==a.rt&&Date.now()<b.exp)return b.at;
-        if(e.status===400||e.status===401){forget();fire('strivium:account',{signedIn:false,expired:true})}
+        const b=acct();if(b&&b.rt!==a.rt&&Date.now()<b.exp)return still(a)?b.at:null;
+        if(still(a)&&(e.status===400||e.status===401)){forget();fire('strivium:account',{signedIn:false,expired:true})}
         return null}
       finally{setTimeout(()=>{refreshing=null},0)}
     })();
@@ -105,17 +112,19 @@
     if(isObj(h)&&isObj(t)){const o=Object.assign({},h);for(const k in t)o[k]=k in h?deep(h[k],t[k]):t[k];return o}
     return h==null?t:h;   /* a single value inside a table: this device's (e.g. the diary's device id) */
   }
-  async function pull(){
+  /* first = the first look after signing in: something deleted from the account but made again here while signed out is kept */
+  async function pull(first){
     const a=acct();if(!a)return [];
     let q='/rest/v1/progress?select=key,value,updated_at&order=updated_at.asc';
     if(a.pulled)q+='&updated_at=gt.'+encodeURIComponent(a.pulled);
     const rows=await call(q)||[];
+    if(!still(a))return [];
     const sent=jget(SENT)||{},changed=[];
     for(const r of rows){
       if(!synced(r.key))continue;
       const here=jget(r.key),there=r.value;
       sent[r.key]=JSON.stringify(there);
-      if(isGone(there)){if(here!=null){rawDel.call(ls,r.key);changed.push(r.key)}continue}
+      if(isGone(there)){if(here!=null&&!first){rawDel.call(ls,r.key);changed.push(r.key)}continue}
       const m=here==null?there:merge(r.key,here,there);
       if(JSON.stringify(m)!==JSON.stringify(here)){rawSet.call(ls,r.key,JSON.stringify(m));changed.push(r.key)}   /* if m isn't what the server has, push() sends it */
     }
@@ -126,7 +135,7 @@
   }
   let pushing=false;
   async function push(keepalive){
-    if(!acct()||pushing)return;
+    const a=acct();if(!a||pushing)return;
     const sent=jget(SENT)||{},rows=[];
     for(let i=0;i<ls.length;i++){const k=ls.key(i);if(!synced(k))continue;
       const v=raw.call(ls,k);if(v==null||sent[k]===v)continue;
@@ -135,6 +144,7 @@
     pushing=true;
     try{
       await call('/rest/v1/progress?on_conflict=user_id,key',{method:'POST',body:rows,prefer:'resolution=merge-duplicates,return=minimal',keepalive});
+      if(!still(a))return;
       const s=jget(SENT)||{};for(const r of rows)s[r.key]=JSON.stringify(r.value);jput(SENT,s);
     }catch(e){/* offline or signed out: tried again on the next change or page load */}
     finally{pushing=false}
@@ -155,18 +165,53 @@
      the ones changed since it last looked. (A device on older code skipped rows it didn't sync yet but still moved its
      'pulled' mark past them, so e.g. a puzzle solved on the phone never reached the laptop's homepage. Jacob, 20 Dec 2026.) */
   const SV=3;
-  function sync(){
+  function sync(first){
     if(!READY||!acct())return Promise.resolve([]);
     {const a=acct();if(a.sv!==SV){a.sv=SV;a.pulled=null;jput(A,a)}}
-    if(!syncing)syncing=pull().then(c=>push(false).then(()=>c)).catch(()=>[]).finally(()=>{syncing=null});
+    if(!syncing)syncing=own().then(()=>pull(first===true)).then(c=>push(false).then(()=>c)).catch(()=>[]).finally(()=>{syncing=null});
     return syncing;
+  }
+
+  /* ---- whose data this browser holds ---- */
+  const ownerOf=email=>sha256hex('strivium:'+email.trim().toLowerCase());
+  /* note it for whoever is signed in (also covers people who signed in before this was kept) */
+  async function own(){
+    const a=acct();if(!a||!a.email||raw.call(ls,OWNER))return;
+    const o=await ownerOf(a.email);if(still(a))rawSet.call(ls,OWNER,o);
+  }
+  /* someone else's data: take it off this browser only. Their account keeps its copy. */
+  function clearOthers(){
+    const gone=keys().filter(k=>!NOT_THEIRS.some(r=>r.test(k)));
+    for(const k of gone)rawDel.call(ls,k);
+    fire('strivium:synced',{keys:gone});
+  }
+  /* Settings' Clear my data: delete these keys here and, when signed in, from the account, which other devices then follow.
+     The account goes first: if it can't be reached this throws and nothing is cleared. match(key) says which keys to delete. */
+  async function clear(match){
+    const gone=k=>synced(k)&&match(k),a=acct();
+    if(a){
+      await syncing;clearTimeout(t);
+      const all=new Set(keys().filter(k=>gone(k)&&k.length<=120));   /* the table's longest key */
+      for(let from=0,n=1000;n===1000;from+=n){   /* Supabase answers 1,000 rows at a time */
+        const rows=await call('/rest/v1/progress?select=key&order=key.asc&limit=1000&offset='+from);
+        n=rows.length;for(const r of rows)if(gone(r.key))all.add(r.key)}
+      if(all.size)await call('/rest/v1/progress?on_conflict=user_id,key',{method:'POST',body:[...all].map(k=>({key:k,value:GONE})),prefer:'resolution=merge-duplicates,return=minimal'});
+      if(!still(a))return;
+      const s=jget(SENT)||{};for(const k of all)s[k]=JSON.stringify(GONE);jput(SENT,s);
+    }else rawDel.call(ls,OWNER);   /* nobody's data is left, so whoever signs in next keeps what they do from now on */
+    for(const k of keys())if(match(k))rawDel.call(ls,k);
   }
 
   /* ---- signing in ---- */
   async function signedIn(s){
+    if(!s||!s.access_token)throw new Error('No session');
+    await syncing;
+    const email=(s.user&&s.user.email)||'',o=email&&await ownerOf(email),was=raw.call(ls,OWNER);
+    forget();                          /* first sync on this device: take everything, then send ours */
+    if(was&&was!==o)clearOthers();     /* …unless ours is the last person's */
+    if(o)rawSet.call(ls,OWNER,o);
     const a=keep(s);
-    a.pulled=null;jput(A,a);try{rawDel.call(ls,SENT)}catch(e){}   /* first sync on this device: take everything, then send ours */
-    await sync();
+    await sync(true);
     fire('strivium:account',{signedIn:true});
     return a;
   }
@@ -210,6 +255,6 @@
   const rows=()=>call('/rest/v1/progress?select=key,updated_at&order=updated_at.desc');
 
   window.ACCOUNT={ready:READY,get user(){const a=acct();return a?{email:a.email,name:a.name}:null},
-    sync,googleButton,sendCode,verifyCode,signOut,deleteAccount,rows};
+    sync,clear,googleButton,sendCode,verifyCode,signOut,deleteAccount,rows};
   sync();
 })();

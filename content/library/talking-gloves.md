@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/contributors/#mathilde-montpetit
 byline_html: <a href="https://publicdomainreview.org/contributors/#mathilde-montpetit" rel="noopener">Mathilde Montpetit</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/talking-gloves/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/talking-gloves/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>Talking Gloves for the Deaf and Blind</em>, a pamphlet by the American lawyer Harold T. Clark, from 1917.</p>
 ---
 <p>Even if you survived them, World War I’s trenches, as we well know, had lasting effects. In addition to physical disabilities and mental anguish, many soldiers returned from the front with their senses impaired: some 2.4 percent of the British Army (around 90,000 men) came back from Europe with <a href="https://pubmed.ncbi.nlm.nih.gov/30370887/" rel="noopener">hearing loss</a>; at least 3,000 more were <a href="https://manchesterhistories.co.uk/news-list/victory-over-blindness/" rel="noopener">permanently blinded</a>.</p>
 

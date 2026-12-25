@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hugh-aldersey-williams
 byline_html: <a href="https://publicdomainreview.org/contributors/#hugh-aldersey-williams" rel="noopener">Hugh Aldersey-Williams</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/karel-capek-letters-from-england/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/karel-capek-letters-from-england/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/karel-capek-letters-from-england/lettersfromengla0000cape_0021.jpg
 photo_size_param: width
 photo_alt: Ink drawing of a small walker in a wide park between two enormous trees, labelled “Engl. Park”.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://archive.org/details/lettersfromengla0000cape
 photo_w: 754
 photo_h: 566
+intro_html: <p>About <em>Letters from England</em>, a travel book by the Czech writer Karel Čapek, published in English in 1925.</p>
 ---
 <p>Outside the Czech Republic, Karel Čapek is mainly remembered now for introducing the word “robot” to the world. It occurs in his satirical play of 1920, <em>R.U.R.</em> (the initials stand for Rossum’s Universal Robots; “rozum” means intelligence and “robota” means work in Czech), in which mass-manufactured androids gain the power to destroy the human race. However, the drama is a love story as much as a dystopia, displaying Čapek’s ambivalence towards new technology. At the end of the last act, there is the prospect of a hybrid race that will arise from a robot “Adam” and a human “Eve.”</p>
 

@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#kevin-dann
 byline_html: <a href="https://publicdomainreview.org/contributors/#kevin-dann" rel="noopener">Kevin Dann</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/concealing-coloration/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/concealing-coloration/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “Russell Wallace” → “Russel”, “freer reign” → “freer rein”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typos fixed: “Russell Wallace” → “Russel”, “freer reign” → “freer rein”. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/concealing-coloration/concealing-coloration-1.jpg
 photo_size_param: width
 photo_alt: Painting of a peacock almost lost among sunlit green leaves, its blue neck merging with the sky.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://archive.org/details/Concealingcolor00Thay/page/n11/mode/2up
 photo_w: 754
 photo_h: 923
+intro_html: <p>About <em>Concealing-Coloration in the Animal Kingdom</em>, a book by Gerald Thayer on the theories of his father, the painter Abbott Thayer, from 1909.</p>
 ---
 <p>When first looking upon the untitled frontispiece of <em>Concealing-Coloration in the Animal Kingdom</em> (1909), one is not quite sure what the kaleidoscope of color represents. Turning the page to find the title “Peacock in the Woods”, the reader flips back to pick the bird out from its surround, but does so only with some difficulty — the very challenge that painter Abbott Handerson Thayer ascribed to predators of the spectacularly-adorned creature. In this one scene, Thayer extravagantly displays many of the techniques used by animals to achieve invisibility. The colored spots and streaks obliterate its silhouette. Green feathers on its back become foliage, while the copper feathers alternately mimic sunlit and shadowed tree bark and rock. The iridescent ocelli — smallest and dimmest near the body, progressively larger and brighter toward the periphery — draw the eye away from the bird, and our gaze gets lost in the blurred foliage beyond the tail’s “evanescent border”. Even the spectacular multi-plumed turquoise crest serves to deceive, mimicking a piece of shimmering blue sky. In his introduction to <em>Concealing-Coloration</em> — a work written primarily by Gerald Thayer to summarize his father’s theories — Abbott tells us that the peacock’s hues “‘melt’ him into the scene to a degree past all human analysis”.</p>
 

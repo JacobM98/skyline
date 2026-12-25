@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/etching-of-a-sami-drum/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/etching-of-a-sami-drum/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Line pointing to the picture reworded; “last summer” → “more recently”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Line pointing to the picture reworded; “last summer” → “more recently”. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/etching-of-a-sami-drum/RP-P-1896-A-19368-361.jpg
 photo_size_param: width
 photo_alt: Etching of an oval drum face covered in about 150 small numbered symbols of people, animals, boats and suns.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://www.rijksmuseum.nl/en/collection/RP-P-1896-A-19368-361
 photo_w: 754
 photo_h: 1002
+intro_html: <p>About an etching from <em>Lapponia</em>, a book on the Sámi people by Johannes Schefferus, in its Dutch edition of 1682.</p>
 ---
 <p>For decades after Sweden’s participation in the Thirty Years’ War (1618–1648), a rumor persisted in Europe: that the monarch Gustavus Adolphus had contracted Sámi shamans to magically vanquish his Catholic foes. This likely wasn’t <a href="https://books.google.co.uk/books?id=9S1fEAAAQBAJ&amp;pg=PT60#v=onepage&amp;q&amp;f=false" rel="noopener">true</a>, but the story may have fed on a lingering fear of the Finnish <em>hakkapeliitta</em> — ruthlessly efficient cavalry named for their battle cry of <em>hakkaa päälle</em> (roughly, “chop them down”) — who fought on behalf of Adolphus and were sometimes mistaken for Sámi. Fact or fiction, Magnus Gabriel de la Gardie, the Swedish Lord High Chancellor, took action in 1671, requesting that the Swedish College of Antiquities appoint a scholar to study the ways of the Sámi people, their territories, and to ascertain what role they had played in the Thirty Years’ War. The antiquarians decided the right man for the job was Johannes Schefferus, a professor of rhetoric and politics who had little prior knowledge about the Sámi, the indigenous peoples who inhabit Sápmi, a region of Fennoscandia that includes territories of modern-day Norway, Sweden, Finland, and Russia.</p>
 

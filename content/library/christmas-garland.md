@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/christmas-garland/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/christmas-garland/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Thackery → Thackeray.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Thackery → Thackeray. Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>A Christmas Garland</em>, a book of literary parodies by Max Beerbohm, from 1912.</p>
 ---
 <p>In a <a href="https://archive.org/details/lettersofmaxbeer0000beer/page/34/mode/2up?" rel="noopener">1903 letter</a> to E. F. Spence, the critic, artist, and humorist Max Beerbohm set forth a theory of caricature:</p>
 

@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/contributors/#mathilde-montpetit
 byline_html: <a href="https://publicdomainreview.org/contributors/#mathilde-montpetit" rel="noopener">Mathilde Montpetit</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/the-book-of-heavenly-death/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/the-book-of-heavenly-death/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “Bosworthesque” → “Boswellesque”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “Bosworthesque” → “Boswellesque”. Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>The Book of Heavenly Death</em>, a selection of Walt Whitman’s writing compiled by Horace Traubel, from 1905.</p>
 ---
 <p>In his 1910 collection <a href="https://archive.org/details/optimos00trau/page/134/mode/2up" rel="noopener"><em>Optimos</em></a>, the American poet Horace Traubel ventriloquized an auctioneer, selling off a dead poet’s “wares”: his dreams, hopes, promises. There are few takers:</p>
 

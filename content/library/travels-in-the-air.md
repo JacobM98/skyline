@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#kevin-dann
 byline_html: <a href="https://publicdomainreview.org/contributors/#kevin-dann" rel="noopener">Kevin Dann</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/travels-in-the-air/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/travels-in-the-air/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/travels-in-the-air/travelsinair00flam_0012-edit.jpg
 photo_size_param: width
 photo_alt: Colour print of an orange balloon among the clouds, facing its own shadow ringed by a rainbow.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://archive.org/details/travelsinair00flam
 photo_w: 753
 photo_h: 505
+intro_html: <p>About <em>Travels in the Air</em>, a book on ballooning by James Glaisher and three French balloonists, in its 1871 edition.</p>
 ---
 <p>On a seaside holiday at Calais with his family in August 1869, French chemist and meteorologist Gaston Tissandier chanced to see a poster advertising a balloon launch from the central square the next day, as part of festivities celebrating Emperor Napoleon III. Going straight to the aeronaut’s hotel, he talked himself onto the voyage. Undaunted by wild nightmares of bursting balloons, his family’s strident pleas not to risk his life, and the blinding storm battering the coast, Tissandier arrived at the launch site at dawn, equipped only with life vests purchased from the Calais Humane Society. Despite a small trial balloon smashing into a bell tower and then being flung by the storm out over the wide expanse of the North Sea, the intrepid aeronauts jump into the wicker basket, a military band strikes up a march, and off the <em>Neptune</em> rises, 4,000 feet in a single bound.</p>
 

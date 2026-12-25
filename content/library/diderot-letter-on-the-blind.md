@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/denis-diderot-letter-on-the-blind/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/denis-diderot-letter-on-the-blind/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “asked if would like”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “asked if would like”. Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>Letter on the Blind</em>, an essay by the French philosopher Denis Diderot, from 1749.</p>
 ---
 <p>When James Joyce — who named his daughter “Lucia” after the patron saint of eyesight, hoping for intercession from his degenerating vision — met Marcel Proust in May, 1922, at a Parisian hotel, he chalked up the awkward encounter to the French novelist’s nocturnal lifestyle. “Of course the situation was impossible. Proust’s day was just beginning. Mine was at an end.”</p>
 

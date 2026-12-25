@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#mathilde-montpetit
 byline_html: <a href="https://publicdomainreview.org/contributors/#mathilde-montpetit" rel="noopener">Mathilde Montpetit</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/diagrams-for-travel/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/diagrams-for-travel/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/diagrams-for-travel/tuesday.jpg
 photo_size_param: width
 photo_alt: Diagram of a square marked “Tuesday”, with a verdict for each compass direction, such as “N. Good” and “S.W. War”.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://archive.org/details/qanooneislamorcu00jafa/page/395/mode/1up
 photo_w: 754
 photo_h: 755
+intro_html: <p>About the <em>Qanoon-e-Islam</em>, a book on the customs of Muslims in India by Jaʿfar Sharīf, published in English in 1832.</p>
 ---
 <p>If you were a nineteenth-century merchant bringing diamonds from the Kollur Mine near Bezawada (now Vijayawada) to Golconda (now Hyderabad), going northwest along the Krishna River, your best bet would be to leave on a Tuesday or Thursday, on the 5th, 13th, or 28th of the lunar month. On a Tuesday, you should eat coriander seeds before leaving; on Thursday, some jaggery. Trade is a dangerous game at the best of times, and it’s always good to have luck on your side. You need to keep the <em>rijāl al-ghayb</em> behind you or to your left; God help you if your path faces the <em>shukur yulduz</em>. Making such calculations is not for the faint of heart. Luckily, as Jaʿfar Sharīf (d. 1863) told his English readers, the learned people of the Deccan Plateau have devised a variety of mnemonics to help you.</p>
 

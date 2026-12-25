@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#thom-sliwowski
 byline_html: <a href="https://publicdomainreview.org/contributors/#thom-sliwowski" rel="noopener">Thom Sliwowski</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/alpine-architecture/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/alpine-architecture/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/alpine-architecture/alpine-architecture-00010.jpg
 photo_size_param: width
 photo_alt: Drawing of a red crystal building glowing like a sun above pink peaks and a glacier.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://digibus.ub.uni-stuttgart.de/viewer/image/1543149715/1/
 photo_w: 754
 photo_h: 928
+intro_html: <p>About <em>Alpine Architektur</em>, a book of drawings by the German architect Bruno Taut, from 1919.</p>
 ---
 <p>The German Expressionist architect Bruno Taut is well known in Berlin today for his idiosyncratic housing developments: the <em>Hufeisensiedlung</em> (Horseshoe Estate) and the <em>Waldsiedlung Zehlendorf</em> (Zehlendorf Forest Estate), both begun in the mid-1920s and finished in the 1930s. Part of what sets these projects apart from contemporaneous endeavors is Taut’s insistence on bold colors. These earned the latter estate the moniker <em>Papageiensiedlung</em>, or “parrot settlement”. Zehlendorf’s denizens meant this pejoratively, but, for Taut, color was political: it meant egalitarian access to beauty. As he wrote in his 1919 <a href="https://www.degruyterbrill.com/de/document/doi/10.1515/9783038217022.97/html?srsltid=AY6E961lzwvjKEgktmp45yxDO_lIjCfOIhxTLvD4rhaIk_YAxuh0I4YR" rel="noopener">manifesto</a> “A Call for Colorful Architecture”, “Color is not expensive like molded decorations and sculptures are, but color is the joy of life.”</p>
 

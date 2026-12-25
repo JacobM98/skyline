@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#thea-applebaum-licht
 byline_html: <a href="https://publicdomainreview.org/contributors/#thea-applebaum-licht" rel="noopener">Thea Applebaum Licht</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/mayer-color-patterns/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/mayer-color-patterns/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/mayer-color-patterns/mayer-butterfly-lead.jpg
 photo_size_param: width
 photo_alt: Rectangles of black, orange and white shapes, like abstract art, each ruled with thin vertical lines.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://www.biodiversitylibrary.org/bibliography/67708
 photo_w: 754
 photo_h: 516
+intro_html: <p>About <em>On the Color and Color-Patterns of Moths and Butterflies</em>, a scientific study by Alfred G. Mayer, from 1897.</p>
 ---
 <p>Although better known for his study of marine life, Alfred G. Mayer began his career in the natural sciences researching insects. It was during these years that he created his arresting butterfly wing projections. Each big block of color is an attempt to represent the range of tonal variation on a single butterfly species’ wings. Within each block is an array of examples taken from the entomological collection of the Museum of Comparative Zoology at Harvard University. The vertical lines demarcate individual wings, distorted and stretched mathematically to fill a tidy rectangular space — an arrangement that Mayer hoped would lead to new insights into the “laws of color-patterns”. Using his carefully colored projections, Mayer described rules of symmetry, the linear arrangement of spots, and how bands of color emerge and taper off. In painstaking detail, he appraises variation within a species and between males and females: the rules and their exceptions.</p>
 

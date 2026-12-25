@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/contributors/#kevin-dann
 byline_html: <a href="https://publicdomainreview.org/contributors/#kevin-dann" rel="noopener">Kevin Dann</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/frost-flowers/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/frost-flowers/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “Russell Wallace” → “Russel”.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Typo fixed: “Russell Wallace” → “Russel”. Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>Frost Flowers on the Windows</em>, a book by Albert Alberg, from 1899.</p>
 ---
 <p>In <em>Frost Flowers on the Windows,</em> expatriate Swedish actor, theater producer, and writer Albert Alberg (1838–1924) leads us on a fin-de-siècle walkabout across Chicago. His goal is to document a “New, Truly Great Discovery”: the extraordinary power of windowpane frost to take “ice photographs”, images capable of expressing the “vital qualities” of life forms close to the glass.</p>
 

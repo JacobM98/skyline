@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/briefe-and-true-report-de-bry-engravings/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/briefe-and-true-report-de-bry-engravings/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Line pointing to the gallery reworded.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Line pointing to the gallery reworded. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/briefe-and-true-report-de-bry-engravings/477644652.jpg
 photo_size_param: width
 photo_alt: Hand-coloured engraving of a village of arched huts among trees and maize fields, seen from above.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://iiif.lib.harvard.edu/manifests/view/drs:477644563$1i
 photo_w: 754
 photo_h: 1002
+intro_html: <p>About Theodor de Bry’s engravings for a 1590 edition of Thomas Harriot’s book on Virginia.</p>
 ---
 <p>At the turn of the seventeenth century, as England and Scotland began to colonize North America, historians undertook a parallel journey into their own ancestors’ past. They observed in the annals of Roman descriptions about Britannia a practice similar to what contemporary colonial explorers were reporting from the Eastern seaboard: figurative tattoo and body modification. The ancient Picts — a Roman name given to the people of Caledonia who lived above Hadrian’s Wall — seemed to evidence the “savagery” out of which Britain had emerged, and which Britons were now rediscovering on the shores of the New World.</p>
 

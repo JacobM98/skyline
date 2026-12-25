@@ -13,7 +13,8 @@ author_url: https://publicdomainreview.org/contributors/#hunter-dukes
 byline_html: <a href="https://publicdomainreview.org/contributors/#hunter-dukes" rel="noopener">Hunter Dukes</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/glimpses-of-the-future/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/glimpses-of-the-future/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes.  Added by Strivium: the line above the text saying what the piece is about.
+intro_html: <p>About <em>Glimpses of the Future</em>, a book of predictions by the journalist David Goodman Croly, from 1888.</p>
 ---
 <blockquote>The astronomer can tell to a second the beginning of an eclipse a thousand years ahead. The chemist makes no mistakes; when he puts together certain atoms of matter, he knows and announces beforehand what the result will be. . . . Of course there can be no such certainty in predicting social phenomena, for the factors are so complex that unexpected results are sure to make their appearance. Nevertheless there are certain tendencies in history, which may give us some clew to the hereafter. It is this ground I propose to occupy.</blockquote>
 

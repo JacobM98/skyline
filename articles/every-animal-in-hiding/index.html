@@ -53,7 +53,7 @@ main{max-width:680px;margin:0 auto;padding:8px 22px 64px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,60px);line-height:1;letter-spacing:.005em;text-transform:uppercase;margin:0 0 18px;text-wrap:balance}
 h1.long{font-size:clamp(30px,5.6vw,44px);line-height:1.04}
 .intro{font-size:17px;line-height:1.55;color:var(--soft);font-style:italic;max-width:640px;margin:26px auto 4px;padding:0 0 18px;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
-.intro p{margin:0 0 .7em}.intro p:last-child{margin:0}
+.intro p{margin:0 0 .7em}.intro p:last-child{margin:0}.intro em{font-style:normal}
 .byline{font-size:14.5px;line-height:1.5;color:var(--soft);margin:0;text-wrap:balance}
 .byline a{color:var(--ink);text-decoration:none}
 .byline a:hover{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
@@ -84,7 +84,7 @@ h1.long{font-size:clamp(30px,5.6vw,44px);line-height:1.04}
 .attribution{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .attribution a{color:inherit}
 .attribution img{border:none!important;box-shadow:none!important;margin:0!important;max-height:1px!important;max-width:1px!important;min-height:1px!important;min-width:1px!important;opacity:0!important;outline:none!important;padding:0!important}
-/* links in the text are quiet, so a coral underline only ever means a word you can tap for its meaning (Jacob, 23 Dec 2026) */
+/* links in the text are quiet (Jacob, 23 Dec 2026) */
 .body a{text-decoration:underline 1px color-mix(in srgb,currentColor 30%,transparent);text-underline-offset:4px}
 .body a:hover,.body a:focus-visible{text-decoration-color:currentColor}
 .body p.aside{font-size:.9em;color:var(--soft);font-style:italic}
@@ -164,6 +164,7 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
     <img src="https://pdr-assets.b-cdn.net/collections/concealing-coloration/concealing-coloration-1.jpg?width=754" srcset="https://pdr-assets.b-cdn.net/collections/concealing-coloration/concealing-coloration-1.jpg?width=754 754w, https://pdr-assets.b-cdn.net/collections/concealing-coloration/concealing-coloration-1.jpg?width=1508 1508w" sizes="(min-width: 860px) 756px, 100vw" width="754" height="923" alt="Painting of a peacock almost lost among sunlit green leaves, its blue neck merging with the sky." fetchpriority="high">
     <figcaption>“Peacock in the Woods”, the frontispiece of Concealing-Coloration in the Animal Kingdom, 1909. <span class="credit"><a href="https://archive.org/details/Concealingcolor00Thay/page/n11/mode/2up" rel="noopener">Source</a></span></figcaption>
   </figure>
+  <div class="intro"><p>About <em>Concealing-Coloration in the Animal Kingdom</em>, a book by Gerald Thayer on the theories of his father, the painter Abbott Thayer, from 1909.</p></div>
   <div class="body">
 <p>When first looking upon the untitled frontispiece of <em>Concealing-Coloration in the Animal Kingdom</em> (1909), one is not quite sure what the kaleidoscope of color represents. Turning the page to find the title “Peacock in the Woods”, the reader flips back to pick the bird out from its surround, but does so only with some difficulty — the very challenge that painter Abbott Handerson Thayer ascribed to predators of the spectacularly-adorned creature. In this one scene, Thayer extravagantly displays many of the techniques used by animals to achieve invisibility. The colored spots and streaks obliterate its silhouette. Green feathers on its back become foliage, while the copper feathers alternately mimic sunlit and shadowed tree bark and rock. The iridescent ocelli — smallest and dimmest near the body, progressively larger and brighter toward the periphery — draw the eye away from the bird, and our gaze gets lost in the blurred foliage beyond the tail’s “evanescent border”. Even the spectacular multi-plumed turquoise crest serves to deceive, mimicking a piece of shimmering blue sky. In his introduction to <em>Concealing-Coloration</em> — a work written primarily by Gerald Thayer to summarize his father’s theories — Abbott tells us that the peacock’s hues “‘melt’ him into the scene to a degree past all human analysis”.</p>
 
@@ -233,8 +234,9 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
 <p class="suggest"><a href="/suggest/">What should Strivium cover next? Suggest a topic</a></p>
 </main>
 <footer><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=53"></script>
-<script src="/assets/quotes.js?v=2"></script>
+<script src="/assets/session.js?v=58"></script>
+<script src="/assets/words.js?v=2"></script>
+<script src="/assets/quotes.js?v=4"></script>
 <script>
 const GOAT="jacobm", KEY="recall:every-animal-in-hiding", ANSWERS=[2, 0, 3];
 if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}

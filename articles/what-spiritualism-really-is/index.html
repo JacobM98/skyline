@@ -53,7 +53,7 @@ main{max-width:680px;margin:0 auto;padding:8px 22px 64px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,60px);line-height:1;letter-spacing:.005em;text-transform:uppercase;margin:0 0 18px;text-wrap:balance}
 h1.long{font-size:clamp(30px,5.6vw,44px);line-height:1.04}
 .intro{font-size:17px;line-height:1.55;color:var(--soft);font-style:italic;max-width:640px;margin:26px auto 4px;padding:0 0 18px;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
-.intro p{margin:0 0 .7em}.intro p:last-child{margin:0}
+.intro p{margin:0 0 .7em}.intro p:last-child{margin:0}.intro em{font-style:normal}
 .byline{font-size:14.5px;line-height:1.5;color:var(--soft);margin:0;text-wrap:balance}
 .byline a{color:var(--ink);text-decoration:none}
 .byline a:hover{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
@@ -84,7 +84,7 @@ h1.long{font-size:clamp(30px,5.6vw,44px);line-height:1.04}
 .attribution{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .attribution a{color:inherit}
 .attribution img{border:none!important;box-shadow:none!important;margin:0!important;max-height:1px!important;max-width:1px!important;min-height:1px!important;min-width:1px!important;opacity:0!important;outline:none!important;padding:0!important}
-/* links in the text are quiet, so a coral underline only ever means a word you can tap for its meaning (Jacob, 23 Dec 2026) */
+/* links in the text are quiet (Jacob, 23 Dec 2026) */
 .body a{text-decoration:underline 1px color-mix(in srgb,currentColor 30%,transparent);text-underline-offset:4px}
 .body a:hover,.body a:focus-visible{text-decoration-color:currentColor}
 .body p.aside{font-size:.9em;color:var(--soft);font-style:italic}
@@ -164,6 +164,7 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
     <img src="https://pdr-assets.b-cdn.net/collections/what-spiritualism-really-is/carlyle.jpg?width=754" srcset="https://pdr-assets.b-cdn.net/collections/what-spiritualism-really-is/carlyle.jpg?width=754 754w, https://pdr-assets.b-cdn.net/collections/what-spiritualism-really-is/carlyle.jpg?width=1508 1508w" sizes="(min-width: 860px) 756px, 100vw" width="754" height="605" alt="Close-up of an old engraving of a bearded man’s stern face." fetchpriority="high">
     <figcaption>Thomas Carlyle. <span class="credit"><a href="https://publicdomainreview.org/collection/what-spiritualism-really-is/" rel="noopener">Source</a></span></figcaption>
   </figure>
+  <div class="intro"><p>About <em>What Spiritualism Really Is</em>, a book from 1920 by William J. Bryan, who said Carlyle’s ghost had dictated it.</p></div>
   <div class="body">
 <p>In 1869, the Scottish philosopher Thomas Carlyle horrified legions of spiritualists with a letter, <a href="http://iapsop.com/archive/materials/spiritual_magazine_uk/spiritual_magazine_s2_v4_n12_dec_1869.pdf" rel="noopener">printed</a> in the American Scotsman, that described the new religious movement as a “Liturgy of Dead Sea Apes”. Carlyle enlisted a favorite insult: a fable held that when a wayward tribe, who lived by the Dead Sea, refused to listen to the wisdom of Moses, they were transformed into apes, “gibbering and chattering very genuine nonsense”, as Carlyle narrated in <a href="https://books.google.ie/books?id=T5LjjwhOYroC" rel="noopener"><em>Past and Present</em></a> (1843). “They sit, with… such an air of supreme tragicality as Apes may; looking out through those blinking smoke-bleared eyes of theirs, into the wonderfulest universal smoky Twilight and undecipherable disordered Dusk of Things”. For Carlyle, the notion that people could converse with the dead, encountering vaporlike spirits as they sat in the darkness, was the latest instance of ape-consciousness, the “truest, tragicalest Humbug conceivable by the mind of man”.</p>
 
@@ -233,8 +234,9 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
 <p class="suggest"><a href="/suggest/">What should Strivium cover next? Suggest a topic</a></p>
 </main>
 <footer><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=53"></script>
-<script src="/assets/quotes.js?v=2"></script>
+<script src="/assets/session.js?v=58"></script>
+<script src="/assets/words.js?v=2"></script>
+<script src="/assets/quotes.js?v=4"></script>
 <script>
 const GOAT="jacobm", KEY="recall:what-spiritualism-really-is", ANSWERS=[1, 2, 3];
 if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}

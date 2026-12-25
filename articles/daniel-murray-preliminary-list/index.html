@@ -53,7 +53,7 @@ main{max-width:680px;margin:0 auto;padding:8px 22px 64px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,60px);line-height:1;letter-spacing:.005em;text-transform:uppercase;margin:0 0 18px;text-wrap:balance}
 h1.long{font-size:clamp(30px,5.6vw,44px);line-height:1.04}
 .intro{font-size:17px;line-height:1.55;color:var(--soft);font-style:italic;max-width:640px;margin:26px auto 4px;padding:0 0 18px;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
-.intro p{margin:0 0 .7em}.intro p:last-child{margin:0}
+.intro p{margin:0 0 .7em}.intro p:last-child{margin:0}.intro em{font-style:normal}
 .byline{font-size:14.5px;line-height:1.5;color:var(--soft);margin:0;text-wrap:balance}
 .byline a{color:var(--ink);text-decoration:none}
 .byline a:hover{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
@@ -84,7 +84,7 @@ h1.long{font-size:clamp(30px,5.6vw,44px);line-height:1.04}
 .attribution{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .attribution a{color:inherit}
 .attribution img{border:none!important;box-shadow:none!important;margin:0!important;max-height:1px!important;max-width:1px!important;min-height:1px!important;min-width:1px!important;opacity:0!important;outline:none!important;padding:0!important}
-/* links in the text are quiet, so a coral underline only ever means a word you can tap for its meaning (Jacob, 23 Dec 2026) */
+/* links in the text are quiet (Jacob, 23 Dec 2026) */
 .body a{text-decoration:underline 1px color-mix(in srgb,currentColor 30%,transparent);text-underline-offset:4px}
 .body a:hover,.body a:focus-visible{text-decoration-color:currentColor}
 .body p.aside{font-size:.9em;color:var(--soft);font-style:italic}
@@ -161,6 +161,7 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
     <p class="notice">This piece was originally published on <a href="https://publicdomainreview.org/collection/daniel-murray-preliminary-list/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.</p>
   </div>
   <hr class="rule">
+  <div class="intro"><p>About a list of books and pamphlets by Black authors, compiled by the librarian Daniel Murray in 1900.</p></div>
   <div class="body">
 <p>Reflecting on more than a century of attempts to archive African American literature, Jacqueline Goldsby and Meredith McGill — directors of the <a href="https://blackbibliog.org/" rel="noopener">Black Bibliography Project</a> — <a href="https://www.journals.uchicago.edu/doi/full/10.1086/719985" rel="noopener">recently argued</a> that “Black bibliography reminds us that organizing knowledge is a vital and deeply political act”. For Daniel A. P. Murray (1853­­–1925), only the second Black American to work at the Library of Congress, the recovery and preservation of a literary tradition could help grant dignity previously withheld. “As literature is the highest form of culture and the real test of the standing of a people in the ranks of Civilization”, he wrote in <a href="https://www.journals.uchicago.edu/doi/10.1086/706306" rel="noopener">a 1900 article</a> for <em>Colored American Magazine</em>, the multitude of works unearthed from previously neglected writers “must undoubtedly raise the Negro to a plane previously denied him.” Having dedicated his life to books, serving as an assistant librarian for forty-one years, Murray’s proclamation took aim both at gatekeepers of <em>belles-lettres</em> and the violent rhetoric of racial inferiority in 1890s America. During “Bibliographia-Africania”, a 1904 essay penned for <a href="https://babel.hathitrust.org/cgi/pt?id=uva.x000372425&amp;view=1up&amp;seq=228" rel="noopener"><em>The Voice of the Negro</em></a>, he quotes Voltaire’s <em>Dictionnaire philosophique</em> — “All the world, except savage nations, is governed by books” — before asking a question of his readers: “Have [Black American writers] produced anything in the literary line worthy of recognition and preservation? That is the test. If they have, let us see it, so we may justly assign to them their proper place in the ranks of civilization.”</p>
 
@@ -217,8 +218,9 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
 <p class="suggest"><a href="/suggest/">What should Strivium cover next? Suggest a topic</a></p>
 </main>
 <footer><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=53"></script>
-<script src="/assets/quotes.js?v=2"></script>
+<script src="/assets/session.js?v=58"></script>
+<script src="/assets/words.js?v=2"></script>
+<script src="/assets/quotes.js?v=4"></script>
 <script>
 const GOAT="jacobm", KEY="recall:daniel-murray-preliminary-list", ANSWERS=[2, 0, 3];
 if(GOAT){const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://'+GOAT+'.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)}

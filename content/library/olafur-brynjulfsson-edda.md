@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#mathilde-montpetit
 byline_html: <a href="https://publicdomainreview.org/contributors/#mathilde-montpetit" rel="noopener">Mathilde Montpetit</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/olafur-brynjulfsson-edda/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/olafur-brynjulfsson-edda/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. its → their.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. its → their. Added by Strivium: the line above the text saying what the piece is about.
 photo_src: https://pdr-assets.b-cdn.net/collections/olafur-brynjulfsson-edda/PrE-Nks1867-DRL-095r-2-edit.jpg
 photo_size_param: width
 photo_alt: Ink drawing of a huge horned cow standing over a man who is rising from the ice, with streams of milk flowing from her udders.
@@ -22,6 +22,7 @@ photo_credit: Source
 photo_credit_url: https://myndir.uvic.ca/Nks1867.html
 photo_w: 754
 photo_h: 953
+intro_html: <p>About a 1760 manuscript of the <em>Edda</em>, a medieval Icelandic book of Norse myths, illustrated by Ólafur Brynjúlfsson.</p>
 ---
 <p>This is how the world began: at the center of the Mist-World was a well, and from that well sprang eleven rivers, and those eleven rivers became ice, and the rain that fell upon that ice became rime, and from that rime there came forth a cow. Her name was Audumla (Auðhumbla).</p>
 
