@@ -13,7 +13,7 @@ import Anthropic from "npm:@anthropic-ai/sdk@1.25.0";
 const SITE = Deno.env.get("SITE_URL") ?? "https://strivium.app";
 const DB = Deno.env.get("SUPABASE_URL")!;
 const DAILY = 300; // new meanings a day, for everyone together: at most about 5 US cents
-const VERSION = "1"; // change this with RULES, so that meanings given under the old rules are asked for again
+const VERSION = "4"; // change this with RULES, so that meanings given under the old rules are asked for again
 const RULES = `You explain one marked word to someone reading an essay or a poem. The word is marked [[like this]] in the passage.
 Say what that word means there, in this sentence, not what it can mean elsewhere.
 
@@ -22,9 +22,23 @@ Say what that word means there, in this sentence, not what it can mean elsewhere
 - Older writers often use a familiar word in an older sense. Check for that first.
 - If it is used as an image or a joke, say what it stands for here.
 - If it is the name of a person, place or character, say who or what that is in up to 20 words, and why the writer mentions it if that helps. This may be longer than the word.
-- If you are not sure, begin with "Probably".
+- Give one meaning, the most likely one. Never offer a choice, explain your answer or mention other senses.
+- An everyday word gets an everyday meaning, just as short. Never swap it for a word that means something a little different: check the sentence still says the same thing, with the small words around it.
 
-Reply with the meaning only: no quotation marks, no full stop, no repetition of the word.`;
+Reply with exactly two lines. The first helps you to get it right and is not shown to the reader.
+Point: what the writer is saying there, in your own plain words, without using the marked word.
+Meaning: the meaning only, with no quotation marks, no full stop and no repetition of the word.`;
+/* shown to the AI as if already asked and answered: without them it hedges and explains (25 Dec 2026) */
+const EXAMPLES: [string, string, string][] = [
+  ["She was a kind mistress, and [[suffered]] the village children to play in her orchard on Sundays.", "she was kind enough to let the children play there", "allowed"],
+  ["Critics replied that the sample was small and the finding far from [[robust]].", "the finding could not be relied on", "reliable"],
+  ["We left the car by the church and [[walked]] the last mile to the sea.", "they covered the last mile on foot", "went on foot"],
+  ["My aunt, who had nursed three husbands, had the patience of [[Job]].", "her aunt was as patient as the man in the Bible who bore every disaster", "a man in the Bible who stayed faithful through terrible suffering, known for his patience"],
+  ["The islanders were always [[jealous]] of their old rights.", "they guarded their rights and would not let anyone take them", "fiercely protective"],
+  ["All that night the [[knife]] of the wind was at our backs.", "the wind was so cold that it seemed to cut them", "sharp, cutting cold"],
+  ["If you [[like]], we can go by the river.", "they can take the river way if the other person would enjoy that", "would enjoy that"],
+  ["The minister was a person of great [[parts]], though he seldom troubled to use them.", "the minister was very able but lazy", "abilities"],
+];
 
 const keys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
 const secret: string = keys.default ?? Object.values(keys)[0] ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -95,12 +109,16 @@ async function ask(piece: Piece, passage: string) {
   const m = await client.messages.create({
     model: "claude-haiku-5-5",
     max_tokens: 1500,
-    output_config: { effort: "low" },
+    output_config: { effort: "medium" },
     system: RULES,
-    messages: [{ role: "user", content: `Title: ${piece.title}\nBy: ${piece.by}\nPassage: ${passage}` }],
+    messages: [
+      ...EXAMPLES.flatMap(([p, point, a]) => [{ role: "user" as const, content: "Passage: " + p }, { role: "assistant" as const, content: `Point: ${point}\nMeaning: ${a}` }]),
+      { role: "user", content: `Title: ${piece.title}\nBy: ${piece.by}\nPassage: ${passage}` },
+    ],
   });
-  const said = m.content.map((b) => b.type === "text" ? b.text : "").join("").trim().replace(/^["“]([^"“”]*)["”]$/, "$1").replace(/\.$/, "");
-  if (m.stop_reason !== "end_turn" || !said || said.length > 240 || said.includes("\n")) throw new Error("no usable answer: " + m.stop_reason);
+  console.log(`tokens: ${m.usage.input_tokens} in, ${m.usage.output_tokens} out, ${m.stop_reason}`); // for working out the cost
+  const said = (/^Meaning:(.*)$/m.exec(m.content.map((b) => b.type === "text" ? b.text : "").join(""))?.[1] ?? "").trim().replace(/^["“]([^"“”]*)["”]$/, "$1").replace(/\.$/, "");
+  if (m.stop_reason !== "end_turn" || !said || said.length > 240) throw new Error("no usable answer: " + m.stop_reason);
   return said;
 }
 
