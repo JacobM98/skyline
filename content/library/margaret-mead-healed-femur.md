@@ -1,6 +1,7 @@
 ---
 title: Did Margaret Mead Think a Healed Femur Was the Earliest Sign of Civilization?
 slug: margaret-mead-healed-femur
+favourite: true
 category: People
 summary: Margaret Mead is said to have called a healed thigh bone the first sign of civilisation. An anthropologist goes looking for proof that she ever did.
 body_format: html

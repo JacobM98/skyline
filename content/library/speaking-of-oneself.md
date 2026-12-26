@@ -1,6 +1,7 @@
 ---
 title: Why speaking to yourself in the third person makes you wiser
 slug: speaking-of-oneself
+favourite: true
 category: Science
 summary: Julius Caesar did it and so does Elmo. Talking about yourself in the third person may be a shortcut to wiser thinking.
 body_format: html

@@ -24,6 +24,19 @@
   /* what may be offered at all: not "unoffered" (over the word limit or taken out by hand, set by build_articles.py), and Christmas pieces
      only from 1 December to 6 January, as with poems */
   const offerable=a=>{if(a.unoffered)return false;if(a.season!=='christmas')return true;const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=6)};
+  /* about 20 favourites ("favourite: true" in an essay's front matter) come up more often: mixed in with the rest, not one after another, so
+     someone who has done 35 to 40 articles has met most of them (Jacob, 26 Dec 2026). After any other article a favourite comes next; after a
+     favourite, another only one time in three, and never three in a row. list is unread articles in the order they'd be offered. A favourite that has already come up and
+     was skipped keeps its place at the back. Today's article, if it leads the list, still does. */
+  const AGAIN=1/3;
+  function mixFavourites(list,daily){
+    const o=get('af-offered')||{},isFav=a=>!!a.favourite&&!o[a.slug],lead=daily&&list[0]===daily?[daily]:[];
+    const pool=list.slice(lead.length),favs=pool.filter(isFav),rest=pool.filter(a=>!isFav(a)),out=[];
+    /* how many favourites in a row have just come up */
+    const all=new Set((LIBRARY||[]).filter(a=>a.favourite).map(a=>a.slug)),latest=Object.keys(o).sort((a,b)=>o[b]-o[a]);
+    let run=lead.length?0:latest.findIndex(x=>!all.has(x));if(run<0)run=latest.length;
+    while(favs.length&&rest.length){const f=!run||(run<2&&Math.random()<AGAIN);run=f?run+1:0;out.push((f?favs:rest).shift())}
+    return [...lead,...out,...favs,...rest]}
   const OPTS={
     article:LENGTHS.map(l=>[l[0],l[1]]),
     puzzle:[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut'],['random','Random']],
@@ -44,9 +57,9 @@
     const lib=(LIBRARY||[]).filter(a=>S.topicOn(a.cat_slug)&&ok(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
     /* The short modern essays (Aeon, The Public Domain Review) come first, then Today's back issues, then the rest of the library (Jacob, 23 Dec 2026) */
     const fresh=lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b));
-    const a=S.byOffered([...(daily&&!readDone(daily)?[daily]:[]),...fresh.filter(a=>a.source),
+    const a=mixFavourites(S.byOffered([...(daily&&!readDone(daily)?[daily]:[]),...fresh.filter(a=>a.source),
       ...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-      ...fresh.filter(a=>!a.source)])[0];
+      ...fresh.filter(a=>!a.source)]),daily)[0];
     if(!a)return null;
     return {type:'article',slug:a.slug,kind:a===daily?'today':'new',title:a.title,questions:a.questions,cat:a.category,cat_slug:a.cat_slug,est:artMins(a,p),read_mins:a.read_mins}}
   /* the game picked, or a random one (not the last one picked, if it can help it). Today's puzzle if it's that game, still
@@ -118,5 +131,5 @@
     load();
     return {reset(){done=false;el.classList.remove('used');el.querySelectorAll('button').forEach(b=>{b.disabled=false;b.removeAttribute('aria-pressed')})}}}
 
-  window.PICK={mount,pick,add,load,LENGTHS,lengthOf,offerable};
+  window.PICK={mount,pick,add,load,LENGTHS,lengthOf,offerable,mixFavourites};
 })();

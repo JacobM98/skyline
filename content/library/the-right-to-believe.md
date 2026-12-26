@@ -1,6 +1,7 @@
 ---
 title: You don’t have a right to believe whatever you want to
 slug: the-right-to-believe
+favourite: true
 category: Philosophy
 summary: "I have a right to believe it" is often the last line of a losing argument. A philosopher asks whether that right exists, and what we owe the truth in return.
 body_format: html

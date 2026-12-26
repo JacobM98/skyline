@@ -1,6 +1,7 @@
 ---
 title: When you split the brain, do you split the person?
 slug: one-brain-cut-in-two
+favourite: true
 category: Science
 summary: Surgeons once separated the two halves of patients' brains to stop their seizures. Did that leave one person behind, or two?
 body_format: html

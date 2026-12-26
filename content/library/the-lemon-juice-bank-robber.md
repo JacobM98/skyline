@@ -1,6 +1,7 @@
 ---
 title: What know-it-alls don’t know, or the illusion of competence
 slug: the-lemon-juice-bank-robber
+favourite: true
 category: Science
 summary: A man robbed two banks with lemon juice on his face, sure that the cameras couldn't see him. Two psychologists wondered how anyone could be so wrong.
 body_format: html

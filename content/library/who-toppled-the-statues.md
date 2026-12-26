@@ -1,6 +1,7 @@
 ---
 title: Did Easter Island culture collapse? The answer is not simple
 slug: who-toppled-the-statues
+favourite: true
 category: Places
 summary: Easter Island is often told as a warning about a people who ruined their own home. Some scholars think that story is a myth.
 body_format: html

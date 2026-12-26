@@ -37,8 +37,8 @@ function build(mins,lengths,list,bank,poemData,artData){
      sessions don't serve the same order. The short modern essays (Aeon, The Public Domain Review) come first, then Today's back issues, then the rest of the library (Jacob, 23 Dec 2026) */
   const lib=(LIBRARY||[]).filter(a=>ok(a)&&SESSION.topicOn(a.cat_slug)&&!SESSION.partRead(a)&&!had.has(a.slug)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
   const fresh=lib.filter(a=>!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||mix(a)-mix(b));
-  const unread=SESSION.byOffered([...fresh.filter(a=>a.source),...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
-    ...fresh.filter(a=>!a.source)]);
+  const unread=PICK.mixFavourites(SESSION.byOffered([...fresh.filter(a=>a.source),...live.filter(a=>a!==daily&&!readDone(a)).sort((a,b)=>(aff[b.cat_slug]||0)-(aff[a.cat_slug]||0)||(b.date>a.date?1:-1)),
+    ...fresh.filter(a=>!a.source)]));
   /* the light steps – poems, painters' galleries and a quick quiz – are picked first so their minutes are kept free, then slotted in
      between rounds once the articles and puzzles are in place (Jacob, 12 Dec 2026). A quick quiz only asks about
      articles they've already read, from earlier weeks; none until they've read an older article. */
@@ -116,7 +116,7 @@ function withLights(items,lights){
 
 const j=u=>fetch(u,{cache:'no-cache'}).then(x=>x.ok?x.json():null).catch(()=>null);
 let LIBRARY=null,ready=null;
-function load(){return ready||(ready=Promise.all([j('/articles/index.json'),j('/articles/library.json'),j('/quiz/bank.json'),j('/poems/poems.json'),j('/paintings/paintings.json')]))}
+function load(){return ready||(ready=Promise.all([j('/articles/index.json'),j('/articles/library.json'),j('/quiz/bank.json'),j('/poems/poems.json'),j('/paintings/paintings.json'),PICK.load()]))}
 async function items(mins){
   const ALL=PICK.LENGTHS.map(l=>l[0]),on=ALL.filter(x=>(SESSION.prefs().lengths||ALL).includes(x)),lengths=on.length?on:ALL;
   const [list,lib,bank,poems,art]=await load();LIBRARY=lib||[];return build(mins,lengths,list||[],bank,poems,art)}

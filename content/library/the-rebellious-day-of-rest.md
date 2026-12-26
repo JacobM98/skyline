@@ -1,6 +1,7 @@
 ---
 title: Let’s bring back the Sabbath as a radical act against ‘total work’
 slug: the-rebellious-day-of-rest
+favourite: true
 category: Philosophy
 summary: A day of rest sounds quaint. But it was dreamed up by people who had escaped from slavery, and it was meant as an act of defiance.
 body_format: html
