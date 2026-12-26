@@ -1,7 +1,6 @@
 ---
 title: On Being Idle
 slug: jerome-on-being-idle
-unoffered: true
 category: Philosophy
 summary: Jerome K. Jerome, author of Three Men in a Boat, on why doing nothing is only fun when you've got something else you should be doing, told through a month of enforced rest at a spa that nearly drove him mad.
 body_format: html

@@ -1,7 +1,6 @@
 ---
 title: Dullborough Town
 slug: dickens-dullborough-town
-unoffered: true
 category: Places
 summary: Charles Dickens goes back to the town where he grew up, decades later. His playing field is under a railway station, the grand High Street turns out to be a lane, and an old schoolfriend doesn't recognise him.
 body_format: html
