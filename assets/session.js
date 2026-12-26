@@ -377,6 +377,7 @@
     /* in the player the finish card stays up with its score (Jacob, 20 Dec 2026: "your puzzle score should be shown to you once
        you've finished a puzzle before moving on"); its Carry on button moves the player on */
     if(EMBED){showGameNext(me);tell({solved:1});return me>=0}
+    mountJoin('puzzle');
     if(me<0)return false;
     showGameNext(me);return true}
   /* a puzzle left unsolved: the game page is closed, or a new puzzle started, with moves made. Games expose
@@ -442,6 +443,15 @@
     if(n){const img=document.createElement('img');img.src=stepIcon(n.it);img.alt='';img.width=img.height=120;
       img.style.cssText='display:block;width:120px;height:120px;margin:-6px auto 6px';box.prepend(img)}
     if(a){a.href=goHref(n);a.textContent=n&&n.it.type==='article'?'Read →':goLabel(n);a.addEventListener('click',()=>leave(me,nextFrom(session(),me),onScreen()))}}
+  /* the offer to join (assets/join.js; Jacob, 26 Dec 2026): at the end of an article, and on a puzzle's finish card. In the player
+     the home page shows it instead, between steps. Bump join.js's ?v=N here and in index.html when it changes. */
+  function mountJoin(place){
+    if(EMBED||get('strivium-account')||document.querySelector('.jn'))return;
+    const put=()=>{if(!window.JOIN||!JOIN.wanted()||document.querySelector('.jn'))return;
+      const box=place==='puzzle'?document.querySelector('#win .card'):document.querySelector('section.next');if(!box)return;
+      const el=JOIN.card(place,place==='puzzle'?{inside:true,dark:game==='lamplight',title:'Keep your scores'}:{});if(place==='puzzle')box.append(el);else box.before(el)};
+    if(window.JOIN){put();return}
+    const s=document.createElement('script');s.src='/assets/join.js?v=1';s.async=true;s.onload=put;document.head.appendChild(s)}
   /* on a puzzle's finish card, #winNext does the same */
   function showGameNext(me){
     const el=document.getElementById('winNext');if(!el)return;
@@ -737,8 +747,8 @@
   {const go=mountSessionStay;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(game){const go=mountGameNext;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
   if(quizPage||poemPage||galleryPage){const go=mountJourneyHeader;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
-  if(art){const go=()=>{mountArticleNext();mountDailyNext();mountJourneyHeader();watchArticle();watchPlace()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
+  if(art){const go=()=>{mountArticleNext();mountDailyNext();mountJourneyHeader();watchArticle();watchPlace();mountJoin('article')};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}
 })();
 /* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,
    so everyone else's pages stay exactly as light as before. Bump its ?v=N here (and on /settings/ and /reading/) when it changes. */
-(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=12';s.async=true;document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=13';s.async=true;document.head.appendChild(s)}}catch(e){}})();

@@ -67,6 +67,7 @@ button:active{transform:scale(.97)}
 
 /* the stream: bridges and steps, one after another */
 #stream{position:relative;z-index:1;padding-top:var(--fh)}
+#stream>.jn{width:calc(100% - 32px)}
 .step{position:relative}
 .step:last-child{min-height:calc(100svh - var(--fh))}   /* the newest step can always be brought up to just under the bar, even a short poem */
 .step iframe{display:block;width:100%;border:0;background:transparent;height:70vh}
@@ -144,14 +145,6 @@ button:active{transform:scale(.97)}
 .dayend .lede{font-size:18px;color:var(--soft);margin:0 0 18px;text-wrap:balance}
 .linkb{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px;min-height:44px;font-size:15px}
 .linkb:hover{color:var(--ink)}
-.signup{margin:26px auto 0;max-width:480px;text-align:left;padding:20px 22px;border:1px solid var(--line);border-radius:24px;background:color-mix(in srgb,var(--paper) 92%,transparent)}
-.signup h3{font:800 24px/1.05 var(--display);text-transform:uppercase;margin:0 0 6px}
-.signup p{margin:0 0 12px;color:var(--soft);font-size:15px}
-.mrow{display:flex;gap:8px;flex-wrap:wrap}
-.mrow input[type=email]{flex:1 1 200px;min-height:46px;font:16px var(--sans);padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
-.mrow button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--coral);color:#fff;font-weight:700}
-.signup .fine{font-size:13px;margin:10px 0 0}
-.signup .fine a{color:inherit}
 /* the summary: what you did this time, with your puzzle scores, and the way back to a fresh home page (Jacob, 20 Dec 2026) */
 .finale{min-height:calc(100svh - var(--fh));display:grid;place-items:center;padding:48px 22px 60px;text-align:center;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
 .finale .box{width:100%;max-width:520px}
@@ -207,17 +200,6 @@ button:active{transform:scale(.97)}
   <h2>That’s today.</h2>
   <p class="lede"></p>
   <button class="linkb share" type="button">Share today’s Strivium</button>
-  <section class="signup" hidden>
-    <div class="mf">
-      <h3>Get it in your inbox</h3>
-      <p>One article and one puzzle, every morning at 7:30.</p>
-      <form method="post" target="_blank">
-        <div class="mrow"><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Your email address"><input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="skyline-site"><button type="submit">Sign up</button></div>
-      </form>
-      <p class="fine">Your address is kept by Buttondown, our email service, and only used for this email · <a href="/privacy/">Privacy</a></p>
-    </div>
-    <div class="md" hidden><h3>Nearly there</h3><p>A Buttondown page has opened in a new tab – finish any check it asks for, then look for a confirmation email and click the link inside. Not seeing it? Check your spam or promotions folder.</p></div>
-  </section>
 </div></section></template>
 <template id="finaleT"><section class="finale" data-tone="paper"><div class="box">
   <p class="kick"></p>
@@ -232,6 +214,7 @@ button:active{transform:scale(.97)}
 <script src="/assets/points.js?v=9"></script>
 <script src="/assets/explore-pick.js?v=15"></script>
 <script src="/assets/fill.js?v=11"></script>
+<script src="/assets/join.js?v=1"></script>
 <script>
 /* Strivium is one player (Jacob, 20 Dec 2026: "Strivium should start in a player… the whole website is the player, but I
    want that to be simple"). The page opens on three choices – Today (today's read and puzzle), Choose (an article, a puzzle
@@ -407,7 +390,8 @@ function todayItems(){const a=todayArt(),list=[];
   listReady.then(async()=>{let a=(LIST||[]).find(x=>x.slug===r);
     if(!a)a=(await fetch('/articles/library.json').then(x=>x.ok?x.json():[]).catch(()=>[])).find(x=>x.slug===r);
     if(!a){document.documentElement.style.visibility='';history.replaceState(null,'','/');return}
-    const list=[artItem(a,a.date===key?'today':'pick')];const only=new URLSearchParams(location.search).has('only');   /* picked up again from My profile: just the article */
+    const list=[artItem(a,a.date===key?'today':'pick')];list[0].link=1;   /* came from outside, so joining is offered straight after it */
+    const only=new URLSearchParams(location.search).has('only');   /* picked up again from My profile: just the article */
     if(!only&&!puzzleDone())list.push(puzItem());
     track(only?'pick-up':'link-read');start(list)})}}
 
@@ -449,14 +433,20 @@ function advance(soft){
   const s=session();
   const prev=s&&s.items[cur];retire(cur,true);
   const n=s?s.items.findIndex(it=>!it.done&&!it.skipped):-1;
-  if(n>=0){later(add(n,prev,false),soft);setTimeout(()=>{busy=false},600);return}
+  if(n>=0){
+    /* someone who came for this one article is offered to join before the puzzle, as they may not stay for it. The page stops at
+       the offer rather than gliding on past it */
+    const j=prev&&prev.link&&prev.done&&join('player',{next:()=>{if(nx)glideTo(nx);if(!JOIN.wanted())setTimeout(()=>dropJoin(),900)}}),nx=(j&&stream.appendChild(j),add(n,prev,false));
+    if(j){const st=steps.get(n);if(st)st.pulled=true}
+    later(j||nx,soft);setTimeout(()=>{busy=false},600);return}
   cur=-1;drawBar();
   const from=prev&&prev.from;
   if(from==='today'&&todayLeft()===0){SESSION.dayBonus(todayArt());const e=dayEnd(s?s.items.filter(x=>x.from==='today'):[]);chooser('Got more time?');later(e,soft)}
   else if(from==='fill'){const e=bridgeEl({a:'That’s your '+prev.fill+' minutes.',b:''},'paper',true);stream.appendChild(e);
     const p=POINTS.panel(s.items.filter(x=>x.from==='fill'&&x.batch===prev.batch&&x.done).map(ptRow));if(p){const sec=document.createElement('section');sec.className='ptsec';sec.dataset.tone='paper';sec.appendChild(p);stream.appendChild(sec)}
+    {const j=join('player');if(j)stream.appendChild(j)}
     repaint();chooser('Still got time?');later(e,soft)}
-  else later(chooser('What next?'),soft);
+  else{const j=join('player');if(j)stream.appendChild(j);const c=chooser('What next?');later(j||c,soft)}
   setTimeout(()=>{busy=false},600)}
 /* a puzzle that's been left gives up its 3D board: one line stays in its place. Above the screen, the page is moved by
    what it lost, so what you're looking at stays put. */
@@ -566,6 +556,13 @@ function ptRow(it){const r=it.type==='article'?get('recall-score:'+it.slug):null
   return {id:it.pid,icon:SESSION.stepIcon(it),title:it.type==='puzzle'?(it.practice?'':'Today’s ')+NAMES[it.game]:it.title||'A poem',
     sub:it.type==='article'?it.cat+(r&&r.of?' · '+r.n+'/'+r.of+' on the questions':it.pid?'':' · questions skipped')
       :it.type==='puzzle'?(LVS[it.lv!=null?it.lv:SESSION.puzzleLevel(it.game,!it.practice)]||'')+(it.score!=null?' · '+it.score+' out of '+it.cap:''):it.type==='painting'?'Paintings':it.poet||''}}
+/* ---- the offer to join (assets/join.js; Jacob, 26 Dec 2026): once a sitting, and again under "That's today." ---- */
+function dropJoin(){const el=stream.querySelector('.jn');if(!el)return;const above=el.getBoundingClientRect().top<FH(),h=document.documentElement.scrollHeight;el.remove();
+  if(above)scrollBy({top:document.documentElement.scrollHeight-h,behavior:'instant'})}
+function join(place,o){
+  if(!window.JOIN||!JOIN.wanted())return null;
+  try{if(place!=='today'&&sessionStorage.getItem('join-shown'))return null;sessionStorage.setItem('join-shown','1')}catch(e){}
+  dropJoin();const el=JOIN.card(place,o);el.dataset.tone='paper';return el}
 /* ---- "That's today." ---- */
 function dayEnd(items){
   const sec=$('dayendT').content.firstElementChild.cloneNode(true),st=streak();
@@ -573,9 +570,7 @@ function dayEnd(items){
   sec.querySelector('.lede').textContent=(st>1?st+' days in a row. ':'')+'See you tomorrow.';
   {const p=POINTS.panel((items||[]).filter(it=>it.done).map(ptRow));if(p)sec.querySelector('.lede').after(p)}
   const btn=sec.querySelector('.share');btn.addEventListener('click',()=>shareDay(btn));
-  const su=sec.querySelector('.signup');
-  if(!get('skyline-mail-signed')){su.hidden=false;const f=su.querySelector('form');f.action='https://buttondown.com/api/emails/embed-subscribe/strivium';
-    f.addEventListener('submit',()=>{setTimeout(()=>{su.querySelector('.mf').hidden=true;su.querySelector('.md').hidden=false;put('skyline-mail-signed',1);track('email-signup')},50)})}
+  {const j=join('today',{title:'Come back tomorrow'});if(j)sec.querySelector('.box').appendChild(j)}
   stream.appendChild(sec);repaint();
   if(window.StriviumCard){const s=StriviumCard.today({no:dayNo,key,art:todayArt(),game:todays});s&&StriviumCard.prepare(s)}
   return sec}

@@ -251,10 +251,16 @@
     await call('/rest/v1/rpc/delete_me',{method:'POST',body:{}});
     forget();fire('strivium:account',{signedIn:false});
   }
+  /* the daily email, in the same step (Jacob, 26 Dec 2026): supabase/functions/daily adds this account's own address to Buttondown.
+     Only call it once the reader has asked for it. skyline-mail-signed is the "already signed up" flag. */
+  async function daily(place){
+    await call('/functions/v1/daily',{method:'POST',body:{place}});
+    localStorage.setItem('skyline-mail-signed','1');
+  }
   /* every saved row with its server time, for /reading/ (dates you read things on any device) */
   const rows=()=>call('/rest/v1/progress?select=key,updated_at&order=updated_at.desc');
 
   window.ACCOUNT={ready:READY,get user(){const a=acct();return a?{email:a.email,name:a.name}:null},
-    sync,clear,googleButton,sendCode,verifyCode,signOut,deleteAccount,rows};
+    sync,clear,googleButton,sendCode,verifyCode,signOut,deleteAccount,daily,rows};
   sync();
 })();
