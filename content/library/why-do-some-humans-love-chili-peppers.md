@@ -1,6 +1,7 @@
 ---
 title: Why Do (Some) Humans Love Chili Peppers?
 slug: why-do-some-humans-love-chili-peppers
+favourite: true
 category: Culture
 summary: Indian, Thai and Korean cooks had no chilies at all until the 16th century. Why did so much of the world take to a plant that hurts?
 body_format: html

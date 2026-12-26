@@ -1,6 +1,7 @@
 ---
 title: Books Fatal to Their Authors (1895)
 slug: books-fatal-to-their-authors
+favourite: true
 category: History
 summary: Eat your book or lose your head. Sasha Archibald leafs through a Victorian priest's catalogue of writers who were burned, banished and beaten for what they wrote.
 body_format: html

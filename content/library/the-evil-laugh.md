@@ -1,6 +1,7 @@
 ---
 title: Why your favourite film baddies all have a truly evil laugh
 slug: the-evil-laugh
+favourite: true
 category: Culture
 summary: From Jafar to Jack Nicholson, film villains can't stop cackling. One scholar thinks he knows why the sound gets under our skin.
 body_format: html

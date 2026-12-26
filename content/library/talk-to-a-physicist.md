@@ -1,6 +1,7 @@
 ---
 title: What I learned as a hired consultant for autodidact physicists
 slug: talk-to-a-physicist
+favourite: true
 category: People
 summary: Short of work, a physicist offered to take calls from amateurs with their own theories of everything, at $50 for 20 minutes. She expected crackpots.
 body_format: html

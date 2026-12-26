@@ -1,6 +1,7 @@
 ---
 title: Think everyone died young in ancient societies? Think again
 slug: did-everyone-die-young-in-the-past
+favourite: true
 category: Science
 summary: "Nobody lived past 30" is one of the best-known facts about the ancient world. It isn't true. The proof is in the teeth.
 body_format: html

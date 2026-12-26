@@ -1,6 +1,7 @@
 ---
 title: Among the Moss Piglets: The First Image of a Tardigrade (1773)
 slug: first-tardigrade
+favourite: true
 category: Nature
 summary: In 1773 a German pastor with a new microscope found a tiny clawed creature in some duckweed and called it a “little water bear”. Natalie Lawrence on the first person to draw a tardigrade.
 body_format: html

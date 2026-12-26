@@ -1,6 +1,7 @@
 ---
 title: An ant colony has memories that its individual members don’t have
 slug: an-ant-colonys-memory
+favourite: true
 category: Nature
 summary: No ant lives longer than about a year, yet a colony can remember its trails for decades and grows wiser with age. Deborah Gordon has spent years working out how, and thinks your brain may work in a similar way.
 body_format: html

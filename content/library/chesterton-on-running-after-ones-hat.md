@@ -1,6 +1,7 @@
 ---
 title: On Running After One's Hat
 slug: chesterton-on-running-after-ones-hat
+favourite: true
 category: Philosophy
 summary: G. K. Chesterton argues that most of life's small annoyances, a flood, a stuck drawer, a hat blowing down the street, are adventures if you choose to see them that way. A short, very funny case for reframing.
 body_format: html

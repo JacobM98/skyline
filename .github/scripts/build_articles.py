@@ -346,6 +346,8 @@ if __name__ == "__main__":
                          # Explore offers the short modern essays (FIRST) first (Jacob, 23 Dec 2026)
                          **({"source": meta["source"]} if folder == "library" and (meta.get("source") in FIRST or meta.get("author") in FIRST_AUTHORS) else {}),
                          **({"unoffered": True} if words > MAX_OFFERED or meta.get("unoffered") else {}),
+                         # one of about 20 essays that Choose and Fill my time bring up more often (Jacob, 26 Dec 2026)
+                         **({"favourite": True} if meta.get("favourite") else {}),
                          **({"season": meta["season"]} if meta.get("season") else {}),
                          # one hooky question from the article, shown on the share card (falls back to the title)
                          **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})

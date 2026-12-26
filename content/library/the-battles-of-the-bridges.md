@@ -1,6 +1,7 @@
 ---
 title: Venetian Bridge Brawls in 17th and 18th Century Art
 slug: the-battles-of-the-bridges
+favourite: true
 category: Places
 summary: Long before the gondola rides, Venetians spent their Sundays and holidays punching each other off bridges while thousands cheered. Thea Applebaum Licht on a city’s favourite fight.
 body_format: html

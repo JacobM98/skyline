@@ -380,7 +380,8 @@
   "read_mins": 6,
   "words": 1220,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -788,7 +789,8 @@
   "read_mins": 4,
   "words": 718,
   "questions": 3,
-  "source": "The Public Domain Review"
+  "source": "The Public Domain Review",
+  "favourite": true
  },
  {
   "library": true,
@@ -1171,7 +1173,8 @@
   "author": "G. K. Chesterton",
   "read_mins": 6,
   "words": 1330,
-  "questions": 3
+  "questions": 3,
+  "favourite": true
  },
  {
   "library": true,
@@ -1291,7 +1294,8 @@
   "read_mins": 5,
   "words": 1023,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -1528,7 +1532,8 @@
   "read_mins": 6,
   "words": 1336,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -1960,7 +1965,8 @@
   "read_mins": 4,
   "words": 793,
   "questions": 3,
-  "source": "The Public Domain Review"
+  "source": "The Public Domain Review",
+  "favourite": true
  },
  {
   "library": true,
@@ -3712,7 +3718,8 @@
   "read_mins": 5,
   "words": 1023,
   "questions": 3,
-  "source": "SAPIENS"
+  "source": "SAPIENS",
+  "favourite": true
  },
  {
   "library": true,
@@ -4179,7 +4186,8 @@
   "read_mins": 5,
   "words": 923,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -4948,7 +4956,8 @@
   "read_mins": 5,
   "words": 1146,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -5081,7 +5090,8 @@
   "read_mins": 6,
   "words": 1357,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -5237,7 +5247,8 @@
   "read_mins": 3,
   "words": 685,
   "questions": 3,
-  "source": "The Public Domain Review"
+  "source": "The Public Domain Review",
+  "favourite": true
  },
  {
   "library": true,
@@ -5706,7 +5717,8 @@
   "read_mins": 6,
   "words": 1256,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -5742,7 +5754,8 @@
   "read_mins": 4,
   "words": 852,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -6068,7 +6081,8 @@
   "read_mins": 5,
   "words": 926,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -6129,7 +6143,8 @@
   "read_mins": 4,
   "words": 765,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -6730,7 +6745,8 @@
   "read_mins": 6,
   "words": 1295,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -6778,7 +6794,8 @@
   "read_mins": 5,
   "words": 1040,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -7500,7 +7517,8 @@
   "read_mins": 5,
   "words": 1131,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -8232,7 +8250,8 @@
   "read_mins": 5,
   "words": 1064,
   "questions": 3,
-  "source": "Aeon"
+  "source": "Aeon",
+  "favourite": true
  },
  {
   "library": true,
@@ -8304,7 +8323,8 @@
   "read_mins": 6,
   "words": 1255,
   "questions": 3,
-  "source": "SAPIENS"
+  "source": "SAPIENS",
+  "favourite": true
  },
  {
   "library": true,
