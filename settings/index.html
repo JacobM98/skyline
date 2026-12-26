@@ -144,7 +144,6 @@ a.row{color:inherit;text-decoration:none}
   <button class="row" id="outBtn" type="button"><span class="txt"><span class="nm">Sign out</span></span></button>
   <button class="row danger" id="delBtn" type="button"><span class="txt"><span class="nm">Delete my account</span></span></button>
 </div>
-<form id="bdF" method="post" target="_blank" action="https://buttondown.com/api/emails/embed-subscribe/strivium" hidden><input type="hidden" name="email"></form>
 <p class="note" id="acNote">Optional – Strivium works just the same without one.</p>
 </section>
 
@@ -272,7 +271,7 @@ $('learn').addEventListener('change',e=>{const on=e.target.checked;SESSION.setPr
    Not yours: the sign-in and sync notes, lists and puzzles any browser would rebuild, and GoatCounter's own switch. */
 const NOT_MINE=/^(strivium-(account|sync-|owner$|index$)|lamplight-puzzle-|skipgc$)/;
 /* Clear also keeps your settings, the email sign-up, and which tours and tips you've seen */
-const KEPT=/(-level|-tour-seen|-tutorial-seen(-\d+)?)$|^(af-prefs|older-view|meanings-tapped|meaning-used|skyline-mail-signed|strivium-welcomed)$|^tip-seen:/;
+const KEPT=/(-level|-tour-seen|-tutorial-seen(-\d+)?)$|^(af-prefs|older-view|meanings-tapped|meaning-used|skyline-mail-signed|join-later|strivium-welcomed)$|^tip-seen:/;
 $('dlBtn').addEventListener('click',()=>{
   const out={exported:new Date().toISOString(),note:'Everything Strivium keeps about your reading and puzzles, from this browser only.'};
   for(const k of Object.keys(localStorage).filter(k=>!NOT_MINE.test(k)).sort())out[k]=get(k)??localStorage.getItem(k);
@@ -296,7 +295,7 @@ $('done').addEventListener('click',e=>{let r=null;try{r=new URL(document.referre
   if(r&&r.origin===location.origin&&r.pathname!==location.pathname&&history.length>1){e.preventDefault();history.back()}});
 }
 </script>
-<script src="/assets/account.js?v=12"></script>
+<script src="/assets/account.js?v=13"></script>
 <script>
 /* Account section (20 Dec 2026): Google button, or a code by email (Supabase sends 8 digits; the box takes any length); then the daily email, Sign out, Delete my account */
 {
@@ -325,12 +324,13 @@ if(AC&&AC.ready){
     finally{$('emB').disabled=false}});
   $('cdF').addEventListener('submit',async e=>{e.preventDefault();err('');$('cdB').disabled=true;
     try{await AC.verifyCode(email,$('cd').value)}catch(x){err(nice(x))}finally{$('cdB').disabled=false}});
-  /* the daily email stays Buttondown's and the reader's own choice: one tap signs the account's address up (Buttondown opens
-     in a new tab to confirm, as with the homepage box); skyline-mail-signed is the homepage's own "already signed up" flag */
+  /* the daily email is the reader's own choice: one tap signs the account's address up. It's been proved already, by Google or
+     our code, so there's nothing more to confirm (Jacob, 26 Dec 2026) */
   function mail(){const on=!!localStorage.getItem('skyline-mail-signed');$('mailB').hidden=on;
     $('mailDs').textContent=on?'You’re signed up – it comes each morning':'Today’s article and puzzle, each morning'}
-  $('mailB').addEventListener('click',()=>{const u=AC.user;if(!u||!u.email)return;const f=$('bdF');f.elements.email.value=u.email;f.submit();
-    try{localStorage.setItem('skyline-mail-signed','1')}catch(e){}setTimeout(mail,50)});
+  $('mailB').addEventListener('click',async()=>{if(!AC.user)return;$('mailB').disabled=true;
+    try{await AC.daily('settings');window.SESSION&&SESSION.track('email-signup');mail()}catch(e){$('mailDs').textContent='That didn’t go through. Please try again.'}
+    $('mailB').disabled=false});
   $('outBtn').addEventListener('click',async()=>{await AC.signOut()});
   /* two taps, like Clear my data (no pop-up dialogs) */
   let armed=0;
