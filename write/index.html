@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Write for Strivium</title>
-<meta name="description" content="The Strivium essay competition: ten personal essays published, and one wins $50. Free to enter until 31 March 2027.">
+<meta name="description" content="The Strivium essay competition: ten personal essays published, and one wins $50. Free to enter until 14 February 2027.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://strivium.app/write/">
 <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Strivium">
 <meta property="og:url" content="https://strivium.app/write/">
 <meta property="og:title" content="Write for Strivium">
-<meta property="og:description" content="The Strivium essay competition: ten personal essays published, and one wins $50. Free to enter until 31 March 2027.">
+<meta property="og:description" content="The Strivium essay competition: ten personal essays published, and one wins $50. Free to enter until 14 February 2027.">
 <meta property="og:image" content="https://strivium.app/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,8 +73,8 @@ textarea{min-height:80px;margin-bottom:0}
 <p>The subject can be anything. You don’t need to be an expert, but you do need to have something to say. Send 800 to 2,500 words, non-fiction only for now. It can be new, or already on your Substack or blog.</p>
 <h2>How it works</h2>
 <ul>
-<li>Send your essay by the end of Wednesday 31 March 2027, UK time. It’s free to enter.</li>
-<li>We’ll choose ten to publish, and an independent judge will pick the winner from the ten. We’ll email all ten writers and announce the winner by 30 April.</li>
+<li>Send your essay by the end of Sunday 14 February 2027, UK time. It’s free to enter, but you do need to subscribe to the Strivium daily email, which is free too. The form signs you up.</li>
+<li>We’ll choose ten to publish, and an independent judge will pick the winner from the ten. We’ll email all ten writers, publish their essays during March, and announce the winner on Wednesday 31 March.</li>
 <li>We publish in full, with your name at the top and a link back to you. We only fix obvious typos.</li>
 <li>You keep the copyright and can publish your essay anywhere else.</li>
 <li>If yours isn’t one of the ten, we may still ask to run it later.</li>
@@ -97,7 +97,7 @@ textarea{min-height:80px;margin-bottom:0}
 <div class="checks">
 <label class="chk"><input type="checkbox" name="mine" required><span>It’s my own work, and I own the rights to it.</span></label>
 <label class="chk"><input type="checkbox" name="ok" required><span>Strivium may publish it in full, credited to me, unedited apart from obvious typos. I keep the copyright.</span></label>
-<label class="chk"><input type="checkbox" name="optin"><span>Email me each morning with the day’s article and puzzle. Optional, and it makes no difference to your entry. Your address is kept by Buttondown, our email service, and used only for that email.</span></label>
+<label class="chk"><input type="checkbox" name="optin" required><span>Sign me up to the Strivium daily email: the day’s article and puzzle each morning. I can unsubscribe at any time, and it won’t affect my entry. My address is kept by Buttondown, the email service, and used only for that email.</span></label>
 </div>
 <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err" id="need" hidden>Add a link to your essay, or paste it in.</p>
@@ -108,12 +108,12 @@ textarea{min-height:80px;margin-bottom:0}
 <div id="done" hidden aria-live="polite">
 <h2>Thanks, your essay is in</h2>
 <p>We’ll email you if it’s one of the ten.</p>
-<p id="bdnote" hidden>A Buttondown page has opened in a new tab to sign you up to the daily email. Finish any check it asks for, then click the link in the confirmation email (if you’re already subscribed, there’s nothing more to do).</p>
+<p>A Buttondown page has opened in a new tab to sign you up to the daily email. Finish any check it asks for, then click the link in the confirmation email (if you’re already subscribed, there’s nothing more to do).</p>
 </div>
 <p class="fine">What you send comes to us by email through Web3Forms, a form service, and is used only to consider your essay. See <a href="../privacy/">Privacy</a>.</p>
 </main>
 <script>
-// Submissions go to ENDPOINT (Web3Forms, which emails them to hello@strivium.app), and if the reader ticked the daily email, their address goes to Buttondown in a new tab. Neither that nor Substack is a condition of entering (Jacob, 26 Dec 2026).
+// Submissions go to ENDPOINT (Web3Forms, which emails them to hello@strivium.app), and the address is signed up to the daily email through Buttondown in a new tab. The daily email is a condition of entering; Substack is not (Jacob, 26 Dec 2026).
 const ENDPOINT='https://api.web3forms.com/submit',KEY='f58272e1-6e27-43a3-95c8-be5cfe107942';  // the access key is public by design: it only lets a form send to our own inbox
 const BD='https://buttondown.com/api/emails/embed-subscribe/strivium';
 const f=document.getElementById('sub'),bd=document.getElementById('bd'),err=document.getElementById('err');
@@ -124,15 +124,14 @@ f.addEventListener('submit',async e=>{
   document.getElementById('need').hidden=true;
   const b=f.querySelector('button');b.disabled=true;err.hidden=true;
   // sign-up first, while the click still counts as the reader's own, so the new tab isn't blocked
-  const daily=f.elements.optin.checked;
-  if(daily){bd.action=BD;bd.elements.email.value=v('email');bd.submit()}
+  bd.action=BD;bd.elements.email.value=v('email');bd.submit();
   try{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({name:v('name'),email:v('email'),title:v('title'),link:v('link')||'–',essay:v('text')||'(see link)',substack:v('substack')||'–',why:v('why')||'–',
-        confirmed:(daily?'Asked for':'Did not ask for')+' the daily email; own work; OK to publish in full, credited, typo fixes only',
+        confirmed:'Signed up to the daily email; own work; OK to publish in full, credited, typo fixes only',
         access_key:KEY,subject:'Strivium essay: '+v('title'),from_name:'Strivium submissions',botcheck:v('botcheck')})});
     const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0;
-    f.hidden=true;document.getElementById('bdnote').hidden=!daily;document.getElementById('done').hidden=false;
+    f.hidden=true;document.getElementById('done').hidden=false;
   }catch(_){err.hidden=false;b.disabled=false}
 });
 </script>
