@@ -1,6 +1,7 @@
 ---
 title: Put down your phone and engage in boredom – how philosophy can help with digital overload
 slug: boredom-heidegger
+unoffered: true
 date: 2026-12-09
 category: Philosophy
 summary: A philosophy researcher turns to Martin Heidegger to argue that boredom, the feeling our phones never let us reach, is where real reflection begins.

@@ -1,6 +1,7 @@
 ---
 title: Christmas
 slug: irving-christmas
+season: christmas
 date: 2026-12-27
 category: Culture
 summary: In 1819 a young American in England went looking for the old English Christmas of carols, wassail and open houses, and found it already fading. Washington Irving’s essay helped to bring those customs back, on both sides of the Atlantic.

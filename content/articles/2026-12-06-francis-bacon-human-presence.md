@@ -1,6 +1,7 @@
 ---
 title: Francis Bacon: Human Presence – a compelling look at how the artist redefined portraiture
 slug: francis-bacon-human-presence
+unoffered: true
 date: 2026-12-06
 category: Culture
 summary: A review of the National Portrait Gallery's Francis Bacon exhibition, and of how his dissolving, violently painted faces turned portraiture into a study of death.

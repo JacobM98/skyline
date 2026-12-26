@@ -1,6 +1,7 @@
 ---
 title: Why are sunsets so pretty in winter? There’s a simple explanation
 slug: winter-sunsets
+unoffered: true
 date: 2026-12-05
 category: Science
 summary: A solar physicist explains how the Sun's low winter path and drier air combine to make winter sunsets more vivid – and make them linger.

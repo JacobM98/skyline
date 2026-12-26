@@ -1,6 +1,7 @@
 ---
 title: Giant ‘kings of apes’ once roamed southern China. We solved the mystery of their extinction
 slug: giant-apes-extinction
+unoffered: true
 date: 2026-12-12
 category: Science
 summary: The team that tracked Gigantopithecus, the biggest ape that ever lived, through the caves of southern China explain how a changing forest and a fussy diet drove it to extinction.

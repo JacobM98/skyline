@@ -1,6 +1,7 @@
 ---
 title: Why Winter Solstice Celebrations Persist
 slug: winter-solstice-celebrations
+season: christmas
 date: 2026-12-24
 category: Places
 summary: At Chichén Itzá, the winter solstice sun climbs one side of a Maya pyramid and a shadow splits it in two. Elizabeth Svoboda looks at why people have marked the darkest day for thousands of years, and why many still do.

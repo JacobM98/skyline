@@ -42,10 +42,12 @@ CAT_COLOURS = {
 FIRST = ("Aeon", "The Public Domain Review", "SAPIENS")
 # authors offered in that first group too, whatever the source (24 Dec 2026)
 FIRST_AUTHORS = ("A. G. Gardiner",)
-# essays with more words than this, and everything from The Conversation, are marked "unoffered": never offered in Choose or
-# Fill my time (Jacob, 24 Dec 2026). Their pages stay up, and Today still shows one on its day
-# "unoffered: true" in an essay's front matter does the same for a single essay, such as one that leans on old politics
-MAX_OFFERED = 1365
+# essays with more words than this are marked "unoffered": never offered in Choose or Fill my time (Jacob, 26 Dec 2026: 2,500, up
+# from 1,365). Their pages stay up, and Today still shows one on its day.
+# "unoffered: true" in an essay's front matter does the same for a single essay, such as one that leans on old politics or a piece
+# from The Conversation that isn't good enough (allowed again on 26 Dec 2026, but only the good ones)
+# "season: christmas" keeps an essay to 1 December to 6 January there (assets/explore-pick.js, offerable)
+MAX_OFFERED = 2500
 
 
 def smart(text):
@@ -343,7 +345,8 @@ if __name__ == "__main__":
                          "questions": len(parts[1]),
                          # Explore offers the short modern essays (FIRST) first (Jacob, 23 Dec 2026)
                          **({"source": meta["source"]} if folder == "library" and (meta.get("source") in FIRST or meta.get("author") in FIRST_AUTHORS) else {}),
-                         **({"unoffered": True} if words > MAX_OFFERED or meta.get("source") == "The Conversation" or meta.get("unoffered") else {}),
+                         **({"unoffered": True} if words > MAX_OFFERED or meta.get("unoffered") else {}),
+                         **({"season": meta["season"]} if meta.get("season") else {}),
                          # one hooky question from the article, shown on the share card (falls back to the title)
                          **({"share_q": meta["share_question"]} if meta.get("share_question") else {})})
         dest = ROOT / "articles" / meta["slug"] / "index.html"

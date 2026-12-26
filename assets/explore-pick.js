@@ -1,5 +1,5 @@
-/* Explore, pick it yourself (Jacob, 20 Dec 2026): Article | Puzzle | Glimpse (was Vignette until 22 Dec), then a second row (Shorter/Longer, a game, or
-   Poem/Painting). Shorter is under 900 words, Longer is 900 and over (Jacob, 24 Dec 2026, replacing the lengths in minutes). Poems and paintings share one button, as the short things (Jacob, 22 Dec 2026). Shared by the Explore tab (index.html, the first choice) and the player (/explore/play/), where the same
+/* Explore, pick it yourself (Jacob, 20 Dec 2026): Article | Puzzle | Glimpse (was Vignette until 22 Dec), then a second row (Short/Medium/Long, a game, or
+   Poem/Painting). Short is under 900 words, Medium 900 to 1,199, Long 1,200 and over (Jacob, 26 Dec 2026, replacing Shorter/Longer). Poems and paintings share one button, as the short things (Jacob, 22 Dec 2026). Shared by the Explore tab (index.html, the first choice) and the player (/explore/play/), where the same
    choice comes back underneath each finished thing ("once you've completed that, it scrolls down again and asks what you
    want to do next"). Needs assets/session.js first. Bump ?v=N wherever it's loaded when this file changes.
 
@@ -18,12 +18,17 @@
   let ready=null;
   function load(){return ready||(ready=Promise.all([j('/articles/index.json').then(l=>LIST=l||[]),j('/articles/library.json').then(l=>LIBRARY=l||[]),j('/poems/poems.json').then(d=>POEMS=d),j('/paintings/paintings.json').then(d=>ART=d)]))}
 
-  const LONGER=900;   /* words */
+  /* the three lengths, shared with Fill my time (assets/fill.js): [name, label, from this many words] */
+  const LENGTHS=[['short','Short',0],['medium','Medium',900],['long','Long',1200]];
+  const lengthOf=a=>LENGTHS.filter(l=>(a.words||0)>=l[2]).pop()[0];
+  /* what may be offered at all: not "unoffered" (over the word limit or taken out by hand, set by build_articles.py), and Christmas pieces
+     only from 1 December to 6 January, as with poems */
+  const offerable=a=>{if(a.unoffered)return false;if(a.season!=='christmas')return true;const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=6)};
   const OPTS={
-    article:[['shorter','Shorter'],['longer','Longer']],
+    article:LENGTHS.map(l=>[l[0],l[1]]),
     puzzle:[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut'],['random','Random']],
     short:[['poem','Poem'],['painting','Painting']]};
-  const ROW={article:'Shorter or longer',puzzle:'Which puzzle',short:'A poem or a painting'};
+  const ROW={article:'Short, medium or long',puzzle:'Which puzzle',short:'A poem or a painting'};
   const ICON={skyline:'games/skyline-256.webp',lamplight:'games/lamplight-256.webp',woodcut:'games/woodcut-256.webp',poem:'antifeed/poem-256.webp?v=2',painting:'antifeed/painting-256.webp'};
   const KINDS=[['article','Article','/assets/icons/antifeed/article-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['short','Glimpse','/assets/icons/antifeed/poem-painting-256.webp']];
 
@@ -34,7 +39,7 @@
      topics first in each, the ones never offered before those that were. Never one they've read: with none left unread there's nothing to give (Jacob, 22 Dec 2026) */
   function pickArticle(b){
     const key=ymd(new Date()),p=S.model(),list=LIST||[],aff=S.affinity(list),readDone=S.wasRead;
-    const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>!a.unoffered&&(b==='longer')===(a.words>=LONGER)&&!had.has(a.slug)&&!S.partRead(a);   /* "unoffered" = over the word limit or from The Conversation (Jacob, 24 Dec 2026) */   /* articles in progress wait in Settings → My data (Jacob, 22 Dec 2026) */
+    const had=new Set(taken().filter(x=>x.type==='article').map(x=>x.slug)),ok=a=>offerable(a)&&lengthOf(a)===b&&!had.has(a.slug)&&!S.partRead(a);   /* articles in progress wait in Settings → My data (Jacob, 22 Dec 2026) */
     const live=list.filter(a=>a.date<=key&&S.topicOn(a.cat_slug)&&ok(a)),daily=live.find(a=>a.date===key);
     const lib=(LIBRARY||[]).filter(a=>S.topicOn(a.cat_slug)&&ok(a)),mix=a=>{let h=0;for(const c of a.slug+key)h=(h*31+c.charCodeAt(0))|0;return h};
     /* The short modern essays (Aeon, The Public Domain Review) come first, then Today's back issues, then the rest of the library (Jacob, 23 Dec 2026) */
@@ -77,14 +82,14 @@
     '.xp-kinds img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(20,16,30,.14))}'+
     '.xp-kinds button[aria-checked=true]{border:2px solid #ff5a36;padding:13px 7px 11px}'+
     '.xp-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px;margin-top:14px;animation:xpIn .35s cubic-bezier(.2,.7,.2,1) both}'+
-    '.xp-opts[hidden]{display:none}.xp-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}'+
+    '.xp-opts[hidden]{display:none}.xp-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.xp-opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}'+
     '.xp-opts button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:light-dark(#ffffff,#1a1c22);color:inherit;font:700 16px/1.1 Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap}'+
     '.xp-opts button:hover:not(:disabled){border-color:#ff5a36;color:light-dark(#d93d1b,#ff7a5c)}'+
     '.xp-opts button img{width:28px;height:28px;object-fit:contain;margin:-4px 0}'+
     '.xp-opts button[aria-pressed=true]{border:2px solid #ff5a36;color:light-dark(#d93d1b,#ff7a5c)}'+
     '.xp.used button:disabled{cursor:default}.xp.used .xp-kinds button:not([aria-checked=true]),.xp.used .xp-opts button:not([aria-pressed=true]){opacity:.45}'+
     '@keyframes xpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'+
-    '@media(max-width:480px){.xp-kinds img{width:64px;height:64px}.xp-kinds button{font-size:16px}.xp-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}'+
+    '@media(max-width:480px){.xp-kinds img{width:64px;height:64px}.xp-kinds button{font-size:16px}.xp-opts:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}}'+
     '@media(prefers-reduced-motion:reduce){.xp-opts{animation:none}}';
   function mount(el,onPick){
     if(!document.getElementById('xpCss')){const st=document.createElement('style');st.id='xpCss';st.textContent=CSS;document.head.appendChild(st)}
@@ -94,7 +99,7 @@
     let kind=null,done=false;
     function show(k){kind=k;
       [...kinds.children].forEach(b=>b.setAttribute('aria-checked',String(b.dataset.kind===k)));
-      opts.textContent='';opts.hidden=!k;if(!k)return;opts.classList.toggle('two',OPTS[k].length===2);
+      opts.textContent='';opts.hidden=!k;if(!k)return;opts.classList.toggle('two',OPTS[k].length===2);opts.classList.toggle('three',OPTS[k].length===3);
       opts.setAttribute('aria-label',ROW[k]);
       for(const [v,label] of OPTS[k]){const b=document.createElement('button');b.type='button';b.dataset.v=v;
         if(ICON[v]){const i=document.createElement('img');i.src='/assets/icons/'+ICON[v];i.alt='';b.appendChild(i)}
@@ -113,5 +118,5 @@
     load();
     return {reset(){done=false;el.classList.remove('used');el.querySelectorAll('button').forEach(b=>{b.disabled=false;b.removeAttribute('aria-pressed')})}}}
 
-  window.PICK={mount,pick,add,load};
+  window.PICK={mount,pick,add,load,LENGTHS,lengthOf,offerable};
 })();

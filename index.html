@@ -133,6 +133,18 @@ button:active{transform:scale(.97)}
 .mins button[aria-pressed=true]{border:2px solid var(--coral);color:light-dark(#d93d1b,#ff7a5c)}
 .mins button:disabled{cursor:default}
 .hub.used .mins button:not([aria-pressed=true]){opacity:.45}
+.plan{margin-top:20px;scroll-margin-bottom:20px;animation:xpIn2 .35s cubic-bezier(.2,.7,.2,1) both}
+.plan[hidden]{display:none}
+.plan .cap{margin:0 0 8px;font-size:14px;color:var(--soft)}
+.lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lens button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font-weight:700;font-size:16px}
+.lens button[aria-pressed=true]{background:light-dark(#fff1ec,#2a1d1a);border-color:transparent;color:light-dark(#b8320f,#ff9a80)}
+.lens button[aria-pressed=true]::before{content:"✓";font-size:13px}
+.lens button:hover:not(:disabled){border-color:var(--coral)}
+.plan .what{min-height:2.8em;margin:14px 0 12px;font-size:16px;line-height:1.4;text-wrap:balance}
+.plan .go{width:100%}
+@media(min-width:600px){.plan .what{min-height:1.4em}}
+.hub.used .plan .go{visibility:visible;opacity:.6}
 @keyframes xpIn2{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .quiet{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0;border:0;background:none;color:var(--soft);font-size:15px;font-weight:600;text-decoration:none}
 .quiet:hover{color:var(--ink)}
@@ -212,8 +224,8 @@ button:active{transform:scale(.97)}
 <script src="/assets/session.js?v=58"></script>
 <script src="/assets/score.js"></script>
 <script src="/assets/points.js?v=9"></script>
-<script src="/assets/explore-pick.js?v=15"></script>
-<script src="/assets/fill.js?v=11"></script>
+<script src="/assets/explore-pick.js?v=16"></script>
+<script src="/assets/fill.js?v=12"></script>
 <script src="/assets/join.js?v=1"></script>
 <script>
 /* Strivium is one player (Jacob, 20 Dec 2026: "Strivium should start in a player… the whole website is the player, but I
@@ -491,11 +503,26 @@ function hub(){
       PICK.mount(box,it=>{lock();it.from='pick';start([it])})}
     if(k==='fill'){const row=document.createElement('div');row.className='mins';row.setAttribute('aria-label','How many minutes');
       for(const m of MINS){const b=document.createElement('button');b.type='button';b.textContent=m+' min';
-        b.addEventListener('click',async()=>{if(used)return;lock();
-          row.querySelectorAll('button').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');put('af-last-mins',m);
-          const items=await FILL.items(m);{const t=Date.now();items.forEach(x=>{x.from='fill';x.fill=m;x.batch=t})}track('fill-'+m);start(items)});
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',()=>{if(used)return;mins=m;row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const first=plan.hidden;plan.hidden=false;draw();if(first)plan.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'})});
         row.appendChild(b)}
-      more.appendChild(row)}}
+      /* then what's in it, before it starts: the article lengths to draw from (one or more, all three to begin with), the list in words, and Start (Jacob, 26 Dec 2026) */
+      const ALL=PICK.LENGTHS.map(l=>l[0]),kept=(get('af-fill-lengths')||[]).filter(x=>ALL.includes(x)),plan=document.createElement('div');
+      let mins=0,lens=kept.length?kept:ALL,items=null,turn=0;
+      plan.className='plan';plan.hidden=true;plan.innerHTML='<p class="cap" id="lensCap">Article length</p><div class="lens" role="group" aria-labelledby="lensCap"></div><p class="what" aria-live="polite"></p><button class="go" type="button">Start</button>';
+      const what=plan.querySelector('.what'),go=plan.querySelector('.go');
+      for(const [v,label] of PICK.LENGTHS){const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(lens.includes(v)));
+        /* the last one on stays on */
+        b.addEventListener('click',()=>{if(used)return;const next=ALL.filter(x=>x===v?!lens.includes(x):lens.includes(x));if(!next.length)return;
+          lens=next;put('af-fill-lengths',lens);b.setAttribute('aria-pressed',String(lens.includes(v)));draw()});
+        plan.querySelector('.lens').appendChild(b)}
+      async function draw(){const n=++turn;go.disabled=true;
+        const list=await FILL.items(mins,lens),why=await FILL.missing(list,mins,lens);if(n!==turn||used)return;   /* a newer choice has been made since */
+        items=list;what.textContent=(why?why+' ':'')+FILL.describe(list)+(why?' instead.':'');go.disabled=false}
+      go.addEventListener('click',()=>{if(used||!items)return;lock();plan.querySelectorAll('button').forEach(x=>x.disabled=true);row.querySelectorAll('button').forEach(x=>x.disabled=true);
+        put('af-last-mins',mins);FILL.keep(items);{const t=Date.now();items.forEach(x=>{x.from='fill';x.fill=mins;x.batch=t})}
+        track('fill-'+mins);if(lens.length<ALL.length)track('fill-lengths-'+lens.join('-'));start(items)});
+      more.append(row,plan)}}
   cards.forEach(c=>c.addEventListener('click',async()=>{if(used)return;const k=c.dataset.k;
     if(k==='today'){if(todayLeft()===0)return;lock();c.setAttribute('aria-expanded','true');more.textContent='';
       await listReady;track('today');start(todayItems());return}
