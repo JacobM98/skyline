@@ -93,7 +93,6 @@
   "read_mins": 4,
   "words": 770,
   "questions": 3,
-  "unoffered": true,
   "share_q": "How do starlings know not to crash into one another?"
  },
  {
@@ -106,7 +105,6 @@
   "read_mins": 4,
   "words": 826,
   "questions": 3,
-  "unoffered": true,
   "share_q": "What can a medieval nickname tell you about the person who had it?"
  },
  {
@@ -132,7 +130,6 @@
   "read_mins": 5,
   "words": 921,
   "questions": 3,
-  "unoffered": true,
   "share_q": "Why is a remote Arctic valley turning green?"
  },
  {
@@ -145,7 +142,6 @@
   "read_mins": 4,
   "words": 844,
   "questions": 3,
-  "unoffered": true,
   "share_q": "Who really shot the first film – and why did he vanish?"
  },
  {
@@ -196,7 +192,6 @@
   "read_mins": 11,
   "words": 2446,
   "questions": 3,
-  "unoffered": true,
   "share_q": "Why did a king try to shut down London's coffeehouses?"
  },
  {
@@ -222,7 +217,6 @@
   "read_mins": 10,
   "words": 2293,
   "questions": 3,
-  "unoffered": true,
   "share_q": "Which English town rose out of the sea and sank again in 130 years?"
  },
  {
@@ -235,7 +229,6 @@
   "read_mins": 10,
   "words": 2088,
   "questions": 3,
-  "unoffered": true,
   "share_q": "Which famous scientist breathed laughing gas until he passed out, on Boxing Day?"
  },
  {
@@ -274,7 +267,6 @@
   "read_mins": 8,
   "words": 1776,
   "questions": 3,
-  "unoffered": true,
   "share_q": "Which Christmas plant has a cousin whose roots can slice through phone cables?"
  },
  {
@@ -301,6 +293,7 @@
   "words": 2184,
   "questions": 3,
   "unoffered": true,
+  "season": "christmas",
   "share_q": "Why did Chesterton think the people who sneer at Christmas are missing the point?"
  },
  {
@@ -313,7 +306,7 @@
   "read_mins": 7,
   "words": 1569,
   "questions": 3,
-  "unoffered": true,
+  "season": "christmas",
   "share_q": "What happens at a Maya pyramid every 21 December?"
  },
  {
@@ -339,7 +332,6 @@
   "read_mins": 7,
   "words": 1506,
   "questions": 3,
-  "unoffered": true,
   "share_q": "Who first showed that no two snowflakes are alike?"
  },
  {
@@ -353,6 +345,7 @@
   "words": 1874,
   "questions": 3,
   "unoffered": true,
+  "season": "christmas",
   "share_q": "Which writer helped to bring back the old English Christmas, two centuries ago?"
  }
 ]

@@ -43,6 +43,9 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,56px);lin
 .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .row{display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:60px}
 .row+.row{border-top:1px solid var(--line)}
+/* a part of a longer box, such as Article length in Your sessions */
+.box h3{margin:0;padding:16px 16px 4px;font-size:14px;font-weight:700;color:var(--soft)}
+.box *+h3{border-top:1px solid var(--line)}
 .row .txt{flex:1}
 .nm{display:block;font-weight:700}
 .ds{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:2px}
@@ -147,6 +150,20 @@ a.row{color:inherit;text-decoration:none}
 <p class="note" id="acNote">Optional – Strivium works just the same without one.</p>
 </section>
 
+<section class="grp" aria-labelledby="pmH">
+<h2 id="pmH">Your sessions</h2>
+<div class="box">
+  <h3 id="tpH">Article topics</h3>
+  <div id="topicList" role="group" aria-labelledby="tpH"></div>
+  <h3 id="lnH">Article length</h3>
+  <div id="lenList" role="group" aria-labelledby="lnH"></div>
+  <h3>Between articles and puzzles</h3>
+  <label class="row"><span class="txt"><span class="nm">Poems</span><span class="ds">A short poem between steps, in sessions of 10 minutes or more</span></span><span class="sw"><input type="checkbox" id="poems"><i></i></span></label>
+  <label class="row"><span class="txt"><span class="nm">Paintings</span><span class="ds">A few works by one painter, in sessions of 10 minutes or more</span></span><span class="sw"><input type="checkbox" id="paintings"><i></i></span></label>
+</div>
+<p class="note" id="tpNote"></p>
+</section>
+
 <section class="grp" aria-labelledby="pzH">
 <h2 id="pzH">Puzzles</h2>
 <div class="box">
@@ -157,20 +174,6 @@ a.row{color:inherit;text-decoration:none}
   </div>
 </div>
 <p class="note">For Skyline, Lamplight and Woodcut.</p>
-</section>
-
-<section class="grp" aria-labelledby="tpH">
-<h2 id="tpH">Article topics</h2>
-<div class="box" id="topicList"></div>
-<p class="note" id="tpNote">The Today tab always has today’s article, whatever the topic.</p>
-</section>
-
-<section class="grp" aria-labelledby="pmH">
-<h2 id="pmH">Extras</h2>
-<div class="box">
-  <label class="row"><span class="txt"><span class="nm">Poems</span><span class="ds">A short poem between steps, in sessions of 10 minutes or more</span></span><span class="sw"><input type="checkbox" id="poems"><i></i></span></label>
-  <label class="row"><span class="txt"><span class="nm">Paintings</span><span class="ds">A few works by one painter, in sessions of 10 minutes or more</span></span><span class="sw"><input type="checkbox" id="paintings"><i></i></span></label>
-</div>
 </section>
 
 <section class="grp" id="data" aria-labelledby="dcH">
@@ -228,9 +231,28 @@ function showTopics(){
     c.addEventListener('change',()=>{const h=(S.prefs().hide||[]).filter(x=>x!==slug);if(!c.checked)h.push(slug);S.setPref('hide',h.length?h:undefined);
       track('set-topic-'+slug+'-'+(c.checked?'on':'off'));flash();showTopics()});
     box.appendChild(l)}
-  $('tpNote').textContent=on===1?'Keep at least one topic on. The Today tab always has today’s article, whatever the topic.':'The Today tab always has today’s article, whatever the topic.'}
+  sessionNote()}
+/* the note under Your sessions: topics, lengths, poems and paintings are one section (Jacob, 26 Dec 2026) */
+function sessionNote(){const one=[TOPICS.length-(S.prefs().hide||[]).length===1&&'topic',lensOn().length===1&&'length'].filter(Boolean);
+  $('tpNote').textContent=(one.length?'Keep at least one '+one.join(' and one ')+' on. ':'')+'Today always has today’s article, and in Choose you can pick any length.'}
 
-/* poems */
+/* article lengths for Fill my time (Jacob, 26 Dec 2026): af-prefs lengths, unset while all three are on. At least one stays on.
+   The word counts are LENGTHS in assets/explore-pick.js; the top one is MAX_OFFERED in build_articles.py. */
+const LENS=[['short','Short','Under 900 words, up to 4 minutes'],['medium','Medium','900 to 1,199 words, 4 to 5 minutes'],['long','Long','1,200 to 2,500 words, 5 to 11 minutes']];
+const lensOn=()=>{const l=S.prefs().lengths,on=LENS.map(x=>x[0]).filter(x=>!l||l.includes(x));return on.length?on:LENS.map(x=>x[0])};
+function showLens(focus){
+  const box=$('lenList'),on=lensOn();box.textContent='';
+  for(const [v,name,ds] of LENS){
+    const l=document.createElement('label');l.className='row';
+    l.innerHTML='<span class="txt"><span class="nm"></span><span class="ds"></span></span><span class="sw"><input type="checkbox"><i></i></span>';
+    l.querySelector('.nm').textContent=name;l.querySelector('.ds').textContent=ds;
+    const c=l.querySelector('input');c.checked=on.includes(v);c.disabled=c.checked&&on.length===1;
+    c.addEventListener('change',()=>{const now=LENS.map(x=>x[0]).filter(x=>x===v?c.checked:lensOn().includes(x));if(!now.length)return showLens();
+      S.setPref('lengths',now.length===LENS.length?undefined:now);track('set-length-'+v+'-'+(c.checked?'on':'off'));flash();showLens(v)});
+    box.appendChild(l);if(focus===v)c.focus()}
+  sessionNote()}
+
+/* poems and paintings */
 $('paintings').addEventListener('change',e=>{S.setPref('paintings',e.target.checked?undefined:false);track('set-paintings-'+(e.target.checked?'on':'off'));flash()});
 $('poems').addEventListener('change',e=>{S.setPref('poems',e.target.checked?undefined:false);track('set-poems-'+(e.target.checked?'on':'off'));flash()});
 
@@ -286,7 +308,7 @@ $('clearBtn').addEventListener('click',async()=>{const b=$('clearBtn'),nm=b.quer
   catch(e){nm.textContent='Couldn’t clear – check your connection and try again'}
   b.disabled=false;renderData()});
 
-function show(){showLv();showTopics();$('poems').checked=S.poemsOn();$('paintings').checked=S.paintingsOn();$('learn').checked=S.learning();if($('learned').open)ready.then(renderData)}
+function show(){showLv();showTopics();showLens();$('poems').checked=S.poemsOn();$('paintings').checked=S.paintingsOn();$('learn').checked=S.learning();if($('learned').open)ready.then(renderData)}
 if(new URLSearchParams(location.search).has('data')){$('learned').open=true;requestAnimationFrame(()=>$('data').scrollIntoView())}
 show();addEventListener('pageshow',e=>{if(e.persisted)show()});addEventListener('strivium:synced',show);
 

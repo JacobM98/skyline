@@ -1,6 +1,7 @@
 ---
 title: Venice is sinking – we analysed every plan to save it, and none would preserve the city as we know it
 slug: venice-sinking
+unoffered: true
 date: 2026-12-03
 category: Places
 summary: Three climate scientists weigh up every way of keeping Venice above water – its flood barriers, dykes, a sealed-off lagoon, even moving the city – and find that each one would change it for ever.

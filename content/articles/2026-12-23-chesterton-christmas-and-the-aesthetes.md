@@ -1,6 +1,8 @@
 ---
 title: Christmas and the Aesthetes
 slug: chesterton-christmas-and-the-aesthetes
+unoffered: true
+season: christmas
 date: 2026-12-23
 category: Philosophy
 summary: Why do brass bands, crackers and plum puddings matter? In 1905 G. K. Chesterton argued that people need rituals more than reasons, and that the clever folk who sneer at a noisy, vulgar Christmas would have sneered at every great festival in history.
