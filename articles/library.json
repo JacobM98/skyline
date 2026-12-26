@@ -1266,7 +1266,7 @@
   "cat_slug": "people",
   "author": "The Public Domain Review",
   "read_mins": 4,
-  "words": 838,
+  "words": 839,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -3428,7 +3428,7 @@
   "cat_slug": "people",
   "author": "Adam Green",
   "read_mins": 4,
-  "words": 864,
+  "words": 865,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -4943,8 +4943,8 @@
   "category": "Nature",
   "cat_slug": "nature",
   "author": "Elaine Ayers",
-  "read_mins": 4,
-  "words": 694,
+  "read_mins": 3,
+  "words": 657,
   "questions": 3,
   "source": "The Public Domain Review"
  },
@@ -8313,7 +8313,7 @@
   "cat_slug": "culture",
   "author": "Gideon Lasco",
   "read_mins": 6,
-  "words": 1255,
+  "words": 1204,
   "questions": 3,
   "source": "SAPIENS"
  },

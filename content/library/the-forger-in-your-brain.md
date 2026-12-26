@@ -35,8 +35,6 @@ attribution_html: This article was originally published at <a href="https://aeon
 
 <p>Theorising about consciousness is notoriously hard, and we don’t yet know what it really consists in. So we wouldn’t be in a position to establish if our robot was truly conscious. Then again, we can’t do this with any certainty with respect to other animals either. At least by fleshing out some conjectures about the machinery of consciousness, we can begin <br>to test them against our intuitions – and, more importantly, in experiments. What we do know is that a model of the mind involving an inner mechanism of doubt – a nit-picking system that’s constantly on the lookout for fakes and forgeries in perception – is one of the most promising ideas we’ve come up with so far.</p>
 
-<figure><img src="https://images.aeonmedia.co/ui/v1/icons/mail/images/cleardot.gif" alt="" title="" class="ld-image-block"><figcaption class="ld-image-caption"></figcaption></figure>
-
 ## Recall questions
 
 **1. What does the discriminator do in the AI systems described?**
