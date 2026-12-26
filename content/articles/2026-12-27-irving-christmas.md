@@ -1,6 +1,7 @@
 ---
 title: Christmas
 slug: irving-christmas
+unoffered: true
 season: christmas
 date: 2026-12-27
 category: Culture

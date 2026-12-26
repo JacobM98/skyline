@@ -1,6 +1,7 @@
 ---
 title: Christmas and the Aesthetes
 slug: chesterton-christmas-and-the-aesthetes
+unoffered: true
 season: christmas
 date: 2026-12-23
 category: Philosophy

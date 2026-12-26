@@ -1,6 +1,7 @@
 ---
 title: On a Certain Blindness in Human Beings
 slug: william-james-on-a-certain-blindness
+unoffered: true
 category: Philosophy
 summary: Driving through the mountains of North Carolina, William James saw only ugly clearings full of stumps. His driver saw something completely different. An essay on why we're all blind to what makes other people's lives feel worth living.
 body_format: html

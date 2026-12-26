@@ -1,6 +1,7 @@
 ---
 title: On the Knocking at the Gate in Macbeth
 slug: de-quincey-knocking-at-the-gate-in-macbeth
+unoffered: true
 category: Culture
 summary: Why is one small sound in Macbeth, a knock at the castle gate just after the king is murdered, so frightening? Thomas De Quincey puzzled over it for years, and a real murder case in London finally gave him the answer.
 body_format: html

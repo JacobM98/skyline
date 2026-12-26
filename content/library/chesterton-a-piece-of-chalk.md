@@ -1,6 +1,7 @@
 ---
 title: A Piece of Chalk
 slug: chesterton-a-piece-of-chalk
+unoffered: true
 category: Philosophy
 summary: G. K. Chesterton takes six coloured chalks and some brown paper up onto the Sussex Downs to draw, finds he has left the white one behind, and then realises what he is sitting on.
 body_format: html
