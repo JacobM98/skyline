@@ -14,6 +14,9 @@ out of that saved page (never retyped) when the article is prepared.
 Distillations (sciencehistory.org) also has a "Republish" button on each page.
 Its code, with the credit line and tracking pixel their terms ask for, is what
 the button loads, saved untouched to content/fetched/<date>-<slug>.republish.html.
+
+A job can also list "images": [urls] we're licensed to reuse, saved to
+content/fetched/<date>-<slug>-1.jpg and so on, for making web copies from.
 """
 import html, json, re, sys, urllib.parse, urllib.request
 from pathlib import Path
@@ -51,6 +54,13 @@ for q in sorted((ROOT / "queue").glob("*.json")):
         continue
     job = json.loads(q.read_text())
     url = job["url"].split("?")[0].rstrip("/")
+    for n, src in enumerate(job.get("images", []), 1):
+        img = out.with_name(f"{q.stem}-{n}{Path(src).suffix}")
+        if not img.exists():
+            try:
+                img.write_bytes(urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": UA}), timeout=60).read())
+            except Exception as e:
+                print(f"FAILED {q.name} image {n}: {e}"); failed = True
     if "theconversation.com" not in url:
         # other publishers: keep the whole article page as served
         page_out = out.with_suffix(".page.html")
