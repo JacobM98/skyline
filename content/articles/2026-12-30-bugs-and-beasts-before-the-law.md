@@ -15,6 +15,8 @@ byline_html: <a href="https://publicdomainreview.org/contributors/#nicholas-hump
 attribution_html: This essay was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/essay/bugs-and-beasts-before-the-law/" rel="noopener">original essay</a>.
 photo_src: https://pdr-assets.b-cdn.net/essays/bugs-and-beasts-before-the-law/30060155908_49049aaf54_c.jpg
 photo_size_param: width
+photo_w: 743
+photo_h: 800
 photo_alt: Old engraving of a packed town square, where two men hold a pig dressed in a jacket on a scaffold beneath a noose
 photo_caption: Detail from the frontispiece of The Criminal Prosecution and Capital Punishment of Animals (1906) by E.P.Evans
 photo_credit: Source

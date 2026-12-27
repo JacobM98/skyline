@@ -15,6 +15,8 @@ byline_html: <a href="https://publicdomainreview.org/contributors/#ned-pennant-r
 attribution_html: This essay was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/essay/the-dancing-plague-of-1518/" rel="noopener">original essay</a>.
 photo_src: https://pdr-assets.b-cdn.net/essays/the-dancing-plague-of-1518/Hondius_brugje-copy-849x1024.jpg
 photo_size_param: width
+photo_w: 849
+photo_h: 1024
 photo_alt: Black and white engraving of two women in aprons and headscarves, heads lolling, each held up by two men on a country path; a bridge and trees behind
 photo_caption: Detail from a 1642 engraving by Hendrik Hondius, based on Peter Breughel’s 1564 drawing depicting sufferers of a dance epidemic occurring in Molenbeek that year
 photo_credit: Source
