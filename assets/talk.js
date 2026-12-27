@@ -70,7 +70,10 @@
     return {far:Math.round(furthest*100),here:here?here.textContent.trim().split(/\s+/).slice(0,14).join(' ').slice(0,200):''}}
   const opener=()=>look().far<100?MIDWAY:Object.hasOwn(OWN,slug)?OWN[slug]:ENDED;
   const said=()=>turns.filter(t=>t.role==='user').length,note=t=>{$('.note').textContent=t},toEnd=()=>{mid.scrollTop=mid.scrollHeight};
-  function add(cls,text){const p=doc.createElement('p');p.className='m '+cls;p.textContent=text;log.append(p);return p}
+  function add(cls,text){const p=doc.createElement('p');p.className='m '+cls;p.textContent=text;if(cls==='it')slant(p);log.append(p);return p}
+  /* the AI marks a title or a foreign word *like this*: show it in italics, and never as HTML */
+  function slant(p){const bits=p.textContent.split(/\*{1,2}(?=\S)([^*\n]*[^*\s])\*{1,2}/);
+    p.replaceChildren(...bits.map((b,i)=>{if(i%2===0)return doc.createTextNode(b);const e=doc.createElement('em');e.textContent=b;return e}))}
   function state(){const over=said()>=MOST&&!busy;form.hidden=over;again.hidden=!turns.length||!!busy;if(over)note('That’s the end of this chat.')}
   function draw(){if(!turns.length)opened=opener();log.replaceChildren();add('it',opened);for(const t of turns)add(t.role==='user'?'me':'it',t.content);note(turns.length?'':HELLO);state();toEnd()}
 
@@ -83,7 +86,7 @@
       /* sent as plain text so that the browser needn't ask permission first */
       const r=await fetch(TALK,{method:'POST',signal:stop.signal,body:JSON.stringify({slug,opener:opened,turns})}),d=await r.json().catch(()=>({}));
       if(!r.ok||typeof d.reply!=='string'||!d.reply)throw {code:d.error};
-      out.classList.remove('wait');out.textContent=d.reply;turns.push({role:'assistant',content:d.reply});if(said()===1)track('talk-started');
+      out.classList.remove('wait');out.textContent=d.reply;slant(out);turns.push({role:'assistant',content:d.reply});if(said()===1)track('talk-started');
     }catch(e){
       turns.pop();mine.remove();out.remove();if(!say.value)say.value=text;
       if(!stop.signal.aborted||stop.signal.reason==='slow')note(SORRY[e&&e.code]||'No reply came back. Your message is still in the box, so you can send it again.');
