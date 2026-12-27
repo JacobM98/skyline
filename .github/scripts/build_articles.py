@@ -10,6 +10,8 @@ import html, json, math, re
 from datetime import date
 from pathlib import Path
 
+import build_tags
+
 ROOT = Path(__file__).resolve().parents[2]
 SITE = json.loads((ROOT / "site.json").read_text())
 TEMPLATE = (ROOT / "templates/article.html").read_text()
@@ -361,3 +363,5 @@ if __name__ == "__main__":
     # index.json is read by the home page, puzzles and email for "Today's read"; library.json only by Explore and Settings
     (ROOT / "articles" / out).write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
     print(f"articles/{out}  ({len(manifest)} articles)")
+  # themes for Fill my time (content/tags/*.tsv -> articles/tags.json); names any new essay without tags
+  build_tags.build()

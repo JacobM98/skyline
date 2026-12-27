@@ -347,6 +347,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="../assets/share-card.js?v=3"></script>
 <script src="../assets/session.js?v=58"></script>
+<script src="../assets/woodcut-words.js?v=1"></script>
 <script src="../assets/score.js?v=2"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
@@ -402,18 +403,8 @@ function generate(seedStr,word){
 if(typeof module!=='undefined')module.exports={N,generate,count,singles,PEERS,box,hashStr,mulberry};
 
 /* ---------- words ---------- */
-/* Hand-checked six-letter words with six different letters, each one an anagram of at least one other everyday word, so
-   the hidden row has to be worked out from the grid rather than guessed from the letters (GARDEN: DANGER, RANGED, GANDER).
-   No names, places or anything unpleasant. The order is shuffled once by a fixed seed; Christmas has its own list. */
-const WORDS=['united','source','friend','piston','replay','rustle','design','stifle','region','direct','fresco','despot','arches','wonder','stream','lament','marine','afield','silver','spread','dynamo','garden','seldom','forest','escort','worsen','lights','ideals','beings','denial','nebula','sacred','wander','detail','kindle','steady','reigns','caring','barley','fringe','strove','brakes','hearts','thread','flower','struck','towels','castor','phased','darken','sprite','duties','trails','burden','aspire','paltry','divers','stoker','optics','strain','margin','hostel','pastel','routes','presto','strode','layers','cinema','panels','retina','starch','solver','portal','scream','pilots','hornet','salted','sprint','bustle','outlay','skater','maiden','ascent','saline','wolves','timber','covert','slower','unreal','damsel','ramble','brainy','rustic','amidst','debris','ransom','farmed','bedlam','plains','crates','misled','repaid','debuts','insect','squeal','shrine','sleuth','timers','depart','briefs','oyster','rumble','hoarse','nectar','blower','ordeal','chaste','stride','lemons','hurdle','detour','scrape','mashed','earthy','umpire','binder','carton','bistro','dangle','rewind','pedals','joiner','cavern','garnet','livery','glider','impart','damper','docile','signet','pathos','lather'];
-const XMAS=['tinsel','manger','angels','stable','trifle','parcel','sprout','antler'];
-const ORDER=shuffle(WORDS.slice(),mulberry(hashStr('woodcut-words-1')));
-/* Woodcut joins the rotation on WOOD_FROM (Strivium No. 22, Sun 20 Dec 2026) – keep in step with the home page,
-   assets/session.js, send_daily_email.py and build_articles.py. From then on: Woodcut, Lamplight, Skyline, Woodcut… (Jacob, 19 Dec) */
-const WOOD_FROM=22;
-function wordFor(no,d){const wood=no>=WOOD_FROM&&(no-WOOD_FROM)%3===0,k=wood?(no-WOOD_FROM)/3:1000+no;
-  const m=d.getMonth(),dd=d.getDate();if(m===11&&dd>=18||m===0&&dd<=1)return XMAS[(k%XMAS.length+XMAS.length)%XMAS.length];
-  return ORDER[(k%ORDER.length+ORDER.length)%ORDER.length]}
+/* the words and which day gets which: assets/woodcut-words.js, shared with Fill my time */
+const {ORDER,wordFor}=window.WOODCUT;
 
 const $=id=>document.getElementById(id);
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -451,8 +442,10 @@ const todaySolved=()=>solvedDays().includes(key);
 const NEW_KEY='woodcut-new';
 const stepTag=()=>window.SESSION&&SESSION.stepTag?SESSION.stepTag():null;
 const reloaded=()=>{const n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];return !!n&&(n.type==='reload'||n.type==='back_forward')};
+/* in a themed Fill my time session the step carries the word to hide (assets/fill.js; Jacob, 27 Dec 2026) */
+const themeWord=()=>{if(!(window.SESSION&&SESSION.practice))return null;const s=SESSION.session(),i=(stepTag()||'').split(':')[1],it=s&&s.items[i];return it&&it.game==='woodcut'&&it.practice&&/^[a-z]{6}$/.test(it.word||'')?it.word:null};
 /* a new block left part-way is kept, like Lamplight's new streets: a refresh or "Carry on" brings it back */
-function resumable(onLoad){const r=load(NEW_KEY);return r&&r.v===GEN&&r.word&&r.seed&&Array.isArray(r.g)&&r.g.length===N*N&&(!r.solved||onLoad&&(reloaded()||(r.sess??null)===stepTag()))&&(r.lv|0)===(load('woodcut-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
+function resumable(onLoad){const r=load(NEW_KEY),w=themeWord();return r&&(!w||r.word===w&&(r.sess??null)===stepTag())&&r.v===GEN&&r.word&&r.seed&&Array.isArray(r.g)&&r.g.length===N*N&&(!r.solved||onLoad&&(reloaded()||(r.sess??null)===stepTag()))&&(r.lv|0)===(load('woodcut-level')??0)&&Date.now()-(r.at||0)<432e5?r:null}
 function makeP(seed,word,lv){const q=generate(seed,word);q.seed=seed;q.l=lv;return q}
 function startPuzzle(m,fresh,onLoad){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();
@@ -461,7 +454,7 @@ function startPuzzle(m,fresh,onLoad){
   if(m==='daily'){level=load('woodcut-lv-'+key)??load('woodcut-level')??0;P=makeP('woodcut-'+key,wordFor(dayNo,today),level);
     const s=load(dKey(level));if(s&&s.v===GEN&&Array.isArray(s.g)&&s.g.length===N*N){g=s.g;notes=s.notes||notes;elapsed=s.elapsed||0;PC.set(s.act);hints=s.hints||0;moves=s.moves||0;solved=!!s.solved}}
   else if(back){level=back.lv|0;P=makeP(back.seed,back.word,level);g=back.g;notes=back.notes||notes;elapsed=back.elapsed||0;PC.set(back.act);hints=back.hints||0;moves=back.moves||0;solved=!!back.solved}
-  else{level=load('woodcut-level')??0;const w=ORDER[Math.floor(Math.random()*ORDER.length)];P=makeP('woodcut-new-'+Math.random().toString(36).slice(2),w,level)}
+  else{level=load('woodcut-level')??0;const w=themeWord()||ORDER[Math.floor(Math.random()*ORDER.length)];P=makeP('woodcut-new-'+Math.random().toString(36).slice(2),w,level)}
   if(!g)g=givens().slice();
   sel=g.findIndex(v=>!v);
   /* the long date on computers, a short one on phones (Jacob, 18 Dec 2026: “Fri 18 Dec”) */
