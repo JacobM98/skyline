@@ -252,6 +252,9 @@ def render(meta, body, questions, src_items, credit):
             # Wikimedia Commons: hotlink its standard thumbnail widths
             w1, w2, og_src = (wikimedia_thumb(src, n) for n in (960, 1920, 1280))
             d1, d2 = 960, 1920
+            if int(meta.get("photo_w", 1921)) <= 1920:
+                # Commons makes no thumbnail wider than the original, so use the original itself
+                w2, d2 = src, int(meta["photo_w"])
         dims = (meta.get("photo_w"), meta.get("photo_h"))
         w, h = (754, round(754 * int(dims[1]) / int(dims[0]))) if all(dims) else (None, None)
         size_attr = f' width="{w}" height="{h}"' if w else ""

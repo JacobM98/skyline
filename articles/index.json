@@ -348,6 +348,18 @@
   "share_q": "Which writer helped to bring back the old English Christmas, two centuries ago?"
  },
  {
+  "date": "2026-12-28",
+  "slug": "pitcher-plants",
+  "title": "Elastic fantastic: The deadly fluid of pitcher plants",
+  "category": "Nature",
+  "cat_slug": "nature",
+  "author": "Georgia Michelman",
+  "read_mins": 4,
+  "words": 874,
+  "questions": 3,
+  "share_q": "Why does struggling make things worse for a fly in a pitcher plant?"
+ },
+ {
   "date": "2026-12-29",
   "slug": "dancing-plague-1518",
   "title": "The Dancing Plague of 1518",
@@ -370,5 +382,53 @@
   "words": 1888,
   "questions": 3,
   "share_q": "Which animals did a French lawyer defend by blaming the local cats?"
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "winter-water-amsterdam",
+  "title": "Winter Water and Mobility in Early Modern Amsterdam",
+  "category": "Places",
+  "cat_slug": "places",
+  "author": "Bob Pierik",
+  "read_mins": 5,
+  "words": 948,
+  "questions": 3,
+  "share_q": "Why did Amsterdam’s sleigh drivers throw water onto the streets in winter?"
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "forgotten-star",
+  "title": "A Forgotten Star",
+  "category": "People",
+  "cat_slug": "people",
+  "author": "Sam Kean",
+  "read_mins": 4,
+  "words": 779,
+  "questions": 3,
+  "share_q": "What did astronomers sort stars by for decades without knowing what it meant?"
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "animal-blood-colours",
+  "title": "The bloody palette of the animal kingdom",
+  "category": "Science",
+  "cat_slug": "science",
+  "author": "Claudia Steiner",
+  "read_mins": 4,
+  "words": 905,
+  "questions": 3,
+  "share_q": "Which animals bleed blue, and why?"
+ },
+ {
+  "date": "2027-01-03",
+  "slug": "arctic-cooking-pot",
+  "title": "The Ingenious Arctic Cooking Pot",
+  "category": "Culture",
+  "cat_slug": "culture",
+  "author": "Sam Kean",
+  "read_mins": 11,
+  "words": 2399,
+  "questions": 3,
+  "share_q": "Why would anyone paint a cooking pot with blood?"
  }
 ]
