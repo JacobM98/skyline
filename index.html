@@ -93,6 +93,7 @@ button:active{transform:scale(.97)}
 .bridge .a,.bridge .b{font:italic 400 clamp(25px,4.8vw,34px)/1.28 var(--serif);margin:0;text-wrap:balance}
 .bridge .arrow{display:block;width:22px;height:22px;margin:26px auto 0;color:var(--coral);animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
+.bridge .th{font:600 13px/1.4 Figtree,system-ui,sans-serif;letter-spacing:.04em;opacity:.6;margin:14px 0 0}
 .bridge.end{min-height:30svh}
 .bridge.end .arrow{display:none}
 
@@ -333,6 +334,15 @@ if('onscrollend' in window)addEventListener('scrollend',afterScroll);
 else addEventListener('scroll',()=>{clearTimeout(settleT);settleT=setTimeout(()=>{checkAim();settle();dwellCheck()},220)},{passive:true});
 addEventListener('resize',()=>{if(!viewQ)viewQ=requestAnimationFrame(sendViews)});
 
+/* Jacob's own way to see a session's theme, which readers aren't told (27 Dec 2026): opening strivium.app/#show-theme switches it on or
+   off. It's kept with the reader's settings, so it reaches their other signed-in devices. Fill my time's first line and its ending then name the theme. */
+function flipTheme(){if(location.hash!=='#show-theme')return;const on=!SESSION.prefs().showTheme;SESSION.setPref('showTheme',on);
+  history.replaceState(null,'',location.pathname+location.search);
+  const d=document.createElement('div');d.setAttribute('role','status');d.textContent=on?'Themes are now shown':'Themes are now hidden';
+  d.style.cssText='position:fixed;z-index:99;left:50%;bottom:32px;transform:translateX(-50%);padding:12px 20px;border-radius:999px;background:#1a1c22;color:#fff;font:600 15px/1.2 Figtree,system-ui,sans-serif;white-space:nowrap';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+flipTheme();addEventListener('hashchange',flipTheme);
+const themeLine=it=>it&&it.from==='fill'&&SESSION.prefs().showTheme?'Theme: '+(it.theme||'none'):'';
 /* ---- the bridge's words: what just happened, what's next (no article name: Jacob, 18 Dec 2026) ---- */
 function verb(it){const today=!it.practice;return it.game==='skyline'?(today?'build today’s city':'build a city'):it.game==='woodcut'?(today?'carve today’s block':'carve a block'):(today?'light today’s street':'light a street')}
 function words(prev,it,resume){
@@ -354,12 +364,13 @@ function words(prev,it,resume){
   else if(it.type==='painting')b='Paintings by '+it.title+'.';
   else b=it.qs.length+' questions on things you’ve read before.';
   if(!(!prev&&!resume&&it.from==='today'))b=b.replace(/^./,x=>x.toUpperCase());
-  return {a,b}}
+  return {a,b,th:!prev||resume?themeLine(it):''}}
 function bridgeEl(w,t,end){
   const d=document.createElement('section');d.className='bridge'+(end?' end':'');d.dataset.tone=t;d.setAttribute('aria-live','polite');
   const in2=document.createElement('div');in2.className='in2';d.appendChild(in2);
   const pa=document.createElement('p');pa.className='a';pa.textContent=w.a;in2.appendChild(pa);
   if(w.b){const pb=document.createElement('p');pb.className='b';pb.textContent=w.b;in2.appendChild(pb)}
+  if(w.th){const pt=document.createElement('p');pt.className='th';pt.textContent=w.th;in2.appendChild(pt)}
   in2.insertAdjacentHTML('beforeend','<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>');
   return d}
 
@@ -443,7 +454,7 @@ function advance(soft){
   cur=-1;drawBar();
   const from=prev&&prev.from;
   if(from==='today'&&todayLeft()===0){SESSION.dayBonus(todayArt());const e=dayEnd(s?s.items.filter(x=>x.from==='today'):[]);chooser('Got more time?');later(e,soft)}
-  else if(from==='fill'){const e=bridgeEl({a:'That’s your '+prev.fill+' minutes.',b:''},'paper',true);stream.appendChild(e);
+  else if(from==='fill'){const e=bridgeEl({a:'That’s your '+prev.fill+' minutes.',b:'',th:themeLine(prev)},'paper',true);stream.appendChild(e);
     const p=POINTS.panel(s.items.filter(x=>x.from==='fill'&&x.batch===prev.batch&&x.done).map(ptRow));if(p){const sec=document.createElement('section');sec.className='ptsec';sec.dataset.tone='paper';sec.appendChild(p);stream.appendChild(sec)}
     {const j=join('player');if(j)stream.appendChild(j)}
     repaint();chooser('Still got time?');later(e,soft)}
