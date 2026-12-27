@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#sasha-archibald
 byline_html: <a href="https://publicdomainreview.org/contributors/#sasha-archibald" rel="noopener">Sasha Archibald</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/garland-blood-collages/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/garland-blood-collages/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. 
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Line about the print shop left out.
 photo_src: https://pdr-assets.b-cdn.net/collections/garland-blood-collages/blood-collage-detail.jpg
 photo_size_param: width
 photo_alt: Collage of old engravings with golden rays, blue flowers and a reclining woman, with red ink dripping from the pictures.
@@ -50,7 +50,7 @@ photo_h: 571
 <figure class="inline">
 <img alt="Two crowded collages of flowers, saints and engravings, with drips of red ink." loading="lazy" src="https://pdr-assets.b-cdn.net/collections/garland-blood-collages/john-bingley-garland-getty-mia.jpeg?width=754" width="754" height="496"/>
 <figcaption>
-<span class="caption">Two single-page “blood collages” by John Bingley Garland, ca. 1850–1860 — Source: <a href="https://www.getty.edu/art/collection/object/109Q8D" rel="noopener">left</a>, <a href="https://collections.artsmia.org/search/artist:%22John%20Bingley%20Garland%22" rel="noopener">right</a>. (The image on the left is <a href="https://publicdomainreview.org/product/blood-collage" rel="noopener">available as a print</a> in our online shop.)</span>
+<span class="caption">Two single-page “blood collages” by John Bingley Garland, ca. 1850–1860 — Source: <a href="https://www.getty.edu/art/collection/object/109Q8D" rel="noopener">left</a>, <a href="https://collections.artsmia.org/search/artist:%22John%20Bingley%20Garland%22" rel="noopener">right</a>.</span>
 </figcaption>
 </figure>
 

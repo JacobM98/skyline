@@ -13,7 +13,7 @@ author_url: https://publicdomainreview.org/contributors/#koto-sadamura
 byline_html: <a href="https://publicdomainreview.org/contributors/#koto-sadamura" rel="noopener">Koto Sadamura</a>
 notice_html: This piece was originally published on <a href="https://publicdomainreview.org/collection/kumanaki-kage/" rel="noopener">The Public Domain Review</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence.
 attribution_html: This piece was first published in <a href="https://publicdomainreview.org/" rel="noopener">The Public Domain Review</a> and is shared here, lightly edited, under the same <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a> licence. Read the <a href="https://publicdomainreview.org/collection/kumanaki-kage/" rel="noopener">original</a>.
-corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Line pointing to a picture reworded; stray quotation mark removed.
+corrections: Left out: embedded book viewers, the picture gallery and the lines pointing to it, and further-reading notes. Line pointing to a picture reworded; stray quotation mark removed. “Frontspiece” → “Frontispiece”.
 photo_src: https://pdr-assets.b-cdn.net/collections/kumanaki-kage/2013_866_18-edit.jpeg
 photo_size_param: width
 photo_alt: Two pages with large black silhouettes of heads, one with a cat peeping up beside it, under small coloured pictures.
@@ -43,7 +43,7 @@ photo_h: 532
 <figure class="inline">
 <img alt="Colour print of a room by the water, with a silhouette portrait hanging beside a vase of lotus flowers." loading="lazy" src="https://pdr-assets.b-cdn.net/collections/kumanaki-kage/2013_866_06_crd-edit.jpeg?width=754" width="754" height="570"/>
 <figcaption>
-<span class="caption">Frontspiece for <em>Clear Shadows</em></span>
+<span class="caption">Frontispiece for <em>Clear Shadows</em></span>
 </figcaption>
 </figure>
 
