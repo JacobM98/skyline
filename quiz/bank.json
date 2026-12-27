@@ -865,6 +865,207 @@
      "a": 1
     }
    ]
+  },
+  "pitcher-plants": {
+   "topic": "Pitcher plants",
+   "week": 4,
+   "qs": [
+    {
+     "id": "pitcher-plants-1",
+     "q": "The Venus flytrap grows wild in only one part of the world. Where?",
+     "opts": [
+      "The Amazon rainforest",
+      "Madagascar",
+      "New Zealand",
+      "North and South Carolina"
+     ],
+     "a": 3
+    },
+    {
+     "id": "pitcher-plants-2",
+     "q": "Raffles’ pitcher plant is named after Sir Stamford Raffles, best known for founding which modern city?",
+     "opts": [
+      "Hong Kong",
+      "Jakarta",
+      "Singapore",
+      "Kuala Lumpur"
+     ],
+     "a": 2
+    },
+    {
+     "id": "pitcher-plants-3",
+     "q": "The island of Borneo is shared by Indonesia, Malaysia and which other country?",
+     "opts": [
+      "Brunei",
+      "The Philippines",
+      "Timor-Leste",
+      "Papua New Guinea"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  "dancing-plague-1518": {
+   "topic": "The dancing plague",
+   "week": 4,
+   "qs": [
+    {
+     "id": "dancing-plague-1518-1",
+     "q": "In 1518, hundreds of people danced for days and couldn’t stop. Which city, now in France, did it happen in?",
+     "opts": [
+      "Lyon",
+      "Strasbourg",
+      "Marseille",
+      "Bordeaux"
+     ],
+     "a": 1
+    },
+    {
+     "id": "dancing-plague-1518-2",
+     "q": "Sydenham’s chorea, an illness that makes people twitch, used to be known as which saint’s dance?",
+     "opts": [
+      "St Elmo’s",
+      "St Swithin’s",
+      "St Vitus’s",
+      "St Crispin’s"
+     ],
+     "a": 2
+    },
+    {
+     "id": "dancing-plague-1518-3",
+     "q": "Ergot is a fungus that grows on rye. Which drug was first made from a chemical found in it?",
+     "opts": [
+      "LSD",
+      "Aspirin",
+      "Cocaine",
+      "Penicillin"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  "bugs-and-beasts-before-the-law": {
+   "topic": "Animals on trial",
+   "week": 4,
+   "qs": [
+    {
+     "id": "bugs-and-beasts-before-the-law-1",
+     "q": "In 1386, a court in Normandy sentenced an animal to hang for killing a child. What was it?",
+     "opts": [
+      "A bull",
+      "A goat",
+      "A wolf",
+      "A pig"
+     ],
+     "a": 3
+    },
+    {
+     "id": "bugs-and-beasts-before-the-law-2",
+     "q": "Chinua Achebe took the title of his novel Things Fall Apart from a poem by whom?",
+     "opts": [
+      "T. S. Eliot",
+      "W. B. Yeats",
+      "Wilfred Owen",
+      "Rudyard Kipling"
+     ],
+     "a": 1
+    }
+   ]
+  },
+  "winter-water-amsterdam": {
+   "topic": "Frozen Amsterdam",
+   "week": 4,
+   "qs": [
+    {
+     "id": "winter-water-amsterdam-1",
+     "q": "London used to hold frost fairs on the frozen Thames. At the last one, in 1814, which animal is said to have been led across the ice?",
+     "opts": [
+      "An elephant",
+      "A camel",
+      "A lion",
+      "A giraffe"
+     ],
+     "a": 0
+    },
+    {
+     "id": "winter-water-amsterdam-2",
+     "q": "The Elfstedentocht is a Dutch skating race of about 200 km, held only when the ice is thick enough. When did it last take place?",
+     "opts": [
+      "1963",
+      "1985",
+      "1997",
+      "2012"
+     ],
+     "a": 2
+    }
+   ]
+  },
+  "forgotten-star": {
+   "topic": "Meghnad Saha and the stars",
+   "week": 4,
+   "qs": [
+    {
+     "id": "forgotten-star-1",
+     "q": "What colour are the hottest stars?",
+     "opts": [
+      "Red",
+      "Yellow",
+      "Orange",
+      "Blue"
+     ],
+     "a": 3
+    },
+    {
+     "id": "forgotten-star-2",
+     "q": "Which element makes up most of the Sun?",
+     "opts": [
+      "Helium",
+      "Hydrogen",
+      "Oxygen",
+      "Carbon"
+     ],
+     "a": 1
+    },
+    {
+     "id": "forgotten-star-3",
+     "q": "The astronomer Meghnad Saha was elected to India’s parliament in 1952. Who was prime minister at the time?",
+     "opts": [
+      "Jawaharlal Nehru",
+      "Mahatma Gandhi",
+      "Indira Gandhi",
+      "Rajiv Gandhi"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  "animal-blood-colours": {
+   "topic": "Animal blood",
+   "week": 4,
+   "qs": [
+    {
+     "id": "animal-blood-colours-1",
+     "q": "Iron makes our blood red. Which metal makes an octopus’s blood blue?",
+     "opts": [
+      "Cobalt",
+      "Zinc",
+      "Copper",
+      "Nickel"
+     ],
+     "a": 2
+    },
+    {
+     "id": "animal-blood-colours-2",
+     "q": "Which animal’s blue blood is used to check that vaccines aren’t contaminated?",
+     "opts": [
+      "The lobster",
+      "The cuttlefish",
+      "The garden snail",
+      "The horseshoe crab"
+     ],
+     "a": 3
+    }
+   ]
   }
  }
 }
