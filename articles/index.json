@@ -346,5 +346,29 @@
   "unoffered": true,
   "season": "christmas",
   "share_q": "Which writer helped to bring back the old English Christmas, two centuries ago?"
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "dancing-plague-1518",
+  "title": "The Dancing Plague of 1518",
+  "category": "History",
+  "cat_slug": "history",
+  "author": "Ned Pennant-Rea",
+  "read_mins": 9,
+  "words": 2047,
+  "questions": 3,
+  "share_q": "What did Strasbourg’s council do to cure hundreds of people who couldn’t stop dancing?"
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "bugs-and-beasts-before-the-law",
+  "title": "Bugs and Beasts Before the Law",
+  "category": "Philosophy",
+  "cat_slug": "philosophy",
+  "author": "Nicholas Humphrey",
+  "read_mins": 9,
+  "words": 1888,
+  "questions": 3,
+  "share_q": "Which animals did a French lawyer defend by blaming the local cats?"
  }
 ]

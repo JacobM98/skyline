@@ -10,14 +10,32 @@ Other publishers (Knowable Magazine, The Public Domain Review, public-domain
 texts) have no republish endpoint we can call, so their article page is saved
 untouched to content/fetched/<date>-<slug>.page.html. The body is then cut
 out of that saved page (never retyped) when the article is prepared.
+
+Distillations (sciencehistory.org) also has a "Republish" button on each page.
+Its code, with the credit line and tracking pixel their terms ask for, is what
+the button loads, saved untouched to content/fetched/<date>-<slug>.republish.html.
 """
-import html, json, re, sys, urllib.request
+import html, json, re, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 UA = "Mozilla/5.0 (compatible; daily-article-republish; +https://strivium.app/)"
 
 failed = False
+
+
+def distillations_republish(page):
+    """What the "Republish" button on a sciencehistory.org page loads."""
+    cfg = json.loads(re.search(r"var shi_ajax = (\{.*?\});", page).group(1))
+    form = {"action": "shi_republish_post", "nonce": cfg["nonce"], "post_id": cfg["post_id"]}
+    req = urllib.request.Request(cfg["url"], data=urllib.parse.urlencode(form).encode(),
+                                 headers={"User-Agent": UA, "X-Requested-With": "XMLHttpRequest"})
+    code = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+    if len(code) < 1000:
+        raise ValueError(f"no republish code: {code[:200]}")
+    return code
+
+
 def original_date(url):
     """Publication date from the article page's <time datetime=...>."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -36,7 +54,9 @@ for q in sorted((ROOT / "queue").glob("*.json")):
     if "theconversation.com" not in url:
         # other publishers: keep the whole article page as served
         page_out = out.with_suffix(".page.html")
-        if page_out.exists() and info.exists():
+        code_out = out.with_suffix(".republish.html")
+        has_button = "sciencehistory.org" in url
+        if page_out.exists() and info.exists() and (code_out.exists() or not has_button):
             continue
         try:
             req = urllib.request.Request(job["url"], headers={"User-Agent": UA})
@@ -48,6 +68,11 @@ for q in sorted((ROOT / "queue").glob("*.json")):
         page_out.parent.mkdir(parents=True, exist_ok=True)
         page_out.write_text(page)
         info.write_text(json.dumps({"url": job["url"], "published": m.group(1) if m else ""}, indent=1) + "\n")
+        if has_button:
+            try:
+                code_out.write_text(distillations_republish(page))
+            except Exception as e:
+                print(f"FAILED {q.name} republish code: {e}"); failed = True
         print(f"fetched page {q.name} -> {page_out.relative_to(ROOT)} ({len(page)} chars)")
         continue
     aid = re.search(r"-(\d+)$", url).group(1)
