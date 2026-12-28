@@ -5,9 +5,9 @@
 
    Where a meaning comes from: ours, if the word is marked in content/modern/<slug>.json (the marks are invisible), because ours are
    written for that sentence; otherwise what the word means in that sentence, worked out by an AI through our own service
-   (supabase/functions/meaning/), with the dictionary's meanings behind "Other meanings". If that service can't answer within a few
-   seconds, the dictionary's are shown instead. The dictionary, assets/dictionary/, is our own copy: assets/tools/build_dictionary.py
-   makes it and explains the files.
+   (supabase/functions/meaning/), with the dictionary's meanings behind "Other meanings". If that service is slow, the
+   dictionary's are shown after 3 seconds until it answers; if it can't answer at all, they stay. The dictionary,
+   assets/dictionary/, is our own copy: assets/tools/build_dictionary.py makes it and explains the files.
 
    Each word kept is a key of its own, saved-word:<id> = {at, on, word, means: [[part of speech, meaning]...], line, title, src},
    where line is the sentence it was in and src is article/<slug> or poem/<slug>. The id is the word, and for a meaning that belongs
@@ -39,7 +39,7 @@
     const a=word.normalize('NFD').replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/[^a-z]/g,''),two=a.slice(0,2);
     return !a?'0':split.has(two)?a.slice(0,3):two}
   function load(name){
-    return files[name]||(files[name]=fetch('/assets/dictionary/'+name+'.json').then(r=>{
+    return files[name]||(files[name]=fetch('/assets/dictionary/'+name+'.json',window.AbortSignal&&AbortSignal.timeout?{signal:AbortSignal.timeout(8000)}:{}).then(r=>{
       if(r.status===404)return {w:{},f:{}};if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete files[name];throw e}))}
   const one=async w=>{const d=await load(file(w));return {groups:Object.hasOwn(d.w,w)?d.w[w]:[],forms:Object.hasOwn(d.f,w)?d.f[w]:[]}};
   /* the words a regular ending may have been added to, likeliest first, with the parts of speech that take that ending */
@@ -98,7 +98,7 @@
   const MEANING='https://nnajfzkeeskgaqifutzm.supabase.co/functions/v1/meaning';
   async function exact(w){
     if(w.before==null||!w.src)return null;
-    const word=w.text.replace(/[’']s$/,''),stop=new AbortController(),t=setTimeout(()=>stop.abort(),6000);
+    const word=w.text.replace(/[’']s$/,''),stop=new AbortController(),t=setTimeout(()=>stop.abort(),9000);
     try{const r=await fetch(MEANING,{method:'POST',signal:stop.signal,body:JSON.stringify({src:w.src,word,before:w.before,after:w.text.slice(word.length)+w.after})});
       const m=r.ok&&(await r.json()).meaning;return typeof m==='string'&&m?m:null}
     catch(e){return null}finally{clearTimeout(t)}}
@@ -161,7 +161,10 @@
     const count=l=>l.reduce((t,g)=>t+g.means.length,0);
     async function find(){
       const other=lookup(w.text,w.starts);other.catch(()=>{});
-      const m=await exact(w);if(!all.isConnected)return;
+      /* when the exact meaning is slow, the dictionary's are there to read meanwhile (Jacob, 28 Dec 2026) */
+      let settled=false;const slow=setTimeout(()=>other.then(gs=>{if(settled||!all.isConnected||!gs.length)return;
+        body.replaceChildren(...groups(first(gs)),make('p','p','Finding the one that fits here…'));place()},()=>{}),3000);
+      const m=await exact(w);settled=true;clearTimeout(slow);if(!all.isConnected)return;
       if(!m){fromDictionary(other);return}
       const gs=await other.catch(()=>[]);if(!all.isConnected)return;
       const bare=w.text.replace(/[’']s$/,''),mine=[{word,part:'',means:[m]}];body.replaceChildren(...groups(mine));
