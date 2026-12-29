@@ -80,8 +80,8 @@ h2{font-size:clamp(32px,6vw,42px)}
 /* the play */
 .head{padding:14px 0 6px}
 .head p{margin:8px 0 0;color:var(--soft)}
-.hint{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--tint);border-radius:12px;padding:10px 14px;margin:18px 0 0;font-size:15px}
 .place{font:800 24px/1.1 var(--display);text-transform:uppercase;margin:44px 0 4px}
+.head+.place{margin-top:20px}
 .place small{display:block;font:400 15px/1.4 var(--sans);text-transform:none;color:var(--soft);margin-top:4px}
 .dir{font:italic 400 18px/1.45 var(--serif);color:var(--soft);margin:20px 0}
 .sp{margin:20px 0 0}
@@ -103,7 +103,7 @@ main.mod .pair>.o,main:not(.mod) .pair>.m{visibility:hidden}
 #ver button:hover{color:var(--ink);border-color:var(--soft)}
 #ver button[aria-pressed=false],#ver button[aria-pressed=false]:hover{background:var(--coral);border-color:var(--coral);color:#fff}
 #ver button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-#ver svg,.hint svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ver svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #ver b{display:grid;place-items:center}
 #ver [aria-pressed=true] b+b,#ver [aria-pressed=false] b:first-child{display:none}
 /* phones: a bigger two-part switch in the middle, in easy reach of either thumb; a tap anywhere on it flips */
@@ -116,8 +116,6 @@ main.mod .pair>.o,main:not(.mod) .pair>.m{visibility:hidden}
 #ver [aria-pressed=true] b:first-child{color:var(--bg)}
 #ver svg{width:26px;height:26px}
 main.reading{padding-bottom:120px!important}}
-.hint svg{width:16px;height:16px;vertical-align:-3px}
-@media(hover:none){.key{display:none}}
 /* after a flip, the words that differ show coral, then fade; colour only, so nothing moves */
 @keyframes glow1{0%,45%{color:var(--coral-ink)}}
 @keyframes glow2{0%,45%{color:var(--coral-ink)}}
@@ -193,7 +191,7 @@ const goBtn=l=>`<div class="go" style="margin-top:22px"><button class="btn" id="
 const wire=()=>{if($('begin'))$('begin').onclick=()=>{home=false;if(S.at===null||S.at===END){S.at=0;S.y=0}save();show()};if($('again'))$('again').onclick=()=>{S=blank();home=true;save();show()}};
 function start(){app.className='wide';
   const end=S.pos>=SESS.length;
-  page(`${picture()}<div class="start"><h1>Macbeth</h1>${end?'<p class="lede">You’ve read all of Macbeth.</p>'+over:`<p class="lede">Session ${S.pos+1}: ${SESS[S.pos]}. About ten minutes to read, plus five questions.</p>${goBtn(S.at!==null||S.pos?'Carry on':'Start reading')}`}${map()}
+  page(`${picture()}<div class="start"><h1>Macbeth</h1>${end?'<p class="lede">You’ve read all of Macbeth.</p>'+over:`<p class="lede">Session ${S.pos+1}: ${SESS[S.pos]}, plus five questions.</p>${goBtn(S.at!==null||S.pos?'Carry on':'Start reading')}`}${map()}
   <section class="plays"><h2>Five plays, easiest first</h2><ol>${PLAYS.map(([n,k],i)=>`<li class="${n==='Macbeth'?'now':''}"><b>${i+1}</b><strong>${n}</strong><span>${k} sessions</span></li>`).join('')}</ol></section>
   ${(S.pos||S.at!==null)&&!end?'<button class="link" id="again" type="button" style="margin-top:20px">Start again</button>':''}</div>`);wire()}
 function finish(){const n=S.pos,end=n>=SESS.length;
@@ -222,8 +220,7 @@ const pair=(o,m)=>{const a=rows(lines(o)),b=rows(lines([[m,-1]]));return a.map((
 const flat=p=>p.map(([s])=>esc(s)).join('');
 function read(P,k){
   let h=`<div class="head"><h2>${P.name}</h2><p>${esc(P.intro)}</p></div>`;
-  const both=P.items.some(x=>x.m),say=m=>`<span class="${m?'m':'o'}">${m?'You’re reading the modernised version.':'You’re reading Shakespeare’s own words.'} For ${m?'Shakespeare’s own words':'the modernised version'}, use the ${m?LAPTOP:QUILL} button<span class="key"> or press S</span>.</span>`;
-  h+=`<div class="hint">${both?`<span class="pair">${say(0)}${say(1)}</span>`:'<span>This session is in Shakespeare’s own words only for now.</span>'}</div>`;
+  const both=P.items.some(x=>x.m);
   let act=0;
   for(const x of P.items){
     if(x.s){const [,n,pl]=x.s.match(/^SCENE (\w+)\. (.*)$/);h+=`<h3 class="place">${x.act!==act?`Act ${act=x.act}, `:''}Scene ${({I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8})[n]}<small>${esc(pl)}</small></h3>`}
