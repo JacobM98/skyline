@@ -165,14 +165,14 @@ const STEPS=['read','questions'],END=STEPS.length;
 /* ---- where you are, kept in this browser only ---- */
 const KEY='play:macbeth',blank=()=>({pos:0,at:null,ver:'m',y:0});
 let S=blank();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.home=home;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function next(){S.at++;S.y=0;if(S.at===END)S.pos++;save();show()}
 function back(){S.at--;S.y=0;save();show()}
 function draw(){const b=$('bar'),h=document.documentElement;b.hidden=home;$('where').hidden=home;if(b.hidden)return;
   if(!b.children.length)b.innerHTML='<i style="flex:10"></i><i style="flex:2.5"></i>';
   const p=S.at===0?Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)):0;[...b.children].forEach((x,i)=>x.style.setProperty('--p',i<S.at?1:i===S.at?p:0))}
 let t=0;addEventListener('scroll',()=>{draw();if(S.at===0&&!home){clearTimeout(t);t=setTimeout(()=>{if(S.at===0&&!home){S.y=scrollY;save()}},300)}},{passive:true});
-let home=S.at===null;
+let home=S.at===null||!!S.home;   /* on the opening screen, which a refresh keeps you on */
 $('where').onclick=()=>{home=true;if(S.at===END)S.at=null;save();show()};
 
 let turn=0;
