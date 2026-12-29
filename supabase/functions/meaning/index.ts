@@ -5,6 +5,9 @@
 
    POST {src: "article/<slug>" or "poem/<slug>", word, before, after}, where before and after are the few letters either side.
    Answers {meaning}, or {error}, and then the page shows the dictionary's meanings instead.
+   The page may add dict: [[file, word, group, meaning], ...], saying where in our own dictionary (assets/dictionary/) the word's
+   meanings are. Then the AI also picks the one that fits (Jacob, 29 Dec 2026), and the answer is {meaning, pick}, where pick is a
+   place in that list, or null if none fits. Like the passage, those meanings are read from our own site, never from the request.
 
    The words sent to the AI are always taken from our own page, never from the request, so nobody can use this to ask it
    anything else. Each answer is kept, and there's a limit on new ones each day. */
@@ -28,17 +31,23 @@ Say what that word means there, in this sentence, not what it can mean elsewhere
 Reply with exactly two lines. The first helps you to get it right and is not shown to the reader.
 Point: what the writer is saying there, in your own plain words, without using the marked word.
 Meaning: the meaning only, with no quotation marks, no full stop and no repetition of the word.`;
-/* shown to the AI as if already asked and answered: without them it hedges and explains (25 Dec 2026) */
-const EXAMPLES: [string, string, string][] = [
-  ["She was a kind mistress, and [[suffered]] the village children to play in her orchard on Sundays.", "she was kind enough to let the children play there", "allowed"],
-  ["Critics replied that the sample was small and the finding far from [[robust]].", "the finding could not be relied on", "reliable"],
-  ["We left the car by the church and [[walked]] the last mile to the sea.", "they covered the last mile on foot", "went on foot"],
-  ["My aunt, who had nursed three husbands, had the patience of [[Job]].", "her aunt was as patient as the man in the Bible who bore every disaster", "a man in the Bible who stayed faithful through terrible suffering, known for his patience"],
-  ["The islanders were always [[jealous]] of their old rights.", "they guarded their rights and would not let anyone take them", "fiercely protective"],
-  ["All that night the [[knife]] of the wind was at our backs.", "the wind was so cold that it seemed to cut them", "sharp, cutting cold"],
-  ["If you [[like]], we can go by the river.", "they can take the river way if the other person would enjoy that", "would enjoy that"],
-  ["The minister was a person of great [[parts]], though he seldom troubled to use them.", "the minister was very able but lazy", "abilities"],
+const PICKING = `
+
+Under the passage are a dictionary's meanings of the word, numbered. Add a third line.
+Dictionary: the number of the one that says what the word means in this sentence, or 0 if none does. Be strict: test it by putting it in the sentence. 0 is better than one that is only close, or true of the word elsewhere.`;
+/* shown to the AI as if already asked and answered: without them it hedges and explains (25 Dec 2026).
+   Passage, point, meaning, the dictionary's meanings and the number of the right one */
+const EXAMPLES: [string, string, string, string[], number][] = [
+  ["She was a kind mistress, and [[suffered]] the village children to play in her orchard on Sundays.", "she was kind enough to let the children play there", "allowed", ["(verb) undergo pain or distress", "(verb) get worse", "(verb) allow or put up with"], 3],
+  ["Critics replied that the sample was small and the finding far from [[robust]].", "the finding could not be relied on", "reliable", ["(adjective) sturdy and strong in form", "(adjective) able to stand up to challenge", "(adjective) rich in flavour"], 2],
+  ["We left the car by the church and [[walked]] the last mile to the sea.", "they covered the last mile on foot", "went on foot", ["(verb) use one's feet to go forward", "(verb) make walk", "(noun) a path set aside for walking"], 1],
+  ["My aunt, who had nursed three husbands, had the patience of [[Job]].", "her aunt was as patient as the man in the Bible who bore every disaster", "a man in the Bible who stayed faithful through terrible suffering, known for his patience", ["(noun) the work a person is paid to do", "(noun) a particular piece of work"], 0],
+  ["The islanders were always [[jealous]] of their old rights.", "they guarded their rights and would not let anyone take them", "fiercely protective", ["(adjective) wanting what another person has", "(adjective) suspicious of being replaced by a rival", "(adjective) watchful in guarding something"], 3],
+  ["All that night the [[knife]] of the wind was at our backs.", "the wind was so cold that it seemed to cut them", "sharp, cutting cold", ["(noun) a tool with a blade, used for cutting", "(verb) stab with a knife"], 0],
+  ["If you [[like]], we can go by the river.", "they can take the river way if the other person would enjoy that", "would enjoy that", ["(adjective) much the same", "(verb) wish to do or have something", "(verb) feel affection for"], 2],
+  ["The minister was a person of great [[parts]], though he seldom troubled to use them.", "the minister was very able but lazy", "abilities", ["(noun) something less than the whole", "(noun) an actor's role", "(noun) a line where the hair is divided"], 0],
 ];
+const numbered = (dict: string[]) => dict.length ? "\nDictionary:\n" + dict.map((d, i) => `${i + 1}. ${d}`).join("\n") : "";
 
 const keys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}");
 const secret: string = keys.default ?? Object.values(keys)[0] ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -90,6 +99,35 @@ function pieceAt(src: string) {
   piece.catch(() => pieces.delete(src));
   return piece;
 }
+/* the dictionary's meanings that the page points to, or none of them if any can't be read */
+type Ref = [string, string, number, number];
+const PARTS: Record<string, string> = { n: "noun", v: "verb", a: "adjective", r: "adverb", p: "preposition", c: "conjunction", o: "pronoun", i: "exclamation" };
+const isRefs = (x: unknown): x is Ref[] =>
+  Array.isArray(x) && x.length <= 24 && new Set(x.map((r) => r?.[0])).size <= 6 &&
+  x.every((r) => Array.isArray(r) && r.length === 4 && /^[a-z0]{1,3}$/.test(r[0]) && typeof r[1] === "string" && Number.isInteger(r[2]) && Number.isInteger(r[3]) && r[3] >= 0);
+// deno-lint-ignore no-explicit-any
+const files = new Map<string, Promise<any>>();
+function file(name: string) {
+  let f = files.get(name);
+  if (!f) {
+    if (files.size > 100) files.clear();
+    files.set(name, f = get(`/assets/dictionary/${name}.json`).then((r) => r.json()));
+    f.catch(() => files.delete(name));
+  }
+  return f;
+}
+async function dictionary(refs: Ref[]): Promise<string[]> {
+  try {
+    return await Promise.all(refs.map(async ([name, word, g, m]) => {
+      const words = (await file(name)).w, group = Object.hasOwn(words, word) ? words[word][g] : null, text = group?.[3 + m]; // [part, how common, name, ...meanings]
+      if (typeof text !== "string") throw new Error("no such meaning: " + word);
+      return PARTS[group[0]] ? `(${PARTS[group[0]]}) ${text}` : text;
+    }));
+  } catch (e) {
+    console.error(e);
+    return [];
+  }
+}
 /* where the word is in the text. Spaces are ignored, because the page on screen may break its lines differently */
 function find(text: string, before: string, word: string, after: string) {
   const at: number[] = [];
@@ -105,21 +143,26 @@ function find(text: string, before: string, word: string, after: string) {
 }
 
 const client = new Anthropic({ timeout: 10_000, maxRetries: 1 });
-async function ask(piece: Piece, passage: string) {
+async function ask(piece: Piece, passage: string, dict: string[]): Promise<{ meaning: string; pick: number | null }> {
   const m = await client.messages.create({
     model: "claude-haiku-5-5",
     max_tokens: 1500,
     output_config: { effort: "medium" },
-    system: RULES,
+    system: dict.length ? RULES.replace("exactly two lines", "exactly three lines") + PICKING : RULES,
     messages: [
-      ...EXAMPLES.flatMap(([p, point, a]) => [{ role: "user" as const, content: "Passage: " + p }, { role: "assistant" as const, content: `Point: ${point}\nMeaning: ${a}` }]),
-      { role: "user", content: `Title: ${piece.title}\nBy: ${piece.by}\nPassage: ${passage}` },
+      ...EXAMPLES.flatMap(([p, point, a, d, n]) => [
+        { role: "user" as const, content: "Passage: " + p + (dict.length ? numbered(d) : "") },
+        { role: "assistant" as const, content: `Point: ${point}\nMeaning: ${a}` + (dict.length ? `\nDictionary: ${n}` : "") },
+      ]),
+      { role: "user", content: `Title: ${piece.title}\nBy: ${piece.by}\nPassage: ${passage}${numbered(dict)}` },
     ],
   });
   console.log(`tokens: ${m.usage.input_tokens} in, ${m.usage.output_tokens} out, ${m.stop_reason}`); // for working out the cost
-  const said = (/^Meaning:(.*)$/m.exec(m.content.map((b) => b.type === "text" ? b.text : "").join(""))?.[1] ?? "").trim().replace(/^["“]([^"“”]*)["”]$/, "$1").replace(/\.$/, "");
+  const answer = m.content.map((b) => b.type === "text" ? b.text : "").join("");
+  const said = (/^Meaning:(.*)$/m.exec(answer)?.[1] ?? "").trim().replace(/^["“]([^"“”]*)["”]$/, "$1").replace(/\.$/, "");
   if (m.stop_reason !== "end_turn" || !said || said.length > 240) throw new Error("no usable answer: " + m.stop_reason);
-  return said;
+  const n = Number(/^Dictionary:\s*(\d+)/m.exec(answer)?.[1] ?? 0);
+  return { meaning: said, pick: n >= 1 && n <= dict.length ? n - 1 : null };
 }
 
 const OURS = /^(https:\/\/(www\.)?strivium\.app|http:\/\/localhost:\d+)$/;
@@ -129,31 +172,31 @@ Deno.serve(async (req) => {
   const say = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method !== "POST") return say(405, { error: "POST only" });
-  const { src, word, before, after } = await req.json().catch(() => null) ?? {};
+  const { src, word, before, after, dict = [] } = await req.json().catch(() => null) ?? {};
   if (![src, word, before, after].every((x) => typeof x === "string") || !/^(article|poem)\/[a-z0-9-]{1,100}$/.test(src) ||
-    !/\p{L}/u.test(word) || word.length > 45 || before.length > 80 || after.length > 80) return say(400, { error: "bad request" });
+    !/\p{L}/u.test(word) || word.length > 45 || before.length > 80 || after.length > 80 || !isRefs(dict)) return say(400, { error: "bad request" });
   try {
-    const piece = await pieceAt(src), spot = find(piece.text, before, word, after);
+    const [piece, options] = await Promise.all([pieceAt(src), dictionary(dict)]), spot = find(piece.text, before, word, after);
     if (!spot) return say(404, { error: "not in the text" });
     const { from, to } = spot, text = piece.text;
     const near = [text.slice(Math.max(0, from - 60), from), text.slice(from, to), text.slice(to, to + 60)];
-    const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode([VERSION, src, ...near].join("|")));
+    const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode([VERSION, src, ...near, ...(options.length ? [JSON.stringify(options)] : [])].join("|")));
     const key = [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, "0")).join("");
 
-    const kept = await db("word_meanings?select=meaning&key=eq." + key);
+    const kept = await db("word_meanings?select=meaning,pick&key=eq." + key);
     if (!kept.ok) throw new Error("reading saved meanings: " + kept.status);
     const [row] = await kept.json();
-    if (row) return say(200, { meaning: row.meaning });
+    if (row) return say(200, row);
 
     const take = await db("rpc/take_lookup", { method: "POST", body: JSON.stringify({ most: DAILY }) });
     if (!take.ok) throw new Error("counting: " + take.status);
     if (await take.json() !== true) return say(429, { error: "daily limit reached" });
 
     const passage = text.slice(Math.max(0, from - 300), from) + "[[" + near[1] + "]]" + text.slice(to, to + 300);
-    const meaning = await ask(piece, passage);
-    const put = await db("word_meanings", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify({ key, src, word: near[1], passage, meaning }) });
+    const { meaning, pick } = await ask(piece, passage, options);
+    const put = await db("word_meanings", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify({ key, src, word: near[1], passage, meaning, pick }) });
     if (!put.ok) console.error("saving a meaning: " + put.status);
-    return say(200, { meaning });
+    return say(200, { meaning, pick });
   } catch (e) {
     if (e instanceof Gone) return say(404, { error: "no such piece" });
     console.error(e);

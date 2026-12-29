@@ -1,4 +1,4 @@
--- Exact word meanings (25 Dec 2026). Run once in Supabase → SQL Editor, before turning on the "meaning" function.
+-- Exact word meanings (25 Dec 2026). Run in Supabase → SQL Editor before deploying the "meaning" function. Safe to run again.
 -- Every meaning the AI gives is kept here, so each word in each sentence is only ever paid for once.
 -- No reader is recorded: only the word, where it is, and what it means there.
 create table if not exists public.word_meanings (
@@ -9,6 +9,8 @@ create table if not exists public.word_meanings (
   meaning text        not null,
   made_at timestamptz not null default now()
 );
+-- Which of the dictionary's meanings fits too (29 Dec 2026): its place in the list the page sent, or null if none does.
+alter table public.word_meanings add column if not exists pick smallint;
 -- How many meanings have been asked of the AI each day, for the daily limit.
 create table if not exists public.word_lookups (
   day date primary key default current_date,
