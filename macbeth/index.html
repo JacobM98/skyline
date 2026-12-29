@@ -150,7 +150,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 /* ---- the sessions: about ten minutes of reading each, whatever the play, ending at the end of a scene where one is close ---- */
 const SESS=['Act 1, Scenes 1 to 3','Act 1, Scenes 4 to 6','Act 1, Scene 7, and Act 2, Scene 1','Act 2, Scenes 2 and 3','Act 2, Scene 3, to Act 3, Scene 1','Act 3, Scenes 1 to 3','Act 3, Scenes 4 and 5',
  'Act 3, Scene 6, and Act 4, Scene 1','Act 4, Scenes 2 and 3','Act 4, Scene 3, and Act 5, Scene 1','Act 5, Scenes 2 to 5','Act 5, Scenes 6 to 8'];
-const got=[],load=k=>got[k]?Promise.resolve(got[k]):fetch(`/content/plays/macbeth/${k+1}.json?v=4`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>got[k]=d);
+const got=[],load=k=>got[k]?Promise.resolve(got[k]):fetch(`/content/plays/macbeth/${k+1}.json?v=5`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>got[k]=d);
 const TOTAL=SESS.length;
 const PLAYS=[["Macbeth", 12], ["A Midsummer Night’s Dream", 11], ["Romeo and Juliet", 16], ["Julius Caesar", 13], ["Much Ado About Nothing", 15]];
 const WITCH='One of the three witches.',KILLER='One of the men Macbeth has hired to kill.';
@@ -191,7 +191,7 @@ const goBtn=l=>`<div class="go" style="margin-top:22px"><button class="btn" id="
 const wire=()=>{if($('begin'))$('begin').onclick=()=>{home=false;if(S.at===null||S.at===END){S.at=0;S.y=0}save();show()};if($('again'))$('again').onclick=()=>{S=blank();home=true;save();show()}};
 function start(){app.className='wide';
   const end=S.pos>=SESS.length;
-  page(`${picture()}<div class="start"><h1>Macbeth</h1>${end?'<p class="lede">You’ve read all of Macbeth.</p>'+over:`<p class="lede">Session ${S.pos+1}: ${SESS[S.pos]}, plus five questions.</p>${goBtn(S.at!==null||S.pos?'Carry on':'Start reading')}`}${map()}
+  page(`${picture()}<div class="start"><h1>Macbeth</h1>${end?'<p class="lede">You’ve read all of Macbeth.</p>'+over:`<p class="lede">Session ${S.pos+1}: ${SESS[S.pos]}.</p>${goBtn(S.at!==null||S.pos?'Carry on':'Start reading')}`}${map()}
   <section class="plays"><h2>Five plays, easiest first</h2><ol>${PLAYS.map(([n,k],i)=>`<li class="${n==='Macbeth'?'now':''}"><b>${i+1}</b><strong>${n}</strong><span>${k} sessions</span></li>`).join('')}</ol></section>
   ${(S.pos||S.at!==null)&&!end?'<button class="link" id="again" type="button" style="margin-top:20px">Start again</button>':''}</div>`);wire()}
 function finish(){const n=S.pos,end=n>=SESS.length;
