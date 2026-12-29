@@ -260,7 +260,13 @@
   /* every saved row with its server time, for /reading/ (dates you read things on any device) */
   const rows=()=>call('/rest/v1/progress?select=key,updated_at&order=updated_at.desc');
 
-  window.ACCOUNT={ready:READY,get user(){const a=acct();return a?{email:a.email,name:a.name}:null},
+  /* with the reader's sign-in, one of our own Supabase functions that needs it (assets/talk.js) */
+  async function ask(name,body,signal){
+    const t=await token();if(!t)throw {code:acct()?'':'signed-out'};
+    return fetch(URL_+'/functions/v1/'+name,{method:'POST',signal,headers:{apikey:KEY_,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  }
+
+  window.ACCOUNT={ready:READY,ask,get user(){const a=acct();return a?{email:a.email,name:a.name}:null},
     sync,clear,googleButton,sendCode,verifyCode,signOut,deleteAccount,daily,rows};
   sync();
 })();

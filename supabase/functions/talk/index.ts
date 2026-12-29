@@ -1,18 +1,19 @@
 /* Talking an essay over (Jacob, 25 Dec 2026), asked for by assets/talk.js. Runs on Supabase as the Edge Function "talk", with
-   "Verify JWT" off, because readers needn't be signed in. This file is the master copy: after changing it, deploy it again in
+   "Verify JWT" off, because it checks the sign-in itself: only readers with an account can use it (Jacob, 29 Dec 2026). This file is the master copy: after changing it, deploy it again in
    Supabase. The table it needs is in supabase/article-chat.sql. It shares one secret with "meaning", ANTHROPIC_API_KEY, set in
    Supabase under Edge Functions → Secrets, never here.
 
    POST {slug, opener, turns: [{role: "user" | "assistant", content, far, here}]}: the conversation so far, ending with the
    reader's new message. far is how much of the essay they've read (0 to 100), and here is how the paragraph on their screen
-   begins. Answers {reply}, or {error}: "reader" or "all" when a daily limit is reached.
+   begins. Needs the reader's sign-in token. Answers {reply}, or {error}: "signed-out", or "reader" or "all" when a daily limit is
+   reached.
 
    The rules and the essay always come from here and from our own page, never from the request. Nothing anyone writes is kept. */
 import Anthropic from "npm:@anthropic-ai/sdk@1.25.0";
 
 const MODEL = "claude-sonnet-5-6"; // about 2.5 US cents a chat. "claude-haiku-5-5" is a fifteenth of the price, but misread the essay in tests
 const DAILY = 150; // messages a day, for everyone together
-const EACH = 40; // messages a day from one internet address
+const EACH = 40; // messages a day from one account
 const MOST = 10; // messages a reader can send in one chat. The same number is in assets/talk.js
 const SITE = Deno.env.get("SITE_URL") ?? "https://strivium.app";
 const DB = Deno.env.get("SUPABASE_URL")!;
@@ -66,11 +67,21 @@ function rpc(name: string, body: unknown) {
   if (secret.startsWith("ey")) headers.Authorization = "Bearer " + secret; // the older kind of key
   return fetch(DB + "/rest/v1/rpc/" + name, { method: "POST", headers, body: JSON.stringify(body) });
 }
-/* a reader's address, scrambled with the secret and the date, so it can be counted but not read back */
-async function scramble(address: string) {
-  const text = [secret, new Date().toISOString().slice(0, 10), address].join("|");
+/* a reader's account number, scrambled with the secret and the date, so it can be counted but not read back */
+async function scramble(id: string) {
+  const text = [secret, new Date().toISOString().slice(0, 10), id].join("|");
   const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* whose sign-in this is, or null if it isn't a good one */
+async function reader(req: Request): Promise<string | null> {
+  const token = req.headers.get("Authorization");
+  if (!token) return null;
+  const r = await fetch(DB + "/auth/v1/user", { headers: { apikey: req.headers.get("apikey") ?? "", Authorization: token }, signal: AbortSignal.timeout(10_000) });
+  if (r.status === 401 || r.status === 403) return null;
+  if (!r.ok) throw new Error("checking the sign-in: " + r.status);
+  return (await r.json()).id ?? null;
 }
 
 /* ---- the essay, as it is on our page ---- */
@@ -143,7 +154,7 @@ async function ask(text: string, opener: string, turns: Turn[]) {
 const OURS = /^(https:\/\/(www\.)?strivium\.app|http:\/\/localhost:\d+)$/;
 Deno.serve(async (req) => {
   const origin = req.headers.get("Origin") ?? "";
-  const headers = { "Content-Type": "application/json", "Access-Control-Allow-Origin": OURS.test(origin) ? origin : SITE, "Access-Control-Allow-Headers": "content-type", "Access-Control-Max-Age": "86400", Vary: "Origin" };
+  const headers = { "Content-Type": "application/json", "Access-Control-Allow-Origin": OURS.test(origin) ? origin : SITE, "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Max-Age": "86400", Vary: "Origin" };
   const say = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers });
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method !== "POST") return say(405, { error: "POST only" });
@@ -151,9 +162,10 @@ Deno.serve(async (req) => {
   const { slug, opener, turns } = await req.json().catch(() => null) ?? {};
   if (!words(slug, 100) || !/^[a-z0-9-]+$/.test(slug) || !words(opener, 400) || !good(turns)) return say(400, { error: "bad request" });
   try {
+    const id = await reader(req);
+    if (!id) return say(401, { error: "signed-out" });
     const text = await essay(slug);
-    const address = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
-    const take = await rpc("take_chat", { reader: await scramble(address), most_reader: EACH, most_all: DAILY });
+    const take = await rpc("take_chat", { reader: await scramble(id), most_reader: EACH, most_all: DAILY });
     if (!take.ok) throw new Error("counting: " + take.status);
     const left = await take.json();
     if (left !== "ok") return say(429, { error: left });

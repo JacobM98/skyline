@@ -1,6 +1,7 @@
 /* Join (Jacob, 26 Dec 2026): one form that makes an account and, if the reader ticks the box, signs them up to the daily email.
-   It's offered after something is finished, never before, and reading never needs it. Shown:
+   It's offered after something is finished, never before, and reading never needs it (only the chat does). Shown:
      - at the end of an article's own page and on a puzzle's finish card (assets/session.js, mountJoin)
+     - on /sign-in/, where a signed-out reader is sent for the essay chat (assets/talk.js)
      - in the player, after an article reached from a link, at the end of Today, Fill my time or a choice (index.html)
    Never to anyone signed in. "Not now" hides it for a week ('join-later', the time it was pressed).
 
@@ -9,7 +10,7 @@
    Bump its ?v=N in index.html and assets/session.js when it changes. */
 (function(){
   if(window.JOIN)return;
-  const WEEK=7*864e5,ACCOUNT_SRC='/assets/account.js?v=13';
+  const WEEK=7*864e5,ACCOUNT_SRC='/assets/account.js?v=14';
   const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
   const track=n=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true})}catch(e){}};
   const wanted=()=>!read('strivium-account')&&!(Date.now()-(read('join-later')||0)<WEEK);
@@ -44,7 +45,7 @@
     /fetch|network|load/i.test(m)?'Couldn’t reach Strivium. Check your connection and try again.':'Something went wrong. Please try again.'};
 
   /* place: where it's shown, for the counts and the record of consent. o.title: its heading. o.next: what "Not now" and "Carry on"
-     do, when there's something below to go to. o.inside: on a puzzle's finish card; o.dark: a dark one. */
+     do, when there's something below to go to; o.on: words for "Carry on". o.say: the line under the heading. o.inside: on a puzzle's finish card; o.dark: a dark one. */
   function card(place,o){
     o=o||{};
     if(!document.getElementById('jn-css')){const s=document.createElement('style');s.id='jn-css';s.textContent=CSS;document.head.append(s)}
@@ -57,7 +58,7 @@
       '<form class="code" hidden><input required inputmode="numeric" pattern="[0-9 ]*" maxlength="12" autocomplete="one-time-code" placeholder="Code" aria-label="The code from the email"><button class="b">Join</button></form>'+
       '<p class="err" role="alert"></p>'+
       '<div class="f"><span>Free. <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></span><button type="button" class="l back" hidden>Use a different email</button><button type="button" class="l later">Not now</button></div>';
-    const $=s=>el.querySelector(s),h=$('h3'),say=$('.say'),err=$('.err'),tick=$('.tick input'),ask=$('.ask'),mail=$('.mail'),code=$('.code'),TITLE=o.title||'Keep what you read',SAY=say.textContent;
+    const $=s=>el.querySelector(s),h=$('h3'),say=$('.say'),err=$('.err'),tick=$('.tick input'),ask=$('.ask'),mail=$('.mail'),code=$('.code'),TITLE=o.title||'Keep what you read',SAY=say.textContent=o.say||say.textContent;
     h.textContent=TITLE;$('.tick').hidden=has;
     let address='',finished=false;
     const busy=(f,on)=>{f.querySelector('button').disabled=on};
@@ -69,11 +70,11 @@
       ask.hidden=code.hidden=$('.f').hidden=true;err.textContent='';h.textContent='You’re in.';
       const saved='Your reading is saved to your account.';
       const button=(text,go)=>{const b=document.createElement('button');b.type='button';b.className='b';b.textContent=text;b.addEventListener('click',()=>go(b));el.append(b);return b};
-      const onward=()=>{if(o.next)button('Carry on',b=>{b.remove();o.next()});else say.style.marginBottom='0'};
+      const onward=()=>{if(o.next)button(o.on||'Carry on',b=>{b.remove();o.next()});else say.style.marginBottom='0'};
       async function daily(b){
         say.textContent=saved+' Adding you to the daily email…';if(b)b.remove();
         try{await window.ACCOUNT.daily(place);track('email-signup');say.textContent=saved+' Your first daily email will arrive at 7:30 in the morning.';onward()}
-        catch(e){say.textContent=saved+' The daily email didn’t go through, though.';button('Try the email again',daily);if(o.next){const l=button('Carry on',()=>o.next());l.className='l';l.style.marginLeft='16px'}}}
+        catch(e){say.textContent=saved+' The daily email didn’t go through, though.';button('Try the email again',daily);if(o.next){const l=button(o.on||'Carry on',()=>o.next());l.className='l';l.style.marginLeft='16px'}}}
       if(yes)await daily();else{say.textContent=saved;onward()}
       h.focus({preventScroll:true})}
     const heard=e=>{if(e.detail&&e.detail.signedIn&&el.isConnected)done()};
@@ -87,7 +88,7 @@
     code.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';busy(code,true);
       try{await window.ACCOUNT.verifyCode(address,code.elements[0].value)}catch(x){err.textContent=plain(x)}finally{busy(code,false)}});
     $('.back').addEventListener('click',()=>{first();mail.elements[0].focus({preventScroll:true})});
-    $('.later').addEventListener('click',()=>{try{localStorage.setItem('join-later',String(Date.now()))}catch(e){}track('join-later-'+place);
+    $('.later').addEventListener('click',()=>{if(place!=='talk')try{localStorage.setItem('join-later',String(Date.now()))}catch(e){}track('join-later-'+place);
       removeEventListener('strivium:account',heard);if(o.next)o.next();else el.remove()});
 
     /* Google's button is only fetched once the form is nearly on screen, so nobody's browser contacts Google just for opening a page */

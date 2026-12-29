@@ -13,7 +13,7 @@ const SITE = Deno.env.get("SITE_URL") ?? "https://strivium.app";
 const AUTH = Deno.env.get("SUPABASE_URL")! + "/auth/v1/user";
 const FORM = "ticked “Email me each morning. One article and one puzzle at 7:30. Unsubscribe any time.”"; // as in assets/join.js
 const AGREED: Record<string, string> = {
-  article: FORM, puzzle: FORM, today: FORM, player: FORM,
+  article: FORM, puzzle: FORM, today: FORM, player: FORM, talk: FORM,
   settings: "pressed Sign up beside “Daily email. Today’s article and puzzle, each morning”", // as in settings/index.html
 };
 const OURS = /^(https:\/\/(www\.)?strivium\.app|http:\/\/localhost:\d+)$/;
