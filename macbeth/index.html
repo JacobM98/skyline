@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macbeth – Strivium</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* The Macbeth reading track (Jacob, 28-29 Dec 2026): sessions of about ten minutes' reading, then five questions on what happened.
+   NOT PUBLIC YET: nothing on the site links here, search engines are asked to skip it, and visits aren't counted. Don't link to
+   it until Jacob says so.
+   Each session is content/plays/macbeth/<n>.json: the original (p, in pieces; a number points to a note on an old phrase), the
+   modernised lines (m, the same lines in the same order), notes on old phrases (not shown since 29 Dec 2026: Jacob found the
+   switch enough) and the questions. Your place is kept in play:macbeth. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);
+  --panel:light-dark(#faf6f2,#1a1c22);--line:light-dark(#e6dcd3,#32353e);--key:light-dark(#f1e9e1,#262931);
+  --coral:#ff5a36;--coral-ink:light-dark(#c93414,#ff7a5c);--tint:light-dark(#fff0eb,#2c1c19);
+  --right:light-dark(#2f7d4f,#6fcf97);--right-bg:light-dark(#e8f5ed,#17301f);--wrong:light-dark(#b3261e,#ff8a80);--wrong-bg:light-dark(#fdecea,#3a1b1a);
+  --serif:"Newsreader",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--display:"Big Shoulders Display",Impact,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* the contour lines, behind everything, as on the homepage (assets/contours.js) */
+.dots{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5}
+.dots canvas{width:100%;height:100%;display:block}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--bg)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto;padding:16px max(5vw,16px) 12px}
+.home{line-height:0;color:inherit}
+.home svg{height:34px;width:auto;display:block}
+#where{background:none;border:0;min-height:44px;padding:0;font-size:15px;font-weight:700;color:var(--coral-ink)}
+#where:hover{text-decoration:underline}
+#bar{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 10px}
+#bar i{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--coral) calc(var(--p,0)*100%),var(--key) 0)}
+main{max-width:680px;margin:0 auto;padding:12px 22px 80px}
+main.wide{max-width:none;padding:0}
+h1,h2{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,11vw,84px)}
+h2{font-size:clamp(32px,6vw,42px)}
+.btn{display:inline-block;border:0;background:var(--coral);color:#fff;font-weight:700;font-size:17px;padding:13px 26px;border-radius:999px;min-height:48px}
+
+.link{background:none;border:0;padding:10px 4px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.go{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.lede{color:var(--soft);margin:8px 0 0;font-size:17px}
+
+/* the start */
+.scene{display:block;width:100%;height:clamp(230px,46vh,430px)}
+.start{max-width:680px;margin:0 auto;padding:24px 22px 60px}
+.start .lede{margin:6px 0 20px}
+.plays{margin:46px 0 0}
+.plays h2{font-size:30px}
+.plays ol{list-style:none;margin:16px 0 0;padding:0}
+.plays li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.plays li b{font:800 22px/1 var(--display);color:var(--soft)}
+.plays li strong{font-size:17px}.plays li.now b,.plays li.now strong{color:var(--coral-ink)}
+.plays li span{font-size:14px;color:var(--soft)}
+.map{margin:30px 0 0}
+
+.map .segs{display:flex;gap:2px;height:12px}
+.map .segs i{flex:1;background:var(--key);border-radius:3px}
+.map .segs i.on{background:var(--coral)}
+
+.map p{margin:0 0 10px;font-weight:700}
+.note{margin:28px 0 0;font-size:14px;color:var(--soft)}
+
+.count{font-size:14px;color:var(--soft);margin:10px 0 20px}
+
+/* the play */
+.head{padding:14px 0 6px}
+.head p{margin:8px 0 0;color:var(--soft)}
+.place{font:800 24px/1.1 var(--display);text-transform:uppercase;margin:44px 0 4px}
+.head+.place{margin-top:20px}
+.place small{display:block;font:400 15px/1.4 var(--sans);text-transform:none;color:var(--soft);margin-top:4px}
+.dir{font:italic 400 18px/1.45 var(--serif);color:var(--soft);margin:20px 0}
+.sp{margin:20px 0 0}
+.who{display:block;background:none;border:0;padding:6px 0 2px;font:700 17px/1.2 var(--display);letter-spacing:.03em;text-transform:uppercase;color:var(--soft)}
+.who:hover{color:var(--coral-ink)}
+.whois{margin:0 0 6px;font-size:15px;color:var(--soft)}
+.v{font:400 21px/1.55 var(--serif)}
+.v span.l{display:block}
+.v .l:not(.pair),.v .pair>span{padding-left:1.2em;text-indent:-1.2em}
+/* every line holds both versions in the same spot, as tall as the longer one, so flipping never moves the page */
+.pair{display:grid!important}
+.pair>span{grid-area:1/1;min-width:0}
+main.mod .pair>.o,main:not(.mod) .pair>.m{visibility:hidden}
+.v i{color:var(--soft)}
+.v p{margin:0 0 .9em}
+/* Original or Modernised: always at the bottom of the screen while you read */
+#ver{position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}
+#ver button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--soft);padding:0;touch-action:manipulation}
+#ver button:hover{color:var(--ink);border-color:var(--soft)}
+#ver button[aria-pressed=false],#ver button[aria-pressed=false]:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+#ver button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#ver svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ver b{display:grid;place-items:center}
+#ver [aria-pressed=true] b+b,#ver [aria-pressed=false] b:first-child{display:none}
+/* phones: a bigger two-part switch in the middle, in easy reach of either thumb; a tap anywhere on it flips */
+@media(max-width:600px){#ver{left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));display:grid;justify-items:center;pointer-events:none}
+#ver button[aria-pressed],#ver button[aria-pressed]:hover{position:relative;pointer-events:auto;place-items:stretch;grid-template-columns:1fr 1fr;gap:4px;width:148px;height:62px;padding:5px;border:1px solid var(--line)!important;border-radius:999px;background:var(--bg)!important;color:var(--soft)!important;box-shadow:0 6px 22px #0004}
+#ver b,#ver [aria-pressed=true] b+b,#ver [aria-pressed=false] b:first-child{display:grid;height:100%;z-index:1;transition:color .2s}
+#ver button::before{content:"";position:absolute;top:5px;left:5px;width:67px;height:50px;border-radius:999px;background:var(--ink);transition:transform .2s ease-out,background .2s}
+#ver [aria-pressed=false]::before{transform:translateX(69px);background:var(--coral)}
+#ver [aria-pressed=false] b+b{color:#fff}
+#ver [aria-pressed=true] b:first-child{color:var(--bg)}
+#ver svg{width:26px;height:26px}
+main.reading{padding-bottom:120px!important}}
+/* after a flip, the words that differ show coral, then fade; colour only, so nothing moves */
+@keyframes glow1{0%,45%{color:var(--coral-ink)}}
+@keyframes glow2{0%,45%{color:var(--coral-ink)}}
+.f1 .chg{animation:glow1 1.6s ease-out!important}
+.f2 .chg{animation:glow2 1.6s ease-out!important}
+main.reading{padding-bottom:90px}
+/* questions */
+.quote{font:400 24px/1.4 var(--serif);margin:22px 0 18px}
+.quote span{display:block}
+.quote.proof{font-size:20px;margin:8px 2px 0;padding-left:14px;border-left:3px solid var(--line)}
+.ask{font:600 21px/1.35 var(--sans,Figtree,sans-serif);margin:6px 0 16px;outline:none}
+.opts{display:grid;gap:9px}
+.opt{display:block;width:100%;text-align:left;line-height:1.35;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 15px;min-height:48px}
+.opt:hover:not([disabled]){border-color:var(--coral)}
+.opt[disabled]{cursor:default;opacity:.55;color:inherit}
+.opt.right{border-color:var(--right);background:var(--right-bg);opacity:1}
+.opt.wrong{border-color:var(--wrong);background:var(--wrong-bg);opacity:1}
+.verdict{min-height:24px;margin:12px 2px 0;font-weight:700}
+.verdict.r{color:var(--right)}.verdict.w{color:var(--wrong)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="home" href="/" aria-label="Strivium"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -2280 6637 2340" class="wordmark" aria-hidden="true" focusable="false"><path fill="currentColor" d="M442 18Q243 18 158.0 -67.0Q73 -152 64 -349Q63 -388 63.0 -430.0Q63 -472 65.0 -513.5Q67 -555 71 -595H314Q310 -518 309.5 -442.5Q309 -367 314 -302Q319 -248 349.5 -220.5Q380 -193 442 -193Q503 -193 531.0 -220.5Q559 -248 564 -302Q568 -342 569.5 -378.0Q571 -414 569.5 -451.0Q568 -488 564 -529Q561 -579 539.5 -617.0Q518 -655 468 -668L319 -706Q222 -731 166.0 -778.5Q110 -826 85.5 -898.0Q61 -970 58 -1068Q57 -1117 57.0 -1162.5Q57 -1208 58 -1253Q63 -1384 101.5 -1464.5Q140 -1545 222.5 -1581.5Q305 -1618 442 -1618Q635 -1618 721.5 -1533.5Q808 -1449 816 -1253Q818 -1207 817.0 -1140.0Q816 -1073 813 -1011H565Q568 -1083 569.0 -1155.5Q570 -1228 567 -1300Q565 -1353 532.5 -1380.0Q500 -1407 442 -1407Q380 -1407 351.0 -1380.0Q322 -1353 316 -1300Q311 -1242 311.0 -1184.0Q311 -1126 316 -1068Q321 -1016 342.5 -980.0Q364 -944 418 -931L549 -900Q652 -875 711.0 -825.5Q770 -776 795.5 -702.0Q821 -628 824 -529Q825 -496 825.0 -466.5Q825 -437 824.5 -408.5Q824 -380 822 -349Q814 -152 728.5 -67.0Q643 18 442 18ZM1445 -62Q1239 -62 1150.5 -138.0Q1062 -214 1062 -389V-1084H956V-1280H1064V-1620H1324V-1280H1520V-1084H1320V-361Q1320 -302 1344.0 -278.0Q1368 -254 1446 -254Q1470 -254 1491.5 -255.0Q1513 -256 1540 -257V-72Q1519 -66 1495.5 -64.0Q1472 -62 1445 -62ZM1695 -160V-1360H1953V-1219H1999Q2010 -1302 2051.5 -1334.5Q2093 -1367 2158 -1367Q2182 -1367 2204.5 -1365.0Q2227 -1363 2239 -1362V-1164H2162Q2054 -1164 2009.5 -1130.0Q1965 -1096 1953 -1034V-160ZM2386 -240V-1440H2644V-240ZM2969 -320 2796 -1520H3058L3127 -917L3149 -511H3213L3235 -917L3307 -1520H3569L3393 -320ZM3723 -400V-1600H3981V-400ZM4443 -462Q4327 -462 4258.5 -534.5Q4190 -607 4190 -775V-1680H4448V-753Q4448 -700 4471.5 -675.5Q4495 -651 4543 -651Q4586 -651 4631.0 -676.5Q4676 -702 4694 -746V-1680H4953V-480H4694V-604H4658Q4617 -528 4566.0 -495.0Q4515 -462 4443 -462ZM5170 -560V-1760H5428V-1636H5474Q5512 -1705 5556.5 -1741.5Q5601 -1778 5689 -1778Q5774 -1778 5830.5 -1741.0Q5887 -1704 5913 -1619H5955Q5994 -1688 6046.5 -1733.0Q6099 -1778 6187 -1778Q6304 -1778 6368.0 -1706.0Q6432 -1634 6432 -1466V-560H6174V-1487Q6174 -1540 6150.0 -1564.5Q6126 -1589 6078 -1589Q6036 -1589 5995.0 -1560.5Q5954 -1532 5934 -1489V-560H5676V-1487Q5676 -1540 5652.5 -1564.5Q5629 -1589 5580 -1589Q5536 -1589 5491.0 -1564.0Q5446 -1539 5428 -1494V-560Z"/><path fill="#ff5a36" d="M2376 -1631V-1840H2653V-1631ZM3713 -1791V-2000H3990V-1791Z"/></svg></a><button id="where" type="button" hidden>← Macbeth</button></div><div id="bar" hidden></div></header>
+<div class="dots" aria-hidden="true"><canvas id="dots"></canvas></div>
+<main id="app"></main>
+<script>
+{
+const $=id=>document.getElementById(id),app=$('app');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---- the sessions: about ten minutes of reading each, whatever the play, ending at the end of a scene where one is close ---- */
+const SESS=['Act 1, Scenes 1 to 3','Act 1, Scenes 4 to 6','Act 1, Scene 7, and Act 2, Scene 1','Act 2, Scenes 2 and 3','Act 2, Scene 3, to Act 3, Scene 1','Act 3, Scenes 1 to 3','Act 3, Scenes 4 and 5',
+ 'Act 3, Scene 6, and Act 4, Scene 1','Act 4, Scenes 2 and 3','Act 4, Scene 3, and Act 5, Scene 1','Act 5, Scenes 2 to 5','Act 5, Scenes 6 to 8'];
+const got=[],load=k=>got[k]?Promise.resolve(got[k]):fetch(`/content/plays/macbeth/${k+1}.json?v=5`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>got[k]=d);
+const TOTAL=SESS.length;
+const PLAYS=[["Macbeth", 12], ["A Midsummer Night’s Dream", 11], ["Romeo and Juliet", 16], ["Julius Caesar", 13], ["Much Ado About Nothing", 15]];
+const WITCH='One of the three witches.',KILLER='One of the men Macbeth has hired to kill.';
+const PEOPLE={'FIRST WITCH':WITCH,'SECOND WITCH':WITCH,'THIRD WITCH':WITCH,HECATE:'The goddess of witchcraft.',APPARITION:'A spirit the witches have called up.',
+ DUNCAN:'The King of Scotland.',MALCOLM:'King Duncan’s elder son.',DONALBAIN:'King Duncan’s younger son.',SOLDIER:'The wounded captain.',LENNOX:'A Scottish lord.',ROSS:'A Scottish lord.',ANGUS:'A Scottish lord.',MENTEITH:'A Scottish lord.',CAITHNESS:'A Scottish lord.',LORD:'A Scottish lord.',LORDS:'The guests at the feast.',
+ MACBETH:'A Scottish general, and King Duncan’s cousin.',BANQUO:'A Scottish general who fought beside Macbeth.',FLEANCE:'Banquo’s son.','LADY MACBETH':'Macbeth’s wife.','MACBETH, LENNOX':'Macbeth and Lennox together.',MACDUFF:'The Thane of Fife, a Scottish lord.','LADY MACDUFF':'Macduff’s wife.',SON:'Macduff’s young son.',
+ MESSENGER:'Someone bringing news.',SERVANT:'One of Macbeth’s servants.',PORTER:'The man who minds the castle gate.','OLD MAN':'An old man, talking to Ross.',DOCTOR:'A doctor.',GENTLEWOMAN:'Lady Macbeth’s lady-in-waiting.',SEYTON:'Macbeth’s officer.',
+ 'FIRST MURDERER':KILLER,'SECOND MURDERER':KILLER,'THIRD MURDERER':KILLER,MURDERER:KILLER,'BOTH MURDERERS':'The men Macbeth has hired to kill.',SIWARD:'The Earl of Northumberland, leading the English army.','YOUNG SIWARD':'Siward’s son.',SOLDIERS:'Malcolm’s army.'};
+const who=(w,k)=>w==='ALL'?(k===0||k===7?'The three witches together.':'Everyone there.'):PEOPLE[w];
+const STEPS=['read','questions'],END=STEPS.length;
+
+/* ---- where you are, kept in this browser only ---- */
+const KEY='play:macbeth',blank=()=>({pos:0,at:null,ver:'m',y:0});
+let S=blank();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{S.home=home;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function next(){S.at++;S.y=0;if(S.at===END)S.pos++;save();show()}
+function back(){S.at--;S.y=0;save();show()}
+function draw(){const b=$('bar'),h=document.documentElement;b.hidden=home;$('where').hidden=home;if(b.hidden)return;
+  if(!b.children.length)b.innerHTML='<i style="flex:10"></i><i style="flex:2.5"></i>';
+  const p=S.at===0?Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)):0;[...b.children].forEach((x,i)=>x.style.setProperty('--p',i<S.at?1:i===S.at?p:0))}
+let t=0;addEventListener('scroll',()=>{draw();if(S.at===0&&!home){clearTimeout(t);t=setTimeout(()=>{if(S.at===0&&!home){S.y=scrollY;save()}},300)}},{passive:true});
+let home=S.at===null||!!S.home;   /* on the opening screen, which a refresh keeps you on */
+$('where').onclick=()=>{home=true;if(S.at===END)S.at=null;save();show()};
+
+let turn=0;
+async function show(){const me=++turn;const a=home?null:S.at,y=S.y;let P=null;
+  if(a!==null&&a<END){try{P=await load(S.pos)}catch(e){if(me===turn){app.className='';page('<div class="head"><h2>That didn’t load</h2></div><p class="lede">Check your connection and try again.</p><div class="go"><button class="btn" id="go" type="button">Try again</button></div>');$('go').onclick=show;draw()}return}if(me!==turn)return}
+  app.className='';if(a===null)start();else if(a===END)finish();else ({read,questions})[STEPS[a]](P,S.pos);
+  draw();scrollTo(0,a===0?y:0);draw();   /* first draw: the bar has to be in place before the page is moved */
+  const h=app.querySelector('h1,h2');if(h){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}
+const page=h=>{app.innerHTML=h};
+const on=(sel,f)=>app.querySelectorAll(sel).forEach((x,i)=>x.onclick=()=>f(x,i));
+
+/* ---- start and finish ---- */
+const map=()=>`<div class="map"><p>${S.pos} of ${TOTAL} sessions read</p><div class="segs">${Array.from({length:TOTAL},(_,i)=>`<i class="${i<S.pos?'on':''}"></i>`).join('')}</div></div>`;
+const over='<div class="go"><button class="btn" id="again" type="button">Start again</button></div>';
+const goBtn=l=>`<div class="go" style="margin-top:22px"><button class="btn" id="begin" type="button">${l}</button></div>`;
+const wire=()=>{if($('begin'))$('begin').onclick=()=>{home=false;if(S.at===null||S.at===END){S.at=0;S.y=0}save();show()};if($('again'))$('again').onclick=()=>{S=blank();home=true;save();show()}};
+function start(){app.className='wide';
+  const end=S.pos>=SESS.length;
+  page(`${picture()}<div class="start"><h1>Macbeth</h1>${end?'<p class="lede">You’ve read all of Macbeth.</p>'+over:`<p class="lede">Session ${S.pos+1}: ${SESS[S.pos]}.</p>${goBtn(S.at!==null||S.pos?'Carry on':'Start reading')}`}${map()}
+  <section class="plays"><h2>Five plays, easiest first</h2><ol>${PLAYS.map(([n,k],i)=>`<li class="${n==='Macbeth'?'now':''}"><b>${i+1}</b><strong>${n}</strong><span>${k} sessions</span></li>`).join('')}</ol></section>
+  ${(S.pos||S.at!==null)&&!end?'<button class="link" id="again" type="button" style="margin-top:20px">Start again</button>':''}</div>`);wire()}
+function finish(){const n=S.pos,end=n>=SESS.length;
+  page(`<div class="head"><h2>Session ${n} done</h2></div><p class="lede">${end?'You’ve read all of Macbeth.':`You’ve read ${SESS[n-1]}.`}</p>${map()}${end?`<div style="height:20px"></div>${over}`:goBtn('Start session '+(n+1))}`);wire()}
+
+/* ---- reading: Modernised (light: same lines, old wording updated) or Original. Highlighting a passage offers Save quote (assets/quotes.js) ---- */
+const QUILL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1zM16 8 2 22M17.5 15H9"/></svg>';   /* a quill, from Lucide (ISC) */
+const LAPTOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>';   /* also Lucide; the button shows the version being read */
+/* S flips between the two versions while you read */
+addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='s'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const b=document.querySelector('#ver button');if(b){e.preventDefault();b.click()}});
+/* wrap the words in row e that aren't in its other version, t */
+const norm=w=>w.toLowerCase().replace(/’d(?![a-z])/g,'ed').replace(/[^a-z]/g,'');
+function glow(e,t){const B=[...e.textContent.matchAll(/[^\s—]+/g)],a=(t.match(/[^\s—]+/g)||[]).map(norm),b=B.map(m=>norm(m[0])),n=a.length,m=b.length;
+  const T=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n;i--;)for(let j=m;j--;)T[i][j]=a[i]===b[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+  const R=[];let i=0,j=0;while(j<m){if(i<n&&a[i]===b[j]){i++;j++}else if(i<n&&T[i+1][j]>=T[i][j+1])i++;else{if(b[j])R.push([B[j].index,B[j].index+B[j][0].length]);j++}}
+  if(!R.length)return;const w=document.createTreeWalker(e,4),N=[];let c=0;while(w.nextNode()){N.push([w.currentNode,c]);c+=w.currentNode.length}
+  for(const [x,o] of N)for(const [f,g] of [...R].reverse()){const s=Math.max(f-o,0),z=Math.min(g-o,x.length);if(s>=z)continue;const q=document.createRange();q.setStart(x,s);q.setEnd(x,z);const k=document.createElement('span');k.className='chg';q.surroundContents(k)}}
+function lines(p){/* the text; a new line in the play starts a new row */
+  let out='',row='';const flush=()=>{out+=`<span class="l">${row||'&nbsp;'}</span>`;row=''};
+  for(const [s] of p)s.split('\n').forEach((q,i)=>{if(i)flush();if(q)row+=esc(q)});
+  flush();return ital(out)}
+const ital=h=>h.replace(/_([^_<]+)_/g,'<i>$1</i>');
+/* both versions of a passage, line on line */
+const SP='<span class="l">',rows=h=>h.slice(SP.length,-7).split('</span>'+SP);
+const pair=(o,m)=>{const a=rows(lines(o)),b=rows(lines([[m,-1]]));return a.map((x,i)=>x===b[i]?`<span class="l">${x}</span>`:`<span class="l pair"><span class="o">${x}</span><span class="m">${b[i]}</span></span>`).join('')};
+const flat=p=>p.map(([s])=>esc(s)).join('');
+function read(P,k){
+  let h=`<div class="head"><h2>${P.name}</h2><p>${esc(P.intro)}</p></div>`;
+  const both=P.items.some(x=>x.m);
+  let act=0;
+  for(const x of P.items){
+    if(x.s){const [,n,pl]=x.s.match(/^SCENE (\w+)\. (.*)$/);h+=`<h3 class="place">${x.act!==act?`Act ${act=x.act}, `:''}Scene ${({I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8})[n]}<small>${esc(pl)}</small></h3>`}
+    else if(x.dir)h+=`<p class="dir">${both&&flat(x.p)!==esc(x.m)?`<span class="pair"><span class="o">${flat(x.p)}</span><span class="m">${esc(x.m)}</span></span>`:flat(x.p)}</p>`;
+    else h+=`<div class="sp">${x.w?`<button class="who" type="button" data-w="${x.w}">${x.w.toLowerCase()}</button>`:''}<div class="v">${both?pair(x.p,x.m):lines(x.p)}</div></div>`}
+  h+=`<div class="go"><button class="btn" id="go" type="button">On to the questions</button></div>`;
+  if(both)h+='<div id="ver"><button type="button" aria-label="Shakespeare’s original words"><b>'+QUILL+'</b><b>'+LAPTOP+'</b></button></div>';
+  page(h);app.className='reading';$('go').onclick=next;
+  if(both){const b=app.querySelector('#ver button');let round=0;
+    const set=()=>{const m=S.ver==='m';app.classList.toggle('mod',m);b.setAttribute('aria-pressed',!m);b.dataset.v=m?'o':'m';b.title=(m?'Original':'Modernised')+' (S)';};set();
+    b.onclick=()=>{getSelection().removeAllRanges();
+      /* mark the changed words in the lines on or near the screen, the first time each is flipped */
+      const P=[...app.querySelectorAll('.v .pair:not(.seen),.dir .pair:not(.seen)')].filter(e=>{const t=e.getBoundingClientRect().top;return t>-innerHeight&&t<innerHeight*2}),H=P.map(e=>e.offsetHeight);
+      P.forEach(e=>{const [o,m]=e.children,a=o.textContent,c=m.textContent;glow(o,c);glow(m,a);e.classList.add('seen')});
+      P.filter((e,i)=>e.offsetHeight>H[i]).forEach(e=>e.style.letterSpacing='-.01em');   /* marking can tip a line that only just fitted onto a second row */
+      S.ver=S.ver==='m'?'o':'m';save();set();round=round===1?2:1;app.classList.remove('f1','f2');app.classList.add('f'+round)}}
+  on('.who',x=>{const n=x.nextElementSibling;if(n.className==='whois')n.remove();else x.insertAdjacentHTML('afterend',`<p class="whois">${who(x.dataset.w,k)}</p>`)})}
+
+/* ---- five questions on what happened, in story order, straight after the reading ---- */
+function questions(P){const QS=P.questions;let n=0,ok=0;
+  const one=()=>{const {q,options:o,answer:a,line:l1,modern:l2}=QS[n],last=n===QS.length-1;
+    page(`<div class="head"><h2>What happened?</h2></div><p class="count">Question ${n+1} of ${QS.length}</p><h3 class="ask" tabindex="-1">${esc(q)}</h3><div class="opts">${o.map((x,i)=>`<button class="opt" type="button" data-i="${i}">${esc(x)}</button>`).join('')}</div><div id="v" role="status"></div><div class="go"><button class="btn" id="go" type="button" hidden>${last?'Finish session':'Next question'}</button><button class="link" id="bk" type="button">Back to the reading</button></div>`);
+    $('bk').onclick=back;$('go').onclick=()=>{if(last)return next();n++;one();scrollTo(0,0);app.querySelector('.ask').focus({preventScroll:true})};
+    on('.opt',(x,i)=>{const r=i===a;if(r)ok++;app.querySelectorAll('.opt').forEach((e,j)=>{e.disabled=true;if(j===a)e.classList.add('right');else if(j===i)e.classList.add('wrong')});
+      const l=S.ver==='m'&&l2||l1;
+      $('v').innerHTML=`<p class="verdict ${r?'r':'w'}">${r?'Yes.':'Not quite.'}${last?` You got ${ok} of ${QS.length}.`:''}</p><p class="quote proof">${l.split('\n').map(z=>`<span>${esc(z)}</span>`).join('')}</p>`;
+      $('go').hidden=false;$('go').focus({preventScroll:true});$('go').scrollIntoView({block:'nearest'})})};
+  one()}
+
+/* ---- the picture: cut-paper hills with contour lines, one coral thing (the setting sun) ---- */
+function picture(){
+  const X=1200,ridge=(y,a,s)=>{const p=[];for(let x=-20;x<=X+20;x+=20)p.push([x,y+a*(Math.sin(x/190+s)+.5*Math.sin(x/83+s*2.3)+.18*Math.sin(x/31+s*4))]);return p};
+  const path=p=>'M'+p.map(q=>q[0]+' '+q[1].toFixed(1)).join('L');
+  const hills=[[262,20,1.2,'var(--h1)'],[318,22,3.1,'var(--h2)'],[372,17,5.2,'var(--h3)'],[430,13,.4,'var(--h4)']];
+  const layer=([y,a,s,c],i)=>{const r=ridge(y,a,s);return `<path d="${path(r)}L${X+20} 520L-20 520Z" fill="${c}"/>`+[1,2,3].map(k=>`<path d="${path(r.map(q=>[q[0],q[1]+k*13+k*k*1.5*Math.sin(q[0]/140+s)]))}" fill="none" stroke="var(--cl)" stroke-width="1.2"/>`).join('')};
+  const witch=(x,y,k,f)=>`<g transform="translate(${x} ${y}) scale(${f*k} ${k})"><path d="M0-118C15-116 21-102 19-88C32-74 38-40 47 2C30 9-28 9-42 2C-34-36-28-66-19-82C-24-101-15-117 0-118Z" fill="var(--w)"/><path d="M4-108C14-105 17-96 14-86C7-83 1-88 0-97Z" fill="var(--wf)"/><path d="M14-68C32-72 45-84 56-95L60-91C51-74 38-58 22-52Z" fill="var(--w)"/><path d="M-6-76C-12-48-17-22-19 3M8-60C13-38 18-18 22 3" stroke="var(--wf)" stroke-opacity=".5" stroke-width="1.5" fill="none"/></g>`;
+  return `<svg class="scene" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Three hooded witches on a heath as a coral sun sets" style="--sky:light-dark(#ece8ea,#1b1a23);--sky2:light-dark(#dcd5da,#262430);--h1:light-dark(#b9afb9,#34313f);--h2:light-dark(#8f8492,#2b2834);--h3:light-dark(#62586a,#211e29);--h4:light-dark(#3a3241,#15131b);--w:light-dark(#1d1822,#07060a);--wf:light-dark(#7d7186,#5c5468);--cl:light-dark(#ffffff3d,#ffffff17)">
+  <rect width="1200" height="520" fill="var(--sky)"/><path d="M0 92C210 50 380 128 620 92S1010 52 1200 104V150C1000 108 860 166 620 142S220 112 0 152Z" fill="var(--sky2)"/><circle cx="742" cy="244" r="66" fill="#ff5a36"/>
+  ${hills.slice(0,3).map(layer).join('')}
+  <g stroke="var(--w)" fill="none" stroke-linecap="round"><path d="M352 420C356 370 344 330 356 280" stroke-width="11"/><path d="M354 320C334 300 322 280 298 268M352 300C372 276 380 254 404 242M356 284C352 262 360 246 350 224M318 281C312 266 312 258 303 246M384 259C390 246 388 236 394 224" stroke-width="5"/></g>
+  ${witch(520,428,1.12,1)}${witch(622,436,1.26,1)}${witch(738,430,1.1,-1)}
+  ${layer(hills[3],3)}</svg>`}
+show();
+}
+</script>
+<script src="/assets/contours.js?v=4"></script>
+<script src="/assets/quotes.js?v=5"></script>
+</body>
+</html>

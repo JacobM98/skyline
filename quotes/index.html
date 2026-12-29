@@ -63,7 +63,7 @@ h1{font:800 clamp(40px,8vw,56px)/1 var(--display);text-transform:uppercase;text-
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
 <script src="/assets/session.js?v=58"></script>
-<script src="/assets/quotes.js?v=4"></script>
+<script src="/assets/quotes.js?v=5"></script>
 <script>
 {
 const GOAT="jacobm";
@@ -77,7 +77,7 @@ function draw(){
     const f=document.createElement('figure');f.className='q';
     const b=document.createElement('blockquote');b.textContent=q.text;
     const c=document.createElement('figcaption'),t=document.createElement('span'),a=document.createElement('a');t.className='from';
-    a.href=q.type==='poem'?'/explore/poem/?p='+encodeURIComponent(q.slug):'/articles/'+encodeURIComponent(q.slug)+'/';a.textContent=q.title||'Read it';
+    a.href=q.type==='poem'?'/explore/poem/?p='+encodeURIComponent(q.slug):q.type==='play'?'/'+encodeURIComponent(q.slug)+'/':'/articles/'+encodeURIComponent(q.slug)+'/';a.textContent=q.title||'Read it';
     t.append(a);if(q.by)t.append(document.createElement('br'),q.by);
     /* Remove takes it off straight away; the quote stays here, faded, until you leave, so a slip can be undone */
     const x=document.createElement('button');x.type='button';x.textContent='Remove';x.setAttribute('aria-label','Remove this quote');

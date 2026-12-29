@@ -1,10 +1,10 @@
 /* Quotes (Jacob, 22 Dec 2026): highlight a passage in an article or a poem and a "Save quote" button appears. One word on its own
    gets "Meaning" instead, never "Save quote" (Jacob, 25 Dec 2026); what that opens is in assets/words.js. Saved quotes are
-   listed at /quotes/, opened from Settings. Loaded by articles (templates/article.html), the poem page, Settings and /quotes/.
+   listed at /quotes/, opened from Settings. Loaded by articles (templates/article.html), the poem page, the Macbeth page, Settings and /quotes/.
    Bump its ?v=N there when it changes.
 
    Each quote is a key of its own, saved-quote:<source>/<hash of the words> = {at, on, text, title, by}, where source is
-   article/<slug> or poem/<slug>. Taking one down keeps the key as {at, on:0}, without the words, so the newest choice
+   article/<slug>, poem/<slug> or play/macbeth. Taking one down keeps the key as {at, on:0}, without the words, so the newest choice
    reaches a signed-in reader's other devices (assets/account.js, NEWEST).
 
    Phones show their own menu (Copy, Share…) right by the highlighted words, and that can't be added to or moved. So with
@@ -30,12 +30,14 @@
 
   /* ---- highlighting, on the pages with something to quote ---- */
   const art=/^\/articles\/([^/]+)\//.exec(location.pathname),poem=/^\/explore\/poem\//.test(location.pathname)&&new URLSearchParams(location.search).get('p');
-  if(!art&&!poem)return;
-  const src=art?'article/'+art[1]:'poem/'+poem;
-  const box=document.querySelector(art?'.body':'#text');if(!box)return;
+  const play=/^\/macbeth\//.test(location.pathname);
+  if(!art&&!poem&&!play)return;
+  const src=art?'article/'+art[1]:poem?'poem/'+poem:'play/macbeth';
+  const box=document.querySelector(art?'.body':poem?'#text':'#app');if(!box)return;
 
   /* the words highlighted, one line per paragraph or line of verse; anything outside the piece itself is left out */
   function words(r){
+    if(play)return verse(r);
     const parts=[];let last=null;
     for(const el of box.querySelectorAll(art?'p,h2,h3,li,blockquote':'span')){
       if(!r.intersectsNode(el)||el.querySelector('p')||el.closest('figure'))continue;
@@ -44,6 +46,17 @@
       if(r.compareBoundaryPoints(Range.END_TO_END,s)<0)s.setEnd(r.endContainer,r.endOffset);
       const t=s.toString().replace(/\s+/g,' ').trim();if(!t)continue;
       parts.push(last?(art||last!==el.parentNode?'\n\n':'\n'):'',t);last=el.parentNode}
+    return parts.join('')}
+  /* a play: only the version being read (both are on the page), one line per line of verse, a gap between speeches */
+  function verse(r){
+    const parts=[],m=box.classList.contains('mod');let last=null;if(!box.classList.contains('reading'))return '';
+    for(const el of box.querySelectorAll('.v .l:not(.pair),.v .pair>'+(m?'.m':'.o'))){
+      if(!r.intersectsNode(el))continue;
+      const s=document.createRange();s.selectNodeContents(el);
+      if(r.compareBoundaryPoints(Range.START_TO_START,s)>0)s.setStart(r.startContainer,r.startOffset);
+      if(r.compareBoundaryPoints(Range.END_TO_END,s)<0)s.setEnd(r.endContainer,r.endOffset);
+      const t=s.toString().replace(/\s+/g,' ').trim(),v=el.closest('.v');if(!t)continue;
+      parts.push(last?(last===v?'\n':'\n\n'):'',t);last=v}
     return parts.join('')}
   /* the word highlighted, if it's one word: {text, range, el, from, all}, taken whole even if only part of it was highlighted */
   const page=art?document.querySelector('article'):document.getElementById('poem'),L=/[\p{L}\p{M}\p{N}'’-]/u;
@@ -91,6 +104,7 @@
       CSS.highlights.set('meaning',new Highlight(s.range))}
     WORDS.open(w,{doc,host,mouse,spot:box},()=>{if(mark)CSS.highlights.delete('meaning')})}
   function by(){
+    if(play)return 'William Shakespeare'+(box.classList.contains('mod')?', modernised':'');
     if(poem)return document.getElementById('poet').textContent;
     const b=document.querySelector('.byline');if(!b)return '';
     const names=[...(b.querySelector('.every')||b).querySelectorAll('a')].map(a=>a.textContent.trim());
@@ -145,7 +159,7 @@
     if(!/\s/.test(text)){if(!(now&&now.done))hide();return}
     clearTimeout(shut);if(!btn)make();
     const id=idOf(src,text),old=has(id);
-    now={id,text,range:r.cloneRange(),title:document.querySelector('h1').textContent.trim(),by:by(),done:old,long:text.length>MAX};
+    now={id,text,range:r.cloneRange(),title:play?'Macbeth':document.querySelector('h1').textContent.trim(),by:by(),done:old,long:text.length>MAX};
     label(old?'Saved':now.long?'Too long to save':'Save quote');
     btn.style.display='inline-flex';now.done=false;place();now.done=old}
   const soon=ms=>{clearTimeout(timer);timer=setTimeout(look,ms)};
