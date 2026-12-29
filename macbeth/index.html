@@ -233,7 +233,9 @@ function read(P,k){
     const set=()=>{const m=S.ver==='m';app.classList.toggle('mod',m);b.setAttribute('aria-pressed',!m);b.dataset.v=m?'o':'m';b.title=(m?'Original':'Modernised')+' (S)';};set();
     b.onclick=()=>{getSelection().removeAllRanges();
       /* mark the changed words in the lines on or near the screen, the first time each is flipped */
-      [...app.querySelectorAll('.v .pair:not(.seen),.dir .pair:not(.seen)')].filter(e=>{const t=e.getBoundingClientRect().top;return t>-innerHeight&&t<innerHeight*2}).forEach(e=>{const [o,m]=e.children,a=o.textContent,c=m.textContent;glow(o,c);glow(m,a);e.classList.add('seen')});
+      const P=[...app.querySelectorAll('.v .pair:not(.seen),.dir .pair:not(.seen)')].filter(e=>{const t=e.getBoundingClientRect().top;return t>-innerHeight&&t<innerHeight*2}),H=P.map(e=>e.offsetHeight);
+      P.forEach(e=>{const [o,m]=e.children,a=o.textContent,c=m.textContent;glow(o,c);glow(m,a);e.classList.add('seen')});
+      P.filter((e,i)=>e.offsetHeight>H[i]).forEach(e=>e.style.letterSpacing='-.01em');   /* marking can tip a line that only just fitted onto a second row */
       S.ver=S.ver==='m'?'o':'m';save();set();round=round===1?2:1;app.classList.remove('f1','f2');app.classList.add('f'+round)}}
   on('.who',x=>{const n=x.nextElementSibling;if(n.className==='whois')n.remove();else x.insertAdjacentHTML('afterend',`<p class="whois">${who(x.dataset.w,k)}</p>`)})}
 
