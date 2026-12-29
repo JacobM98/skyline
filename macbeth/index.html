@@ -18,7 +18,8 @@
    NOT PUBLIC YET: nothing on the site links here, search engines are asked to skip it, and visits aren't counted. Don't link to
    it until Jacob says so.
    Each session is content/plays/macbeth/<n>.json: the original (p, in pieces; a number points to a note on an old phrase), the
-   modernised lines (m, the same lines in the same order), the notes and the questions. Your place is kept in play:macbeth. */
+   modernised lines (m, the same lines in the same order), notes on old phrases (not shown since 29 Dec 2026: Jacob found the
+   switch enough) and the questions. Your place is kept in play:macbeth. */
 :root{color-scheme:light dark;
   --bg:light-dark(#fff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);
   --panel:light-dark(#faf6f2,#1a1c22);--line:light-dark(#e6dcd3,#32353e);--key:light-dark(#f1e9e1,#262931);
@@ -96,8 +97,6 @@ h2{font-size:clamp(32px,6vw,42px)}
 main.mod .pair>.o,main:not(.mod) .pair>.m{visibility:hidden}
 .v i{color:var(--soft)}
 .v p{margin:0 0 .9em}
-.ph{border-radius:3px}
-.ph.on{background:var(--tint)}
 /* Original or Modernised: always at the bottom of the screen while you read */
 #ver{position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}
 #ver button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--soft);padding:0;touch-action:manipulation}
@@ -125,8 +124,6 @@ main.reading{padding-bottom:120px!important}}
 .f1 .chg{animation:glow1 1.6s ease-out!important}
 .f2 .chg{animation:glow2 1.6s ease-out!important}
 main.reading{padding-bottom:90px}
-#pop{position:absolute;z-index:6;width:max-content;max-width:min(330px,calc(100vw - 32px));background:var(--bg);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003;padding:12px 16px 13px;font-size:16px;line-height:1.4}
-#pop b{display:block;font:italic 400 17px/1.3 var(--serif);color:var(--coral-ink);margin-bottom:3px}
 /* questions */
 .quote{font:400 24px/1.4 var(--serif);margin:22px 0 18px}
 .quote span{display:block}
@@ -181,7 +178,7 @@ let home=S.at===null;
 $('where').onclick=()=>{home=true;if(S.at===END)S.at=null;save();show()};
 
 let turn=0;
-async function show(){const me=++turn;shut();const a=home?null:S.at,y=S.y;let P=null;
+async function show(){const me=++turn;const a=home?null:S.at,y=S.y;let P=null;
   if(a!==null&&a<END){try{P=await load(S.pos)}catch(e){if(me===turn){app.className='';page('<div class="head"><h2>That didn’t load</h2></div><p class="lede">Check your connection and try again.</p><div class="go"><button class="btn" id="go" type="button">Try again</button></div>');$('go').onclick=show;draw()}return}if(me!==turn)return}
   app.className='';if(a===null)start();else if(a===END)finish();else ({read,questions})[STEPS[a]](P,S.pos);
   draw();scrollTo(0,a===0?y:0);draw();   /* first draw: the bar has to be in place before the page is moved */
@@ -202,7 +199,7 @@ function start(){app.className='wide';
 function finish(){const n=S.pos,end=n>=SESS.length;
   page(`<div class="head"><h2>Session ${n} done</h2></div><p class="lede">${end?'You’ve read all of Macbeth.':`You’ve read ${SESS[n-1]}.`}</p>${map()}${end?`<div style="height:20px"></div>${over}`:goBtn('Start session '+(n+1))}`);wire()}
 
-/* ---- reading: Modernised (light: same lines, old wording updated) or Original; selecting an old phrase in Original explains it ---- */
+/* ---- reading: Modernised (light: same lines, old wording updated) or Original. Highlighting a passage offers Save quote (assets/quotes.js) ---- */
 const QUILL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1zM16 8 2 22M17.5 15H9"/></svg>';   /* a quill, from Lucide (ISC) */
 const LAPTOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>';   /* also Lucide; the button shows the version being read */
 /* S flips between the two versions while you read */
@@ -214,33 +211,19 @@ function glow(e,t){const B=[...e.textContent.matchAll(/[^\s—]+/g)],a=(t.match(
   const R=[];let i=0,j=0;while(j<m){if(i<n&&a[i]===b[j]){i++;j++}else if(i<n&&T[i+1][j]>=T[i][j+1])i++;else{if(b[j])R.push([B[j].index,B[j].index+B[j][0].length]);j++}}
   if(!R.length)return;const w=document.createTreeWalker(e,4),N=[];let c=0;while(w.nextNode()){N.push([w.currentNode,c]);c+=w.currentNode.length}
   for(const [x,o] of N)for(const [f,g] of [...R].reverse()){const s=Math.max(f-o,0),z=Math.min(g-o,x.length);if(s>=z)continue;const q=document.createRange();q.setStart(x,s);q.setEnd(x,z);const k=document.createElement('span');k.className='chg';q.surroundContents(k)}}
-let pop=null,cur=null;
-function shut(){if(pop){pop.remove();pop=null}if(cur){document.querySelectorAll('.ph.on').forEach(x=>x.classList.remove('on'));cur=null}}
-function open(x){const same=cur===x.dataset.n;shut();if(same)return;
-  const n=+x.dataset.n,[w,m]=got[S.pos].notes[n];cur=x.dataset.n;const all=[...app.querySelectorAll(`.ph[data-n="${n}"]`)];all.forEach(e=>e.classList.add('on'));
-  
-  pop=document.createElement('div');pop.id='pop';pop.setAttribute('role','status');pop.innerHTML=`<b>${esc(w.replace(/ \/ /g,' '))}</b>${esc(m)}`;document.body.append(pop);
-  const r=x.getClientRects()[0],z=[...all.at(-1).getClientRects()].at(-1),W=document.documentElement.clientWidth;
-  let top=z.bottom+8;if(top+pop.offsetHeight>innerHeight-10&&r.top-pop.offsetHeight-8>90)top=r.top-pop.offsetHeight-8;
-  pop.style.top=top+scrollY+'px';pop.style.left=Math.max(16,Math.min(r.left,W-pop.offsetWidth-16))+'px'}
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pop'))shut()});
-addEventListener('keydown',e=>{if(e.key==='Escape')shut();});addEventListener('resize',shut);
-/* select any part of a phrase */
-let st=0;document.addEventListener('selectionchange',()=>{clearTimeout(st);st=setTimeout(()=>{const s=getSelection();if(S.at!==0||!s||s.isCollapsed)return;const r=s.getRangeAt(0);if(app.classList.contains('mod'))return;const x=[...app.querySelectorAll('.ph')].find(e=>r.intersectsNode(e));if(x&&cur!==x.dataset.n)open(x)},350)});
-
-function lines(p){/* the text with its phrases marked; a new line in the play starts a new row */
+function lines(p){/* the text; a new line in the play starts a new row */
   let out='',row='';const flush=()=>{out+=`<span class="l">${row||'&nbsp;'}</span>`;row=''};
-  for(const [s,n] of p)s.split('\n').forEach((q,i)=>{if(i)flush();if(q)row+=n<0?esc(q):`<span class="ph" data-n="${n}">${esc(q)}</span>`});
+  for(const [s] of p)s.split('\n').forEach((q,i)=>{if(i)flush();if(q)row+=esc(q)});
   flush();return ital(out)}
-const ital=h=>h.replace(/_([^_<]+)_/g,'<i>$1</i>').replace(/\[_(<span[^>]*>)(Aside)(<\/span>)\._\]/g,'<i>[$1$2$3.]</i>');
+const ital=h=>h.replace(/_([^_<]+)_/g,'<i>$1</i>');
 /* both versions of a passage, line on line */
 const SP='<span class="l">',rows=h=>h.slice(SP.length,-7).split('</span>'+SP);
 const pair=(o,m)=>{const a=rows(lines(o)),b=rows(lines([[m,-1]]));return a.map((x,i)=>x===b[i]?`<span class="l">${x}</span>`:`<span class="l pair"><span class="o">${x}</span><span class="m">${b[i]}</span></span>`).join('')};
-const flat=p=>p.map(([s,n])=>n<0?esc(s):`<span class="ph" data-n="${n}">${esc(s)}</span>`).join('');
+const flat=p=>p.map(([s])=>esc(s)).join('');
 function read(P,k){
   let h=`<div class="head"><h2>${P.name}</h2><p>${esc(P.intro)}</p></div>`;
   const both=P.items.some(x=>x.m),say=m=>`<span class="${m?'m':'o'}">${m?'You’re reading the modernised version.':'You’re reading Shakespeare’s own words.'} For ${m?'Shakespeare’s own words':'the modernised version'}, use the ${m?LAPTOP:QUILL} button<span class="key"> or press S</span>.</span>`;
-  h+=`<div class="hint">${both?`<span class="pair">${say(0)}${say(1)}</span>`:'<span>This session is in Shakespeare’s own words only for now. Select an old phrase to see what it means.</span>'}</div>`;
+  h+=`<div class="hint">${both?`<span class="pair">${say(0)}${say(1)}</span>`:'<span>This session is in Shakespeare’s own words only for now.</span>'}</div>`;
   let act=0;
   for(const x of P.items){
     if(x.s){const [,n,pl]=x.s.match(/^SCENE (\w+)\. (.*)$/);h+=`<h3 class="place">${x.act!==act?`Act ${act=x.act}, `:''}Scene ${({I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8})[n]}<small>${esc(pl)}</small></h3>`}
@@ -251,7 +234,7 @@ function read(P,k){
   page(h);app.className='reading';$('go').onclick=next;
   if(both){const b=app.querySelector('#ver button');let round=0;
     const set=()=>{const m=S.ver==='m';app.classList.toggle('mod',m);b.setAttribute('aria-pressed',!m);b.dataset.v=m?'o':'m';b.title=(m?'Original':'Modernised')+' (S)';};set();
-    b.onclick=()=>{shut();getSelection().removeAllRanges();
+    b.onclick=()=>{getSelection().removeAllRanges();
       /* mark the changed words in the lines on or near the screen, the first time each is flipped */
       [...app.querySelectorAll('.v .pair:not(.seen),.dir .pair:not(.seen)')].filter(e=>{const t=e.getBoundingClientRect().top;return t>-innerHeight&&t<innerHeight*2}).forEach(e=>{const [o,m]=e.children,a=o.textContent,c=m.textContent;glow(o,c);glow(m,a);e.classList.add('seen')});
       S.ver=S.ver==='m'?'o':'m';save();set();round=round===1?2:1;app.classList.remove('f1','f2');app.classList.add('f'+round)}}
@@ -285,5 +268,6 @@ show();
 }
 </script>
 <script src="/assets/contours.js?v=4"></script>
+<script src="/assets/quotes.js?v=5"></script>
 </body>
 </html>
