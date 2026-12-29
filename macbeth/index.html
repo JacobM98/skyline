@@ -150,7 +150,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 
 /* ---- the sessions: about ten minutes of reading each, whatever the play, ending at the end of a scene where one is close ---- */
 const SESS=[{name:'Scenes 1 to 3',scenes:3},{name:'Scenes 4 to 6',scenes:6}];   /* the ones ready to read */
-const got=[],load=k=>got[k]?Promise.resolve(got[k]):fetch(`/content/plays/macbeth/${k+1}.json?v=1`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>got[k]=d);
+const got=[],load=k=>got[k]?Promise.resolve(got[k]):fetch(`/content/plays/macbeth/${k+1}.json?v=2`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>got[k]=d);
 const TOTAL=12;
 const PLAYS=[["Macbeth", 12], ["A Midsummer Night’s Dream", 11], ["Romeo and Juliet", 16], ["Julius Caesar", 13], ["Much Ado About Nothing", 15], ["Twelfth Night", 13], ["Othello", 18], ["The Tempest", 11], ["Hamlet", 21], ["King Lear", 19]];
 const PEOPLE={'FIRST WITCH':'One of the three witches.','SECOND WITCH':'One of the three witches.','THIRD WITCH':'One of the three witches.',ALL:'The three witches together.',
