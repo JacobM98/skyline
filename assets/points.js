@@ -103,13 +103,13 @@
 .ptsup button{display:block;width:100%;min-height:52px;margin:30px 0 6px;border:0;border-radius:999px;background:#ff5a36;color:#fff;font:700 17px/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .ptsup a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);font-weight:600;text-decoration:none}
 .ptsup :focus-visible{outline:3px solid #ff5a36;outline-offset:3px}
-/* a book's worth: the number, with a coral contour drawn round it */
-.bk .em{filter:none;display:grid;place-items:center}
-.bk .em svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ff5a36;stroke-width:9;stroke-linecap:round}
-.bk .em path{stroke-dasharray:100;animation:bkRing 1.4s cubic-bezier(.45,.05,.35,1) .2s both}
-.bk .em b{position:relative;font:800 150px/1 var(--display,"Big Shoulders Display",Impact,sans-serif);font-variant-numeric:tabular-nums}
-.bk h2{margin-top:14px}
-@keyframes bkRing{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+/* a book's worth of articles read: a pop-up under the top bar */
+.bk{position:fixed;z-index:60;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);
+  padding:8px 8px 8px 18px;border:1px solid var(--line);border-radius:18px;background:light-dark(#fff,#1a1c22);color:light-dark(#221a20,#f3eee8);box-shadow:0 14px 40px rgba(20,16,30,.24);font:16px/1.3 Figtree,system-ui,sans-serif;cursor:pointer;animation:bkIn .4s cubic-bezier(.2,.7,.2,1)}
+.bk span{font-size:24px}
+.bk button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;opacity:.65;font:24px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.bk button:focus-visible{outline:3px solid #ff5a36}
+@keyframes bkIn{from{opacity:0;transform:translate(-50%,-16px)}}
 @keyframes ptsWas{from{opacity:1}to{opacity:0;transform:scale(1.06)}}
 @keyframes ptsNow{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:none}}
 @keyframes ptsSay{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -117,7 +117,7 @@
 .lvb img,.lvb svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .lvb svg{overflow:visible;fill:none;stroke-width:24;stroke-linecap:round}
 .lvb .bg{stroke:var(--line)}.lvb .fg{stroke:#ff5a36}
-@media(prefers-reduced-motion:reduce){.pts *,.ptsup *{animation:none!important;transition:none!important}}`;
+@media(prefers-reduced-motion:reduce){.bk,.pts *,.ptsup *{animation:none!important;transition:none!important}}`;
   document.head.appendChild(css);
 
   /* the top bar: the emblem, with the level's name on the home page (small emblems are hard to tell apart: Jacob, 22 Dec 2026),
@@ -148,13 +148,12 @@
     if(near<(told()+1)*BOOK)return;
     const seen=new Set(),read=(await Promise.all([json('/articles/index.json'),json('/articles/library.json')])).flat().filter(a=>!seen.has(a.slug)&&seen.add(a.slug)&&SESSION.answered(a));
     const n=Math.floor(read.reduce((w,a)=>w+wordsIn(a),0)/BOOK);
-    if(n<=told()||document.querySelector('.ptsup'))return;
+    if(n<=told()||document.querySelector('.ptsup,.bk'))return;
     put('books-told',Object.assign(get('books-told')||{},{[n]:1}));
-    const d=el('dialog','ptsup bk'),box=el('div','in'),em=el('div','em'),say=el('div','say'),b=el('button','','Carry on'),what=n===1?'book’s worth':'books’ worth';b.type='button';
-    d.setAttribute('aria-label','You’ve read '+n+' '+what+' of articles');
-    em.innerHTML='<svg viewBox="0 0 440 440" aria-hidden="true"><path pathLength="100" d="'+RING[2]+'"/></svg>';em.append(el('b','',n));
-    say.append(el('h2','',what),el('p','',read.length+' articles read'),b);box.append(em,say);d.append(box);document.body.append(d);
-    b.onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.showModal();SESSION.track('books-'+n)}
+    /* a small pop-up, not a full screen (Jacob, 30 Dec 2026); it goes by itself after ten seconds, or at a tap */
+    const d=el('div','bk'),x=el('button','','×');d.setAttribute('role','status');x.type='button';x.setAttribute('aria-label','Close');
+    document.body.append(d);d.append(el('span','','🎉'),el('b','','You’ve completed '+n+(n===1?' book':' books')),x);
+    d.onclick=()=>d.remove();setTimeout(()=>d.remove(),10000);SESSION.track('books-'+n)}
 
   /* ---- the panel: your emblem, what you finished and what each earned, and the button that adds it to your total (Jacob, 22 Dec 2026).
      The button says "Finish" at the end of a session, not "Collect points" (Jacob, 22 Dec 2026), and "Add N points" where nothing has just been
