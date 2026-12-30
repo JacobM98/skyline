@@ -106,7 +106,7 @@
 /* a book's worth of articles read: a pop-up under the top bar */
 .bk{position:fixed;z-index:60;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);
   padding:8px 8px 8px 18px;border:1px solid var(--line);border-radius:18px;background:light-dark(#fff,#1a1c22);color:light-dark(#221a20,#f3eee8);box-shadow:0 14px 40px rgba(20,16,30,.24);font:16px/1.3 Figtree,system-ui,sans-serif;cursor:pointer;animation:bkIn .4s cubic-bezier(.2,.7,.2,1)}
-.bk b{text-wrap:balance}
+.bk span{font-size:24px}.bk b{text-wrap:balance}
 .bk button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;opacity:.65;font:24px/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .bk button:focus-visible{outline:3px solid #ff5a36}
 @keyframes bkIn{from{opacity:0;transform:translate(-50%,-16px)}}
@@ -152,7 +152,7 @@
     put('books-told',Object.assign(get('books-told')||{},{[n]:1}));
     /* a small pop-up, not a full screen (Jacob, 30 Dec 2026); it goes by itself after ten seconds, or at a tap */
     const d=el('div','bk'),x=el('button','','×');d.setAttribute('role','status');x.type='button';x.setAttribute('aria-label','Close');
-    document.body.append(d);d.append(el('b','','You’ve read '+(n===1?'one book’s':n+' books’')+' worth of articles 🎉'),x);
+    document.body.append(d);d.append(el('span','','🎉'),el('b','','You’ve read '+(n===1?'one book’s':n+' books’')+' worth of articles'),x);
     d.onclick=()=>d.remove();setTimeout(()=>d.remove(),10000);SESSION.track('books-'+n)}
 
   /* ---- the panel: your emblem, what you finished and what each earned, and the button that adds it to your total (Jacob, 22 Dec 2026).
