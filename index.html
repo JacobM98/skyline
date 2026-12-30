@@ -212,7 +212,7 @@ button:active{transform:scale(.97)}
 <script src="/assets/share-card.js?v=3"></script>
 <script src="/assets/session.js?v=58"></script>
 <script src="/assets/score.js"></script>
-<script src="/assets/points.js?v=9"></script>
+<script src="/assets/points.js?v=10"></script>
 <script src="/assets/explore-pick.js?v=17"></script>
 <script src="/assets/woodcut-words.js?v=4"></script>
 <script src="/assets/fill.js?v=14"></script>
@@ -259,7 +259,7 @@ let LIST=null;
 const listReady=fetch('/articles/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>{LIST=l||[];
   try{localStorage.setItem('strivium-index',JSON.stringify(LIST.filter(x=>x.date>=key)))}catch(e){}return LIST});
 /* points: anything finished that hasn't been counted (from before points existed, or on another page or device) */
-const creditNow=()=>listReady.then(l=>{SESSION.dayBonus(todayArt());return POINTS.credit(l)});
+const creditNow=()=>listReady.then(l=>{SESSION.dayBonus(todayArt());return POINTS.credit(l)}).then(()=>{if(!PLAY&&!new URLSearchParams(location.search).has('read'))return POINTS.books()});   /* a book's worth read: not in the middle of a session */
 creditNow();addEventListener('strivium:synced',creditNow);
 const todayArt=()=>{const l=LIST||get('strivium-index')||[];return l.find(x=>x.date===key)||null};
 const readDone=()=>{const a=todayArt(),r=a&&get('recall:'+a.slug);return !!r&&Object.keys(r).length>=(a.questions??3)};
