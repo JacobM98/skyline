@@ -1,5 +1,6 @@
 /* Talk it over (Jacob, 25 Dec 2026): the brain button in the corner of every essay. It opens a chat that argues with the reader
-   about what they're reading, at any point. It never sums the essay up or says what it means. Loaded by templates/article.html;
+   about what they're reading, at any point. It's only for people with an account (Jacob, 29 Dec 2026): anyone signed out who taps the
+   button goes to /sign-in/, which brings them back. It never sums the essay up or says what it means. Loaded by templates/article.html;
    bump its ?v=N there when it changes.
 
    The replies come from supabase/functions/talk/index.ts, which holds the chat's rules, its model and the daily limits.
@@ -7,7 +8,7 @@
 (function(){
   const slug=(/^\/articles\/([^/]+)\//.exec(location.pathname)||[])[1],body=document.querySelector('.body');
   if(!slug||!body)return;
-  const TALK='https://nnajfzkeeskgaqifutzm.supabase.co/functions/v1/talk',MOST=10;
+  const MOST=10;
   /* the chat's first line: an open one part-way through, a question once they've reached the end. An essay can have its own */
   const MIDWAY='What’s on your mind so far? It can be a line you doubt, or something you’d like to know more about.';
   const ENDED='Which of the writer’s claims are you least sure about, and what would change your mind?';
@@ -16,8 +17,10 @@
     'how-do-you-know-we-went-to-the-moon':'Origgi says we shouldn’t try to check the news for ourselves. We should check who is vouching for it. Take something you came to believe this week: who was vouching for it, and why did you trust them?',
     'chesterton-on-running-after-ones-hat':'Chesterton finds the flood in Battersea delightful, but he was away in the country when it happened. Does that spoil his argument, or is it beside the point?',
     'when-loneliness-was-invented':'Alberti says English had no word for loneliness, as we mean it, until around 1800. Can people have a feeling before there’s a word for it?'};
-  const SORRY={reader:'You’ve reached today’s limit for messages. The chat will be back tomorrow.',all:'The chat has reached its limit for today. It’ll be back tomorrow.',
+  const SORRY={'signed-out':'You’ve been signed out. Close this chat and tap the button again to sign in.',reader:'You’ve reached today’s limit for messages. The chat will be back tomorrow.',all:'The chat has reached its limit for today. It’ll be back tomorrow.',
     refused:'It wouldn’t answer that one. Try putting it another way.'};
+  const signedIn=()=>{try{return !!localStorage.getItem('strivium-account')}catch(e){return false}};
+  const signIn=()=>{const l=host.location;l.href='/sign-in/?to='+encodeURIComponent(l.pathname+l.search)};
   const track=n=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true})}catch(e){}};
 
   /* in the player this page is a frame as tall as the essay, so the button and the chat belong to the window around it */
@@ -70,7 +73,10 @@
     return {far:Math.round(furthest*100),here:here?here.textContent.trim().split(/\s+/).slice(0,14).join(' ').slice(0,200):''}}
   const opener=()=>look().far<100?MIDWAY:Object.hasOwn(OWN,slug)?OWN[slug]:ENDED;
   const said=()=>turns.filter(t=>t.role==='user').length,note=t=>{$('.note').textContent=t},toEnd=()=>{mid.scrollTop=mid.scrollHeight};
-  function add(cls,text){const p=doc.createElement('p');p.className='m '+cls;p.textContent=text;log.append(p);return p}
+  function add(cls,text){const p=doc.createElement('p');p.className='m '+cls;p.textContent=text;if(cls==='it')slant(p);log.append(p);return p}
+  /* the AI marks a title or a foreign word *like this*: show it in italics, and never as HTML */
+  function slant(p){const bits=p.textContent.split(/\*{1,2}(?=\S)([^*\n]*[^*\s])\*{1,2}/);
+    p.replaceChildren(...bits.map((b,i)=>{if(i%2===0)return doc.createTextNode(b);const e=doc.createElement('em');e.textContent=b;return e}))}
   function state(){const over=said()>=MOST&&!busy;form.hidden=over;again.hidden=!turns.length||!!busy;if(over)note('That’s the end of this chat.')}
   function draw(){if(!turns.length)opened=opener();log.replaceChildren();add('it',opened);for(const t of turns)add(t.role==='user'?'me':'it',t.content);note(turns.length?'':HELLO);state();toEnd()}
 
@@ -80,10 +86,9 @@
     turns.push({role:'user',content:text,...look()});say.value='';note('');
     const mine=add('me',text),out=add('it wait','Thinking…');go.textContent='Stop';state();toEnd();
     try{
-      /* sent as plain text so that the browser needn't ask permission first */
-      const r=await fetch(TALK,{method:'POST',signal:stop.signal,body:JSON.stringify({slug,opener:opened,turns})}),d=await r.json().catch(()=>({}));
+      const r=await ACCOUNT.ask('talk',{slug,opener:opened,turns},stop.signal),d=await r.json().catch(()=>({}));
       if(!r.ok||typeof d.reply!=='string'||!d.reply)throw {code:d.error};
-      out.classList.remove('wait');out.textContent=d.reply;turns.push({role:'assistant',content:d.reply});if(said()===1)track('talk-started');
+      out.classList.remove('wait');out.textContent=d.reply;slant(out);turns.push({role:'assistant',content:d.reply});if(said()===1)track('talk-started');
     }catch(e){
       turns.pop();mine.remove();out.remove();if(!say.value)say.value=text;
       if(!stop.signal.aborted||stop.signal.reason==='slow')note(SORRY[e&&e.code]||'No reply came back. Your message is still in the box, so you can send it again.');
@@ -97,7 +102,7 @@
     if(open===on)return;open=on;box.hidden=!on;if(moves)moves.classList.toggle('tk-over',on);show();
     if(on){if(window.WORDS)WORDS.close();draw();if(mouse)say.focus();track('talk-opened')}
     else if(!btn.hidden)btn.focus({preventScroll:true})}
-  btn.addEventListener('click',()=>toggle(true));$('.x').addEventListener('click',()=>toggle(false));
+  btn.addEventListener('click',()=>{if(signedIn())toggle(true);else{track('talk-sign-in');signIn()}});$('.x').addEventListener('click',()=>toggle(false));
   form.addEventListener('submit',e=>{e.preventDefault();busy?busy.abort():send()});
   say.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&mouse){e.preventDefault();if(!busy)send()}});
   again.addEventListener('click',()=>{turns=[];draw();say.focus()});

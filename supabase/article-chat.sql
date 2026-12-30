@@ -1,6 +1,6 @@
 -- The essay chat (25 Dec 2026). Run once in Supabase → SQL Editor, before turning on the "talk" function.
 -- Only counts are kept, for the daily limits: never what anyone wrote.
--- who is 'all' for everyone together, or a scrambled form of a reader's internet address that can't be turned back into it.
+-- who is 'all' for everyone together, or a scrambled form of a reader's account number that can't be turned back into it.
 create table if not exists public.chat_counts (
   day date    not null default current_date,
   who text    not null,

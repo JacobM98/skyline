@@ -451,7 +451,7 @@
       const box=place==='puzzle'?document.querySelector('#win .card'):document.querySelector('section.next');if(!box)return;
       const el=JOIN.card(place,place==='puzzle'?{inside:true,dark:game==='lamplight',title:'Keep your scores'}:{});if(place==='puzzle')box.append(el);else box.before(el)};
     if(window.JOIN){put();return}
-    const s=document.createElement('script');s.src='/assets/join.js?v=1';s.async=true;s.onload=put;document.head.appendChild(s)}
+    const s=document.createElement('script');s.src='/assets/join.js?v=2';s.async=true;s.onload=put;document.head.appendChild(s)}
   /* on a puzzle's finish card, #winNext does the same */
   function showGameNext(me){
     const el=document.getElementById('winNext');if(!el)return;
@@ -751,4 +751,4 @@
 })();
 /* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,
    so everyone else's pages stay exactly as light as before. Bump its ?v=N here (and on /settings/ and /reading/) when it changes. */
-(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=13';s.async=true;document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=14';s.async=true;document.head.appendChild(s)}}catch(e){}})();
