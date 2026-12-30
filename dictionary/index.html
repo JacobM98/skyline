@@ -17,7 +17,8 @@
 /* A reader's own dictionary (Jacob, 25 Dec 2026): the words they've looked up and said Yes to, latest first, each with its meaning
    and the sentence they met it in. Opened from My profile. How they're kept is in assets/words.js.
    Practise turns them into cue cards, up to ten at a time (Jacob, 30 Dec 2026: like Quizlet). Tap a card to turn it over to its
-   meaning; swipe it right if you knew it, left if you didn't. The two buttons and the arrow keys do the same, and Undo takes back a slip.
+   meaning; only the one definition that fits the sentence (WORDS.fit);
+   swipe it right if you knew it, left if you didn't. The two buttons and the arrow keys do the same, and Undo takes back a slip.
    A word you knew comes back after 1, 3, 7, 16, then 35 days; one you didn't comes back at the end of the round and stays due.
    Where each word has got to is word-card:<id> = {at, step, due}. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);--line:light-dark(#ebe2da,#2b2e36);
@@ -80,8 +81,8 @@ body{overflow-x:clip}
 .face.back h2{font-size:26px;color:var(--soft)}
 .face blockquote{margin:14px 0 0;font:italic 400 20px/1.5 var(--serif);color:var(--soft);overflow-wrap:break-word;text-wrap:pretty}
 .face mark{background:none;color:var(--coral-ink);font-weight:500}
-.face ul{list-style:none;margin:16px 0 0;padding:0;font-size:21px;line-height:1.4}
-.face li+li{margin-top:8px}
+.face .def{margin:16px 0 0;font-size:21px;line-height:1.4;text-wrap:pretty}
+.face ul{list-style:none;margin:0;padding:0}
 .face li i{color:var(--soft);font-size:15px}
 .face .tap{position:absolute;left:0;right:0;bottom:20px;margin:0;font-size:14.5px;color:var(--soft)}
 /* what letting go here will do */
@@ -119,7 +120,7 @@ body{overflow-x:clip}
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
 <script src="/assets/session.js?v=59"></script>
-<script src="/assets/words.js?v=4"></script>
+<script src="/assets/words.js?v=5"></script>
 <script>
 {
 const GOAT="jacobm";
@@ -143,8 +144,10 @@ function mark(w,knew){const s=step(w.id);if(knew&&!isDue(w))return;   /* going o
   try{localStorage.setItem('word-card:'+w.id,JSON.stringify({at:Date.now(),step:n,due:knew?after(WAIT[n-1]):0}))}catch(e){}}
 function offer(){const ws=WORDS.list(),n=Math.min(ws.filter(isDue).length,ROUND);
   $('go').hidden=!ws.length;$('start').textContent=n?'Practise '+n+(n>1?' words':' word'):'Practise again'}
+function round(){const ws=WORDS.list(),due=ws.filter(isDue).sort((a,b)=>(step(a.id).due||0)-(step(b.id).due||0));return (due.length?due:ws).slice(0,ROUND)}
+const fits={},fit=w=>fits[w.id]||(fits[w.id]=WORDS.fit(w).then(d=>w.def=d));
 function practise(){
-  const ws=WORDS.list(),due=ws.filter(isDue).sort((a,b)=>(step(a.id).due||0)-(step(b.id).due||0)),deck=(due.length?due:ws).slice(0,ROUND);
+  const deck=round();deck.forEach(fit);
   if(!deck.length)return;
   for(let i=deck.length;--i>0;){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
   const total=deck.length,missed=new Set(),past=[];let done=0,ready=0,out=null;   /* out: the card just answered, still leaving */
@@ -168,15 +171,17 @@ function practise(){
     try{localStorage.setItem('word-card:'+p.w.id,JSON.stringify({step:0,due:0,...p.was,at:Date.now()}))}catch(e){}
     ready=0;next()}
   function face(w){
-    const front=el('div','face front',el('h2','',w.word)),back=el('div','face back',el('h2','',w.word),meanings(w)),line=w.line||'';
+    const front=el('div','face front',el('h2','',w.word)),means=el('div','def','Looking it up…'),back=el('div','face back',el('h2','',w.word),means),line=w.line||'';
     if(line){const q=el('blockquote'),m=new RegExp('(?<![\\p{L}\\p{N}])'+w.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}\\p{N}])','iu').exec(line);
       if(m)q.append(line.slice(0,m.index),el('mark','',m[0]),line.slice(m.index+m[0].length));else q.append(line);front.append(q)}
+    const show=d=>{means.replaceChildren(meanings({means:[d]}));if(back.getAttribute('aria-hidden')==='false'&&back.isConnected)$('said').textContent=means.textContent};
+    if(w.def)show(w.def);else fit(w).then(show);
     front.append(el('p','tap','Tap to see the meaning'));back.setAttribute('aria-hidden','true');
     return el('div','card',el('div','flip',front,back),el('span','say yes','I knew it'),el('span','say no','Not yet'))}
   function live(card){
     const [front,back]=card.querySelectorAll('.face'),[yes,no]=card.querySelectorAll('.say');yes.ariaHidden=no.ariaHidden='true';
     card.tabIndex=0;card.setAttribute('role','button');
-    const turn=()=>{const t=card.classList.toggle('turned');front.setAttribute('aria-hidden',t);back.setAttribute('aria-hidden',!t);$('said').textContent=t?back.querySelector('ul').textContent:''};
+    const turn=()=>{const t=card.classList.toggle('turned');front.setAttribute('aria-hidden',t);back.setAttribute('aria-hidden',!t);$('said').textContent=t?back.querySelector('.def').textContent:''};
     let from=null,dx=0,moved=false,last=[];
     const drop=()=>{from=null;dx=0;card.classList.remove('held');card.style.transform='';yes.style.opacity=no.style.opacity=0};
     card.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button)return;from={x:e.clientX,y:e.clientY,id:e.pointerId};moved=false;last=[[e.timeStamp,e.clientX]]});
@@ -237,7 +242,8 @@ function draw(){
       now=WORDS.list().map(y=>y.id).join();offer()});
     c.append(t,x);f.append(c);$('list').append(f)}
 }
-draw();addEventListener('strivium:synced',draw);addEventListener('pageshow',e=>{if(e.persisted)draw()});
+draw();round().forEach(fit);   /* so the definitions are there by the time a card is turned */
+addEventListener('strivium:synced',draw);addEventListener('pageshow',e=>{if(e.persisted)draw()});
 }
 </script>
 </body>
