@@ -150,7 +150,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 /* ---- the sessions: about ten minutes of reading each, whatever the play, ending at the end of a scene where one is close ---- */
 const SESS=['Act 1, Scenes 1 to 3','Act 1, Scenes 4 to 6','Act 1, Scene 7, and Act 2, Scene 1','Act 2, Scenes 2 and 3','Act 2, Scene 3, to Act 3, Scene 1','Act 3, Scenes 1 to 3','Act 3, Scenes 4 and 5',
  'Act 3, Scene 6, and Act 4, Scene 1','Act 4, Scenes 2 and 3','Act 4, Scene 3, and Act 5, Scene 1','Act 5, Scenes 2 to 5','Act 5, Scenes 6 to 8'];
-const got=[],load=k=>got[k]?Promise.resolve(got[k]):fetch(`/content/plays/macbeth/${k+1}.json?v=5`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>got[k]=d);
+const got=[],load=k=>got[k]?Promise.resolve(got[k]):fetch(`/content/plays/macbeth/${k+1}.json?v=6`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>got[k]=d);
 const TOTAL=SESS.length;
 const PLAYS=[["Macbeth", 12], ["A Midsummer Night’s Dream", 11], ["Romeo and Juliet", 16], ["Julius Caesar", 13], ["Much Ado About Nothing", 15]];
 const WITCH='One of the three witches.',KILLER='One of the men Macbeth has hired to kill.';
@@ -166,7 +166,13 @@ const STEPS=['read','questions'],END=STEPS.length;
 const KEY='play:macbeth',blank=()=>({pos:0,at:null,ver:'m',y:0});
 let S=blank();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{S.home=home;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-function next(){S.at++;S.y=0;if(S.at===END)S.pos++;save();show()}
+function next(){S.at++;S.y=0;if(S.at===END){S.pos++;count()}save();show()}
+/* a finished session earns points as an essay does, 1 for every 230 words, and its words count towards what you've read (Jacob, 30 Dec 2026).
+   Kept in the site's own table of points (assets/session.js) as 'm:macbeth:<session>' = {n: points, w: words}, so reading one again adds nothing.
+   Also run as the page opens, for sessions finished before this was counted */
+async function count(){for(let i=0;i<S.pos;i++){const id='m:macbeth:'+(i+1),table=()=>JSON.parse(localStorage.getItem('points')||'{}');
+  try{if(table()[id])continue;const w=(await load(i)).items.filter(x=>x.p&&!x.dir).map(x=>x.p.map(q=>q[0]).join('')).join(' ').split(/\s+/).filter(Boolean).length;
+    const t=table();t[id]={n:Math.ceil(w/230),w};localStorage.setItem('points',JSON.stringify(t))}catch(e){}}}
 function back(){S.at--;S.y=0;save();show()}
 function draw(){const b=$('bar'),h=document.documentElement;b.hidden=home;$('where').hidden=home;if(b.hidden)return;
   if(!b.children.length)b.innerHTML='<i style="flex:10"></i><i style="flex:2.5"></i>';
@@ -263,7 +269,7 @@ function picture(){
   <g stroke="var(--w)" fill="none" stroke-linecap="round"><path d="M352 420C356 370 344 330 356 280" stroke-width="11"/><path d="M354 320C334 300 322 280 298 268M352 300C372 276 380 254 404 242M356 284C352 262 360 246 350 224M318 281C312 266 312 258 303 246M384 259C390 246 388 236 394 224" stroke-width="5"/></g>
   ${witch(520,428,1.12,1)}${witch(622,436,1.26,1)}${witch(738,430,1.1,-1)}
   ${layer(hills[3],3)}</svg>`}
-show();
+show();count();
 }
 </script>
 <script src="/assets/contours.js?v=4"></script>
