@@ -144,6 +144,16 @@
   const BOOK=68750,wordsIn=a=>a.words||(a.read_mins||1)*230,json=u=>fetch(u).then(r=>r.ok?r.json():[]).catch(()=>[]);
   const playWords=()=>Object.entries(table()).reduce((w,[id,x])=>w+(id.startsWith('m:')?x.w||0:0),0);   /* sessions of plays count too */
   const playReads=()=>Object.keys(table()).filter(id=>id.startsWith('m:')).length;
+  /* the plays: each session's words (Shakespeare's own, no stage directions) and scenes (shortened where one session crosses two acts), as in content/plays/<play>/<n>.json */
+  const PLAYS={macbeth:{title:'Macbeth',by:'William Shakespeare',
+    words:[1685,1317,1195,1306,1337,1208,1428,1463,1747,1408,1310,945],
+    scenes:['Act 1, Scenes 1 to 3','Act 1, Scenes 4 to 6','Acts 1 and 2','Act 2, Scenes 2 and 3','Acts 2 and 3','Act 3, Scenes 1 to 3','Act 3, Scenes 4 and 5','Acts 3 and 4','Act 4, Scenes 2 and 3','Acts 4 and 5','Act 5, Scenes 2 to 5','Act 5, Scenes 6 to 8']}};
+  /* sessions finished before they were counted (30 Dec 2026) are added as any page with points opens; no time is known for them */
+  for(const p in PLAYS){const t=table(),w=PLAYS[p].words;let pos=0,add=false;try{pos=JSON.parse(localStorage.getItem('play:'+p)||'{}').pos||0}catch(e){}
+    for(let i=0;i<Math.min(pos,w.length);i++){const id='m:'+p+':'+(i+1);if(!t[id]){t[id]={n:Math.ceil(w[i]/230),w:w[i]};add=true}}
+    if(add)put(KEY,t)}
+  /* finished sessions, for the profile's list: play, number, scenes and when */
+  const playsDone=()=>{const t=table(),out=[];for(const id in t){const [m,p,n]=id.split(':');if(m==='m'&&PLAYS[p])out.push({play:p,n:+n,title:PLAYS[p].title,by:PLAYS[p].by,scenes:PLAYS[p].scenes[n-1],at:t[id].at||0})}return out.sort((x,y)=>y.at-x.at||y.n-x.n)};
   async function books(){
     const told=()=>Math.max(0,...Object.keys(get('books-told')||{}).map(Number)),t=table();
     /* an article's points are its words / 230, rounded up, so this is never too low: the lists are only fetched when a book may be due */
@@ -218,5 +228,5 @@
         if(still>=4){clearInterval(look);start()}},150)}
     return root}
 
-  window.POINTS={BOOK,wordsIn,playWords,playReads,books,STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,badge,panel,icon};
+  window.POINTS={BOOK,wordsIn,playWords,playReads,playsDone,books,STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,badge,panel,icon};
 })();

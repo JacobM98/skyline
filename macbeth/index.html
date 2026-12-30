@@ -166,13 +166,13 @@ const STEPS=['read','questions'],END=STEPS.length;
 const KEY='play:macbeth',blank=()=>({pos:0,at:null,ver:'m',y:0});
 let S=blank();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{S.home=home;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-function next(){S.at++;S.y=0;if(S.at===END){S.pos++;count()}save();show()}
+function next(){S.at++;S.y=0;if(S.at===END){S.pos++;count(S.pos)}save();show()}
 /* a finished session earns points as an essay does, 1 for every 230 words, and its words count towards what you've read (Jacob, 30 Dec 2026).
-   Kept in the site's own table of points (assets/session.js) as 'm:macbeth:<session>' = {n: points, w: words}, so reading one again adds nothing.
+   Kept in the site's own table of points (assets/session.js) as 'm:macbeth:<session>' = {n: points, w: words, at: when finished, if known}, so reading one again adds nothing.
    Also run as the page opens, for sessions finished before this was counted */
-async function count(){for(let i=0;i<S.pos;i++){const id='m:macbeth:'+(i+1),table=()=>JSON.parse(localStorage.getItem('points')||'{}');
+async function count(just){for(let i=0;i<S.pos;i++){const id='m:macbeth:'+(i+1),table=()=>JSON.parse(localStorage.getItem('points')||'{}');
   try{if(table()[id])continue;const w=(await load(i)).items.filter(x=>x.p&&!x.dir).map(x=>x.p.map(q=>q[0]).join('')).join(' ').split(/\s+/).filter(Boolean).length;
-    const t=table();t[id]={n:Math.ceil(w/230),w};localStorage.setItem('points',JSON.stringify(t))}catch(e){}}}
+    const t=table();t[id]=Object.assign({n:Math.ceil(w/230),w},i+1===just&&{at:Date.now()});localStorage.setItem('points',JSON.stringify(t))}catch(e){}}}
 function back(){S.at--;S.y=0;save();show()}
 function draw(){const b=$('bar'),h=document.documentElement;b.hidden=home;$('where').hidden=home;if(b.hidden)return;
   if(!b.children.length)b.innerHTML='<i style="flex:10"></i><i style="flex:2.5"></i>';
