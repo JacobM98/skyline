@@ -5,8 +5,8 @@
 
    POST {src: "article/<slug>" or "poem/<slug>", word, before, after}, where before and after are the few letters either side.
    Answers {meaning}, or {error}, and then the page shows the dictionary's meanings instead.
-   The page may add dict: [[file, word, group, meaning], ...], saying where in our own dictionary (assets/dictionary/) the word's
-   meanings are. Then the AI also picks the one that fits (Jacob, 29 Dec 2026), and the answer is {meaning, pick}, where pick is a
+   The page may add dict: [[file, word, group, meaning], ...], saying where in our copy of the Simple English Wiktionary ("s" in the
+   files of assets/dictionary/) the word's meanings are. Then the AI also picks the one that fits (Jacob, 29 Dec 2026), and the answer is {meaning, pick}, where pick is a
    place in that list, or null if none fits. Like the passage, those meanings are read from our own site, never from the request.
 
    The words sent to the AI are always taken from our own page, never from the request, so nobody can use this to ask it
@@ -34,18 +34,18 @@ Meaning: the meaning only, with no quotation marks, no full stop and no repetiti
 const PICKING = `
 
 Under the passage are a dictionary's meanings of the word, numbered. Add a third line.
-Dictionary: the number of the one that says what the word means in this sentence, or 0 if none does. Be strict: test it by putting it in the sentence. 0 is better than one that is only close, or true of the word elsewhere.`;
+Dictionary: the number of the one that says what the word means in this sentence, or 0 if none does. Be strict: the writer must be using the word in that very sense. 0 is better than one that is only close, or true of the word elsewhere.`;
 /* shown to the AI as if already asked and answered: without them it hedges and explains (25 Dec 2026).
    Passage, point, meaning, the dictionary's meanings and the number of the right one */
 const EXAMPLES: [string, string, string, string[], number][] = [
-  ["She was a kind mistress, and [[suffered]] the village children to play in her orchard on Sundays.", "she was kind enough to let the children play there", "allowed", ["(verb) undergo pain or distress", "(verb) get worse", "(verb) allow or put up with"], 3],
-  ["Critics replied that the sample was small and the finding far from [[robust]].", "the finding could not be relied on", "reliable", ["(adjective) sturdy and strong in form", "(adjective) able to stand up to challenge", "(adjective) rich in flavour"], 2],
-  ["We left the car by the church and [[walked]] the last mile to the sea.", "they covered the last mile on foot", "went on foot", ["(verb) use one's feet to go forward", "(verb) make walk", "(noun) a path set aside for walking"], 1],
-  ["My aunt, who had nursed three husbands, had the patience of [[Job]].", "her aunt was as patient as the man in the Bible who bore every disaster", "a man in the Bible who stayed faithful through terrible suffering, known for his patience", ["(noun) the work a person is paid to do", "(noun) a particular piece of work"], 0],
-  ["The islanders were always [[jealous]] of their old rights.", "they guarded their rights and would not let anyone take them", "fiercely protective", ["(adjective) wanting what another person has", "(adjective) suspicious of being replaced by a rival", "(adjective) watchful in guarding something"], 3],
-  ["All that night the [[knife]] of the wind was at our backs.", "the wind was so cold that it seemed to cut them", "sharp, cutting cold", ["(noun) a tool with a blade, used for cutting", "(verb) stab with a knife"], 0],
-  ["If you [[like]], we can go by the river.", "they can take the river way if the other person would enjoy that", "would enjoy that", ["(adjective) much the same", "(verb) wish to do or have something", "(verb) feel affection for"], 2],
-  ["The minister was a person of great [[parts]], though he seldom troubled to use them.", "the minister was very able but lazy", "abilities", ["(noun) something less than the whole", "(noun) an actor's role", "(noun) a line where the hair is divided"], 0],
+  ["She was a kind mistress, and [[suffered]] the village children to play in her orchard on Sundays.", "she was kind enough to let the children play there", "allowed", ["(verb) If you suffer, you feel pain or sadness.", "(verb) If something suffers, it becomes worse.", "(verb) If you suffer something to happen, you let it happen."], 3],
+  ["Critics replied that the sample was small and the finding far from [[robust]].", "the finding could not be relied on", "reliable", ["(adjective) If someone is robust, they are strong and healthy.", "(adjective) If an idea or a system is robust, it is unlikely to fail or be proved wrong.", "(adjective) A robust wine has a strong taste."], 2],
+  ["We left the car by the church and [[walked]] the last mile to the sea.", "they covered the last mile on foot", "went on foot", ["(verb) When you walk, you move forward on your feet.", "(verb) If you walk a dog, you take it out for exercise.", "(noun) A walk is a path made for walking."], 1],
+  ["My aunt, who had nursed three husbands, had the patience of [[Job]].", "her aunt was as patient as the man in the Bible who bore every disaster", "a man in the Bible who stayed faithful through terrible suffering, known for his patience", ["(noun) A job is the work that a person is paid to do.", "(noun) A job is a piece of work that needs doing."], 0],
+  ["The islanders were always [[jealous]] of their old rights.", "they guarded their rights and would not let anyone take them", "fiercely protective", ["(adjective) If you are jealous, you want what someone else has.", "(adjective) A jealous person is afraid that someone they love likes another person more.", "(adjective) If you are jealous of something you own, you guard it carefully."], 3],
+  ["All that night the [[knife]] of the wind was at our backs.", "the wind was so cold that it seemed to cut them", "sharp, cutting cold", ["(noun) A knife is a tool with a sharp edge, used for cutting.", "(verb) If you knife someone, you stab them with a knife."], 0],
+  ["If you [[like]], we can go by the river.", "they can take the river way if the other person would enjoy that", "would enjoy that", ["(preposition) If one thing is like another, they are nearly the same.", "(verb) If you like to do something, you enjoy it or want to do it.", "(verb) If you like someone, you think they are nice."], 2],
+  ["The minister was a person of great [[parts]], though he seldom troubled to use them.", "the minister was very able but lazy", "abilities", ["(noun) A part is one piece of something bigger.", "(noun) An actor's part is the person they play."], 0],
 ];
 const numbered = (dict: string[]) => dict.length ? "\nDictionary:\n" + dict.map((d, i) => `${i + 1}. ${d}`).join("\n") : "";
 
@@ -119,7 +119,7 @@ function file(name: string) {
 async function dictionary(refs: Ref[]): Promise<string[]> {
   try {
     return await Promise.all(refs.map(async ([name, word, g, m]) => {
-      const words = (await file(name)).w, group = Object.hasOwn(words, word) ? words[word][g] : null, text = group?.[3 + m]; // [part, how common, name, ...meanings]
+      const words = (await file(name)).s, group = Object.hasOwn(words, word) ? words[word][g] : null, text = group?.[3 + m]; // [part, how common, name, ...meanings]
       if (typeof text !== "string") throw new Error("no such meaning: " + word);
       return PARTS[group[0]] ? `(${PARTS[group[0]]}) ${text}` : text;
     }));

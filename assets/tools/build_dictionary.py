@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds assets/dictionary/: the meanings readers see when they select a word in an essay or a poem (assets/words.js).
+"""Builds assets/dictionary/: the meanings readers see when they select a word in an essay or a poem (assets/words.js)
+when there's no exact one and the Simple English Wiktionary hasn't got the word. Run build_simple.py after it, to put that one back.
 
     python3 assets/tools/build_dictionary.py <english-wordnet json folder> <webster .txt> <wordnet 3.1 dict folder>
 
