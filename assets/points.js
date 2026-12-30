@@ -103,6 +103,13 @@
 .ptsup button{display:block;width:100%;min-height:52px;margin:30px 0 6px;border:0;border-radius:999px;background:#ff5a36;color:#fff;font:700 17px/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .ptsup a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);font-weight:600;text-decoration:none}
 .ptsup :focus-visible{outline:3px solid #ff5a36;outline-offset:3px}
+/* a book's worth of articles read: a pop-up under the top bar */
+.bk{position:fixed;z-index:60;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);
+  padding:8px 8px 8px 18px;border:1px solid var(--line);border-radius:18px;background:light-dark(#fff,#1a1c22);color:light-dark(#221a20,#f3eee8);box-shadow:0 14px 40px rgba(20,16,30,.24);font:16px/1.3 Figtree,system-ui,sans-serif;cursor:pointer;animation:bkIn .4s cubic-bezier(.2,.7,.2,1)}
+.bk span{font-size:24px}.bk b{text-wrap:balance}
+.bk button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;opacity:.65;font:24px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.bk button:focus-visible{outline:3px solid #ff5a36}
+@keyframes bkIn{from{opacity:0;transform:translate(-50%,-16px)}}
 @keyframes ptsWas{from{opacity:1}to{opacity:0;transform:scale(1.06)}}
 @keyframes ptsNow{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:none}}
 @keyframes ptsSay{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -110,7 +117,7 @@
 .lvb img,.lvb svg{position:absolute;inset:0;width:100%!important;height:100%!important}
 .lvb svg{overflow:visible;fill:none;stroke-width:24;stroke-linecap:round}
 .lvb .bg{stroke:var(--line)}.lvb .fg{stroke:#ff5a36}
-@media(prefers-reduced-motion:reduce){.pts *,.ptsup *{animation:none!important;transition:none!important}}`;
+@media(prefers-reduced-motion:reduce){.bk,.pts *,.ptsup *{animation:none!important;transition:none!important}}`;
   document.head.appendChild(css);
 
   /* the top bar: the emblem, with the level's name on the home page (small emblems are hard to tell apart: Jacob, 22 Dec 2026),
@@ -128,7 +135,25 @@
     say.append(el('div','k',to.line),el('h2','',to.name),el('p','',again),b);
     if(!location.pathname.startsWith('/profile')){const a=el('a','','See my profile');a.href='/profile/';say.append(a)}
     box.append(em,say);d.append(box);document.body.append(d);
-    b.onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.showModal();SESSION.track('level-'+COLOURS[to.r]+'-'+(to.j+1))}
+    b.onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();books()});d.showModal();SESSION.track('level-'+COLOURS[to.r]+'-'+(to.j+1))}
+
+  /* ---- a book's worth of articles (Jacob, 30 Dec 2026): each time the articles read add up to another whole book, the reader is told, once.
+     A book is 68,750 words, about 250 pages (Jacob, 24 Dec 2026); an article counts once its questions are answered, as on the profile.
+     'books-told' = {number: 1}, so it isn't said twice, on any device. ---- */
+  const BOOK=68750,wordsIn=a=>a.words||(a.read_mins||1)*230,json=u=>fetch(u).then(r=>r.ok?r.json():[]).catch(()=>[]);
+  async function books(){
+    const told=()=>Math.max(0,...Object.keys(get('books-told')||{}).map(Number)),t=table();
+    /* an article's points are its words / 230, rounded up, so this is never too low: the lists are only fetched when a book may be due */
+    let near=0;for(const id in t)if(id.startsWith('a:'))near+=t[id].n*230;
+    if(near<(told()+1)*BOOK)return;
+    const seen=new Set(),read=(await Promise.all([json('/articles/index.json'),json('/articles/library.json')])).flat().filter(a=>!seen.has(a.slug)&&seen.add(a.slug)&&SESSION.answered(a));
+    const n=Math.floor(read.reduce((w,a)=>w+wordsIn(a),0)/BOOK);
+    if(n<=told()||document.querySelector('.ptsup,.bk'))return;
+    put('books-told',Object.assign(get('books-told')||{},{[n]:1}));
+    /* a small pop-up, not a full screen (Jacob, 30 Dec 2026); it goes by itself after ten seconds, or at a tap */
+    const d=el('div','bk'),x=el('button','','×');d.setAttribute('role','status');x.type='button';x.setAttribute('aria-label','Close');
+    document.body.append(d);d.append(el('span','','🎉'),el('b','','You’ve read '+(n===1?'one book’s':n+' books’')+' worth of articles'),x);
+    d.onclick=()=>d.remove();setTimeout(()=>d.remove(),10000);SESSION.track('books-'+n)}
 
   /* ---- the panel: your emblem, what you finished and what each earned, and the button that adds it to your total (Jacob, 22 Dec 2026).
      The button says "Finish" at the end of a session, not "Collect points" (Jacob, 22 Dec 2026), and "Add N points" where nothing has just been
@@ -164,7 +189,7 @@
     addEventListener('strivium:points',other);addEventListener('strivium:synced',other);
     const start=()=>{if(state!=='ready')return;state='counting';btn.disabled=true;
       const from=at(base),to=at(base+all),bank=()=>{collect(left)};bank();SESSION.track('points-collected');
-      const end=()=>{draw(base+all);settle();changed();if(to!==from)setTimeout(()=>levelUp(from,to),reduced()?0:700)};
+      const end=()=>{draw(base+all);settle();changed();setTimeout(()=>to!==from?levelUp(from,to):books(),reduced()?0:700)};
       if(reduced()){end();return}
       const away=root.getBoundingClientRect().top<0;if(away)root.scrollIntoView({block:'start',behavior:'smooth'});
       /* where each number has to go to reach the middle of the emblem */
@@ -190,5 +215,5 @@
         if(still>=4){clearInterval(look);start()}},150)}
     return root}
 
-  window.POINTS={STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,badge,panel,icon};
+  window.POINTS={BOOK,wordsIn,books,STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,badge,panel,icon};
 })();
