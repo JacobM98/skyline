@@ -28,10 +28,11 @@
   function collect(ids){const t=table();for(const id of ids)if(t[id])t[id].c=1;put(KEY,t)}
   const changed=()=>dispatchEvent(new CustomEvent('strivium:points'));
   const KINDS={a:['article','articles','/assets/icons/antifeed/article-256.webp'],p:['puzzle','puzzles','/assets/icons/games/skyline-256.webp'],x:['puzzle','puzzles','/assets/icons/games/skyline-256.webp'],
-    v:['poem','poems','/assets/icons/antifeed/poem-256.webp?v=2'],g:['gallery','galleries','/assets/icons/antifeed/painting-256.webp'],d:['daily bonus','daily bonuses',null]};
+    v:['poem','poems','/assets/icons/antifeed/poem-256.webp?v=2'],g:['gallery','galleries','/assets/icons/antifeed/painting-256.webp'],d:['daily bonus','daily bonuses',null],
+    m:['play session','play sessions','/assets/icons/antifeed/article-256.webp']};   /* one session of a play: macbeth/index.html */
   /* what the points are made of: [{n, pts, one, many, icon}], x (any puzzle) counted with p (a day's puzzle) */
   function madeOf(ids){const t=table(),g={};for(const id of ids){if(!t[id])continue;const k=id[0]==='x'?'p':id[0];if(!KINDS[k])continue;(g[k]=g[k]||{k,n:0,pts:0,ids:[]}).n++;g[k].pts+=t[id].n;g[k].ids.push(id)}
-    return ['d','a','p','g','v'].filter(k=>g[k]).map(k=>Object.assign(g[k],{name:KINDS[k][g[k].n===1?0:1],icon:KINDS[k][2]}))}
+    return ['d','a','m','p','g','v'].filter(k=>g[k]).map(k=>Object.assign(g[k],{name:KINDS[k][g[k].n===1?0:1],icon:KINDS[k][2]}))}
   const collected=()=>{const t=table();return madeOf(Object.keys(t).filter(id=>t[id].c))};
 
   /* ---- credit for what's already recorded: things finished before points existed, or on a page still running an older script.
@@ -141,18 +142,20 @@
      A book is 68,750 words, about 250 pages (Jacob, 24 Dec 2026); an article counts once its questions are answered, as on the profile.
      'books-told' = {number: 1}, so it isn't said twice, on any device. ---- */
   const BOOK=68750,wordsIn=a=>a.words||(a.read_mins||1)*230,json=u=>fetch(u).then(r=>r.ok?r.json():[]).catch(()=>[]);
+  const playWords=()=>Object.entries(table()).reduce((w,[id,x])=>w+(id.startsWith('m:')?x.w||0:0),0);   /* sessions of plays count too */
+  const playReads=()=>Object.keys(table()).filter(id=>id.startsWith('m:')).length;
   async function books(){
     const told=()=>Math.max(0,...Object.keys(get('books-told')||{}).map(Number)),t=table();
     /* an article's points are its words / 230, rounded up, so this is never too low: the lists are only fetched when a book may be due */
-    let near=0;for(const id in t)if(id.startsWith('a:'))near+=t[id].n*230;
+    let near=playWords();for(const id in t)if(id.startsWith('a:'))near+=t[id].n*230;
     if(near<(told()+1)*BOOK)return;
     const seen=new Set(),read=(await Promise.all([json('/articles/index.json'),json('/articles/library.json')])).flat().filter(a=>!seen.has(a.slug)&&seen.add(a.slug)&&SESSION.answered(a));
-    const n=Math.floor(read.reduce((w,a)=>w+wordsIn(a),0)/BOOK);
+    const n=Math.floor(read.reduce((w,a)=>w+wordsIn(a),playWords())/BOOK);
     if(n<=told()||document.querySelector('.ptsup,.bk'))return;
     put('books-told',Object.assign(get('books-told')||{},{[n]:1}));
     /* a small pop-up, not a full screen (Jacob, 30 Dec 2026); it goes by itself after ten seconds, or at a tap */
     const d=el('div','bk'),x=el('button','','×');d.setAttribute('role','status');x.type='button';x.setAttribute('aria-label','Close');
-    document.body.append(d);d.append(el('span','','🎉'),el('b','','You’ve read '+(n===1?'one book’s':n+' books’')+' worth of articles'),x);
+    document.body.append(d);d.append(el('span','','🎉'),el('b','','You’ve read '+(n===1?'one book’s':n+' books’')+' worth'),x);
     d.onclick=()=>d.remove();setTimeout(()=>d.remove(),10000);SESSION.track('books-'+n)}
 
   /* ---- the panel: your emblem, what you finished and what each earned, and the button that adds it to your total (Jacob, 22 Dec 2026).
@@ -215,5 +218,5 @@
         if(still>=4){clearInterval(look);start()}},150)}
     return root}
 
-  window.POINTS={BOOK,wordsIn,books,STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,badge,panel,icon};
+  window.POINTS={BOOK,wordsIn,playWords,playReads,books,STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,badge,panel,icon};
 })();
