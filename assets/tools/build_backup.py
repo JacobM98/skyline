@@ -20,7 +20,7 @@ TOPICS = {"mathematics", "computing", "programming", "video-games", "cryptocurre
           "cricket", "baseball", "golf", "poker", "card-games", "heraldry", "numismatics", "vulgarities"}
 STIFF = re.compile(r"\b(?:betake|thereof|therein|thereto|whereof|wherein|whereby|whereto|thither|hither|whither|aforesaid|preternatural\w*|nigh|viz|superscribe|"
                    r"apprehension|appertain\w*|betoken\w*|besprinkle|draw nigh|render obscure|make suit|vouchsafe\w*|hath|doth|thou|invest(?:ed)? with|"
-                   r"infuse|bereft|constrain\w*|beget|partake|suffer(?:ing)? to|whilst|unto|upon which|in which sense)\b", re.I)
+                   r"infuse|bereft|embodied in flesh|excluding the capital|constrain\w*|beget|partake|suffer(?:ing)? to|whilst|unto|upon which|in which sense)\b", re.I)
 POINTER = re.compile(r"^(?:alternative|obsolete|archaic|dated|misspelling|synonym|plural|past|present|simple|comparative|superlative|initialism|abbreviation|acronym|ellipsis|clipping|"
                      r"short for|eye dialect|nonstandard|a surname|a male|a female|used other than|see |senses? )\b", re.I)
 
