@@ -322,7 +322,7 @@ button:active:not(:disabled){transform:scale(.96)}
   <div class="tcard lvl">
     <h2 id="lvlTitle">Difficulty</h2>
     <input type="range" id="lvlRange" min="0" max="2" step="1" value="0" aria-label="Difficulty">
-    <div class="lvlticks" aria-hidden="true"><span>Normal</span><span>Hard</span><span>Harder</span></div>
+    <div class="lvlticks" aria-hidden="true"><span>Normal</span><span>Hard</span><span>Hardest</span></div>
     <p class="lvlnote" id="lvlNote" aria-live="polite"></p>
     <div class="tnav"><span class="dots"></span><button class="go" id="lvlClose">Done</button></div>
   </div>
@@ -345,10 +345,10 @@ button:active:not(:disabled){transform:scale(.96)}
     <div class="tnav"><div class="dots" id="tutDots"></div><button id="tutSkip">Skip</button><button id="tutBack">Back</button><button class="go" id="tutNext">Next</button></div>
   </div>
 </div>
-<script src="../assets/share-card.js?v=3"></script>
-<script src="../assets/session.js?v=59"></script>
+<script src="../assets/share-card.js?v=4"></script>
+<script src="../assets/session.js?v=60"></script>
 <script src="../assets/woodcut-words.js?v=6"></script>
-<script src="../assets/score.js?v=2"></script>
+<script src="../assets/score.js?v=3"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
 {
@@ -378,7 +378,7 @@ function fill(rnd,row,word){const g=new Array(N*N).fill(0);for(let c=0;c<N;c++)g
   (function rec(){const i=g.indexOf(0);if(i<0)return true;const used=new Set(PEERS[i].map(j=>g[j]));
     for(const v of shuffle([1,2,3,4,5,6],rnd)){if(used.has(v))continue;g[i]=v;if(rec())return true}g[i]=0;return false})();
   return g}
-/* Levels share one block: Harder keeps the fewest letters that still give one answer (about 9–11), Hard adds 2 back,
+/* Levels share one block: Hardest keeps the fewest letters that still give one answer (about 9–11), Hard adds 2 back,
    Normal tops up to 15 and must fall to singles alone, so there's always a next step to find. */
 function generate(seedStr,word){
   const rnd=mulberry(hashStr(seedStr));const letters=[...word].sort();const w=[...word].map(ch=>letters.indexOf(ch)+1);
@@ -420,7 +420,7 @@ const status=h=>{$('status').innerHTML=h;clearTimeout(statusT);if(h&&phoneTray.m
 const where=i=>'row '+(Math.floor(i/N)+1)+', column '+(i%N+1);
 const SITE='https://strivium.app/woodcut/';
 const GEN=1;// generator version – bump when puzzle generation or the word list changes
-const LV=['Normal','Hard','Harder'];
+const LV=['Normal','Hard','Hardest'];
 
 /* ---------- game state ---------- */
 /* Moves: every letter placed, changed or rubbed out counts; each hint counts as one too; notes and undo don't.
@@ -523,9 +523,9 @@ function checkWin(){
   if(g.some((v,i)=>v!==P.sol[i]))return;
   PC.tick();elapsed=total();runStart=0;solved=true;
   if(window.PSCORE)scoreNow=PSCORE.finish({game:'woodcut',lv:level,moves,par:minMoves(),ms:elapsed,hints});
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('woodcut-solved',d.slice(-400))}save('woodcut-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,word:P.word,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);save('woodcut-lv-'+key,level);const r=load('woodcut-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('woodcut-results',r)}
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('woodcut-solved',d.slice(-400))}save('woodcut-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,word:P.word,s:scoreNow&&scoreNow.score,sv:window.PSCORE&&PSCORE.V});setTimeout(prepareCard,0);save('woodcut-lv-'+key,level);const r=load('woodcut-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('woodcut-results',r)}
   track('woodcut-solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('woodcut',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,par:minMoves(),score:scoreNow&&scoreNow.score,cap:scoreNow&&scoreNow.cap,level});
+  if(window.SESSION)SESSION.puzzleDone('woodcut',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,par:minMoves(),score:scoreNow&&scoreNow.score,sv:window.PSCORE&&PSCORE.V,cap:scoreNow&&scoreNow.cap,level});
   sel=-1;status('');
   /* the finish: the hidden word inks in, left to right, then the result card comes up */
   if(reduced){inkN=N;sync();drawWord();showWin();return}
@@ -607,7 +607,7 @@ function shareCard(){if(!window.StriviumCard||!window.PSCORE||mode==='tour')retu
   const rec=mode==='daily'&&solvedDays().includes(key)?load('woodcut-time-'+key):null;if(!rec&&!solved||rec&&rec.moves==null)return null;
   const o=rec?{lv:rec.lv??0,moves:rec.moves,par:rec.min??minMoves(),ms:rec.t,hints:rec.hints}:{lv:level,moves,par:minMoves(),ms:elapsed,hints};
   const sc=!rec&&scoreNow||PSCORE.calc({game:'woodcut',...o});
-  return StriviumCard.puzzle({game:'woodcut',no:rec?dayNo:undefined,score:rec&&rec.s!=null?rec.s:sc.score,cap:sc.cap,ms:o.ms,lv:o.lv,moves:o.moves})}
+  return StriviumCard.puzzle({game:'woodcut',no:rec?dayNo:undefined,score:rec?PSCORE.saved({game:'woodcut',...o,s:rec.s,sv:rec.sv}):sc.score,cap:sc.cap,ms:o.ms,lv:o.lv,moves:o.moves})}
 function prepareCard(){const s=shareCard();return s&&StriviumCard.prepare(s)}
 async function shareResult(btn,label){
   const txt=resultText();track('woodcut-shared');
@@ -697,7 +697,7 @@ function tourSteps(){const act=(tap,click)=>({tap,click}),L=i=>P.letters[TOUR_SO
     enter:()=>{tourTintSet();tourSel(15)}},
   {title:'Tools',body:'**Notes** writes letters small, as reminders. **Hint** shows a next move and why. **Undo** steps back.',
     hi:()=>[$('notesBtn').parentElement.getBoundingClientRect()],enter:()=>tourSel(-1)},
-  {title:'Wrap-up',body:'Every block has one solution. On **Harder**, fewer letters are cut in to start with. Your score is based on your moves and speed. Good luck!',
+  {title:'Wrap-up',body:'Every block has one solution. On **Hardest**, fewer letters are cut in to start with. Your score is based on your moves and speed. Good luck!',
     hi:tBlock,primary:'Finish'}]}
 /* on a your-turn step only the squares it asks for can be picked */
 function tourTap(i){const s=window.TOUR&&TOUR.step;if(s&&s.targets&&s.targets.includes(i)&&!g[i]){sel=i;sync()}}

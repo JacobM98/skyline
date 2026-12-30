@@ -128,7 +128,7 @@ async function drawPuzzleCard(s){
   /* time, difficulty and moves in three equal columns under a rule */
   ctx.fillStyle='#f1e6d6';ctx.fillRect(X+76,762,CW-152,2);
   const sec=Math.round(s.ms/1000),hr=Math.floor(sec/3600),mm=Math.floor(sec/60)%60,two=n=>String(n).padStart(2,'0');
-  [[(hr?hr+':'+two(mm):mm)+':'+two(sec%60),'Time'],[['Normal','Hard','Harder'][s.lv|0],'Difficulty'],[s.moves,'Moves']].forEach(([v,k],i)=>{
+  [[(hr?hr+':'+two(mm):mm)+':'+two(sec%60),'Time'],[['Normal','Hard','Hardest'][s.lv|0],'Difficulty'],[s.moves,'Moves']].forEach(([v,k],i)=>{
     const cx=540+(i-1)*(CW-152)/3;
     ctx.fillStyle=INK;ctx.font='700 44px Figtree,sans-serif';ctx.fillText(v,cx,828);
     ctx.fillStyle=SOFT;ctx.font='500 28px Figtree,sans-serif';ctx.fillText(k,cx,870)});
@@ -165,7 +165,7 @@ function today(o){
   const art=o.art,rc=art&&load('recall:'+art.slug);
   const s={no:o.no,read:!!rc&&Object.keys(rc).length>=(art.questions??3),solved:(load(o.game+'-solved')||[]).includes(o.key)};
   if(s.read)s.q=art.share_q||art.title;
-  if(s.solved){const rec=load(o.game+'-time-'+o.key)||{};s.game=({lamplight:'Lamplight',woodcut:'Woodcut'})[o.game]||'Skyline';s.moves=rec.moves;s.lv=rec.lv!=null?['Normal','Hard','Harder'][rec.lv]:null}
+  if(s.solved){const rec=load(o.game+'-time-'+o.key)||{};s.game=({lamplight:'Lamplight',woodcut:'Woodcut'})[o.game]||'Skyline';s.moves=rec.moves;s.lv=rec.lv!=null?['Normal','Hard','Hardest'][rec.lv]:null}
   return s}
 /* the state for one finished puzzle's card: r = {game, no, score, cap, ms, lv, moves} */
 const puzzle=r=>Object.assign({kind:'puzzle'},r);

@@ -203,8 +203,8 @@ figcaption b{color:var(--ink)}
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
 <script src="/assets/contours.js?v=4"></script>
-<script src="/assets/session.js?v=59"></script>
-<script src="/assets/score.js?v=2"></script>
+<script src="/assets/session.js?v=60"></script>
+<script src="/assets/score.js?v=3"></script>
 <script src="/assets/points.js?v=11"></script>
 <script src="/assets/words.js?v=6"></script>
 <script src="/assets/quotes.js?v=4"></script>
@@ -252,24 +252,15 @@ const wordsIn=P.wordsIn;
 
 
 /* ---- puzzles: the best score in each, added up (Jacob, 22 Dec 2026), and the average of the last ten ---- */
-const GAMES=[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut']],LEVELS=['Normal','Hard','Harder'],LAST=10;
-/* every solve of a game, latest first: the days' puzzles and all the others. A score that wasn't saved is worked
-   out from the moves and time, as points.js does; one with no fewest-possible on record can't be, so its s is null and it doesn't count towards the average */
-function solves(g){
-  const out=[],res=get(g+'-results')||{},lines=S.diary().lines.filter(l=>l.kind==='puzzle'&&l.game===g&&l.end==='solved');
-  const score=(s,r,lv)=>s!=null?s:r.m!=null&&r.t&&r.p?PSCORE.calc({game:g,lv,moves:r.m,par:r.p,ms:r.t,hints:r.h}).score:null;
-  const add=(at,s,lv)=>out.push({at,s,lv,g});
-  for(const day of get(g+'-solved')||[]){const t=get(g+'-time-'+day)||{},r=res[day]||{t:t.t,h:t.hints,m:t.moves,p:t.min},lv=t.lv??r.l??0;
-    const line=lines.find(l=>l.daily&&ymd(l.at)===day);add(line?line.at:noon(day),score(t.s??(line&&line.score),r,lv),lv)}
-  const at={};for(const l of lines)if(!l.daily)at[l.id]=l;
-  for(const [id,r] of Object.entries(S.extraSolves(g)))add(at[id]?at[id].at:r.at||0,score(at[id]&&at[id].score,r,r.l||0),r.l||0);
-  return out.sort((a,b)=>b.at-a.at)}
+const GAMES=[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut']],LEVELS=['Normal','Hard','Hardest'],LAST=10;
+/* every solve of a game, latest first, scored by today's rules (assets/score.js). One with too little on record has s null and
+   doesn't count towards the average */
+const solves=g=>PSCORE.solves(g);
 function drawPuzzles(){
-  let sum=0;const saved=get('puzzle-best')||{};
+  let sum=0;
   $('games').replaceChildren(...GAMES.map(([g,name])=>{
-    const all=solves(g).filter(x=>x.s!=null),row=saved[g]||[];let best=null;
+    const all=solves(g).filter(x=>x.s!=null),row=PSCORE.bests(g);let best=null;
     row.forEach((s,lv)=>{if(s!=null&&(!best||s>best.s))best={s,lv}});
-    if(!best)for(const x of all)if(!best||x.s>best.s)best=x;
     if(best)sum+=best.s;
     const last=all.slice(0,LAST),avg=last.length?Math.round(last.reduce((t,x)=>t+x.s,0)/last.length):null;
     const li=el('li','',pic('/assets/icons/games/'+g+'-256.webp'),el('span','t',el('b','',name),el('small','',!best?'Not played yet':last.length>1?'Last '+last.length+' average '+avg:'Solved once')));

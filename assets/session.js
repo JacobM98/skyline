@@ -49,7 +49,7 @@
   /* ---- points (Jacob, 22 Dec 2026) ----
      Finishing something earns points, which only ever add up to a level (assets/points.js); skipping earns nothing.
        article  1 for every 230 words, by its length and never by the time taken, once its questions are answered
-       puzzle   a tenth of its score, half as much again on Hard, double on Harder
+       puzzle   a tenth of its score, half as much again on Hard, double on Hardest
        poem     1 for every 115 words, so 1 to 4: poetry is read at about half the speed of prose, which makes a minute with a poem
                 worth the same as a minute with an article (Jacob, 22 Dec 2026)
        paintings  3
@@ -122,8 +122,8 @@
     const pause=()=>{last=0};
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('blur',pause);
     return {set(v){ms=v||0;last=0},tick,get ms(){return ms}}}
-  /* typical minutes before we know this player: Normal, Hard, Harder (a first guess, replaced by their own times) */
-  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,6,10],woodcut:[6,9,12]};  /* Lamplight: one lamp per block from 19 Dec 2026, Harder is 10×10 */
+  /* typical minutes before we know this player: Normal, Hard, Hardest (a first guess, replaced by their own times) */
+  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,6,10],woodcut:[6,9,12]};  /* Lamplight: one lamp per block from 19 Dec 2026, Hardest is 10×10 */
   /* minutes a puzzle should take this player at a level: their recent active solve times there (the median of the
      last 10), weighed against the typical time as if it were two extra solves, so one odd day can't swing it.
      Solves at other levels count too, scaled by how much harder or easier that level usually is. Only solves with
@@ -350,7 +350,8 @@
     /* in the player: the last answer opens the way on. An essay with no questions just lets the next step follow below. */
     if(EMBED){const box=document.querySelector('section.next');if(box)box.textContent='';tell({next:1,wait:900,soft:!document.querySelectorAll('.q').length})}}
   /* puzzles solved from Choose or Fill my time, for each game's Stats (Jacob, 22 Dec 2026: Stats only counted the day's puzzle).
-     '<game>-extra' = {id: {t ms, h hints, m moves, p fewest possible, l level, at when (since 24 Dec 2026)}}, the same fields as '<game>-results', which holds the
+     '<game>-extra' = {id: {t ms, h hints, m moves, p fewest possible, l level, at when (since 24 Dec 2026),
+     s score, sv the scoring rules it's by (assets/score.js; since 30 Dec 2026)}}, the same fields as '<game>-results', which holds the
      days' puzzles. Kept apart from the diary, so it doesn't depend on the learning switch; solves from before it existed are
      filled in from the diary, whose line ids it shares. Those lines have no fewest possible, so it's given only where the level
      fixes it: Woodcut on Normal (always 15 letters given) and Lamplight since one lamp per block (19 Dec 2026). */
@@ -365,8 +366,8 @@
   function puzzleDone(g,secs,o){
     o=o||{};const l=log();const act=o.act>0?Math.round(o.act):undefined;if(secs>0&&learning()){l.puzzles.push({game:g,secs:Math.round(secs),act,at:Date.now()});l.puzzles=l.puzzles.slice(-40);put(L,l)}
     const info=stepInfo();
-    const line=secs>0?note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved',score:o.score,par:o.par},info)):null;
-    if(!o.daily){const x=extraSolves(g);x[line?line.id:uid()]={t:Math.round((secs||0)*1000),h:o.hints||0,m:o.moves||0,p:o.par,l:o.level||0,at:Date.now()};put(g+'-extra',x)}
+    const line=secs>0?note('puzzle',Object.assign({game:g,daily:!!o.daily,secs:Math.round(secs),act,moves:o.moves||0,hints:o.hints||0,level:o.level||0,end:'solved',score:o.score,sv:o.sv,par:o.par},info)):null;
+    if(!o.daily){const x=extraSolves(g);x[line?line.id:uid()]={t:Math.round((secs||0)*1000),h:o.hints||0,m:o.moves||0,p:o.par,l:o.level||0,s:o.score,sv:o.sv,at:Date.now()};put(g+'-extra',x)}
     /* the game has just added its own day to its solved list, which is right even if midnight has passed since it was opened */
     const pid=o.daily?'p:'+g+':'+((get(g+'-solved')||[]).slice(-1)[0]||todayKey()):'x:'+(line?line.id:uid());
     earn([[pid,pointsFor.puzzle(o.score,o.level)]]);if(o.daily)dayBonus();
