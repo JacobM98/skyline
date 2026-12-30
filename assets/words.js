@@ -12,6 +12,7 @@
    copies, in assets/dictionary/: assets/tools/build_dictionary.py explains the files, and build_simple.py adds the simple one.
 
    Each word kept is a key of its own, saved-word:<id> = {at, on, word, means: [[part of speech, meaning]...], line, title, src},
+   and def, the one definition its practice card shows (see fit),
    where line is the sentence it was in and src is article/<slug> or poem/<slug>. The id is the word, and for a meaning that belongs
    to one sentence also a hash of the sentence, so the same word can be kept twice in two senses. Taking one down keeps the key as
    {at, on:0}, so the newest choice reaches a signed-in reader's other devices (assets/account.js, NEWEST). */
@@ -24,7 +25,7 @@
   const hash=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31^c)>>>0}return a.toString(36)+b.toString(36)};
   const idOf=(w,line)=>w.toLowerCase().replace(/\s+/g,' ')+(line?'~'+hash(line):'');
   const has=id=>!!(get(SW+id)||{}).on;
-  function save(id,w){const ok=put(SW+id,{at:Date.now(),on:1,word:w.word,means:w.means,line:w.line,title:w.title,src:w.src});if(ok)track('word-saved');return ok}
+  function save(id,w){const ok=put(SW+id,{at:Date.now(),on:1,word:w.word,means:w.means,def:w.def,line:w.line,title:w.title,src:w.src});if(ok)track('word-saved');return ok}
   function remove(id){track('word-removed');return put(SW+id,{at:Date.now(),on:0})}
   /* the kept ones, latest first */
   function list(){const out=[];
@@ -105,7 +106,27 @@
     try{const r=await fetch(MEANING,{method:'POST',signal:stop.signal,body:JSON.stringify({src:w.src,word,before:w.before,after:w.text.slice(word.length)+w.after,dict:all.map(([g,i])=>[...g.at,i])})});
       const m=r.ok&&await r.json();return m&&typeof m.meaning==='string'&&m.meaning?{meaning:m.meaning,pick:all[m.pick]||null}:null}
     catch(e){return null}finally{clearTimeout(t)}}
-  window.WORDS={list,save,remove,has,lookup,first,PARTS,close:()=>{},open};
+  const some=gs=>gs.flatMap(g=>g.means.map((t,i)=>[g,i])).slice(0,24);
+  /* the one definition for a practice card, [part of speech, definition]: the dictionary's own, for the sense the word had in the piece
+     (Jacob, 30 Dec 2026), or our short meaning if the dictionary has none that fits. Words kept before then don't say which it is, so
+     it's asked for once, from the sentence kept with them, and remembered; the key's time stays the same, as nothing was chosen */
+  async function fit(w){
+    if(w.def)return w.def;
+    const [a,b]=w.means,keep=def=>{const v=get(SW+w.id);if(v&&v.on)put(SW+w.id,{...v,def});return def};
+    if(w.means.length===2&&!a[0]&&b[0])return keep(b);
+    try{
+      const line=(w.line||'').replace(/^…|…$/g,''),want=w.word.toLowerCase().replace(/’/g,"'"),bare=t=>t.replace(/[’']s$|[’']$/,'');
+      const words=[...line.matchAll(/[\p{L}\p{N}][\p{L}\p{M}\p{N}'’-]*/gu)].map(m=>({text:bare(m[0]),at:m.index}));
+      let it=words.find(x=>x.text.toLowerCase().replace(/’/g,"'")===want);
+      /* kept in its plain form: "lie" for "lay" */
+      if(!it)for(const x of words)if(x.text[0].toLowerCase()===want[0]&&(await lookup(x.text)).some(g=>g.word.toLowerCase()===want)){it=x;break}
+      if(!it)return a;
+      const end=it.at+it.text.length,all=some(await lookup(it.text,!it.at,true));
+      if(!all.length)return a[0]?a:keep(a);
+      const m=await exact({src:w.src,text:it.text,before:line.slice(Math.max(0,it.at-60),it.at),after:line.slice(end,end+60)},all);
+      return !m?a:keep(m.pick?[m.pick[0].part,m.pick[0].means[m.pick[1]]]:a[0]?['',m.meaning]:a)}
+    catch(e){return a}}
+  window.WORDS={list,save,remove,has,fit,lookup,first,PARTS,close:()=>{},open};
 
   /* ---- the two boxes ---- */
   const CSS='.wd{position:fixed;z-index:61;width:min(360px,calc(100vw - 24px));color-scheme:light dark;--bg:light-dark(#fff,#1f222a);--ink:light-dark(#221a20,#f3eee8);--soft:light-dark(#6a5f66,#a9a2a6);--line:light-dark(#ebe2da,#363a45);--ci:light-dark(#d93d1b,#ff7a5c);display:flex;flex-direction:column;gap:8px;font:400 16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);text-align:left}'+
@@ -160,7 +181,7 @@
         const both=make('span','',yes,no);b.append('Add to your dictionary?',both)}
       all.append(b)}
     /* here: the meaning is for this sentence only */
-    function ask(shown,name,here){kept={here,word:name,means:shown.flatMap(g=>g.means.map(m=>[g.part,m])),line:w.line,title:w.title,src:w.src};offer()}
+    function ask(shown,name,here,def){kept={here,def,word:name,means:shown.flatMap(g=>g.means.map(m=>[g.part,m])),line:w.line,title:w.title,src:w.src};offer()}
     const look=(t,site)=>{const a=make('a','',t);a.href='https://en.'+site+'.org/wiki/Special:Search?search='+encodeURIComponent(w.text.replace(/[’']s$/,''));a.target='_blank';a.rel='noopener';return a};
     const count=l=>l.reduce((t,g)=>t+g.means.length,0);
     async function find(){
@@ -169,8 +190,8 @@
       let settled=false;const slow=setTimeout(()=>other.then(gs=>{if(settled||!all.isConnected||!gs.length)return;
         body.replaceChildren(...groups(first(gs)),make('p','p','Finding the one that fits here…'));place()},()=>{}),3000);
       /* the service needs to know what the dictionary has, but not if that's slow to load */
-      const known=await Promise.race([modern.catch(()=>[]),new Promise(r=>setTimeout(r,1500,[]))]);
-      const m=await exact(w,known.flatMap(g=>g.means.map((t,i)=>[g,i])).slice(0,24));settled=true;clearTimeout(slow);if(!all.isConnected)return;
+      const known=await Promise.race([modern.catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+      const m=await exact(w,some(known||[]));settled=true;clearTimeout(slow);if(!all.isConnected)return;
       if(!m){fromDictionary(other);return}
       const gs=await modern.catch(()=>[]),any=await other.catch(()=>[]);if(!all.isConnected)return;
       const bare=w.text.replace(/[’']s$/,''),mine=[{word,part:'',means:[m.meaning]}];body.replaceChildren(...groups(mine));
@@ -179,7 +200,7 @@
       const rest=m.pick?gs.map(g=>g===m.pick[0]?{...g,means:g.means.filter((t,i)=>i!==m.pick[1])}:g).filter(g=>g.means.length):gs;
       if(count(rest)){const b=make('button','more','Other meanings');b.type='button';
         b.addEventListener('click',()=>{b.replaceWith(make('p','p','Also in the dictionary'),...groups(rest));place()});body.append(b)}
-      ask(mine,w.starts&&any[0]&&!any[0].cap?bare.toLowerCase():bare,true);place()}
+      ask(mine,w.starts&&any[0]&&!any[0].cap?bare.toLowerCase():bare,true,m.pick?[m.pick[0].part,m.pick[0].means[m.pick[1]]]:known?['',m.meaning]:undefined);place()}
     function fromDictionary(got){
       got.then(gs=>{
         if(!all.isConnected)return;
