@@ -8,8 +8,9 @@
    (supabase/functions/meaning/), then the dictionary's meaning that fits, if one does, which the same AI picks (Jacob, 29 Dec 2026:
    show both), with the rest behind "Other meanings". If that service is slow, the dictionary's are shown after 3 seconds until it
    answers; if it can't answer at all, they stay. The dictionary is the Simple English Wiktionary, because Jacob wants modern wording
-   (30 Dec 2026). Only when there's no exact meaning, and it hasn't got the word, do the bigger, older ones step in. All are our own
-   copies, in assets/dictionary/: assets/tools/build_dictionary.py explains the files, and build_simple.py adds the simple one.
+   (30 Dec 2026); when nothing in it fits, the AI may pick from the full Wiktionary instead. Only when there's no exact meaning, and it hasn't got the word, do the bigger, older ones step in. All are our own
+   copies, in assets/dictionary/: assets/tools/build_dictionary.py explains the files, and build_simple.py and build_backup.py add
+   those two.
 
    Each word kept is a key of its own, saved-word:<id> = {at, on, word, means: [[part of speech, meaning]...], line, title, src},
    and def, the one definition its practice card shows (see fit),
@@ -44,7 +45,7 @@
   function load(name){
     return files[name]||(files[name]=fetch('/assets/dictionary/'+name+'.json',window.AbortSignal&&AbortSignal.timeout?{signal:AbortSignal.timeout(8000)}:{}).then(r=>{
       if(r.status===404)return {w:{},f:{}};if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete files[name];throw e}))}
-  const one=async (w,simple)=>{const d=await load(file(w)),from=simple?d.s||{}:d.w;return {groups:Object.hasOwn(from,w)?from[w]:[],forms:Object.hasOwn(d.f,w)?d.f[w]:[]}};
+  const one=async (w,set)=>{const d=await load(file(w)),from=d[set||'w']||{};return {groups:Object.hasOwn(from,w)?from[w]:[],forms:Object.hasOwn(d.f,w)?d.f[w]:[]}};
   /* the words a regular ending may have been added to, likeliest first, with the parts of speech that take that ending */
   function bases(w){
     const out=[],add=(p,...xs)=>{for(const x of xs)if(x.length>1)out.push([x,p])};
@@ -71,20 +72,20 @@
     return out}
   const SHORT={re:'be',ve:'have',ll:'will',d:'would',m:'be',s:'be'};
   /* everything the dictionary has for a word as it stands in the text: [{word, part, means, at}], the usual meaning first.
-     simple: only from the Simple English Wiktionary. at is where it is in the dictionary's files */
-  async function lookup(text,starts,simple){
+     set: 's' for the Simple English Wiktionary, 'b' for the full one. at is where it is in the dictionary's files */
+  async function lookup(text,starts,set){
     const w=text.toLowerCase().replace(/’/g,"'").replace(/'s$|'$/,''),capital=text!==text.toLowerCase();
     const out=[],seen=new Set();
     const take=(word,groups,parts)=>{groups.forEach(([p,n,cap,...means],i)=>{
-      const k=word+p+cap;if(parts&&!parts.includes(p)||seen.has(k))return;seen.add(k);out.push({word:cap||word,part:p,n,cap:!!cap,means,at:[file(word),word,i]})})};
-    const self=await one(w,simple);take(w,self.groups);
-    for(const [b,p] of self.forms)take(b,(await one(b,simple)).groups,p);
+      const k=word+p+cap;if(parts&&!parts.includes(p)||seen.has(k))return;seen.add(k);out.push({word:cap||word,part:p,n,cap:!!cap,means,at:[file(word),word,i],set})})};
+    const self=await one(w,set);take(w,self.groups);
+    for(const [b,p] of self.forms)take(b,(await one(b,set)).groups,p);
     const tries=async xs=>{const got=new Set();
-      for(const [b,p] of xs){if(got.has(p))continue;const g=(await one(b,simple)).groups,n=out.length;take(b,g,p);if(out.length>n)got.add(p)}};
+      for(const [b,p] of xs){if(got.has(p))continue;const g=(await one(b,set)).groups,n=out.length;take(b,g,p);if(out.length>n)got.add(p)}};
     if(!self.forms.length&&!out.some(g=>'pcod'.includes(g.part)))await tries(bases(w));
     if(!out.length)await tries(kin(w));
     /* "nineteenth-century", "don't": what each part means */
-    if(!simple&&!out.length&&/[-']/.test(w)){
+    if(!set&&!out.length&&/[-']/.test(w)){
       const not=/^(.+)n't$/.exec(w),bits=not?[{ca:'can',wo:'will',sha:'shall'}[not[1]]||not[1],'not']:w.split(/-|'/).map(b=>w.includes("'")?SHORT[b]||b:b);
       if(bits.length<4)for(const b of bits){const g=b&&(await lookup(b,starts))[0];if(g)out.push({...g,means:g.means.slice(0,1),bit:true})}
       return out}
@@ -103,10 +104,12 @@
   async function exact(w,all){
     if(w.before==null||!w.src)return null;
     const word=w.text.replace(/[’']s$/,''),stop=new AbortController(),t=setTimeout(()=>stop.abort(),9000);
-    try{const r=await fetch(MEANING,{method:'POST',signal:stop.signal,body:JSON.stringify({src:w.src,word,before:w.before,after:w.text.slice(word.length)+w.after,dict:all.map(([g,i])=>[...g.at,i])})});
+    try{const r=await fetch(MEANING,{method:'POST',signal:stop.signal,body:JSON.stringify({src:w.src,word,before:w.before,after:w.text.slice(word.length)+w.after,dict:all.map(([g,i])=>[...g.at,i,...(g.set==='b'?['b']:[])])})});
       const m=r.ok&&await r.json();return m&&typeof m.meaning==='string'&&m.meaning?{meaning:m.meaning,pick:all[m.pick]||null}:null}
     catch(e){return null}finally{clearTimeout(t)}}
-  const some=gs=>gs.flatMap(g=>g.means.map((t,i)=>[g,i])).slice(0,24);
+  /* the definitions to pick from: the simple dictionary's, then the full one's */
+  const some=(gs,most)=>gs.flatMap(g=>g.means.map((t,i)=>[g,i])).slice(0,most);
+  const choices=async (t,starts)=>{const [s,b]=await Promise.all(['s','b'].map(set=>lookup(t,starts,set)));return [...some(s,24),...some(b,36)]};
   /* the one definition for a practice card, [part of speech, definition]: the dictionary's own, for the sense the word had in the piece
      (Jacob, 30 Dec 2026), or our short meaning if the dictionary has none that fits. Words kept before then don't say which it is, so
      it's asked for once, from the sentence kept with them, and remembered; the key's time stays the same, as nothing was chosen */
@@ -121,7 +124,7 @@
       /* kept in its plain form: "lie" for "lay" */
       if(!it)for(const x of words)if(x.text[0].toLowerCase()===want[0]&&(await lookup(x.text)).some(g=>g.word.toLowerCase()===want)){it=x;break}
       if(!it)return a;
-      const end=it.at+it.text.length,all=some(await lookup(it.text,!it.at,true));
+      const end=it.at+it.text.length,all=await choices(it.text,!it.at);
       if(!all.length)return a[0]?a:keep(a);
       const m=await exact({src:w.src,text:it.text,before:line.slice(Math.max(0,it.at-60),it.at),after:line.slice(end,end+60)},all);
       return !m?a:keep(m.pick?[m.pick[0].part,m.pick[0].means[m.pick[1]]]:a[0]?['',m.meaning]:a)}
@@ -185,13 +188,13 @@
     const look=(t,site)=>{const a=make('a','',t);a.href='https://en.'+site+'.org/wiki/Special:Search?search='+encodeURIComponent(w.text.replace(/[’']s$/,''));a.target='_blank';a.rel='noopener';return a};
     const count=l=>l.reduce((t,g)=>t+g.means.length,0);
     async function find(){
-      const modern=lookup(w.text,w.starts,true),other=modern.then(gs=>gs.length?gs:lookup(w.text,w.starts));other.catch(()=>{});
+      const modern=lookup(w.text,w.starts,'s'),list=choices(w.text,w.starts),other=modern.then(gs=>gs.length?gs:lookup(w.text,w.starts));other.catch(()=>{});
       /* when the exact meaning is slow, the dictionary's are there to read meanwhile (Jacob, 28 Dec 2026) */
       let settled=false;const slow=setTimeout(()=>other.then(gs=>{if(settled||!all.isConnected||!gs.length)return;
         body.replaceChildren(...groups(first(gs)),make('p','p','Finding the one that fits here…'));place()},()=>{}),3000);
       /* the service needs to know what the dictionary has, but not if that's slow to load */
-      const known=await Promise.race([modern.catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
-      const m=await exact(w,some(known||[]));settled=true;clearTimeout(slow);if(!all.isConnected)return;
+      const known=await Promise.race([list.catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+      const m=await exact(w,known||[]);settled=true;clearTimeout(slow);if(!all.isConnected)return;
       if(!m){fromDictionary(other);return}
       const gs=await modern.catch(()=>[]),any=await other.catch(()=>[]);if(!all.isConnected)return;
       const bare=w.text.replace(/[’']s$/,''),mine=[{word,part:'',means:[m.meaning]}];body.replaceChildren(...groups(mine));

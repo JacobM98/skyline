@@ -6,7 +6,7 @@
    POST {src: "article/<slug>" or "poem/<slug>", word, before, after}, where before and after are the few letters either side.
    Answers {meaning}, or {error}, and then the page shows the dictionary's meanings instead.
    The page may add dict: [[file, word, group, meaning], ...], saying where in our copy of the Simple English Wiktionary ("s" in the
-   files of assets/dictionary/) the word's meanings are. Then the AI also picks the one that fits (Jacob, 29 Dec 2026), and the answer is {meaning, pick}, where pick is a
+   files of assets/dictionary/) the word's meanings are, then the same with "b" added for the full Wiktionary's, the backup. Then the AI also picks the one that fits (Jacob, 29 Dec 2026), and the answer is {meaning, pick}, where pick is a
    place in that list, or null if none fits. Like the passage, those meanings are read from our own site, never from the request.
 
    The words sent to the AI are always taken from our own page, never from the request, so nobody can use this to ask it
@@ -16,7 +16,7 @@ import Anthropic from "npm:@anthropic-ai/sdk@1.25.0";
 const SITE = Deno.env.get("SITE_URL") ?? "https://strivium.app";
 const DB = Deno.env.get("SUPABASE_URL")!;
 const DAILY = 300; // new meanings a day, for everyone together: at most about 5 US cents
-const VERSION = "4"; // change this with RULES, so that meanings given under the old rules are asked for again
+const VERSION = "5"; // change this with RULES, so that meanings given under the old rules are asked for again
 const RULES = `You explain one marked word to someone reading an essay or a poem. The word is marked [[like this]] in the passage.
 Say what that word means there, in this sentence, not what it can mean elsewhere.
 
@@ -34,7 +34,11 @@ Meaning: the meaning only, with no quotation marks, no full stop and no repetiti
 const PICKING = `
 
 Under the passage are a dictionary's meanings of the word, numbered. Add a third line.
-Dictionary: the number of the one that says what the word means in this sentence, or 0 if none does. Be strict: the writer must be using the word in that very sense. 0 is better than one that is only close, or true of the word elsewhere.`;
+Dictionary: the number of the one that says what the word means in this sentence, or 0 if none does.
+- A meaning fits when it is the sense the writer is using, even if it is put more generally, is for another form of the word, or gives a different example.
+- If more than one fits, choose the one in the plainest modern words. Never choose one that is stiff, old-fashioned or harder to understand than the word itself.
+- A meaning does not fit if it is a special sense from a trade, a science or grammar that the writer is not using, if it only explains the word by itself, or if it is true of the word elsewhere but not here. When the word is used as an image, the plain meaning behind the image does not fit unless it still makes sense in the sentence.
+- Check it against your own Meaning line: a reader who sees both must find that they agree. If none passes, answer 0.`;
 /* shown to the AI as if already asked and answered: without them it hedges and explains (25 Dec 2026).
    Passage, point, meaning, the dictionary's meanings and the number of the right one */
 const EXAMPLES: [string, string, string, string[], number][] = [
@@ -45,7 +49,10 @@ const EXAMPLES: [string, string, string, string[], number][] = [
   ["The islanders were always [[jealous]] of their old rights.", "they guarded their rights and would not let anyone take them", "fiercely protective", ["(adjective) If you are jealous, you want what someone else has.", "(adjective) A jealous person is afraid that someone they love likes another person more.", "(adjective) If you are jealous of something you own, you guard it carefully."], 3],
   ["All that night the [[knife]] of the wind was at our backs.", "the wind was so cold that it seemed to cut them", "sharp, cutting cold", ["(noun) A knife is a tool with a sharp edge, used for cutting.", "(verb) If you knife someone, you stab them with a knife."], 0],
   ["If you [[like]], we can go by the river.", "they can take the river way if the other person would enjoy that", "would enjoy that", ["(preposition) If one thing is like another, they are nearly the same.", "(verb) If you like to do something, you enjoy it or want to do it.", "(verb) If you like someone, you think they are nice."], 2],
-  ["The minister was a person of great [[parts]], though he seldom troubled to use them.", "the minister was very able but lazy", "abilities", ["(noun) A part is one piece of something bigger.", "(noun) An actor's part is the person they play."], 0],
+  ["The minister was a person of great [[parts]], though he seldom troubled to use them.", "the minister was very able but lazy", "abilities", ["(noun) A part is one piece of something bigger.", "(noun) An actor's part is the person they play.", "(noun) A section of a book or play", "(noun) The line where the hair is divided", "(noun) Ability or talent, usually in the plural", "(verb) To leave the company of"], 5],
+  ["The old wall [[provided]] shelter for the sheep all winter.", "the sheep had shelter because of the wall", "gave", ["(verb) If you provide for someone, you give them the money and food they need.", "(verb) When you provide something, you make it available.", "(verb) To make a living"], 2],
+  ["He told them of the fire in the same flat [[key]] in which he might have ordered tea.", "he spoke of the fire with no more feeling than if he were ordering tea", "tone of voice", ["(noun) A key is a piece of metal that opens a lock.", "(noun) In music, a key is a set of notes based on one note.", "(noun) A button on a keyboard", "(noun) The general pitch or tone of a person's voice", "(noun) A guide to the symbols on a map"], 4],
+  ["The garden was her [[province]], and no one else dared to touch it.", "she alone was in charge of the garden", "area of responsibility", ["(noun) A province is a part of a country with its own government.", "(noun) An area under the jurisdiction of an archbishop", "(noun) An administrative subdivision of certain states, wherein a governor holds sway"], 0],
 ];
 const numbered = (dict: string[]) => dict.length ? "\nDictionary:\n" + dict.map((d, i) => `${i + 1}. ${d}`).join("\n") : "";
 
@@ -100,11 +107,11 @@ function pieceAt(src: string) {
   return piece;
 }
 /* the dictionary's meanings that the page points to, or none of them if any can't be read */
-type Ref = [string, string, number, number];
+type Ref = [string, string, number, number, "b"?];
 const PARTS: Record<string, string> = { n: "noun", v: "verb", a: "adjective", r: "adverb", p: "preposition", c: "conjunction", o: "pronoun", i: "exclamation" };
 const isRefs = (x: unknown): x is Ref[] =>
-  Array.isArray(x) && x.length <= 24 && new Set(x.map((r) => r?.[0])).size <= 6 &&
-  x.every((r) => Array.isArray(r) && r.length === 4 && /^[a-z0]{1,3}$/.test(r[0]) && typeof r[1] === "string" && Number.isInteger(r[2]) && Number.isInteger(r[3]) && r[3] >= 0);
+  Array.isArray(x) && x.length <= 60 && new Set(x.map((r) => r?.[0])).size <= 6 &&
+  x.every((r) => Array.isArray(r) && (r.length === 4 || r.length === 5 && r[4] === "b") && /^[a-z0]{1,3}$/.test(r[0]) && typeof r[1] === "string" && Number.isInteger(r[2]) && Number.isInteger(r[3]) && r[3] >= 0);
 // deno-lint-ignore no-explicit-any
 const files = new Map<string, Promise<any>>();
 function file(name: string) {
@@ -118,8 +125,8 @@ function file(name: string) {
 }
 async function dictionary(refs: Ref[]): Promise<string[]> {
   try {
-    return await Promise.all(refs.map(async ([name, word, g, m]) => {
-      const words = (await file(name)).s, group = Object.hasOwn(words, word) ? words[word][g] : null, text = group?.[3 + m]; // [part, how common, name, ...meanings]
+    return await Promise.all(refs.map(async ([name, word, g, m, set]) => {
+      const words = (await file(name))[set ?? "s"], group = Object.hasOwn(words, word) ? words[word][g] : null, text = group?.[3 + m]; // [part, how common, name, ...meanings]
       if (typeof text !== "string") throw new Error("no such meaning: " + word);
       return PARTS[group[0]] ? `(${PARTS[group[0]]}) ${text}` : text;
     }));
@@ -165,6 +172,16 @@ async function ask(piece: Piece, passage: string, dict: string[]): Promise<{ mea
   return { meaning: said, pick: n >= 1 && n <= dict.length ? n - 1 : null };
 }
 
+/* The plain dictionary comes first and the fuller one only fills its gaps: offered both at once, the AI often took the fuller one's
+   stiffer wording (30 Dec 2026). Both are asked together, so that the reader doesn't wait twice. */
+async function both(piece: Piece, passage: string, dict: string[], more: string[]) {
+  if (!dict.length || !more.length) return ask(piece, passage, dict.length ? dict : more);
+  const spare = ask(piece, passage, more).catch(() => null), first = await ask(piece, passage, dict);
+  if (first.pick !== null) return first;
+  const pick = (await spare)?.pick ?? null;
+  return { meaning: first.meaning, pick: pick === null ? null : dict.length + pick };
+}
+
 const OURS = /^(https:\/\/(www\.)?strivium\.app|http:\/\/localhost:\d+)$/;
 Deno.serve(async (req) => {
   const origin = req.headers.get("Origin") ?? "";
@@ -178,7 +195,7 @@ Deno.serve(async (req) => {
   try {
     const [piece, options] = await Promise.all([pieceAt(src), dictionary(dict)]), spot = find(piece.text, before, word, after);
     if (!spot) return say(404, { error: "not in the text" });
-    const { from, to } = spot, text = piece.text;
+    const { from, to } = spot, text = piece.text, first = dict.filter((r) => !r[4]).length;
     const near = [text.slice(Math.max(0, from - 60), from), text.slice(from, to), text.slice(to, to + 60)];
     const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode([VERSION, src, ...near, ...(options.length ? [JSON.stringify(options)] : [])].join("|")));
     const key = [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -192,8 +209,8 @@ Deno.serve(async (req) => {
     if (!take.ok) throw new Error("counting: " + take.status);
     if (await take.json() !== true) return say(429, { error: "daily limit reached" });
 
-    const passage = text.slice(Math.max(0, from - 300), from) + "[[" + near[1] + "]]" + text.slice(to, to + 300);
-    const { meaning, pick } = await ask(piece, passage, options);
+    const passage = text.slice(Math.max(0, from - 900), from) + "[[" + near[1] + "]]" + text.slice(to, to + 900);
+    const { meaning, pick } = await both(piece, passage, options.slice(0, first), options.slice(first));
     const put = await db("word_meanings", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify({ key, src, word: near[1], passage, meaning, pick }) });
     if (!put.ok) console.error("saving a meaning: " + put.status);
     return say(200, { meaning, pick });
