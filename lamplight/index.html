@@ -24,7 +24,7 @@
 <style>
 /* VOICE: the same calm daily ritual as Skyline, after dark – quiet, warm, a little old-London.
    IDEA: a lamplighter's round. A small district at night, split into city blocks by low stone kerbs, each block
-   paved its own way; one lamp goes in every row, column and block (two on Harder), and no two lamps touch.
+   paved its own way; one lamp goes in every row, column and block (two on Hardest), and no two lamps touch.
    PICTURE: a fixed, tilted view over the paved blocks; a block glows warm once its lamps are in.
    COLOUR and TYPE: indigo night, slate roofs, gaslight amber; Strivium coral only for mistakes.
    Big Shoulders (signage) with Figtree, as across Strivium.
@@ -285,7 +285,7 @@ button:active:not(:disabled){transform:scale(.96)}
   <div class="tcard lvl">
     <h2 id="lvlTitle">Difficulty</h2>
     <input type="range" id="lvlRange" min="0" max="2" step="1" value="0" aria-label="Difficulty">
-    <div class="lvlticks" aria-hidden="true"><span>Normal</span><span>Hard</span><span>Harder</span></div>
+    <div class="lvlticks" aria-hidden="true"><span>Normal</span><span>Hard</span><span>Hardest</span></div>
     <p class="lvlnote" id="lvlNote" aria-live="polite"></p>
     <div class="tnav"><span class="dots"></span><button class="go" id="lvlClose">Done</button></div>
   </div>
@@ -310,15 +310,15 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="../assets/vendor/three-r128.min.js"></script>
 <script src="../assets/board-check.js?v=1"></script>
-<script src="../assets/share-card.js?v=3"></script>
-<script src="../assets/session.js?v=59"></script>
-<script src="../assets/score.js?v=2"></script>
+<script src="../assets/share-card.js?v=4"></script>
+<script src="../assets/session.js?v=60"></script>
+<script src="../assets/score.js?v=3"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
 {
 // Lamplight core: one lamp per row, column and block (Star Battle) generator + step-by-step logic solver.
 // Rebuilt 19 Dec 2026 (Jacob): Light Up let one deduction cascade through the whole street, so it played as trial and
-// error or a quick unravel. Now Normal and Hard are 8×8 streets with one lamp in every row, column and block; Harder is
+// error or a quick unravel. Now Normal and Hard are 8×8 streets with one lamp in every row, column and block; Hardest is
 // the classic Nikoli 10×10 with two. Every street is checked by a solver that only knows moves a person would make,
 // so none needs guessing, and Hint explains the move it makes. Shared by the page and its worker.
 function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return (h^=h>>>16)>>>0}
@@ -482,12 +482,12 @@ SB2.generate=function(seed,lv){const rnd=mulberry(hashStr('sb2|'+seed+'|'+lv)),N
     if(best&&(s.used[4]+s.used[3]>=4||a>=1))break}
   return best};
 /* levels: Normal = 8×8 one lamp (needs blocks read against rows), Hard = 8×8 one lamp that needs looking a lamp ahead,
-   Harder = 10×10 two lamps. A level that can't be made from a seed tries derived seeds. */
+   Hardest = 10×10 two lamps. A level that can't be made from a seed tries derived seeds. */
 function genLevel(seed,lv){const G=lv===2?SB2:SB,sub=lv===2?0:lv+1;
   for(let r=0;r<8;r++){const p=G.generate(seed+(r?'#'+r:''),sub);if(p)return Object.assign(p,{lv,n:G.N,k:lv===2?2:1,rate:p.used.slice(2).reduce((a,b,i)=>a+b*(i+1),0)})}
   return lv?genLevel(seed,lv-1):null}
 if(typeof module!=='undefined')module.exports={SB,SB2,genLevel,hashStr,mulberry};
-let N=8,K=1;  /* this street's size and lamps per row/column/block: 8 and 1, or 10 and 2 on Harder */
+let N=8,K=1;  /* this street's size and lamps per row/column/block: 8 and 1, or 10 and 2 on Hardest */
 
 const $=id=>document.getElementById(id);
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -566,7 +566,7 @@ function buildWorld(){
   kerbs.castShadow=kerbs.receiveShadow=true;world.add(kerbs);
   world.add(cursor);
 }
-/* no point lights (Harder has 20 lamps): each lamp carries its own glow and ground pool, and a block glows once its lamps are in */
+/* no point lights (Hardest has 20 lamps): each lamp carries its own glow and ground pool, and a block glows once its lamps are in */
 const lampGeo={base:new THREE.CylinderGeometry(0.07,0.085,0.05,12),post:new THREE.CylinderGeometry(0.03,0.04,0.58,8),head:new THREE.BoxGeometry(0.17,0.2,0.17),cap:new THREE.ConeGeometry(0.15,0.11,4),hit:new THREE.CylinderGeometry(0.26,0.26,1,8)};
 const ironMat=new THREE.MeshStandardMaterial({color:lin('#1d1b28'),roughness:0.5,metalness:0.4});
 const hitMat=new THREE.MeshBasicMaterial({visible:false});
@@ -611,9 +611,9 @@ function solvedDays(){return load('lamplight-solved')||[]}
 /* the streak counts days you solved that day's puzzle, whichever game it was (Skyline or Lamplight) */
 function puzzleDays(){return [...new Set(solvedDays().concat(load('skyline-solved')||[],load('woodcut-solved')||[]))]}
 function streak(){const set=new Set(puzzleDays());const d=new Date(today);if(!set.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
-/* streets are generated ahead of time in a background worker: the next practice street, and tonight's Hard and Harder
+/* streets are generated ahead of time in a background worker: the next practice street, and tonight's Hard and Hardest
    streets (which take a few seconds), so switching is instant. Each level has its own street and its own saved progress. */
-const LV=['Normal','Hard','Harder'];
+const LV=['Normal','Hard','Hardest'],SEED=['normal','hard','harder'];  /* SEED is part of what each day's street is made from: never change it, or the streets change */
 const sfx=lv=>lv?'-'+lv:'',pKey=lv=>'lamplight-puzzle-'+key+sfx(lv),dKey=lv=>'lamplight-day-'+key+sfx(lv);
 const cachedDaily=lv=>{const c=load(pKey(lv));return c&&c.v===GEN&&Array.isArray(c.reg)&&c.reg.length===c.n*c.n?c:null};
 let nextPractice=null,practiceWorker=null;
@@ -625,7 +625,7 @@ try{const src=document.currentScript.textContent,a=src.indexOf('// Lamplight cor
     practiceWorker.onerror=()=>{practiceWorker=null}}}catch(e){practiceWorker=null}
 function prepPractice(){nextPractice=null;if(practiceWorker)practiceWorker.postMessage({tag:'practice',lv:level,seed:'lamplight-practice-'+Math.random().toString(36).slice(2)})}
 const asked={};
-function prepDaily(lv){if(lv&&!asked[lv]&&!cachedDaily(lv)&&practiceWorker){asked[lv]=1;practiceWorker.postMessage({tag:'daily',lv,seed:'lamplight-'+key+'-'+LV[lv].toLowerCase()})}}
+function prepDaily(lv){if(lv&&!asked[lv]&&!cachedDaily(lv)&&practiceWorker){asked[lv]=1;practiceWorker.postMessage({tag:'daily',lv,seed:'lamplight-'+key+'-'+SEED[lv]})}}
 const todaySolved=()=>solvedDays().includes(key);
 /* a new street left part-way is kept (lamplight-new), so coming back to it – from "Carry on" or by choosing
    the same game again – carries on where you were, like tonight's street does. Only a started, unsolved one from the last 12 hours;
@@ -649,7 +649,7 @@ function startPuzzle(m,fresh,onLoad){
     const want=load('lamplight-lv-'+key)??load('lamplight-level')??0;level=want;
     P=cachedDaily(want);
     if(!P&&want&&practiceWorker){prepDaily(want);waiting=want;P=cachedDaily(0)}  /* show Normal's street, locked, until it's ready */
-    if(!P&&want&&!practiceWorker){P=genLevel('lamplight-'+key+'-'+LV[want].toLowerCase(),want);P.v=GEN;save(pKey(want),P)}
+    if(!P&&want&&!practiceWorker){P=genLevel('lamplight-'+key+'-'+SEED[want],want);P.v=GEN;save(pKey(want),P)}
     if(!P){P=genLevel('lamplight-'+key,0);P.v=GEN;save(pKey(0),P)}
     P.lv=waiting>=0?0:want}
   else if(!(nextPractice&&nextPractice.lv===level)&&level&&practiceWorker){waiting=level;P=genLevel('lamplight-practice-'+Math.random().toString(36).slice(2),0);P.lv=0;prepPractice()}  /* a Normal street stands in, locked, until it's ready */
@@ -749,9 +749,9 @@ function checkWin(){
   if(!A.full||A.bad.some(Boolean))return;
   PC.tick();elapsed=total();runStart=0;solved=true;
   if(window.PSCORE)scoreNow=PSCORE.finish({game:'lamplight',lv:P.lv||0,moves,par:minMoves(),ms:elapsed,hints,rating:P.rate});
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv,a:Math.round(PC.ms)};save('lamplight-results',r)}
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('lamplight-solved',d.slice(-400))}save('lamplight-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:P.lv,s:scoreNow&&scoreNow.score,sv:window.PSCORE&&PSCORE.V});setTimeout(prepareCard,0);save('lamplight-lv-'+key,P.lv);const r=load('lamplight-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:P.lv,a:Math.round(PC.ms)};save('lamplight-results',r)}
   track('lamplight-solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,par:minMoves(),score:scoreNow&&scoreNow.score,cap:scoreNow&&scoreNow.cap,level:(P&&P.lv)||0});  /* a step of an Explore session: assets/session.js */
+  if(window.SESSION)SESSION.puzzleDone('lamplight',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,par:minMoves(),score:scoreNow&&scoreNow.score,sv:window.PSCORE&&PSCORE.V,cap:scoreNow&&scoreNow.cap,level:(P&&P.lv)||0});  /* a step of an Explore session: assets/session.js */
   /* every block lights up fully, one after another */
   winAt=reduced?0:performance.now()+200;
   sync();winAt=0;status('Every block is lit. Well done, lamplighter.');
@@ -863,9 +863,9 @@ function resultText(){
 /* the picture for the puzzle on screen, once it's solved: score, time, level and moves. The day's puzzle uses its saved record */
 function shareCard(){if(!window.StriviumCard||!window.PSCORE||mode==='tour')return null;
   const rec=mode==='daily'&&solvedDays().includes(key)?load('lamplight-time-'+key):null;if(!rec&&!solved||rec&&rec.moves==null)return null;
-  const o=rec?{lv:rec.lv??0,moves:rec.moves,par:rec.min??minMoves(),ms:rec.t,hints:rec.hints}:{lv:P.lv||0,moves,par:minMoves(),ms:elapsed,hints,rating:P.rate};
+  const o=rec?{lv:rec.lv??0,moves:rec.moves,par:rec.min??minMoves(),ms:rec.t,hints:rec.hints,rating:P.rate}:{lv:P.lv||0,moves,par:minMoves(),ms:elapsed,hints,rating:P.rate};
   const sc=!rec&&scoreNow||PSCORE.calc({game:'lamplight',...o});
-  return StriviumCard.puzzle({game:'lamplight',no:rec?dayNo:undefined,score:rec&&rec.s!=null?rec.s:sc.score,cap:sc.cap,ms:o.ms,lv:o.lv,moves:o.moves})}
+  return StriviumCard.puzzle({game:'lamplight',no:rec?dayNo:undefined,score:rec?PSCORE.saved({game:'lamplight',...o,s:rec.s,sv:rec.sv}):sc.score,cap:sc.cap,ms:o.ms,lv:o.lv,moves:o.moves})}
 function prepareCard(){const s=shareCard();return s&&StriviumCard.prepare(s)}
 async function shareResult(btn,label){
   const txt=resultText();track('lamplight-shared');
@@ -959,7 +959,7 @@ function tourSteps(){const act=(tap,click)=>({tap,click});return[
     targets:[60,50,19],nudge:'Not that one. Look inside the ring.',hi:tCells(()=>st[60]!==1?tCol(4):st[50]!==1?tBlock(6):tBlock(2)),enter:()=>tourTintSet()},
   {title:'Tools',body:'**Mark** rules a square out and never counts as a move. **Hint** shows a next move and why. **Undo** steps back.',
     hi:()=>[tTools(),$('undoBtn').parentElement.getBoundingClientRect()]},
-  {title:'Wrap-up',body:'Every street has one solution. On **Harder**, the street is 10 × 10 with **two lamps** per row, column and block. Your score is based on your moves and speed. Good luck!',
+  {title:'Wrap-up',body:'Every street has one solution. On **Hardest**, the street is 10 × 10 with **two lamps** per row, column and block. Your score is based on your moves and speed. Good luck!',
     hi:tStage,primary:'Finish',enter:()=>{st=st.map(v=>v===1?1:0);sync()}}]}  /* the finished street, without the marks */
 let tourBusy=false;
 function tourAct(i,how){const s=window.TOUR&&TOUR.step;if(!s||!s.act||i<0||tourBusy)return;

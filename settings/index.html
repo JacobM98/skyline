@@ -169,7 +169,7 @@ a.row{color:inherit;text-decoration:none}
 <div class="box">
   <div class="lv" role="radiogroup" aria-labelledby="lvN">
     <span class="nm" id="lvN">Difficulty</span>
-    <div class="seg" id="seg"><button type="button" role="radio" data-lv="0">Normal</button><button type="button" role="radio" data-lv="1">Hard</button><button type="button" role="radio" data-lv="2">Harder</button></div>
+    <div class="seg" id="seg"><button type="button" role="radio" data-lv="0">Normal</button><button type="button" role="radio" data-lv="1">Hard</button><button type="button" role="radio" data-lv="2">Hardest</button></div>
     <span class="ds" id="lvD"></span>
   </div>
 </div>
@@ -198,7 +198,7 @@ a.row{color:inherit;text-decoration:none}
 <div class="foot"><span class="saved" id="saved">Saved on this device as you go</span><a class="done" id="done" href="/">Done</a></div>
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
-<script src="/assets/session.js?v=59"></script>
+<script src="/assets/session.js?v=60"></script>
 <script>
 {
 const $=id=>document.getElementById(id),S=window.SESSION;
@@ -275,7 +275,7 @@ function renderData(){
     [m.wpm,'words a minute'+(m.reads?', from '+(m.reads>1?'your last '+m.reads+' reads':'1 read'):', typical, until you’ve finished an article')],
     [Math.round(m.qMins*10)/10+' min','on the three questions'],
     ...['skyline','lamplight','woodcut'].map(g=>{const n=L.filter(l=>l.kind==='puzzle'&&l.game===g&&l.end==='solved'&&l.act>=20).length,lv=on?SESSION.puzzleLevel(g,false):0;
-      return [toMin(on?SESSION.puzzleMins(g,lv):SESSION.PUZ_DEF[g][0])+' min',({skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'})[g]+' on '+['Normal','Hard','Harder'][lv]+(n?', from your '+(n>1?n+' timed solves':'1 timed solve'):', typical, until you’ve solved one')]}),
+      return [toMin(on?SESSION.puzzleMins(g,lv):SESSION.PUZ_DEF[g][0])+' min',({skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'})[g]+' on '+['Normal','Hard','Hardest'][lv]+(n?', from your '+(n>1?n+' timed solves':'1 timed solve'):', typical, until you’ve solved one')]}),
     [timed.length?Math.round(near/timed.length*100)+'%':'–',timed.length?'of '+timed.length+' timed steps came within the estimate, give or take 2 min':'estimates checked, once you’ve finished a step'],
     [L.filter(l=>l.kind==='session').length,'sessions']];
   $('facts').innerHTML='';for(const [b,t] of facts){const d=document.createElement('div');d.className='fact';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=b;d.querySelector('span').textContent=t;$('facts').appendChild(d)}

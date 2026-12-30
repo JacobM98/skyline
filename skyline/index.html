@@ -277,7 +277,7 @@ button:active:not(:disabled){transform:scale(.96)}
   <div class="tcard lvl">
     <h2 id="lvlTitle">Difficulty</h2>
     <input type="range" id="lvlRange" min="0" max="2" step="1" value="0" aria-label="Difficulty">
-    <div class="lvlticks" aria-hidden="true"><span>Normal</span><span>Hard</span><span>Harder</span></div>
+    <div class="lvlticks" aria-hidden="true"><span>Normal</span><span>Hard</span><span>Hardest</span></div>
     <p class="lvlnote" id="lvlNote" aria-live="polite"></p>
     <div class="tnav"><span class="dots"></span><button class="go" id="lvlClose">Done</button></div>
   </div>
@@ -302,9 +302,9 @@ button:active:not(:disabled){transform:scale(.96)}
 </div>
 <script src="../assets/vendor/three-r128.min.js"></script>
 <script src="../assets/board-check.js?v=1"></script>
-<script src="../assets/share-card.js?v=3"></script>
-<script src="../assets/session.js?v=59"></script>
-<script src="../assets/score.js?v=2"></script>
+<script src="../assets/share-card.js?v=4"></script>
+<script src="../assets/session.js?v=60"></script>
+<script src="../assets/score.js?v=3"></script>
 <script src="../assets/tour.js?v=6"></script>
 <script>
 {
@@ -503,7 +503,7 @@ function startPuzzle(m,onLoad){
   syncReopen();
 }
 const isGiven=i=>P.givens[i]!=null;
-const LV=['Normal','Hard','Harder'],GIFTS=[6,3,0];
+const LV=['Normal','Hard','Hardest'],GIFTS=[6,3,0];
 function giftsFor(lv){const g=Object.assign({},P.base);for(const k of P.order.slice(0,GIFTS[lv]))g[k]=P.sol[k];return g}
 const started=()=>moves>0||hints>0||grid.some((v,k)=>v&&!isGiven(k))||notes.some(Boolean);
 /* you can make the puzzle easier at any point, but not harder once you've started */
@@ -572,8 +572,8 @@ function checkWin(){
   if(clueSprites.some(sp=>clueState(sp.userData.s)!=='ok'))return;
   PC.tick();elapsed=total();runStart=0;solved=true;
   if(window.PSCORE)scoreNow=PSCORE.finish({game:'skyline',lv:level,moves,par:minMoves(),ms:elapsed,hints,rating:P.rounds});
-  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,s:scoreNow&&scoreNow.score});setTimeout(prepareCard,0);const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('skyline-results',r)}track('solved-'+mode);
-  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,par:minMoves(),score:scoreNow&&scoreNow.score,cap:scoreNow&&scoreNow.cap,level:level});  /* a step of an Explore session: assets/session.js */
+  if(mode==='daily'){const d=solvedDays();if(!d.includes(key)){d.push(key);save('skyline-solved',d.slice(-400))}save('skyline-time-'+key,{t:elapsed,hints,moves,min:minMoves(),lv:level,s:scoreNow&&scoreNow.score,sv:window.PSCORE&&PSCORE.V});setTimeout(prepareCard,0);const r=load('skyline-results')||{};r[key]={t:Math.round(elapsed),h:hints,m:moves,p:minMoves(),l:level,a:Math.round(PC.ms)};save('skyline-results',r)}track('solved-'+mode);
+  if(window.SESSION)SESSION.puzzleDone('skyline',elapsed/1000,{daily:mode==='daily',act:PC.ms/1000,moves,hints,par:minMoves(),score:scoreNow&&scoreNow.score,sv:window.PSCORE&&PSCORE.V,cap:scoreNow&&scoreNow.cap,level:level});  /* a step of an Explore session: assets/session.js */
   sync();showWin(true);
 }
 function showWin(fresh){
@@ -651,15 +651,15 @@ function dayText(){
   if(todayArt&&readDone()){const sc=load('recall-score:'+todayArt.slug);
     lines.push('📖 Read today’s '+todayArt.category.toLowerCase()+' piece'+(sc&&sc.of?' · '+sc.n+'/'+sc.of+' on the questions':''))}
   if(puzzleDone()){const rec=load(todays+'-time-'+key)||{},st=streak();
-    lines.push(({lamplight:'🌃 Lamplight',skyline:'🏙️ Skyline',woodcut:'🪵 Woodcut'})[todays]+(rec.lv!=null?' ('+['Normal','Hard','Harder'][rec.lv]+')':'')+({lamplight:' · lit',skyline:' · built',woodcut:' · carved'})[todays]+(rec.moves!=null?' in '+movesLine(rec.moves,rec.min||rec.moves):'')+(st>1?' · '+st+'-day streak':''))}
+    lines.push(({lamplight:'🌃 Lamplight',skyline:'🏙️ Skyline',woodcut:'🪵 Woodcut'})[todays]+(rec.lv!=null?' ('+['Normal','Hard','Hardest'][rec.lv]+')':'')+({lamplight:' · lit',skyline:' · built',woodcut:' · carved'})[todays]+(rec.moves!=null?' in '+movesLine(rec.moves,rec.min||rec.moves):'')+(st>1?' · '+st+'-day streak':''))}
   return lines.join('\n')+'\n'+SITE}
 /* "Share today's Strivium" and every puzzle result share a picture from assets/share-card.js */
 /* the picture for the puzzle on screen, once it's solved: score, time, level and moves. The day's puzzle uses its saved record */
 function shareCard(){if(!window.StriviumCard||!window.PSCORE||mode==='tour')return null;
   const rec=mode==='daily'&&solvedDays().includes(key)?load('skyline-time-'+key):null;if(!rec&&!solved||rec&&rec.moves==null)return null;
-  const o=rec?{lv:rec.lv??0,moves:rec.moves,par:rec.min??minMoves(),ms:rec.t,hints:rec.hints}:{lv:level,moves,par:minMoves(),ms:elapsed,hints,rating:P.rounds};
+  const o=rec?{lv:rec.lv??0,moves:rec.moves,par:rec.min??minMoves(),ms:rec.t,hints:rec.hints,rating:P.rounds}:{lv:level,moves,par:minMoves(),ms:elapsed,hints,rating:P.rounds};
   const sc=!rec&&scoreNow||PSCORE.calc({game:'skyline',...o});
-  return StriviumCard.puzzle({game:'skyline',no:rec?dayNo:undefined,score:rec&&rec.s!=null?rec.s:sc.score,cap:sc.cap,ms:o.ms,lv:o.lv,moves:o.moves})}
+  return StriviumCard.puzzle({game:'skyline',no:rec?dayNo:undefined,score:rec?PSCORE.saved({game:'skyline',...o,s:rec.s,sv:rec.sv}):sc.score,cap:sc.cap,ms:o.ms,lv:o.lv,moves:o.moves})}
 function prepareCard(){const s=shareCard();return s&&StriviumCard.prepare(s)}
 const shareCaption=()=>'Strivium No. '+dayNo+' '+SITE;
 async function shareText(btn,label,txt){
