@@ -103,6 +103,13 @@
 .ptsup button{display:block;width:100%;min-height:52px;margin:30px 0 6px;border:0;border-radius:999px;background:#ff5a36;color:#fff;font:700 17px/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .ptsup a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);font-weight:600;text-decoration:none}
 .ptsup :focus-visible{outline:3px solid #ff5a36;outline-offset:3px}
+/* a book's worth: the number, with a coral contour drawn round it */
+.bk .em{filter:none;display:grid;place-items:center}
+.bk .em svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ff5a36;stroke-width:9;stroke-linecap:round}
+.bk .em path{stroke-dasharray:100;animation:bkRing 1.4s cubic-bezier(.45,.05,.35,1) .2s both}
+.bk .em b{position:relative;font:800 150px/1 var(--display,"Big Shoulders Display",Impact,sans-serif);font-variant-numeric:tabular-nums}
+.bk h2{margin-top:14px}
+@keyframes bkRing{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes ptsWas{from{opacity:1}to{opacity:0;transform:scale(1.06)}}
 @keyframes ptsNow{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:none}}
 @keyframes ptsSay{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -128,7 +135,26 @@
     say.append(el('div','k',to.line),el('h2','',to.name),el('p','',again),b);
     if(!location.pathname.startsWith('/profile')){const a=el('a','','See my profile');a.href='/profile/';say.append(a)}
     box.append(em,say);d.append(box);document.body.append(d);
-    b.onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.showModal();SESSION.track('level-'+COLOURS[to.r]+'-'+(to.j+1))}
+    b.onclick=()=>d.close();d.addEventListener('close',()=>{d.remove();books()});d.showModal();SESSION.track('level-'+COLOURS[to.r]+'-'+(to.j+1))}
+
+  /* ---- a book's worth of articles (Jacob, 30 Dec 2026): each time the articles read add up to another whole book, the reader is told, once.
+     A book is 68,750 words, about 250 pages (Jacob, 24 Dec 2026); an article counts once its questions are answered, as on the profile.
+     'books-told' = {number: 1}, so it isn't said twice, on any device. ---- */
+  const BOOK=68750,wordsIn=a=>a.words||(a.read_mins||1)*230,json=u=>fetch(u).then(r=>r.ok?r.json():[]).catch(()=>[]);
+  async function books(){
+    const told=()=>Math.max(0,...Object.keys(get('books-told')||{}).map(Number)),t=table();
+    /* an article's points are its words / 230, rounded up, so this is never too low: the lists are only fetched when a book may be due */
+    let near=0;for(const id in t)if(id.startsWith('a:'))near+=t[id].n*230;
+    if(near<(told()+1)*BOOK)return;
+    const seen=new Set(),read=(await Promise.all([json('/articles/index.json'),json('/articles/library.json')])).flat().filter(a=>!seen.has(a.slug)&&seen.add(a.slug)&&SESSION.answered(a));
+    const n=Math.floor(read.reduce((w,a)=>w+wordsIn(a),0)/BOOK);
+    if(n<=told()||document.querySelector('.ptsup'))return;
+    put('books-told',Object.assign(get('books-told')||{},{[n]:1}));
+    const d=el('dialog','ptsup bk'),box=el('div','in'),em=el('div','em'),say=el('div','say'),b=el('button','','Carry on'),what=n===1?'book’s worth':'books’ worth';b.type='button';
+    d.setAttribute('aria-label','You’ve read '+n+' '+what+' of articles');
+    em.innerHTML='<svg viewBox="0 0 440 440" aria-hidden="true"><path pathLength="100" d="'+RING[2]+'"/></svg>';em.append(el('b','',n));
+    say.append(el('h2','',what),el('p','',read.length+' articles read'),b);box.append(em,say);d.append(box);document.body.append(d);
+    b.onclick=()=>d.close();d.addEventListener('close',()=>d.remove());d.showModal();SESSION.track('books-'+n)}
 
   /* ---- the panel: your emblem, what you finished and what each earned, and the button that adds it to your total (Jacob, 22 Dec 2026).
      The button says "Finish" at the end of a session, not "Collect points" (Jacob, 22 Dec 2026), and "Add N points" where nothing has just been
@@ -164,7 +190,7 @@
     addEventListener('strivium:points',other);addEventListener('strivium:synced',other);
     const start=()=>{if(state!=='ready')return;state='counting';btn.disabled=true;
       const from=at(base),to=at(base+all),bank=()=>{collect(left)};bank();SESSION.track('points-collected');
-      const end=()=>{draw(base+all);settle();changed();if(to!==from)setTimeout(()=>levelUp(from,to),reduced()?0:700)};
+      const end=()=>{draw(base+all);settle();changed();setTimeout(()=>to!==from?levelUp(from,to):books(),reduced()?0:700)};
       if(reduced()){end();return}
       const away=root.getBoundingClientRect().top<0;if(away)root.scrollIntoView({block:'start',behavior:'smooth'});
       /* where each number has to go to reach the middle of the emblem */
@@ -190,5 +216,5 @@
         if(still>=4){clearInterval(look);start()}},150)}
     return root}
 
-  window.POINTS={STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,badge,panel,icon};
+  window.POINTS={BOOK,wordsIn,books,STEPS,NAMES,COLOURS,at,after,part,toGo,fmt,total,waiting,collected,credit,bar,badge,panel,icon};
 })();
