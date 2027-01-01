@@ -33,7 +33,6 @@
   --paper:light-dark(#ffffff,#111318);--ink0:light-dark(#221a20,#f3eee8);--soft0:light-dark(#6a5f66,#a9a2a6);
   --line:light-dark(#ebe2da,#2b2e36);--coral:#ff5a36;--panel:light-dark(#faf6f2,#1a1c22);--key:light-dark(#f1e9e1,#262931);   /* --panel, --key: the welcome pop-up (assets/welcome.js) */
   /* one tone per kind of step; the page takes the tone of the step in the middle of the screen */
-  --t-easy:#ff9b7d;--t-medium:#f4718c;--t-hard:#3a1748;   /* riddles: a colour for each difficulty */
   --t-paper:var(--paper);--t-night:#0b0e1a;--t-poem:light-dark(#f2eff6,#17151f);--t-quiz:light-dark(#fff3ee,#1c1514);--t-wall:light-dark(#f6f2ec,#241e23);
   --bg:var(--t-paper);--ink:var(--ink0);--soft:var(--soft0);
   --serif:"Newsreader",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--display:"Big Shoulders Display",Impact,sans-serif;
@@ -42,9 +41,6 @@
    into the player (Jacob, 22 Dec 2026) */
 body[data-tone=night]{--bg:var(--t-night);--ink:#f2ebdf;--soft:#9ea3bb;--line:#232a42}
 body[data-tone=poem]{--bg:var(--t-poem)}
-body[data-tone=easy]{--bg:var(--t-easy);--ink:#1b1420;--soft:#3b2530;--line:#1b142033}
-body[data-tone=medium]{--bg:var(--t-medium);--ink:#1b1420;--soft:#2f1822;--line:#1b142033}
-body[data-tone=hard]{--bg:var(--t-hard);--ink:#fff;--soft:#d8c6e2;--line:#ffffff40}
 body[data-tone=quiz]{--bg:var(--t-quiz)}
 body[data-tone=wall]{--bg:var(--t-wall)}
 *{box-sizing:border-box;min-width:0}
@@ -80,7 +76,6 @@ button:active{transform:scale(.97)}
 /* a puzzle settles with its top just under the bar, so its title is never left half hidden (Jacob, 15 Dec 2026).
    The bar is already counted in html's scroll-padding-top; adding a scroll-margin-top here as well made iPhones hold the
    puzzle a bar too low, with its tools off the bottom of the screen (21 Dec 2026) */
-.step:is([data-tone=easy],[data-tone=medium],[data-tone=hard]) iframe{color-scheme:light}   /* as the riddles page is, for the same reason */
 .step.game{scroll-snap-align:start;opacity:var(--fade,1)}  /* a puzzle has no box of its own: it appears as the page turns to its colour (Jacob, 15 Dec 2026) */
 .step.wait iframe{opacity:0}
 .step.rise iframe{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
@@ -252,7 +247,7 @@ const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut',riddles:'
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const key=ymd(new Date()),todays=SESSION.todaysGame();
 const dayNo=Math.round((Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-Date.UTC(2026,10,29))/864e5)+1;
-const toneOf=it=>it.type==='puzzle'?(it.game==='lamplight'?'night':it.game==='riddles'?(get('riddles-place')||{}).tone||'easy':'paper'):it.type==='poem'?'poem':it.type==='quiz'?'quiz':it.type==='painting'?'wall':'paper';
+const toneOf=it=>it.type==='puzzle'?(it.game==='lamplight'?'night':'paper'):it.type==='poem'?'poem':it.type==='quiz'?'quiz':it.type==='painting'?'wall':'paper';
 const fills=it=>it.type==='puzzle'||it.type==='painting';   /* these take exactly one screen (.step.game) */
 const stream=$('stream');
 const FH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fh'))||52;
@@ -302,7 +297,7 @@ function paint(){
   const body=document.body;
   body.style.setProperty('--bg',t>=1?'var(--t-'+to+')':'color-mix(in oklab,var(--t-'+to+') '+(t*100).toFixed(1)+'%,var(--t-'+from+'))');
   const tone=t>.5?to:from;if(tone!==toneNow){toneNow=tone;body.dataset.tone=tone;
-    document.querySelector('meta[name=theme-color]').content=({night:'#0b0e1a',easy:'#ff9b7d',medium:'#f4718c',hard:'#3a1748'})[tone]||(matchMedia('(prefers-color-scheme: dark)').matches?'#111318':'#ffffff')}}
+    document.querySelector('meta[name=theme-color]').content=tone==='night'?'#0b0e1a':matchMedia('(prefers-color-scheme: dark)').matches?'#111318':'#ffffff'}}
 const repaint=()=>requestAnimationFrame(paint);
 
 /* ---- the reading pages can't scroll themselves, so they're told which part of them is on screen ---- */
@@ -614,7 +609,6 @@ addEventListener('message',e=>{
   if(d.place!=null&&i===cur&&!busy&&!over&&!st.moved){st.placed=true;aim=null;
     scrollTo({top:st.sec.getBoundingClientRect().top+scrollY-FH()+d.place,behavior:'instant'});sendViews()}
   if(d.ready)shown(i);
-  if(d.tone&&st.f&&st.sec.dataset.tone!==d.tone){st.sec.dataset.tone=d.tone;repaint()}   /* riddles: the next one may be harder */
   if(d.next&&i===cur&&!busy){busy=true;const s=session();if(s){const it=s.items[cur];if(it&&!it.done){it.done=true;put(KEY,s)}}
     setTimeout(()=>advance(!!d.soft),reduced?0:(d.wait||300))}});
 
