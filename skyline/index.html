@@ -353,6 +353,9 @@ function generate(seedStr,floor=11){
   // try dropping givens too
   for(const k of shuffle(Object.keys(givens),rnd)){const v=givens[k];delete givens[k];if(!propagate(cl,givens).solved)givens[k]=v}
   return{sol,clues:cl,givens,rounds:propagate(cl,givens).rounds}}
+/* a city that can be worked out from its clues alone, so each level starts with exactly the towers it says: 6, 3 or 0 (Jacob, 1 Jan 2027).
+   About one seed in four needs towers of its own; those take the next seed along. */
+function openCity(seed){for(let k=0;;k++){const p=generate(k?seed+'~'+k:seed,10);if(!Object.keys(p.givens).length)return p}}
 
 const $=id=>document.getElementById(id);
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -483,12 +486,14 @@ function startPuzzle(m,onLoad){
   if(window.SESSION&&SESSION.puzzleLeft)SESSION.puzzleLeft();  /* the puzzle being replaced, if left unsolved, goes in the reading diary */
   const back=m==='practice'?resumable(onLoad):null;
   const seed=m==='daily'?'skyline-'+key:back?back.seed:'practice-'+Math.random().toString(36).slice(2);seedNow=seed;
-  mode=m;P=generate(seed,10);
+  const saved=m==='daily'?load('skyline-day-'+key):back;
+  const begun=saved&&(saved.solved||saved.moves||saved.hints||(saved.notes||[]).some(Boolean));
+  /* a city begun before openCity (no v in its save) stays the city it was */
+  const old=begun&&!saved.v;
+  mode=m;P=old?generate(seed,10):openCity(seed);P.v=old?0:2;
   /* difficulty: easier levels build some of the answer's towers for you, the same ones for everyone that day */
   P.base=Object.assign({},P.givens);P.order=shuffle([...Array(N*N).keys()].filter(k=>P.base[k]==null),mulberry(hashStr(seed+'-reveal')));
-  const saved=m==='daily'?load('skyline-day-'+key):back;
   /* a day's own level counts once play has begun; otherwise the player's chosen level, else Normal */
-  const begun=saved&&(saved.solved||saved.moves||saved.hints||(saved.notes||[]).some(Boolean));
   level=begun&&saved.lv!=null?saved.lv:(load('skyline-level')??0);P.givens=giftsFor(level);
   grid=new Array(N*N).fill(0);notes=new Array(N*N).fill(0);for(const k in P.givens)grid[+k]=P.givens[k];
   undoStack=[];elapsed=0;runStart=0;PC.set(0);hints=0;moves=0;solved=false;scoreNow=null;sel=12;$('win').classList.remove('on');
@@ -545,8 +550,8 @@ function sync(fresh){
   $('undoBtn').disabled=!undoStack.length||solved;$('resetBtn').disabled=solved||!grid.some((v,k)=>(v&&!isGiven(k))||notes[k]);$('hintBtn').disabled=solved;
   $('lvlBtnL').textContent=LV[level];
   if(mode==='tour')return cl;  /* the guided tour's sample city is never saved */
-  if(mode==='daily'){save('skyline-day-'+key,{grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level});}
-  else save(NEW_KEY,{sess:stepTag(),seed:seedNow,grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level,at:Date.now()});
+  if(mode==='daily'){save('skyline-day-'+key,{grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level,v:P.v});}
+  else save(NEW_KEY,{sess:stepTag(),seed:seedNow,grid,notes,elapsed:total(),act:Math.round(PC.ms),hints,moves,solved,lv:level,v:P.v,at:Date.now()});
   return cl;
 }
 function snapshot(){undoStack.push({grid:grid.slice(),notes:notes.slice()});if(undoStack.length>200)undoStack.shift()}
