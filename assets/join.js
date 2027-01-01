@@ -10,7 +10,7 @@
    Bump its ?v=N in index.html and assets/session.js when it changes. */
 (function(){
   if(window.JOIN)return;
-  const WEEK=7*864e5,ACCOUNT_SRC='/assets/account.js?v=14';
+  const WEEK=7*864e5,ACCOUNT_SRC='/assets/account.js?v=15';
   const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
   const track=n=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:n,title:n,event:true})}catch(e){}};
   const wanted=()=>!read('strivium-account')&&!(Date.now()-(read('join-later')||0)<WEEK);

@@ -33,6 +33,7 @@
   --paper:light-dark(#ffffff,#111318);--ink0:light-dark(#221a20,#f3eee8);--soft0:light-dark(#6a5f66,#a9a2a6);
   --line:light-dark(#ebe2da,#2b2e36);--coral:#ff5a36;--panel:light-dark(#faf6f2,#1a1c22);--key:light-dark(#f1e9e1,#262931);   /* --panel, --key: the welcome pop-up (assets/welcome.js) */
   /* one tone per kind of step; the page takes the tone of the step in the middle of the screen */
+  --t-easy:#ff9b7d;--t-medium:#f4718c;--t-hard:#3a1748;   /* riddles: a colour for each difficulty */
   --t-paper:var(--paper);--t-night:#0b0e1a;--t-poem:light-dark(#f2eff6,#17151f);--t-quiz:light-dark(#fff3ee,#1c1514);--t-wall:light-dark(#f6f2ec,#241e23);
   --bg:var(--t-paper);--ink:var(--ink0);--soft:var(--soft0);
   --serif:"Newsreader",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--display:"Big Shoulders Display",Impact,sans-serif;
@@ -41,6 +42,9 @@
    into the player (Jacob, 22 Dec 2026) */
 body[data-tone=night]{--bg:var(--t-night);--ink:#f2ebdf;--soft:#9ea3bb;--line:#232a42}
 body[data-tone=poem]{--bg:var(--t-poem)}
+body[data-tone=easy]{--bg:var(--t-easy);--ink:#1b1420;--soft:#3b2530;--line:#1b142033}
+body[data-tone=medium]{--bg:var(--t-medium);--ink:#1b1420;--soft:#2f1822;--line:#1b142033}
+body[data-tone=hard]{--bg:var(--t-hard);--ink:#fff;--soft:#d8c6e2;--line:#ffffff40}
 body[data-tone=quiz]{--bg:var(--t-quiz)}
 body[data-tone=wall]{--bg:var(--t-wall)}
 *{box-sizing:border-box;min-width:0}
@@ -76,6 +80,7 @@ button:active{transform:scale(.97)}
 /* a puzzle settles with its top just under the bar, so its title is never left half hidden (Jacob, 15 Dec 2026).
    The bar is already counted in html's scroll-padding-top; adding a scroll-margin-top here as well made iPhones hold the
    puzzle a bar too low, with its tools off the bottom of the screen (21 Dec 2026) */
+.step:is([data-tone=easy],[data-tone=medium],[data-tone=hard]) iframe{color-scheme:light}   /* as the riddles page is, for the same reason */
 .step.game{scroll-snap-align:start;opacity:var(--fade,1)}  /* a puzzle has no box of its own: it appears as the page turns to its colour (Jacob, 15 Dec 2026) */
 .step.wait iframe{opacity:0}
 .step.rise iframe{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
@@ -210,10 +215,10 @@ button:active{transform:scale(.97)}
   <a class="go" href="/">Back to homepage</a>
 </div></section></template>
 <script src="/assets/share-card.js?v=4"></script>
-<script src="/assets/session.js?v=60"></script>
+<script src="/assets/session.js?v=61"></script>
 <script src="/assets/score.js"></script>
-<script src="/assets/points.js?v=12"></script>
-<script src="/assets/explore-pick.js?v=17"></script>
+<script src="/assets/points.js?v=13"></script>
+<script src="/assets/explore-pick.js?v=18"></script>
 <script src="/assets/woodcut-words.js?v=6"></script>
 <script src="/assets/fill.js?v=14"></script>
 <script src="/assets/join.js?v=2"></script>
@@ -243,11 +248,11 @@ if(GOAT){const sc=document.createElement('script');sc.async=true;sc.dataset.goat
 const $=id=>document.getElementById(id);
 const {session,get,put,KEY,stepHref,track}=SESSION;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'};
+const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut',riddles:'Riddles'};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const key=ymd(new Date()),todays=SESSION.todaysGame();
 const dayNo=Math.round((Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-Date.UTC(2026,10,29))/864e5)+1;
-const toneOf=it=>it.type==='puzzle'?(it.game==='lamplight'?'night':'paper'):it.type==='poem'?'poem':it.type==='quiz'?'quiz':it.type==='painting'?'wall':'paper';
+const toneOf=it=>it.type==='puzzle'?(it.game==='lamplight'?'night':it.game==='riddles'?(get('riddles-place')||{}).tone||'easy':'paper'):it.type==='poem'?'poem':it.type==='quiz'?'quiz':it.type==='painting'?'wall':'paper';
 const fills=it=>it.type==='puzzle'||it.type==='painting';   /* these take exactly one screen (.step.game) */
 const stream=$('stream');
 const FH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fh'))||52;
@@ -297,7 +302,7 @@ function paint(){
   const body=document.body;
   body.style.setProperty('--bg',t>=1?'var(--t-'+to+')':'color-mix(in oklab,var(--t-'+to+') '+(t*100).toFixed(1)+'%,var(--t-'+from+'))');
   const tone=t>.5?to:from;if(tone!==toneNow){toneNow=tone;body.dataset.tone=tone;
-    document.querySelector('meta[name=theme-color]').content=tone==='night'?'#0b0e1a':matchMedia('(prefers-color-scheme: dark)').matches?'#111318':'#ffffff'}}
+    document.querySelector('meta[name=theme-color]').content=({night:'#0b0e1a',easy:'#ff9b7d',medium:'#f4718c',hard:'#3a1748'})[tone]||(matchMedia('(prefers-color-scheme: dark)').matches?'#111318':'#ffffff')}}
 const repaint=()=>requestAnimationFrame(paint);
 
 /* ---- the reading pages can't scroll themselves, so they're told which part of them is on screen ---- */
@@ -466,7 +471,7 @@ function retire(i,now){const st=steps.get(i);if(!st||!st.game)return;
   const go=()=>{if(!st.f)return;const it=(session()||get(KEY)||{items:[]}).items[i]||st.it,top=st.sec.getBoundingClientRect().top;
     const line=document.createElement('div');line.className='solved';
     const img=document.createElement('img');img.alt='';img.src=SESSION.stepIcon(it);const tx=document.createElement('span');
-    const b=document.createElement('b'),pic=it.type==='painting';b.textContent=!it.done?'Skipped':pic?it.title:(it.game==='lamplight'?'Street lit':it.game==='woodcut'?'Block carved':'City built')+(it.score!=null?' · '+it.score+'/'+it.cap:'');tx.append((pic?'Paintings':NAMES[it.game])+' · ',b);
+    const b=document.createElement('b'),pic=it.type==='painting';b.textContent=!it.done?'Skipped':pic?it.title:(it.game==='riddles'?(it.n||0)+' solved':it.game==='lamplight'?'Street lit':it.game==='woodcut'?'Block carved':'City built')+(it.score!=null?' · '+it.score+'/'+it.cap:'');tx.append((pic?'Paintings':NAMES[it.game])+' · ',b);
     line.append(img,tx);const before=st.sec.offsetHeight;st.f.remove();st.f=null;st.sec.textContent='';st.sec.className='step';st.sec.appendChild(line);
     if(top<FH())scrollBy(0,-(before-st.sec.offsetHeight))};
   if(now)go();else setTimeout(go,reduced?200:1800)}
@@ -477,7 +482,7 @@ function greeting(){const a=get('strivium-account'),n=a&&a.name?a.name.trim().sp
 function todayLine(){const left=todayLeft(),tot=todayTotal();
   return left===0?'Done – back tomorrow':(tot===2?'Today’s read and puzzle':'Today’s puzzle')+' · '+(tot-left)+' of '+tot}
 const MINS=[5,10,15,20,30,60];
-function itemName(it){return it.type==='article'?(it.from==='today'?'Today’s read':'An article'):it.type==='puzzle'?(it.practice?'A ':'Today’s ')+NAMES[it.game]+' puzzle':it.type==='poem'?it.title+', '+it.poet:it.type==='painting'?'Paintings by '+it.title:'A quiz'}
+function itemName(it){return it.type==='article'?(it.from==='today'?'Today’s read':'An article'):it.game==='riddles'?'Riddles':it.type==='puzzle'?(it.practice?'A ':'Today’s ')+NAMES[it.game]+' puzzle':it.type==='poem'?it.title+', '+it.poet:it.type==='painting'?'Paintings by '+it.title:'A quiz'}
 function hub(){
   const sec=$('hubT').content.firstElementChild.cloneNode(true);sec.classList.add('home');
   const h=sec.querySelector('h2'),h1=document.createElement('h1');h.replaceWith(h1);h1.textContent=greeting();
@@ -543,14 +548,14 @@ function finale(){
   const sec=$('finaleT').content.firstElementChild.cloneNode(true),ul=sec.querySelector('.recap');
   const done=s?s.items.filter(it=>it.done):[];
   sec.querySelector('.kick').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  const n={article:0,puzzle:0,poem:0,painting:0};done.forEach(it=>n[it.type]=(n[it.type]||0)+1);
-  const parts=[n.article&&n.article+' article'+(n.article>1?'s':'')+' read',n.puzzle&&n.puzzle+' puzzle'+(n.puzzle>1?'s':'')+' solved',n.poem&&n.poem+' poem'+(n.poem>1?'s':''),n.painting&&n.painting+' painter'+(n.painting>1?'s':'')].filter(Boolean);
+  const n={article:0,puzzle:0,riddle:0,poem:0,painting:0};done.forEach(it=>{if(it.game==='riddles')n.riddle+=it.n||0;else n[it.type]=(n[it.type]||0)+1});
+  const parts=[n.article&&n.article+' article'+(n.article>1?'s':'')+' read',n.puzzle&&n.puzzle+' puzzle'+(n.puzzle>1?'s':'')+' solved',n.riddle&&n.riddle+' riddle'+(n.riddle>1?'s':'')+' solved',n.poem&&n.poem+' poem'+(n.poem>1?'s':''),n.painting&&n.painting+' painter'+(n.painting>1?'s':'')].filter(Boolean);
   sec.querySelector('.lede').textContent=parts.length?parts.join(', ').replace(/, ([^,]*)$/,' and $1')+'.':'Nothing finished this time – that’s fine.';
   for(const it of done){const li=document.createElement('li'),img=document.createElement('img'),t=document.createElement('span'),sc=document.createElement('span');
     img.src=SESSION.stepIcon(it);img.alt='';t.className='t';sc.className='sc';
     const small=document.createElement('small');
     if(it.type==='article'){t.textContent=it.title;small.textContent=it.cat;const r=get('recall-score:'+it.slug);if(r&&r.of){sc.textContent=r.n+'/'+r.of;const q=document.createElement('small');q.textContent='questions';sc.appendChild(q)}}
-    else if(it.type==='puzzle'){t.textContent=(it.practice?'':'Today’s ')+NAMES[it.game];small.textContent=['Normal','Hard','Hardest'][it.lv!=null?it.lv:SESSION.puzzleLevel(it.game,!it.practice)]||'';
+    else if(it.type==='puzzle'){t.textContent=(it.practice?'':'Today’s ')+NAMES[it.game];small.textContent=it.game==='riddles'?(it.n||0)+' solved':['Normal','Hard','Hardest'][it.lv!=null?it.lv:SESSION.puzzleLevel(it.game,!it.practice)]||'';
       if(it.score!=null){sc.textContent=it.score;const q=document.createElement('small');q.textContent='out of '+it.cap;sc.appendChild(q)}}
     else if(it.type==='painting'){t.textContent=it.title;small.textContent='Paintings'}
     else{t.textContent=it.title||'A poem';small.textContent=it.poet||''}
@@ -565,9 +570,9 @@ function finale(){
 /* a finished thing as a row in the panel where its points are collected */
 const LVS=['Normal','Hard','Hardest'];
 function ptRow(it){const r=it.type==='article'?get('recall-score:'+it.slug):null;
-  return {id:it.pid,icon:SESSION.stepIcon(it),title:it.type==='puzzle'?(it.practice?'':'Today’s ')+NAMES[it.game]:it.title||'A poem',
+  return {id:it.pid,ids:it.pids,icon:SESSION.stepIcon(it),title:it.type==='puzzle'?(it.practice?'':'Today’s ')+NAMES[it.game]:it.title||'A poem',
     sub:it.type==='article'?it.cat+(r&&r.of?' · '+r.n+'/'+r.of+' on the questions':it.pid?'':' · questions skipped')
-      :it.type==='puzzle'?(LVS[it.lv!=null?it.lv:SESSION.puzzleLevel(it.game,!it.practice)]||'')+(it.score!=null?' · '+it.score+' out of '+it.cap:''):it.type==='painting'?'Paintings':it.poet||''}}
+      :it.game==='riddles'?(it.n||0)+' solved':it.type==='puzzle'?(LVS[it.lv!=null?it.lv:SESSION.puzzleLevel(it.game,!it.practice)]||'')+(it.score!=null?' · '+it.score+' out of '+it.cap:''):it.type==='painting'?'Paintings':it.poet||''}}
 /* ---- the offer to join (assets/join.js; Jacob, 26 Dec 2026): once a sitting, and again under "That's today." ---- */
 function dropJoin(){const el=stream.querySelector('.jn');if(!el)return;const above=el.getBoundingClientRect().top<FH(),h=document.documentElement.scrollHeight;el.remove();
   if(above)scrollBy({top:document.documentElement.scrollHeight-h,behavior:'instant'})}
@@ -609,6 +614,7 @@ addEventListener('message',e=>{
   if(d.place!=null&&i===cur&&!busy&&!over&&!st.moved){st.placed=true;aim=null;
     scrollTo({top:st.sec.getBoundingClientRect().top+scrollY-FH()+d.place,behavior:'instant'});sendViews()}
   if(d.ready)shown(i);
+  if(d.tone&&st.f&&st.sec.dataset.tone!==d.tone){st.sec.dataset.tone=d.tone;repaint()}   /* riddles: the next one may be harder */
   if(d.next&&i===cur&&!busy){busy=true;const s=session();if(s){const it=s.items[cur];if(it&&!it.done){it.done=true;put(KEY,s)}}
     setTimeout(()=>advance(!!d.soft),reduced?0:(d.wait||300))}});
 
