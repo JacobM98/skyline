@@ -203,12 +203,12 @@ figcaption b{color:var(--ink)}
 </main>
 <footer class="sitefoot"><a href="/about/">About</a><span aria-hidden="true"> · </span><a href="/privacy/">Privacy</a><span aria-hidden="true"> · </span><a href="mailto:hello@strivium.app">Contact</a><span aria-hidden="true"> · </span><a href="/write/">Write for Strivium</a></footer>
 <script src="/assets/contours.js?v=4"></script>
-<script src="/assets/session.js?v=60"></script>
+<script src="/assets/session.js?v=61"></script>
 <script src="/assets/score.js?v=3"></script>
-<script src="/assets/points.js?v=12"></script>
+<script src="/assets/points.js?v=13"></script>
 <script src="/assets/words.js?v=6"></script>
 <script src="/assets/quotes.js?v=4"></script>
-<script src="/assets/account.js?v=14"></script>
+<script src="/assets/account.js?v=15"></script>
 <script>
 {
 const GOAT="jacobm";
@@ -312,6 +312,8 @@ function others(){
   for(const slug in poems){const p=poemOf(slug);if(p)out.push({kind:'Poems',icon:'/assets/icons/antifeed/poem-256.webp?v=2',title:p.title,by:p.poet,href:'/explore/poem/?p='+encodeURIComponent(slug),at:poems[slug].at||0,v:poems[slug].v})}
   for(const slug in walls){const g=ART&&ART.galleries.find(g=>g.slug===slug);if(g)out.push({kind:'Paintings',icon:'/assets/icons/antifeed/painting-256.webp',title:g.painter,by:g.works.length+' paintings',href:'/explore/painting/?g='+encodeURIComponent(slug),at:walls[slug].at||0})}
   for(const [g,name] of GAMES)for(const x of solves(g))out.push({kind:'Puzzles',icon:'/assets/icons/games/'+g+'-256.webp',title:name,by:LEVELS[x.lv]+(x.s!=null?', score '+x.s:''),at:x.at});
+  /* riddles are one line between them, without the answers */
+  {const r=Object.values((S.get('riddles')||{}).it||{}).filter(x=>x.ok);if(r.length)out.push({kind:'Puzzles',icon:S.RIDDLE_ICON,title:'Riddles',by:r.length+' solved',href:'/riddles/',at:Math.max(...r.map(x=>x.ok))})}
   /* each finished session of a play (Jacob, 30 Dec 2026) */
   for(const x of P.playsDone())out.push({kind:'Plays',icon:'/assets/icons/antifeed/article-256.webp',title:x.title+', session '+x.n,by:x.scenes,href:'/'+x.play+'/',at:x.at});
   return out}

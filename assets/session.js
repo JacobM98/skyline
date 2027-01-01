@@ -11,6 +11,7 @@
                    puzzle   {game, daily, secs, act, moves, hints, level, end:'solved'|'left', est?, sess?}
                    rate     {slug, cat, v: 1 | -1 | 0}
                    quiz     {n, right, secs, est?, sess?}
+                   riddle   {riddle, level, tries, hints}
                    poem     {slug, secs, est?, sess?}   (and rate {poem, v} for a poem's thumbs)
                    session  {mins, hour, dow, used, why, items:[{type, slug|game, cat, est, secs, state}]}
      af-quiz     quick-quiz questions answered, so they aren't asked again: {id: {at, ok}}
@@ -53,12 +54,13 @@
        poem     1 for every 115 words, so 1 to 4: poetry is read at about half the speed of prose, which makes a minute with a poem
                 worth the same as a minute with an article (Jacob, 22 Dec 2026)
        paintings  3
+       riddle   1, 2 or 3: easy, medium or hard. None for one whose answer was shown
        today    5 more for finishing both the article and the puzzle on the day
      'points' = {id: {n, c?}}: n = points, c:1 = collected (the reader taps to collect them). Each id names the thing itself, so nothing
      can count twice, and two devices' tables join key by key (account.js):
-       a:<slug>   p:<game>:<date> a day's puzzle   x:<diary line> any other puzzle   v:<slug>:<date> poem   g:<slug>:<date> paintings   d:<date> today's bonus */
+       a:<slug>   p:<game>:<date> a day's puzzle   x:<diary line> any other puzzle   v:<slug>:<date> poem   g:<slug>:<date> paintings   r:<id> riddle   d:<date> today's bonus */
   const PT_KEY='points',EACH=3,BONUS=5;
-  const pointsFor={article:words=>Math.max(1,Math.ceil((words||0)/230)),puzzle:(score,lv)=>{lv=clamp(lv|0,0,2);return Math.round((score??[60,68,75][lv])/10*[1,1.5,2][lv])},poem:words=>clamp(Math.ceil((words||0)/115),1,4),each:EACH,bonus:BONUS};
+  const pointsFor={article:words=>Math.max(1,Math.ceil((words||0)/230)),puzzle:(score,lv)=>{lv=clamp(lv|0,0,2);return Math.round((score??[60,68,75][lv])/10*[1,1.5,2][lv])},poem:words=>clamp(Math.ceil((words||0)/115),1,4),riddle:lv=>clamp(lv|0,0,2)+1,each:EACH,bonus:BONUS};
   function earn(list){const t=get(PT_KEY)||{};let n=0;for(const [id,pts] of list)if(!t[id]&&pts>0){t[id]={n:pts};n++}if(n)put(PT_KEY,t);return n}
   /* both of today's done: the bonus. a = today's article (the home page's saved list has it when a page is open on its own) */
   function dayBonus(a){a=a||(get('strivium-index')||[]).find(x=>x.date===todayKey());
@@ -123,7 +125,7 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('blur',pause);
     return {set(v){ms=v||0;last=0},tick,get ms(){return ms}}}
   /* typical minutes before we know this player: Normal, Hard, Hardest (a first guess, replaced by their own times) */
-  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,6,10],woodcut:[6,9,12]};  /* Lamplight: one lamp per block from 19 Dec 2026, Hardest is 10×10 */
+  const PUZ_DEF={skyline:[4,6,9],lamplight:[3,6,10],woodcut:[6,9,12],riddles:[5,5,5]};  /* Lamplight: one lamp per block from 19 Dec 2026, Hardest is 10×10 */
   /* minutes a puzzle should take this player at a level: their recent active solve times there (the median of the
      last 10), weighed against the typical time as if it were two extra solves, so one odd day can't swing it.
      Solves at other levels count too, scaled by how much harder or easier that level usually is. Only solves with
@@ -143,12 +145,13 @@
     return get(g+'-level')??0}
 
   /* how a step is shown and where it goes – shared with /explore/ */
-  const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut'};
+  const NAMES={skyline:'Skyline',lamplight:'Lamplight',woodcut:'Woodcut',riddles:'Riddles'};
   function stepHref(it){
     if(it.type==='article')return '/articles/'+it.slug+'/';
     if(it.type==='quiz')return '/explore/quiz/';
     if(it.type==='poem')return '/explore/poem/?p='+it.slug;
     if(it.type==='painting')return '/explore/painting/?g='+it.slug;
+    if(it.game==='riddles')return '/riddles/?mode=practice';
     if(it.game==='skyline'||it.game==='woodcut')return it.practice?'/'+it.game+'/?mode=practice':'/'+it.game+'/';
     return it.practice?'/lamplight/?mode=practice':'/lamplight/'}
   function stepKicker(it){
@@ -160,12 +163,12 @@
   function stepTitle(it){
     if(it.type==='article')return it.title;
     if(it.type==='quiz'||it.type==='poem'||it.type==='painting')return it.title;
-    return it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):it.game==='woodcut'?(it.practice?'Carve a new block':'Carve today’s block'):(it.practice?'Light a new street':'Light today’s street')}
+    return it.game==='riddles'?'Solve a riddle':it.game==='skyline'?(it.practice?'Build a new city':'Build today’s city'):it.game==='woodcut'?(it.practice?'Carve a new block':'Carve today’s block'):(it.practice?'Light a new street':'Light today’s street')}
 
   /* which page is this? */
   const path=location.pathname;
   const art=(path.match(/\/articles\/([^/]+)\/?$/)||[])[1]||null;
-  const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':/^\/woodcut\/?/.test(path)?'woodcut':null;
+  const game=art?null:/^\/lamplight\/?/.test(path)?'lamplight':/^\/skyline\/?/.test(path)?'skyline':/^\/woodcut\/?/.test(path)?'woodcut':/^\/riddles\/?/.test(path)?'riddles':null;
   const quizPage=/^\/explore\/quiz\/?/.test(path);
   const poemPage=/^\/explore\/poem\/?/.test(path)?new URLSearchParams(location.search).get('p'):null;
   const galleryPage=/^\/explore\/painting\/?/.test(path)?new URLSearchParams(location.search).get('g'):null;
@@ -317,7 +320,8 @@
   /* what the next step is called on a button: "Play Lamplight →", "Next read: History →" */
   function goLabel(n){if(!n)return 'Finish →';return n.it.type==='article'?'Next read: '+n.it.cat+' →':n.it.type==='quiz'?'Take the quiz →':n.it.type==='poem'?'Read the poem →':n.it.type==='painting'?'See the paintings →':'Play '+NAMES[n.it.game]+' →'}
   /* quizzes and poems have their own Explore icons, in /assets/icons/antifeed/ */
-  function stepIcon(it){return it.type==='painting'?'/assets/icons/antifeed/painting-256.webp':it.type==='quiz'||it.type==='poem'?'/assets/icons/antifeed/'+it.type+'-256.webp?v=2':it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':'/assets/icons/games/'+it.game+'-256.webp'}
+  const RIDDLE_ICON='/assets/icons/antifeed/quiz-256.webp?v=2';   /* the question mark, made for the quick quizzes that are gone */
+  function stepIcon(it){return it.type==='painting'?'/assets/icons/antifeed/painting-256.webp':it.type==='quiz'||it.type==='poem'?'/assets/icons/antifeed/'+it.type+'-256.webp?v=2':it.type==='article'?'/assets/icons/categories/'+it.cat_slug+'-256.webp':it.game==='riddles'?RIDDLE_ICON:'/assets/icons/games/'+it.game+'-256.webp'}
   /* what a step is called in a heading: the article's topic, "Quick quiz", or the game */
   function stepName(it){return it.type==='article'?it.cat:it.type==='quiz'?'Quick quiz':it.type==='poem'?'A poem':it.type==='painting'?'Paintings':NAMES[it.game]}
   function stepLede(it){
@@ -325,6 +329,7 @@
     if(it.type==='quiz')return it.qs.length+' questions on things you’ve read: '+it.title+'.';
     if(it.type==='painting')return it.title;
     if(it.type==='poem')return it.title+', by '+it.poet;  /* just the title and poet (Jacob, 12 Dec 2026) */
+    if(it.game==='riddles')return 'One at a time, easiest first.';
     if(it.game==='skyline')return (it.practice?'A new city to build.':'Today’s city is ready to build.')+' No luck, just logic.';
     if(it.game==='woodcut')return (it.practice?'A new block to carve.':'Today’s block is ready to carve.')+' No luck, just logic.';
     return (it.practice?'A new street to light.':'Today’s street is waiting to be lit.')+' No luck, just logic.'}
@@ -381,6 +386,15 @@
     mountJoin('puzzle');
     if(me<0)return false;
     showGameNext(me);return true}
+  /* ---- riddles (Jacob, 1 Jan 2027) ---- the fourth puzzle, in Choose only: a collection to work through, not a puzzle a day.
+     A step in the player is a sitting: it counts as done at the first riddle solved, and each one after adds to it (n, and the points in
+     pids), until the reader carries on. What's been solved is in 'riddles' (see riddles/index.html). */
+  function riddleDone(id,lv,tries,hints){
+    const pid='r:'+id,secs=onScreen();earn([[pid,pointsFor.riddle(lv)]]);note('riddle',{riddle:id,level:lv,tries,hints});track('riddle-'+id+'-'+(tries>5?'6plus':tries));
+    const r=poemStep();if(!r)return false;
+    Object.assign(r.it,{done:true,secs,n:(r.it.n||0)+1,pids:(r.it.pids||[]).concat(pid)});put(S,r.s);return true}
+  /* the player's page takes the colour of the riddle on screen */
+  function tone(name){tell({tone:name})}
   /* a puzzle left unsolved: the game page is closed, or a new puzzle started, with moves made. Games expose
      SESSION.gameState = () => ({daily, moves, secs, hints, level, solved}). */
   let leftSig='';
@@ -740,7 +754,7 @@
     const pt=s.items.filter(i=>i.done&&i.type==='painting').length;if(pt)bits.push(pt>1?pt+' painters':'a painter');
     return bits.length?bits.join(', ').replace(/^./,c=>c.toUpperCase())+'. Go and enjoy the rest of your day.':'Go and enjoy the rest of your day.'}
 
-  window.SESSION={offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,poemSaved,savePoem,articleSaved,saveArticle,savedReading,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
+  window.SESSION={riddleDone,tone,RIDDLE_ICON,offered,byOffered,extraSolves,pointsFor,earn,dayBonus,POINTS:PT_KEY,pickLights,paintingsOn,paintingSaved,savePainting,savedPaintings,poemSaved,savePoem,articleSaved,saveArticle,savedReading,pickGallery,gallerySeen,galleryDone,galleryStep:poemStep,placeOf,partRead,freshStart,gameFor,todaysGame,EMBED,whenSeen,endSession,endLine,stepOf,stepTag,pickPoems,poemsWanted,poemMins,poemDone,poemRate,poemStep,poemSeen,poemNext,nextFrom,goLabel,pickQuiz,quizAnswer,quizDone,wasRead,quizStep,quizSave,wasRead,weekStart,stepName,session,log,minsLeft,timeUp,stepHref,stepIcon,stepKicker,stepTitle,articleDone,puzzleDone,puzzleLeft,practice,showGameNext,get,put,dailyDone,AF_LINE,
     note,lines,diary,model,articleMins,playClock,puzzleMins,puzzleLevel,PUZ_DEF,learning,prefs,setPref,topicOn,poemsOn,quizOn,answered,ratings,affinity,level,setLevel,track,to5,median,clamp,KEY:S,LOG:L,DIARY:D,RATINGS:R,PREFS:PR,gameState:null};
   /* on Skyline and Lamplight, the finish card's next-step card is set up as soon as the page loads, so it is still there
      after a refresh (or when the day's puzzle was already solved), not only straight after a solve */
@@ -752,4 +766,4 @@
 })();
 /* Accounts (20 Dec 2026): a signed-in reader's progress syncs across devices. Only readers who have signed in load assets/account.js,
    so everyone else's pages stay exactly as light as before. Bump its ?v=N here (and on /settings/ and /reading/) when it changes. */
-(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=14';s.async=true;document.head.appendChild(s)}}catch(e){}})();
+(function(){try{if(!window.ACCOUNT&&localStorage.getItem('strivium-account')){const s=document.createElement('script');s.src='/assets/account.js?v=15';s.async=true;document.head.appendChild(s)}}catch(e){}})();

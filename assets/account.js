@@ -32,7 +32,7 @@
      settings, which tours and welcome screens you've seen. So this lists what is NOT synced: this file's own keys, caches that
      each device rebuilds, and things that only make sense on one device (a session in progress, an extra puzzle being played). */
   const LOCAL=[/^strivium-account$/,/^strivium-owner$/,/^strivium-sync-/,/^strivium-index$/,/^af-session$/,
-    /^(skyline|lamplight|woodcut)-new(-|$)/,/-practice-/,/^lamplight-puzzle-/];
+    /^(skyline|lamplight|woodcut)-new(-|$)/,/-practice-/,/^lamplight-puzzle-/,/^riddles-place$/];
   /* settings: the newest choice wins outright rather than being merged */
   const SETTING=[/-level$/,/^af-prefs$/];
   /* your place in an article: the latest wins. It changes as you scroll, so it doesn't set off a sync of its own; it goes
@@ -99,8 +99,13 @@
     if(NEWEST.test(k))return isObj(there)&&(there.at||0)>(here.at||0)?there:here;
     if(isObj(here)&&isObj(there)&&'solved' in here&&'solved' in there&&!!here.solved!==!!there.solved)return here.solved?here:there;
     if(/^recall:/.test(k)||/-day-/.test(k))return size(there)>size(here)?there:here;   /* one answer sheet / one board: don't mix two */
+    if(k==='riddles')return most(here,there);
     return deep(here,there);
   }
+  /* riddles: solved, shown or hinted on either device counts on both; the later time wins, and wrong answers are joined */
+  function most(h,t){
+    if(isObj(h)&&isObj(t)){const o=Object.assign({},h);for(const k in t)o[k]=k in h?most(h[k],t[k]):t[k];return o}
+    return typeof h==='number'&&typeof t==='number'?Math.max(h,t):deep(h,t)}
   function deep(h,t){
     if(Array.isArray(h)&&Array.isArray(t)){
       if(h.length===t.length&&h.concat(t).every(x=>typeof x==='number'))return h.map((x,i)=>Math.max(x,t[i]));   /* best scores */

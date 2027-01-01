@@ -39,10 +39,10 @@
     return [...lead,...out,...favs,...rest]}
   const OPTS={
     article:LENGTHS.map(l=>[l[0],l[1]]),
-    puzzle:[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut'],['random','Random']],
+    puzzle:[['skyline','Skyline'],['lamplight','Lamplight'],['woodcut','Woodcut'],['riddles','Riddles'],['random','Random']],
     short:[['poem','Poem'],['painting','Painting']]};
   const ROW={article:'Short, medium or long',puzzle:'Which puzzle',short:'A poem or a painting'};
-  const ICON={skyline:'games/skyline-256.webp',lamplight:'games/lamplight-256.webp',woodcut:'games/woodcut-256.webp',poem:'antifeed/poem-256.webp?v=2',painting:'antifeed/painting-256.webp'};
+  const ICON={skyline:'games/skyline-256.webp',lamplight:'games/lamplight-256.webp',woodcut:'games/woodcut-256.webp',riddles:'antifeed/quiz-256.webp?v=2',poem:'antifeed/poem-256.webp?v=2',painting:'antifeed/painting-256.webp'};
   const KINDS=[['article','Article','/assets/icons/antifeed/article-256.webp'],['puzzle','Puzzle','/assets/icons/games/woodcut-256.webp'],['short','Glimpse','/assets/icons/antifeed/poem-painting-256.webp']];
 
   /* things already in this run of picks aren't offered again */
@@ -65,7 +65,8 @@
   /* the game picked, or a random one (not the last one picked, if it can help it). Today's puzzle if it's that game, still
      unsolved and not already played in this run, so it counts for the streak; otherwise a new one at the reader's level */
   function pickPuzzle(g){
-    if(g==='random'){const last=get('af-last-game'),all=['skyline','lamplight','woodcut'].filter(x=>x!==last);g=all[Math.floor(Math.random()*all.length)]}
+    /* riddles can come up at random until they've all been solved or shown */
+    if(g==='random'){const last=get('af-last-game'),all=['skyline','lamplight','woodcut',...((get('riddles-place')||{}).left===0?[]:['riddles'])].filter(x=>x!==last);g=all[Math.floor(Math.random()*all.length)]}
     const todays=S.todaysGame(),solved=(get(g+'-solved')||[]).includes(ymd(new Date()));
     const daily=g===todays&&!solved&&!taken().some(x=>x.type==='puzzle'&&x.game===g&&!x.practice);put('af-last-game',g);
     return {type:'puzzle',game:g,practice:!daily,est:puzzleMins(g,daily)}}
@@ -96,13 +97,14 @@
     '.xp-kinds button[aria-checked=true]{border:2px solid #ff5a36;padding:13px 7px 11px}'+
     '.xp-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px;margin-top:14px;animation:xpIn .35s cubic-bezier(.2,.7,.2,1) both}'+
     '.xp-opts[hidden]{display:none}.xp-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.xp-opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}'+
+    '.xp-opts.five{grid-template-columns:repeat(6,minmax(0,1fr))}.xp-opts.five button{grid-column:span 2}.xp-opts.five button:nth-child(n+4){grid-column:span 3}'+
     '.xp-opts button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:light-dark(#ffffff,#1a1c22);color:inherit;font:700 16px/1.1 Figtree,system-ui,sans-serif;cursor:pointer;white-space:nowrap}'+
     '.xp-opts button:hover:not(:disabled){border-color:#ff5a36;color:light-dark(#d93d1b,#ff7a5c)}'+
     '.xp-opts button img{width:28px;height:28px;object-fit:contain;margin:-4px 0}'+
     '.xp-opts button[aria-pressed=true]{border:2px solid #ff5a36;color:light-dark(#d93d1b,#ff7a5c)}'+
     '.xp.used button:disabled{cursor:default}.xp.used .xp-kinds button:not([aria-checked=true]),.xp.used .xp-opts button:not([aria-pressed=true]){opacity:.45}'+
     '@keyframes xpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'+
-    '@media(max-width:480px){.xp-kinds img{width:64px;height:64px}.xp-kinds button{font-size:16px}.xp-opts:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}}'+
+    '@media(max-width:480px){.xp-kinds img{width:64px;height:64px}.xp-kinds button{font-size:16px}.xp-opts:not(.three){grid-template-columns:repeat(2,minmax(0,1fr))}.xp-opts.five button:nth-child(n){grid-column:auto}.xp-opts.five button:last-child{grid-column:span 2}}'+
     '@media(prefers-reduced-motion:reduce){.xp-opts{animation:none}}';
   function mount(el,onPick){
     if(!document.getElementById('xpCss')){const st=document.createElement('style');st.id='xpCss';st.textContent=CSS;document.head.appendChild(st)}
@@ -112,7 +114,7 @@
     let kind=null,done=false;
     function show(k){kind=k;
       [...kinds.children].forEach(b=>b.setAttribute('aria-checked',String(b.dataset.kind===k)));
-      opts.textContent='';opts.hidden=!k;if(!k)return;opts.classList.toggle('two',OPTS[k].length===2);opts.classList.toggle('three',OPTS[k].length===3);
+      opts.textContent='';opts.hidden=!k;if(!k)return;opts.classList.toggle('two',OPTS[k].length===2);opts.classList.toggle('three',OPTS[k].length===3);opts.classList.toggle('five',OPTS[k].length===5);
       opts.setAttribute('aria-label',ROW[k]);
       for(const [v,label] of OPTS[k]){const b=document.createElement('button');b.type='button';b.dataset.v=v;
         if(ICON[v]){const i=document.createElement('img');i.src='/assets/icons/'+ICON[v];i.alt='';b.appendChild(i)}

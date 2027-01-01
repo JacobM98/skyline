@@ -28,11 +28,11 @@
   function collect(ids){const t=table();for(const id of ids)if(t[id])t[id].c=1;put(KEY,t)}
   const changed=()=>dispatchEvent(new CustomEvent('strivium:points'));
   const KINDS={a:['article','articles','/assets/icons/antifeed/article-256.webp'],p:['puzzle','puzzles','/assets/icons/games/skyline-256.webp'],x:['puzzle','puzzles','/assets/icons/games/skyline-256.webp'],
-    v:['poem','poems','/assets/icons/antifeed/poem-256.webp?v=2'],g:['gallery','galleries','/assets/icons/antifeed/painting-256.webp'],d:['daily bonus','daily bonuses',null],
+    v:['poem','poems','/assets/icons/antifeed/poem-256.webp?v=2'],g:['gallery','galleries','/assets/icons/antifeed/painting-256.webp'],r:['riddle','riddles',SESSION.RIDDLE_ICON],d:['daily bonus','daily bonuses',null],
     m:['play session','play sessions','/assets/icons/antifeed/article-256.webp']};   /* one session of a play: macbeth/index.html */
   /* what the points are made of: [{n, pts, one, many, icon}], x (any puzzle) counted with p (a day's puzzle) */
   function madeOf(ids){const t=table(),g={};for(const id of ids){if(!t[id])continue;const k=id[0]==='x'?'p':id[0];if(!KINDS[k])continue;(g[k]=g[k]||{k,n:0,pts:0,ids:[]}).n++;g[k].pts+=t[id].n;g[k].ids.push(id)}
-    return ['d','a','m','p','g','v'].filter(k=>g[k]).map(k=>Object.assign(g[k],{name:KINDS[k][g[k].n===1?0:1],icon:KINDS[k][2]}))}
+    return ['d','a','m','p','r','g','v'].filter(k=>g[k]).map(k=>Object.assign(g[k],{name:KINDS[k][g[k].n===1?0:1],icon:KINDS[k][2]}))}
   const collected=()=>{const t=table();return madeOf(Object.keys(t).filter(id=>t[id].c))};
 
   /* ---- credit for what's already recorded: things finished before points existed, or on a page still running an older script.
@@ -171,14 +171,14 @@
   /* ---- the panel: your emblem, what you finished and what each earned, and the button that adds it to your total (Jacob, 22 Dec 2026).
      The button says "Finish" at the end of a session, not "Collect points" (Jacob, 22 Dec 2026), and "Add N points" where nothing has just been
      finished: points left waiting, on the profile.
-     rows = [{icon, title, sub, id}] for what's just been finished; anything else still waiting is added underneath, so nothing is
+     rows = [{icon, title, sub, id, or ids where one row earned several (riddles)}] for what's just been finished; anything else still waiting is added underneath, so nothing is
      left behind. auto = no button, because the tap that opened the summary was "Finish" (Jacob, 22 Dec 2026): it starts by
      itself once the emblem is on screen and the page is still. Each number drifts into the emblem as the total counts up, and the line round it grows towards the next ring.
      Points are banked at the tap; the rest is only the counting. Nothing to collect: null, and no panel. ---- */
   function panel(rows,auto){
     const t=table(),left=waitingIds();if(!left.length)return null;
     const mine=new Set(),list=[];
-    for(const r of rows||[]){const on=r.id&&t[r.id]&&!t[r.id].c&&!mine.has(r.id);if(on)mine.add(r.id);list.push({icon:r.icon,title:r.title,sub:r.sub,pts:on?t[r.id].n:0,none:!(r.id&&t[r.id])})}
+    for(const r of rows||[]){const ids=(r.ids||[r.id]).filter(id=>id&&t[id]),on=ids.filter(id=>!t[id].c&&!mine.has(id));on.forEach(id=>mine.add(id));list.push({icon:r.icon,title:r.title,sub:r.sub,pts:on.reduce((n,id)=>n+t[id].n,0),none:!ids.length})}
     const today='d:'+ymd(Date.now());
     if(left.includes(today)){mine.add(today);list.push({icon:null,title:'Daily bonus',sub:'Both of today’s finished',pts:t[today].n})}
     for(const g of madeOf(left.filter(id=>!mine.has(id))))list.push({icon:g.icon,title:g.n===1?cap(g.name):g.n+' '+g.name,sub:rows&&rows.length?'From before':'',pts:g.pts});
